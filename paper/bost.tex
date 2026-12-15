@@ -1,0 +1,1222 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{cite,xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+\usepackage{thm-restate}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{conjecture}{Conjecture}{Conjectures}
+\Crefname{definition}{Definition}{Definitions}
+\Crefname{remark}{Remark}{Remarks}
+\Crefname{section}{Section}{Sections}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\EG}{\underline{E}G}
+\newcommand{\K}{\mathbf K}
+\renewcommand{\k}{\mathbf k}
+\newcommand{\bF}{\mathbf F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\fz}{\mathfrak z}
+\newcommand{\lag}{\mathsf u}
+\newcommand{\Or}{\operatorname{Or}}
+\newcommand{\Idem}{\operatorname{Idem}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\prop}{\operatorname{prop}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\colim}{\operatorname*{colim}}
+\newcommand{\hocolim}{\operatorname*{hocolim}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pprod}{\sideset{}{'}\prod}
+
+\title{The Bost conjecture for discrete groups}
+\author{Qiyuan (Alex) Gu\thanks{%
+University of Chicago,
+Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}
+}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a discrete group $G$, the Bost conjecture predicts that the topological $K$-theory of the Banach algebra $\ell^1(G)$ is computed by the equivariant $K$-homology of the classifying space for proper actions. We prove this conjecture for every discrete group, over the real and over the complex numbers. As a consequence, the Baum--Connes assembly map of $G$ is injective, respectively surjective, if and only if the map $K_*(\ell^1(G))\to K_*(C^*_r(G))$ is, and the canonical trace of every idempotent matrix over $\ell^1(G)$ is rational.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $G$ be a discrete group and let $\F$ be $\R$ or $\C$. The Baum--Connes conjecture~\cite{BCH94} predicts that the $K$-theory of the reduced group $C^*$-algebra $C^*_r(G)$ is the equivariant $K$-homology of the classifying space $\EG$ for proper actions of $G$. Replacing $C^*_r(G)$ by the Banach algebra $\ell^1(G)=\ell^1(G;\F)$ of summable $\F$-valued functions on $G$ with the convolution product leads to the conjecture of Bost. In the formulation of Davis and L\"uck~\cite{DL98}, which we use throughout, both conjectures concern assembly maps. There is an equivariant homology theory $H^G_*(-;\K)$ with $H^G_n(G/H;\K)=K_n(\ell^1(H))$ for every subgroup $H\leq G$, see \Cref{sec:prelim}, and the projection $\EG\to G/G$ induces the assembly map
+\begin{equation}\label{eq:assembly}
+ \mu_n\colon H^G_n(\EG;\K)\longrightarrow H^G_n(G/G;\K)=K_n(\ell^1(G)).
+\end{equation}
+
+\begin{conjecture}[Bost]\label{conj:bost}
+For every discrete group $G$ and every $n\in\Z$ the assembly map $\mu_n$ is an isomorphism.
+\end{conjecture}
+
+Lafforgue~\cite{Laf02} developed $KK$-theory for Banach algebras and proved the conjecture for a large class of groups, which by the work of Mineyev and Yu~\cite{MY02} contains all subgroups of hyperbolic groups. Bartels, Echterhoff and L\"uck~\cite{BEL08} showed that the conjecture passes to directed colimits of groups, also in its version with coefficients in $C^*$-algebras. In particular it holds for the groups for which Higson, Lafforgue and Skandalis~\cite{HLS02} disproved the Baum--Connes conjecture with coefficients. Meanwhile the Baum--Connes conjecture without coefficients has been disproved as well: there is a finitely generated torsion-free group whose Baum--Connes assembly map is not injective~\cite{OAinj}, and there is a finitely generated group whose Baum--Connes assembly map is not surjective~\cite{OAsur}. The status of these and of related conjectures is surveyed by L\"uck and Schick in~\cite{LS26}. One difference between the two conjectures is that $\ell^1(G)$, unlike $C^*_r(G)$, is functorial for all group homomorphisms. We prove the following.
+
+\begin{restatable}{theorem}{mainBost}\label{thm:main}
+The Bost conjecture holds for every discrete group $G$, for $\F=\R$ and for $\F=\C$. That is, the assembly map
+\[
+ \mu_n\colon H^G_n(\EG;\K)\longrightarrow K_n(\ell^1(G;\F))
+\]
+is an isomorphism for every $n\in\Z$.
+\end{restatable}
+
+If $G$ is torsion-free, then $\EG=EG$ is a free $G$-space and the source of $\mu_n$ is the ordinary $K$-homology of $BG$.
+
+\begin{corollary}\label{cor:torsionfree}
+Let $G$ be a torsion-free group. Then assembly gives isomorphisms
+\[
+ K_n(BG)\cong K_n(\ell^1(G;\C))\qquad\text{and}\qquad KO_n(BG)\cong K_n(\ell^1(G;\R))\qquad(n\in\Z).
+\]
+\end{corollary}
+
+The inclusion $\ell^1(H)\to C^*_r(H)$ is an isomorphism for finite $H$. Hence the sources of the Bost and of the Baum--Connes assembly maps agree, and the Baum--Connes assembly map is the composition of $\mu_n$ with the map $q_n\colon K_n(\ell^1(G;\F))\to K_n(C^*_r(G;\F))$ induced by the inclusion, see~\cite[Section~5.b]{LS26}. \Cref{thm:main} therefore locates the failure of the Baum--Connes conjecture entirely in the passage from $\ell^1(G)$ to $C^*_r(G)$. Together with the two examples mentioned above we obtain the following.
+
+\begin{corollary}\label{cor:BC}
+Let $G$ be a discrete group and $n\in\Z$. The Baum--Connes assembly map $H_n^G(\EG;\K^{\mathrm{top}}_{C^*_r})\to K_n(C^*_r(G;\F))$ is injective, respectively surjective, if and only if $q_n$ is injective, respectively surjective. In particular, there is a finitely generated torsion-free group for which $q_*$ is not injective, and there is a finitely generated group for which $q_*$ is not surjective.
+\end{corollary}
+
+L\"uck~\cite[Theorem~0.3]{Luc02} proved that the canonical trace $K_0(C^*_r(G))\to\R$ takes rational values on the image of the Baum--Connes assembly map. On the other hand, there are groups for which this trace takes irrational values~\cite{OAsur}. No such values come from $\ell^1(G)$.
+
+\begin{corollary}\label{cor:trace}
+Let $G$ be a discrete group and let $e=(e_{ij})\in M_q(\ell^1(G;\C))$ be an idempotent matrix. Then $\sum_{i=1}^q e_{ii}(1)\in\Q$.
+\end{corollary}
+
+\begin{proof}
+The number $\sum_i e_{ii}(1)$ is the canonical trace of $q_0[e]\in K_0(C^*_r(G;\C))$. By \Cref{thm:main} the class $[e]$ lies in the image of $\mu_0$, so $q_0[e]$ lies in the image of the Baum--Connes assembly map, and~\cite[Theorem~0.3]{Luc02} applies.
+\end{proof}
+
+By a theorem of Berrick, Chatterji and Mislin~\cite[Theorem~1.4]{BCM04}, rational surjectivity of $\mu_0$ for a countable group implies the $\ell^1$-version of the Bass conjecture, which describes the support of the whole Hattori--Stallings trace of $e$. This version was proved for all groups in~\cite{OAbass}. We use one ingredient of that proof, a smooth choice of centers for probability distributions on $G$, which we recall in \Cref{sec:oneform}.
+
+\medskip
+\noindent\textbf{Idea of the proof.}
+We may assume that $G$ is finitely generated. Let $P_D(G)$ denote the Rips complex of finitely supported probability measures on $G$ whose support has diameter at most $D$. A class in $H^G_*(P_D(G);\K)$ can be described by a sequence of $G$-equivariant matrices over $P_D(G)$ whose propagation tends to zero. To prove surjectivity we have to turn an idempotent matrix $p$ over $\ell^1(G)$, which need not have small propagation in any sense, into such a sequence without changing its class.
+
+To this end we let $p$ act on differential forms on the space of $G$-valued step functions on an interval of length one. A product $p(g_0)p(g_1)\cdots p(g_m)$ extends a step function by further steps, whose values are the partial products of the $g_i$, and we move the interval along the extended function. We twist the exterior derivative by an invariant one-form $\alpha$ and correct it by integral operators built from $p$ and from the curvature $d\alpha$. The result is an odd operator $Q$ such that $p-Q^2$ only involves products during which the interval has moved by at least two units. Such an operator forgets the step function from which it started. It therefore has a kernel, and from $p-Q^2$ and $Q(p-Q^2)$ one forms an idempotent $\cE$, which for $\alpha=0$ represents the class of $p$. For a suitable one-form, whose size is governed by a parameter $n$, the contribution of a step function to $\cE$ is exponentially small in $n$ unless the step function is concentrated near a point of a fixed Rips complex and this point hardly moves. We show that the remaining part of $\cE$ is, up to exponentially small errors, an idempotent of small propagation over $P_{4r}(G)$ for a fixed $r$. The main estimate compares this gain with the growth of products of arbitrarily many curvature terms. For injectivity we apply the same construction to idempotents that already have small propagation, and compare the two resulting ways of placing them over a Rips complex.
+
+\medskip
+\Cref{sec:prelim} fixes the model of the assembly map and describes $K$-theory classes by families of idempotents. \Cref{sec:controlled} relates matrices of small propagation to equivariant homology. \Cref{sec:paths} contains the construction of $Q$ and $\cE$, \Cref{sec:oneform} the choice of the one-form and the estimates for its transport and its curvature, and \Cref{sec:transfer} the resulting idempotents over $P_{4r}(G)$. The comparison of positions is carried out in \Cref{sec:positions}, and \Cref{thm:main} is proved in \Cref{sec:proof}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $\F\in\{\R,\C\}$, all algebras and vector spaces are over $\F$, and $\varpi=2$ if $\F=\C$ and $\varpi=8$ if $\F=\R$. By an idempotent we mean an element with $p^2=p$; no self-adjointness is required.
+
+\subsection{The assembly map}\label{subsec:assembly}
+
+Let $\Xi$ be a left $G$-set. Let $\cA(\Xi)$ be the following additive category. Its objects are the finite sequences of elements of $\Xi$. A morphism from $(\xi'_j)$ to $(\xi_i)$ is a matrix $a=(a_{ij})$ with
+\[
+ a_{ij}\in\ell^1\bigl(\{g\in G: g\xi'_j=\xi_i\}\bigr),
+\]
+and composition is given by matrix multiplication and convolution. Equivalently, $a$ is the $G$-invariant matrix with entries $a_{(b,i),(c,j)}=a_{ij}(b^{-1}c)$ for $b,c\in G$, and the index $(b,i)$ is placed at the point $b\xi_i$. A $G$-map $\Xi\to\Xi'$ induces a functor $\cA(\Xi)\to\cA(\Xi')$ which does not change the coefficients. For $\Xi=*$ we obtain the category of finitely generated free $\ell^1(G)$-modules. For $\Xi=G/H$ the object $(eH)$ has endomorphism ring $\ell^1(H)$ and every object is isomorphic to a finite direct sum of copies of it. If $\Xi$ is a disjoint union of finitely many $G$-sets, then $\cA(\Xi)$ is the product of the corresponding categories.
+
+For a compact space $Z$ let $\cA_Z(\Xi)$ be the category with the same objects whose morphisms are the norm continuous families of morphisms of $\cA(\Xi)$ parametrized by $Z$. For an additive category $\cD$ let $\Idem\cD$ be its idempotent completion and let $K^\oplus(\cD)$ be the connective spectrum obtained by group completing the groupoid of isomorphisms of $\cD$ with respect to direct sum. For a simplicial additive category $\cD_\bullet$ put
+\[
+ \cK(\cD_\bullet)=\bigl| K^\oplus(\Idem\cD_\bullet)\bigr| .
+\]
+We set
+\[
+ \k(\Xi)=\cK(\cA_{\Delta^\bullet}(\Xi)),\qquad
+ \K(\Xi)=\k(\Xi)[\beta^{-1}]=\hocolim_{a\geq0}\Sigma^{-\varpi a}\k(\Xi),
+\]
+where $\beta$ is the Bott element of $\F$ and the structure maps of the telescope are given by the exterior product with $\beta$. In terms of matrices, this is the exterior product with the idempotent matrices over the sphere $S^{\varpi}$ that define $\beta$. Up to equivalence, $\K(\Xi)$ is the $K$-theory spectrum of the $\ell^1$-category of the transport groupoid of $\Xi$, as in~\cite[Sections~6 and~7]{BEL08}. For a $G$-CW-complex $X$ with fixed point sets $X^H$ let
+\[
+ H^G(X;\K)=X^{?}_+\wedge_{\Or G}\K(G/?),\qquad H^G_n(X;\K)=\pi_nH^G(X;\K),
+\]
+be the homotopy coend over the orbit category, see~\cite{DL98}, and define $H^G(X;\k)$ in the same way. The assembly map~\eqref{eq:assembly} is induced by $X=\EG\to *$.
+
+\subsection{Families of idempotents}\label{subsec:families}
+
+We describe classes in $\cK(\cD_{\Delta^\bullet})$ by families of idempotent matrices. In this subsection $\cD$ is either $\cA(\Xi)$ or one of the categories $\cC(A)$ introduced in \Cref{subsec:ctrlcat}. For every finite simplicial complex $Z$ there is a category $\cD_Z$ of families over $Z$, with the same objects as $\cD$. Families can be pulled back along continuous maps and multiplied by continuous functions $Z\to\F$. An idempotent family over $Z$ is an idempotent endomorphism $p$ in $\cD_Z$. We identify $p$ with $p\oplus0$ for every zero endomorphism $0$, and call two idempotent families over $Z$ homotopic if they are the restrictions of an idempotent family over $Z\times[0,1]$.
+
+\begin{lemma}\label{lem:families}
+Let $Z$ be a finite simplicial complex. The group $[Z,\Omega^\infty\cK(\cD_{\Delta^\bullet})]$ of free homotopy classes is naturally isomorphic to the group of formal differences $[p]-[q]$ of idempotent families over $Z$, where $[p]=[q]$ if and only if there is an idempotent family $e$ over $Z$ such that $p\oplus e$ and $q\oplus e$ are homotopic. One may take $e$ to be the identity of an object.
+\end{lemma}
+
+\begin{proof}
+Every object of $\cD$ is a summand of a sum of copies of an object $U$, where $U$ can be chosen for any given finite set of objects at the same time. Since both sides commute with filtered unions, we may assume that all objects are of the form $U^d$. Let $M$ be the realization of the simplicial groupoid of isomorphisms of $\Idem\cD_{\Delta^\bullet}$, with direct sum made strictly associative. Since group completion commutes with realization, $\Omega^\infty\cK(\cD_{\Delta^\bullet})\simeq\Omega BM$.
+
+\emph{Step 1: $M$ is a space of idempotents.} Let $I_\infty$ be the simplicial set whose $s$-simplices are the idempotents over $\Delta^s$ in the endomorphism rings of the $U^d$, where $p$ and $p\oplus0$ are identified. A \emph{framing} of an object $P=(U^d,p)$ of $\Idem\cD_{\Delta^s}$ consists of morphisms $i\colon P\to U^{d'}$ and $r\colon U^{d'}\to P$ with $ri=\mathrm{id}_P$, up to adding zero blocks to $U^{d'}$. Between two framed objects there is at most one isomorphism that is compatible with the framings, and it exists if and only if the idempotents $ir$ coincide. Hence the simplicial groupoid of framed objects is levelwise equivalent to the simplicial set $I_\infty$ via $(P,i,r)\mapsto ir$.
+
+We claim that forgetting the framings is an equivalence after realization. It suffices to prove that in each nerve degree the forgetful map of simplicial sets has the right lifting property with respect to $\partial\Delta^s\subset\Delta^s$. A framing of the first object of a string of isomorphisms determines the framings of the others, so we only have to extend a framing $(i,r)$ of $P|_{\partial\Delta^s}$, where $P=(U^d,p)$. For $s=0$ the standard framing $i=r=p$ exists. Let $s\geq1$. On a thin collar, write $t$ for a point of the collar and $v$ for its projection to $\partial\Delta^s$. The product of $p(t)r(v)$ and $i(v)p(t)$ is $p(t)p(v)p(t)$, which is close to $p(t)$ and hence invertible in the corner of $p(t)$. (For the categories $\cC(A)$ the width of the collar depends on the index $n$ of the sequences considered there.) Multiplying $p(t)r(v)$ by the inverse gives a framing $(i_1,r_1)$ on the collar. Using $d$ additional coordinates, the framings
+\[
+ \binom{\cos\theta\; i_1}{\sin\theta\; p(t)},\qquad
+ \bigl(\cos\theta\; r_1,\ \sin\theta\; p(t)\bigr)\qquad(0\leq\theta\leq\pi/2)
+\]
+connect $(i_1,r_1)$ to the standard framing in the additional coordinates, which extends to the interior of $\Delta^s$. This proves the claim, and so $M\simeq|I_\infty|$, compatibly with direct sums. Since a family over a horn can be pulled back along a retraction of the simplex, $I_\infty$ is a Kan complex. Hence $[Z,M]$ is the set of homotopy classes of idempotent families over $Z$.
+
+\emph{Step 2: group completion.} Let $u$ be the identity of $U\oplus U$ and let $M_\infty$ be the telescope of the maps $M\to M$ given by adding $u$ on the right. Adding $u$ on the left induces an equivalence of $M_\infty$. Indeed, at every stage of the telescope the permutation that moves the new summand to the right gives a homotopy from left to right addition of $u$. On the mapping cylinders connecting successive stages, the two choices of this permutation differ by the exchange of two copies of $u$. This is an even permutation of four copies of $U$, and a path to the identity in $\SO(4)$ provides the required homotopy. Right addition of $u$ is homotopic to the shift of the telescope and is therefore an equivalence. Since every idempotent $p$ has a complement $1-p$, adding $p$ on the left is an equivalence of $M_\infty$ as well. Consequently, the map $B(*,M,M_\infty)\to BM$ from the bar construction is a quasifibration with fiber $M_\infty$. Its total space is a telescope of copies of the contractible space $B(*,M,M)$. Hence $M_\infty\simeq\Omega BM$. Since $Z$ is finite, $[Z,M_\infty]$ is the colimit of $[Z,M]$ along addition of $u$, and the class of $p$ at the $a$-th stage of the telescope corresponds to $[p]-a[u]$. Together with Step~1 this proves the lemma.
+\end{proof}
+
+We shall frequently replace approximate idempotents by idempotents. For an element $a$ of a unital Banach algebra with $4\norm{a^2-a}<1$ put
+\begin{equation}\label{eq:correction}
+ \mathfrak p(a)=\tfrac12+\bigl(a-\tfrac12\bigr)\bigl(1+4(a^2-a)\bigr)^{-1/2},
+\end{equation}
+where the square root is defined by the binomial series. Since $(a-\frac12)^2=\frac14(1+4(a^2-a))$, the element $\mathfrak p(a)$ is idempotent. It commutes with $a$, equals $a$ if $a$ is idempotent, and satisfies
+\begin{equation}\label{eq:correctionbound}
+ \norm{\mathfrak p(a)-a}\leq C(1+\norm a)\norm{a^2-a}\qquad\text{if } 8\norm{a^2-a}\leq1,
+\end{equation}
+with an absolute constant $C$.
+
+\begin{lemma}\label{lem:topK}
+For every subgroup $H\leq G$ and every $n\in\Z$ there is a natural isomorphism $\pi_n\K(G/H)\cong K_n(\ell^1(H))$. The map $\pi_n\k(G/H)\to\pi_n\K(G/H)$ is an isomorphism for $n\geq0$. On homotopy groups, the projection $G/H\to*$ induces the map given by the inclusion $\ell^1(H)\subset\ell^1(G)$.
+\end{lemma}
+
+\begin{proof}
+Let $B=\ell^1(H)$. By \Cref{subsec:assembly} and \Cref{lem:families}, $[Z,\Omega^\infty\k(G/H)]$ is the Grothendieck group of idempotent matrices over the Banach algebra $C(Z,B)$, that is, $K_0(C(Z,B))$; here we use that nearby idempotents have isomorphic images and that idempotents with isomorphic images become homotopic after adding zero blocks. Hence $\pi_k\k(G/H)$ is the kernel of the restriction $K_0(C(S^k,B))\to K_0(B)$ to a base point, which is $K_k(B)$ for $k\geq0$. By Karoubi's periodicity theorem~\cite[Th\'eor\`emes~2.3.2 et~2.3.3, Proposition~2.3.8]{Kar68}, applied to the Banach category of finitely generated projective modules over $C(Z,B)$, the exterior product with $\beta$ is an isomorphism $K_k(B)\to K_{k+\varpi}(B)$. This proves the first two assertions, and the last one is clear from the construction.
+\end{proof}
+
+\section{Controlled matrices and equivariant homology}\label{sec:controlled}
+
+In \Cref{sec:controlled,sec:paths,sec:oneform,sec:transfer,sec:positions} the group $G$ is finitely generated. We fix a left invariant word metric $d$ on $G$ and write $|g|=d(1,g)$. For $D\geq1$ let $P_D(G)$ be the simplicial complex of probability measures on $G$ with finite support of diameter at most $D$, with the metric induced by the $\ell^1$-norm. It is locally finite, $G$ acts with finite stabilizers and with finitely many orbits of simplices. The union $\bigcup_DP_D(G)$ with the weak topology is a model for $\EG$, since the fixed point set of a finite subgroup is nonempty and convex and an infinite subgroup fixes no measure with finite support.
+
+In this section $X$ denotes one of the complexes $P_D(G)$, with the simplicial structure of its first barycentric subdivision. The vertices of $X$ are the nonempty finite subsets of $G$ of diameter at most $D$, and the vertices of a simplex form a chain of such subsets. Therefore the stabilizer of a simplex fixes it pointwise, and vertices of the same simplex lie in different $G$-orbits. For $x\in X$ we write $x_v$ for its barycentric coordinates with respect to this structure. The $\ell^1$-metric in these coordinates is uniformly equivalent to the metric $d_X$ of $P_D(G)$, because both are $G$-invariant and the quotient is compact.
+
+\subsection{Controlled categories}\label{subsec:ctrlcat}
+
+A \emph{controlled object} over $X$ is a sequence of finite sets $I_n$ together with maps $o\colon I_n\to X$, $i\mapsto o_i$; it is considered for all sufficiently large $n$, and sequences that agree for large $n$ are identified. The index $(b,i)$ with $b\in G$ is placed at $bo_i$. We consider sequences $a=(a_n)$ of matrices $a_n=(a_{ij})$ with entries in $\ell^1(G)$ between two such objects. The \emph{propagation} of $a_n$ is
+\[
+ \prop(a_n)=\sup\{d_X(o_i,go'_j): a_{ij}(g)\neq0\},
+\]
+and we always require $\prop(a_n)\to0$. For $g\in G$ let $a_n(g)$ be the scalar matrix of coefficients at $g$. We use two types of categories.
+
+\begin{enumerate}[leftmargin=2.5em]
+\item[(b)] In the \emph{bounded} category $\cC_b(X)$ the points $o_i$ of an object lie in a compact subset of $X$ that does not depend on $n$. With the operator norm for the standard inner products on $\F^{I_n}$, put
+\[
+ \norm{a}_b=\sum_{g\in G}\norm{a(g)}_\op .
+\]
+Morphisms are the sequences with $\sup_n\norm{a_n}_b<\infty$, modulo those with $\norm{a_n}_b\to0$.
+\item[(e)] In the \emph{exponential} category $\cC_e(X)$ the points $o_i$ are arbitrary, and each $I_n$ is equipped with a partition into blocks. For a matrix $a$ with blocks $a_{\lambda\mu}$ put
+\[
+ \norm a_e=\max_\lambda\sum_{\mu}\sum_{g\in G}\norm{a_{\lambda\mu}(g)}_\op .
+\]
+Morphisms are the sequences with $\norm{a_n}_e\leq e^{O(n)}$, modulo those with $\norm{a_n}_e\leq e^{-\omega(n)}$, that is, $e^{cn}\norm{a_n}_e\to0$ for every $c>0$.
+\end{enumerate}
+In direct sums the blocks are kept. For a sequence $w_n\to\infty$ we also need the category $\cC_{b,w}(X)$, which has the same objects and the same norm bound as $\cC_b(X)$, but in which only the morphisms with $\norm{a_n}_b\leq e^{-\omega(w_n)}$ are divided out. In each case we call the sequences that are divided out \emph{negligible}. Both norms are submultiplicative and do not increase if rows or columns are omitted. Families over a compact space $Z$ are required to be continuous for every $n$, and norms and propagations are understood as suprema over $Z$.
+
+In the bounded case, a matrix with propagation less than one between two fixed objects is supported on a finite subset of $G$ which does not depend on $n$. Indeed, if $d_X(o_i,go'_j)<1$, then the supports of the measures $o_i$ and $go'_j$ intersect, and the supports of all $o_i,o'_j$ are contained in a fixed finite set. Consequently:
+\begin{equation}\label{eq:directsums}
+ \begin{minipage}{0.86\textwidth}
+ The direct sum of any number, depending on $n$, of values of a bounded family is again bounded, and it is negligible if the family is negligible.
+ \end{minipage}
+\end{equation}
+In the exponential case \eqref{eq:directsums} is clear, because the norm of a direct sum is the maximum of the norms.
+
+Let $Z_0$ be a subcomplex of a finite simplicial complex $Z$. If a morphism over $Z$ is represented by a sequence of families $a_n$, and $a'_n$ are representatives of its restriction to $Z_0$, then $a_n$ can be changed by a negligible sequence so that it restricts to $a'_n$: extend $a'_n-a_n|_{Z_0}$ to a neighborhood of $Z_0$ and multiply by a continuous function which vanishes outside this neighborhood. Moreover, for every sequence of families there are neighborhoods of $Z_0$, depending on $n$, on which the families are as close as desired to their values on $Z_0$. Therefore \Cref{lem:families} and its proof apply to the categories of this section.
+
+For a closed $G$-invariant subset $A\subset X$ let $\cC(A)$ be the full subcategory of those objects for which $\sup_id_X(o_i,A)\to0$ as $n\to\infty$; here and below we omit the type from the notation if a statement holds for all types. If $A$ and $A'$ are closed and invariant, then
+\begin{equation}\label{eq:intersection}
+ \cC(A)\cap\cC(A')=\cC(A\cap A').
+\end{equation}
+Indeed, if points $o_{i_n}$ satisfy $d_X(o_{i_n},A)\to0$ and $d_X(o_{i_n},A')\to0$, then after translation into a fixed compact set they have a subsequence which converges to a point of $A\cap A'$. We put
+\[
+ \bF(A)=\cK(\cC(A)_{\Delta^\bullet}),\qquad \bF^\per(A)=\bF(A)[\beta^{-1}].
+\]
+The exterior product with $\beta$ is defined because the tensor product with a scalar matrix of fixed size, with the positions and the blocks repeated, changes norms by at most a constant factor.
+
+\subsection{Excision}
+
+\begin{proposition}\label{prop:excision}
+Let $A_1,\dots,A_q$ be closed invariant subsets of $X$ with union $A$. Then the natural map
+\[
+ \hocolim_{\varnothing\neq L\subset\{1,\dots,q\}}\bF^\per\Bigl(\bigcap_{i\in L}A_i\Bigr)\longrightarrow\bF^\per(A)
+\]
+is an equivalence, where the index sets $L$ are ordered by reverse inclusion.
+\end{proposition}
+
+\begin{proof}
+By induction it suffices to consider two sets $A$ and $A'$. Fix a parameter simplex $\Delta^s$, which we suppress from the notation. First we show that $\cC(A)$ is a Karoubi filtration of $\cC(A\cup A')$ in the sense of~\cite[Definition~2.16]{BC20}. Let $V_1\to V\to V_2$ be morphisms with $V_1,V_2$ in $\cC(A)$, and choose representatives. The part of $V$ that interacts with $V_1$ or $V_2$ lies within a distance of $A$ that tends to zero, namely the sum of the distances of $V_1,V_2$ from $A$ and of the propagations. Hence both morphisms factor through a direct summand of $V$ which lies in $\cC(A)$.
+
+Next, the inclusion induces an equivalence of quotient categories
+\begin{equation}\label{eq:quotients}
+ \cC(A')/\cC(A\cap A')\longrightarrow\cC(A\cup A')/\cC(A),
+\end{equation}
+where morphisms that factor through the subcategory are divided out. It is essentially surjective, since every object of $\cC(A\cup A')$ is the sum of an object of $\cC(A)$ and an object of $\cC(A')$: assign each index to the closer one of the two sets. It is clearly full. If a morphism of $\cC(A')$ factors through an object of $\cC(A)$, then this object can be replaced by its part which interacts with the given objects of $\cC(A')$. By~\eqref{eq:intersection} this part belongs to $\cC(A\cap A')$, so \eqref{eq:quotients} is faithful.
+
+Let $\mathbf K^{\mathrm{alg}}$ denote nonconnective algebraic $K$-theory of additive categories. A Karoubi filtration induces a fiber sequence of nonconnective $K$-theory spectra~\cite[Lemma~2.17, Propositions~2.18 and~2.20]{BC20}, and the connective cover of $\mathbf K^{\mathrm{alg}}(\cD)$ is $K^\oplus(\Idem\cD)$ by~\cite[Lemma~2.13, Proposition~2.20]{BC20} and~\cite[Corollary~8.1.3, Remark~8.1.4]{HS25}. These identifications are natural. By~\eqref{eq:quotients} the square formed by $\mathbf K^{\mathrm{alg}}$ of $\cC(A\cap A')$, $\cC(A)$, $\cC(A')$ and $\cC(A\cup A')$ is a homotopy pushout. Passing to connective covers we see that the map from the homotopy pushout of the first three spectra $K^\oplus(\Idem(-))$ to $K^\oplus(\Idem\cC(A\cup A'))$ is an isomorphism on homotopy groups in positive degrees and injective in degree zero. Its cofiber is therefore concentrated in degree zero, with homotopy group
+\begin{equation}\label{eq:coker}
+ \coker\bigl(K_0(\Idem\cC(A))\oplus K_0(\Idem\cC(A'))\to K_0(\Idem\cC(A\cup A'))\bigr).
+\end{equation}
+
+We claim that, as $s$ varies, the groups $K_0(\Idem\cC(-)_{\Delta^s})$ form constant simplicial groups. It suffices to show that the restriction of an idempotent family $p$ over $\Delta^s$ to a vertex, pulled back to $\Delta^s$, has the same class as $p$. Let $p(u)$, $0\leq u\leq1$, be the pullbacks of $p$ along a linear contraction of $\Delta^s$ to this vertex. For each $n$ choose $N_n$ so large that consecutive elements of $p_n(0),p_n(1/N_n),\dots,p_n(1)$ differ by a negligible amount. By~\eqref{eq:directsums} the idempotents
+\[
+ \bigoplus_{i=0}^{N_n-1}p_n(i/N_n)\qquad\text{and}\qquad\bigoplus_{i=1}^{N_n}p_n(i/N_n)
+\]
+define the same morphism. Cancelling the common summands with $0<i<N_n$ gives $[p(0)]=[p(1)]$.
+
+Thus \eqref{eq:coker} is a constant simplicial group. After realization, the cofiber of the map from the homotopy pushout of $\bF(A\cap A')$, $\bF(A)$, $\bF(A')$ to $\bF(A\cup A')$ is still concentrated in degree zero. In the telescope that defines $\bF^\per$, its homotopy group in any fixed degree vanishes from some stage on. Hence the cofiber becomes trivial after inverting $\beta$.
+\end{proof}
+
+\subsection{Evaluation}
+
+For a spectrum $\mathbf B$ we write $\pprod\mathbf B=\colim_N\prod_{n\geq N}\mathbf B$, where the structure maps omit the first factor. Its homotopy groups are the groups $\prod_n\pi_*\mathbf B/\bigoplus_n\pi_*\mathbf B$. We construct a natural map
+\begin{equation}\label{eq:ev}
+ \ev_X\colon\bF^\per(X)\longrightarrow\pprod H^G(X;\K).
+\end{equation}
+
+We color the vertices of $X$ by their $G$-orbits. For a vertex $v$ let $C_v\subset X$ be the closed set of points $x$ with $x_v=\max_wx_w$. For a color $c$ let $A_c$ be the union of the sets $C_v$ over all $v$ of color $c$, and for a nonempty set $L$ of colors let $A_L=\bigcap_{c\in L}A_c$. Let $\Xi_L$ be the $G$-set of simplices of $X$ whose set of colors is $L$, and put $C_\sigma=\bigcap_{v\in\sigma}C_v$. If $x\in A_L$, then for each $c\in L$ there is a vertex $v$ of color $c$ at which the coordinates of $x$ are maximal. All these vertices belong to the simplex that contains $x$ in its interior, and this simplex has only one vertex of each color. Hence
+\[
+ A_L=\coprod_{\sigma\in\Xi_L}C_\sigma .
+\]
+The sets $C_\sigma$, $\sigma\in\Xi_L$, have uniformly positive distance from each other: on $C_\sigma$ the coordinates belonging to $\sigma$ are at least $1/(1+\dim X)$, and different simplices in $\Xi_L$ have different vertices of some color. For $L\subset L'$, passage to the face with colors $L$ defines a $G$-map $\Xi_{L'}\to\Xi_L$. The homotopy colimit of the discrete $G$-sets $\Xi_L$ is the realization of the partially ordered set of simplices of $X$, that is, the barycentric subdivision of $X$. The same is true for all fixed point sets. Since $H^G(\Xi_L;\K)\simeq\K(\Xi_L)$ by the Yoneda lemma, we obtain
+\begin{equation}\label{eq:homologycolim}
+ H^G(X;\K)\simeq\hocolim_L\K(\Xi_L),\qquad H^G(X;\k)\simeq\hocolim_L\k(\Xi_L).
+\end{equation}
+
+Let $V$ be an object of $\cC(A_L)$. For large $n$ every point $o_i$ is close to exactly one of the sets $C_\sigma$, and we call $\sigma\in\Xi_L$ the label of $i$. A matrix of small propagation satisfies $a_{ij}(g)=0$ unless $g$ maps the label of $j$ to the label of $i$. For large $n$ its entries are therefore morphisms in $\cA(\Xi_L)$. To pass from idempotents modulo negligible matrices to idempotents in $\cA(\Xi_L)$ we enlarge the groupoid of isomorphisms of $\Idem\cC(A_L)_{\Delta^s}$. We equip each idempotent $p$ with a sequence of idempotents $\tilde p_n$ over $\Delta^s$ in $\cA(\Xi_L)$ which differs from a representative of $p$ by a negligible sequence, and each isomorphism with a sequence of isomorphisms between these idempotents which, together with its inverse, differs from a representative by a negligible sequence. No condition is imposed on the propagation of these lifts.
+
+\begin{lemma}\label{lem:lifts}
+After realization, forgetting the lifts is an equivalence.
+\end{lemma}
+
+\begin{proof}
+As in \Cref{lem:families} we show that in every nerve degree the forgetful map has the right lifting property with respect to $\partial\Delta^s\subset\Delta^s$. Given a string of isomorphisms over $\Delta^s$ and lifts over the boundary, we choose representatives which agree with the lifts over the boundary. For large $n$, \eqref{eq:correction} turns the representatives of the idempotents into idempotents, without changing them over the boundary. We compress the representatives of the isomorphisms to the corners of these idempotents. The compositions of an isomorphism and its inverse then differ from the identity by a negligible sequence, and a Neumann series turns them into isomorphisms. Products of negligible sequences and morphisms are negligible. All matrices used in this argument respect the labels.
+\end{proof}
+
+The lifts define a sequence of objects of $\Idem\cA_{\Delta^s}(\Xi_L)$, compatible with direct sums. We obtain a map $\bF(A_L)\to\pprod\k(\Xi_L)$. It is natural in $L$, because for large $n$ the labels for a subset of $L$ are obtained by passing to faces, and it is compatible with exterior products. After inverting $\beta$ we take homotopy colimits over $L$ and use \Cref{prop:excision}, \eqref{eq:homologycolim}, and the fact that homotopy colimits over finite partially ordered sets commute with $\pprod$. This defines \eqref{eq:ev}. The construction shows:
+
+\begin{lemma}\label{lem:evproperties}
+The maps $\ev_X$ are natural for the inclusions $P_D(G)\subset P_{D'}(G)$. The composition of $\ev_X$ with the assembly map $\pprod H^G(X;\K)\to\pprod\K(*)$ is the map which forgets the positions, lifts an idempotent of $\cC(X)$ to a sequence of idempotent matrices over $\ell^1(G)$, and takes the sequence of their classes. \qed
+\end{lemma}
+
+For the first assertion note that the sets $C_v$ for $P_D(G)$ are the intersections of $P_D(G)$ with those for $P_{D'}(G)$.
+
+\subsection{Bounded representatives of homology classes}
+
+Let $\operatorname{sh}$ be the endofunctor $(a_n)\mapsto(a_{n+1})$ of $\cC_b(X)$.
+
+\begin{proposition}\label{prop:representatives}
+There is a map $\rho\colon H^G(X;\k)\to\bF_b(X)$ with $\operatorname{sh}\circ\rho\simeq\rho$ such that the composition
+\[
+ H^G(X;\k)\xrightarrow{\ \rho\ }\bF_b(X)\longrightarrow\bF_b^\per(X)\xrightarrow{\ \ev_X\ }\pprod H^G(X;\K)
+\]
+sends a class to the constant sequence with value its image in $H^G_*(X;\K)$. If the positions are forgotten, $\rho$ sends a class to the constant sequence with value its image under assembly in $\pi_*\k(*)$.
+\end{proposition}
+
+\begin{proof}
+Let $\cC_b(\Xi_L)$ be defined like the bounded category, with $X$ replaced by the discrete set $\Xi_L$. Thus the labels of an object take finitely many values, and for large $n$ the morphisms respect labels. Replacing positions by labels defines a functor $\Phi\colon\cC_b(A_L)\to\cC_b(\Xi_L)$. We claim that it induces an equivalence $\bF_b(A_L)\to\bF_b(\Xi_L)$. Placing a label $\sigma$ at the barycenter $b_\sigma$ of $\sigma$ defines a functor $\Psi$ in the opposite direction, and $\Phi\Psi$ is the identity. For $0\leq u\leq1$ let $\Psi_u$ be the functor which moves a point $o_i$ with label $\sigma$ to $(1-u)o_i+ub_\sigma$, so that $\Psi_0=\mathrm{id}$ and $\Psi_1=\Psi\Phi$. This is possible since $C_\sigma$ is star-shaped with respect to $b_\sigma$ and points near $C_\sigma$ lie in simplices that contain $\sigma$. The functors $\Psi_u$ do not increase propagations in the barycentric coordinates of $X$. In the $n$-th component, form the direct sums
+\[
+ \bigoplus_{i=0}^{n-1}\Psi_{i/n}\qquad\text{and}\qquad\bigoplus_{i=1}^{n}\Psi_{i/n}.
+\]
+By~\eqref{eq:directsums} they define functors on $\cC_b(A_L)$, and the identity matrices give a natural isomorphism between them, whose propagation is at most $2/n$. Cancelling the summands with $0<i<n$, we see that $\Psi_0$ and $\Psi_1$ induce the same map on homotopy groups. This proves the claim.
+
+Constant sequences define a map $\k(\Xi_L)\to\bF_b(\Xi_L)$ which is natural in $L$ and invariant under the shift. Let $\rho$ be the composition
+\[
+ H^G(X;\k)\simeq\hocolim_L\k(\Xi_L)\to\hocolim_L\bF_b(\Xi_L)\xleftarrow{\ \simeq\ }\hocolim_L\bF_b(A_L)\to\bF_b(X).
+\]
+Constant sequences of idempotents are lifts in the sense of \Cref{lem:lifts}, and the stated properties follow.
+\end{proof}
+
+\subsection{From the bounded to the exponential category}\label{subsec:btoe}
+
+A sequence of norms that tends to zero is of size $e^{-\omega(w_n)}$ for some $w_n\to\infty$, and finitely many sequences $w$ can be replaced by their minimum. Hence every object, morphism, relation and homotopy in $\cC_b(X)$ comes from some $\cC_{b,w}(X)$, and
+\begin{equation}\label{eq:colimw}
+ \bF_b(X)\simeq\colim_w\bF_{b,w}(X),
+\end{equation}
+where the sequences $w$ are ordered by eventual domination, with smaller sequences later in the system. Given $w$, choose a strictly increasing sequence $j(n)$ with $w_{j(n)}\geq n$. Passing to the subsequence $j(n)$ and declaring each index set to be a single block defines a functor $\cC_{b,w}(X)\to\cC_e(X)$ which is compatible with direct sums up to natural isomorphism. Indeed, the identity matrix between a block $I\sqcup I'$ and the two blocks $I$ and $I'$ has norm at most two in both directions. We obtain a map
+\begin{equation}\label{eq:btoe}
+ \bF_{b,w}(X)\longrightarrow\bF_e(X),
+\end{equation}
+under which the evaluation maps correspond to the passage to the subsequence $j(n)$.
+
+\section{An operator on step functions}\label{sec:paths}
+
+Let $U$ be a finite-dimensional inner product space over $\F$ and let $p\in\ell^1(G;\End U)$ be idempotent. It acts on $U$-valued functions on $G$ by $(pf)_b=\sum_{c\in G}p(b^{-1}c)f_c$. For $b\in G$ let $\1_b$ be the projection onto the functions supported at $b$, so that $\sum_bp\1_bp=p$.
+
+\subsection{Step functions and transport}\label{subsec:stepfunctions}
+
+Let $\cX$ be the set of step functions $x\colon[-1,0]\to G$ with finitely many steps, where values at the breakpoints are disregarded. A step function with at most $h$ breakpoints is described by its values and by a point $-1\leq v_1\leq\dots\leq v_h\leq0$ of a simplex. We may omit steps of length zero and merge adjacent steps with equal values. If no further reduction is possible, we call the description \emph{reduced}. A differential form on $\cX$ is a family of forms on these closed simplices, one for each sequence of values, with coefficients that are smooth up to the boundary, which is compatible with both operations: the restriction to a face on which a step has length zero is the form for the shorter sequence, and if adjacent values agree, the form is pulled back along the map which forgets the breakpoint between them. The group $G$ acts on $\cX$ by left multiplication of all values. All forms are real, and they act on $U$-valued forms.
+
+Let $x\in\cX$, $b_1,\dots,b_m\in G$ and $l_1,\dots,l_m\geq0$. Put
+\[
+ t_0=0,\qquad t_i=l_1+\dots+l_i,\qquad T=t_m .
+\]
+Extend $x$ to a step function on $[-1,T]$ with value $b_i$ on $(t_{i-1},t_i)$. For $0\leq s\leq T$ let $F_sx\in\cX$ be the function $v\mapsto x(s+v)$, $-1\leq v\leq0$, obtained from the extended function. We write $F$ for the map $(s;x,t)\mapsto F_sx$ and $V=\partial_s$.
+
+Let $\alpha$ be a $G$-invariant real one-form on $\cX$ with differential $\Omega=d\alpha$. Let $\Omega_i$ be the pullback of $\Omega$ along $(x,t)\mapsto F_{t_i}x$; the differentials of the variable times $t_i$ are included. Put
+\begin{equation}\label{eq:transport}
+ \begin{gathered}
+ z=\exp\Bigl(\int_0^T(F^*\alpha)(V)\,ds\Bigr),\qquad
+ \beta_s=(\iota_VF^*\Omega)|_s,\\
+ y_i=\int_{t_{i-1}}^{t_i}\beta_s\,ds,\qquad \bar y=y_1+\dots+y_m .
+ \end{gathered}
+\end{equation}
+Here $\beta_s$ is the one-form in the breakpoints of $x$ and in $t_1,\dots,t_m$ obtained by restricting $\iota_VF^*\Omega$ to a fixed value of $s$. We call $z$ the transport of $\alpha$ along the extension.
+
+\begin{lemma}\label{lem:transport}
+With $d$ the exterior derivative in the breakpoints of $x$ and in $t_1,\dots,t_m$, we have
+\begin{equation}\label{eq:dy}
+ dy_i=\Omega_i-\Omega_{i-1},\qquad d\log z=F_T^*\alpha-\alpha-\bar y .
+\end{equation}
+If the extension by $b_1,\dots,b_m$ is carried out in two steps, first by $b_1,\dots,b_i$ and then by $b_{i+1},\dots,b_m$, then $z$ is the product of the two transports, and the forms $y_1,y_2,\dots$ of the second step are $y_{i+1},y_{i+2},\dots$.
+\end{lemma}
+
+\begin{proof}
+Write $F^*\alpha=\alpha_s+ds\,f_s$ and $F^*\Omega=\bar\Omega_s+ds\wedge\beta_s$, where $\alpha_s$, $\bar\Omega_s$ and $\beta_s$ do not contain $ds$. Then $F^*\Omega=dF^*\alpha$ and $dF^*\Omega=0$ give
+\[
+ \beta_s=\partial_s\alpha_s-df_s,\qquad d\beta_s=\partial_s\bar\Omega_s .
+\]
+Moreover, $F_{t_i}^*\alpha=\alpha_{t_i}+f_{t_i}dt_i$ and
+\begin{equation}\label{eq:Omegai}
+ \Omega_i=\bar\Omega_{t_i}+dt_i\wedge\beta_{t_i}.
+\end{equation}
+Differentiating the integrals $\int_0^Tf_s\,ds$ and $\int_{t_{i-1}}^{t_i}\beta_s\,ds$ yields~\eqref{eq:dy}. The multiplicativity of $z$ is clear. In the second step the interval starts at time $t_i$ and at time $s'$ it shows the function $F_{t_i+s'}x$. Passing from fixed $s'$ to fixed $s=t_i+s'$ changes $\iota_VF^*\Omega$ by a multiple of $dt_i$ times $\Omega$ evaluated on the velocity and itself, which is zero.
+\end{proof}
+
+Let $a=(a_m)_{m\geq0}$ be a sequence of forms, where $a_m$ is a form in the breakpoints of $x$ and in $t_1,\dots,t_m$, whose support is bounded in $T$. We assume that all the numbers $\deg a_m-m$ have the same parity $|a|\in\Z/2$. For a form $f$ on $\cX$ with values in the $U$-valued functions on $G$ we define
+\begin{equation}\label{eq:Tdef}
+ \cT(a)f=\sum_{m\geq0}\ \sum_{b_1,\dots,b_m\in G}p\1_{b_1}p\cdots\1_{b_m}p\int_{l_i\geq0}z\,a_m\wedge F_T^*f .
+\end{equation}
+The integral is the fiber integral over the variables $t_1,\dots,t_m$ in which the differentials $dt_1\cdots dt_m$ are written in front. The term with $m=0$ is $pa_0\wedge f$. The operator $\cT(a)$ changes the parity of the degree by $|a|$. We also use the operator $D=p(d+\alpha\wedge)$. All operators are considered on the range of $p$, where $p$ acts as the identity. Since $p$ commutes with $d$ and $\alpha\wedge$,
+\begin{equation}\label{eq:Dsquare}
+ D^2=p\,\Omega\wedge{} .
+\end{equation}
+
+\subsection{Cancellation of short extensions}\label{subsec:cancellation}
+
+We first work in a formal setting. Let $\mathfrak P_m$ be the free graded commutative algebra on generators $\Omega_0,\dots,\Omega_m$ of degree two and $y_1,\dots,y_m$ of degree one, with the differential given by $d\Omega_i=0$ and $dy_i=\Omega_i-\Omega_{i-1}$. Put
+\[
+ La_m=da_m-\bar y\wedge a_m .
+\]
+Let $\delta\colon\mathfrak P_{m+1}\to\mathfrak P_m$ be the sum $\sum_{i=1}^{m+1}(-1)^i\delta_i$, where $\delta_i$ sets $y_i=0$ and $\Omega_i=\Omega_{i-1}$ and renumbers the remaining generators. This corresponds to the restriction to the face $l_i=0$. For $a_i\in\mathfrak P_i$ and $a'_j\in\mathfrak P_j$ let $a_ia'_j\in\mathfrak P_{i+j}$ be the product in which the indices of $a'_j$ are raised by $i$. For sequences $a=(a_m)$ and $a'=(a'_m)$ with $a_m,a_m'\in\mathfrak P_m$ we define
+\begin{equation}\label{eq:star}
+ (a*a')_m=\sum_{i+j=m}(-1)^{j|a|}a_ia'_j,\qquad (\partial a)_m=(-1)^m\bigl(La_m+\delta a_{m+1}\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:composition}
+Assume that the sequences $a$, $a'$ consist of polynomials in the $\Omega_i$, $y_i$ with coefficients that are smooth functions of $T$ with bounded support, and that the series and integrals converge as in \Cref{lem:convergence} below. Then
+\[
+ \cT(a)\cT(a')=\cT(a*a'),\qquad D\,\cT(a)-(-1)^{|a|}\cT(a)\,D=\cT(\partial a).
+\]
+Here, in the definition of $\partial$, $d$ also differentiates the functions of $T$, and in the product $a_ia'_j$ the functions of $T$ are evaluated at $t_i$ and at $T-t_i$, respectively.
+\end{lemma}
+
+\begin{proof}
+By \Cref{lem:transport} the product of two integrals is the integral over the concatenated extension, and the matrix factors multiply because $p^2=p$. Moving the $j$ differentials of the second integral through $a_i$ and reordering the two sets of integration variables produces the sign $(-1)^{j\deg a_i+ij}=(-1)^{j|a|}$. This is the first formula.
+
+For the second one, let $\int_m$ denote the fiber integral over $t_1,\dots,t_m$. Stokes' theorem gives
+\[
+ d\int_m\theta=(-1)^m\Bigl(\int_md\theta-\int_\partial\theta\Bigr),
+\]
+and the face $l_i=0$ occurs in $\partial$ with sign $(-1)^i$. On this face the form does not depend on $b_i$, so that summation over $b_i$ and $\sum_bp\1_bp=p$ give the operator for the shorter sequence. Hence the faces contribute $(-1)^{m-1}\delta a_m$ to the component of index $m-1$. By~\eqref{eq:dy},
+\[
+ d\bigl(z\,a_m\wedge F_T^*f\bigr)
+ =z\,La_m\wedge F_T^*f-\alpha\wedge z\,a_m\wedge F_T^*f
+  +(-1)^{\deg a_m}z\,a_m\wedge F_T^*\bigl((d+\alpha\wedge)f\bigr),
+\]
+and the second term is cancelled by the contribution of $\alpha\wedge$ in $D$.
+\end{proof}
+
+\begin{lemma}\label{lem:derivation}
+We have $\partial^2a=\Omega_0*a-a*\Omega_0$, where $\Omega_0$ is considered as a sequence concentrated in $m=0$, and $\partial\Omega_0=0$. Moreover, $\partial$ is an odd derivation with respect to $*$. The same holds for the operator $\partial_0a=((-1)^mLa_m)_m$.
+\end{lemma}
+
+\begin{proof}
+Since $d\bar y=\Omega_m-\Omega_0$, we have $L^2a_m=(\Omega_0-\Omega_m)a_m$. The operators $L$ and $\delta$ commute and $\delta^2=0$. This gives the first statement. For the second one, note that $\bar y$ is additive under concatenation and that the faces of a concatenated sequence are the faces of its two parts; the signs agree by a direct comparison.
+\end{proof}
+
+Let $\sigma\colon\mathfrak P_m\to\mathfrak P_{m+1}$ be the map which raises all indices by one, that is, which ignores the first step of an extension. Then
+\begin{equation}\label{eq:homotopy}
+ \delta\sigma+\sigma\delta=-1,\qquad L\sigma a=\sigma La-y_1\sigma a,
+\end{equation}
+because $\delta_1\sigma=1$ and $\delta_{i+1}\sigma=\sigma\delta_i$ for $i\geq1$. Put $w_0=0$ and define recursively
+\begin{equation}\label{eq:recursion}
+ k_0=\Omega_0-1,\qquad
+ k_m=Lw_m+\sum_{i=1}^{m-1}(-1)^iw_iw_{m-i}\quad(m\geq1),\qquad
+ w_{m+1}=\sigma k_m .
+\end{equation}
+For example, $w_1=\Omega_1-1$ and $w_2=y_2(1-\Omega_2)$.
+
+\begin{lemma}\label{lem:recursion}
+For all $m\geq0$ we have $\delta w_{m+1}=-k_m$. Every monomial of $w_m$ has degree at most $m+1$ and parity $m-1$. The sum of the absolute values of the coefficients of $w_m$ is at most $C^m$ for an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+The statement about degrees is clear. For a sequence $w$ with $|w|=1$, put $\mathcal R=\Omega_0-1+\partial w+w*w$. By \Cref{lem:derivation},
+\begin{equation}\label{eq:bianchi}
+ \partial\mathcal R+w*\mathcal R-\mathcal R*w=0 .
+\end{equation}
+We have $\mathcal R_m=(-1)^m(k_m+\delta w_{m+1})$ for the sequence~\eqref{eq:recursion}. Assume that $\delta w_{i+1}=-k_i$ for $i<m$, and truncate the sequence after $w_m$. For the truncated sequence, $\mathcal R_i=0$ for $i<m$ and $\mathcal R_m=(-1)^mk_m$. The component of~\eqref{eq:bianchi} of index $m-1$ gives $\delta k_m=0$, and so $\delta w_{m+1}=\delta\sigma k_m=-k_m$ by~\eqref{eq:homotopy}.
+
+Let $c_m$ be the sum of the absolute values of the coefficients of $k_m$, which is also that of $w_{m+1}$. The identity~\eqref{eq:bianchi} also holds for $\partial_0$, and then $\mathcal R_i$ is replaced by $(-1)^ik_i$. Therefore the corresponding sum for $Lk_j$ is at most $2\sum_{i=1}^jc_{i-1}c_{j-i}$. Since $Lw_m=\sigma Lk_{m-1}-y_1\sigma k_{m-1}$, we obtain
+\[
+ c_0=2,\qquad c_m\leq c_{m-1}+3\sum_{i=0}^{m-2}c_ic_{m-2-i}.
+\]
+The generating function of the solution of the recursion with equality satisfies $f=2+tf+3t^2f^2$. It is analytic near $t=0$, and this gives the exponential bound.
+\end{proof}
+
+Let $\chi\colon[0,\infty)\to[0,1]$ be a smooth function with $\chi=1$ on $[0,2]$ and $\chi=0$ on $[3,\infty)$. We define
+\begin{equation}\label{eq:Qdef}
+ Q=D+\cT\bigl((\chi(T)w_m)_{m\geq1}\bigr),\qquad R=p-Q^2,\qquad S=QR .
+\end{equation}
+
+\begin{proposition}\label{prop:Q}
+The operator $Q$ is odd. We have $-R=\cT(a)$, where $a_0=0$ and
+\begin{equation}\label{eq:Rcoeff}
+ a_m=(-1)^md\chi(T)\wedge w_m+\sum_{i=1}^{m-1}(-1)^{m-i}\bigl(\chi(t_i)\chi(T-t_i)-\chi(T)\bigr)w_iw_{m-i}
+\end{equation}
+for $m\geq1$. In particular, only extensions with $2\leq T\leq6$ contribute to $R$, and only extensions with $2\leq T\leq9$ contribute to $S$.
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:Dsquare} and \Cref{lem:composition}, $Q^2-p=\cT(\Omega_0-1+\partial(\chi w)+\chi w*\chi w)$. The component of index $0$ is $\Omega_0-1+\delta w_1=k_0+\delta w_1=0$, because $\chi(0)=1$. Faces do not change $T$, hence $\delta(\chi w_{m+1})=\chi\,\delta w_{m+1}=-\chi k_m$. The component of index $m\geq1$ is therefore
+\[
+ (-1)^m\Bigl(d\chi\wedge w_m-\chi(T)\sum_{i=1}^{m-1}(-1)^iw_iw_{m-i}\Bigr)
+ +\sum_{i=1}^{m-1}(-1)^{m-i}\chi(t_i)\chi(T-t_i)w_iw_{m-i},
+\]
+which is~\eqref{eq:Rcoeff}. It vanishes for $T<2$ and for $T>6$. The statement about $S$ follows, since the integral part of $Q$ only involves extensions with $T\leq3$.
+\end{proof}
+
+If $T\geq1$, then $F_Tx$ depends only on the new steps and not on $x$. Thus $R$ and $S$ retain no information about the function $x$ from which an extension starts, except through the coefficients.
+
+\subsection{Convergence and kernels}\label{subsec:kernels}
+
+We now fix $\alpha$ and assume that it satisfies the following condition, which will be verified in \Cref{lem:coefficients} for the forms used later.
+\begin{equation}\label{eq:bddcoeff}
+ \begin{minipage}{0.86\textwidth}
+ For extensions with $T\leq9$, the coefficients of $\alpha$, $(F^*\alpha)(V)$, $\bar\Omega_s$ and $\beta_s$ with respect to the breakpoints of $x$ and $t_1,\dots,t_m$, and their partial derivatives of any fixed order, also with respect to $s$, are bounded by constants which depend only on the order.
+ \end{minipage}
+\end{equation}
+Here the individual coefficients are bounded, not their sums over the breakpoints. Let $\cS$ be the space of forms $f$ on $\cX$ with values in the $U$-valued functions on $G$ which have bounded degree and for which every partial derivative of fixed order of the coefficients is bounded by $C^{h+1}$ on the simplices with $h$ breakpoints, where $C$ may depend on $f$ and on the order but not on the values of $x$ or on the element of $G$. The operator $D$ maps $\cS$ to itself.
+
+We use the following identity to reduce products of two-forms to powers. For two-forms $H_1,\dots,H_l$,
+\begin{equation}\label{eq:polarization}
+ H_1\wedge\dots\wedge H_l=\frac{l^l}{l!}\,2^{-l}\sum_{\epsilon\in\{\pm1\}^l}\epsilon_1\cdots\epsilon_l
+ \Bigl(\frac1l\sum_{i=1}^l\epsilon_iH_i\Bigr)^{l}.
+\end{equation}
+If $H=\sum_{i<j}A_{ij}dv_i\wedge dv_j$ with a skew-symmetric matrix $A$ of size $2l$, then the coefficient of $dv_1\cdots dv_{2l}$ in $H^l$ is $l!\Pf(A)$.
+
+\begin{lemma}\label{lem:convergence}
+The series defining $Q$, $R$ and $S$, and those occurring in the proofs of \Cref{lem:composition} and \Cref{prop:Q}, converge absolutely on $\cS$ together with all derivatives, and they define operators $\cS\to\cS$. In particular the identities of \Cref{subsec:cancellation} hold for operators on $\cS$.
+\end{lemma}
+
+\begin{proof}
+Consider the $m$-th term of one of these series. By \Cref{lem:recursion} its coefficient is a linear combination of products of the forms $y_i$, $\Omega_i$, functions of $T$ and $t_i$, and their differentials, where the degree of each product is at most $m+c$ with a fixed constant $c$ and the sum of the absolute values of the coefficients is at most $C^{m+1}$. Consider a product of two-forms in $k$ of the variables. By~\eqref{eq:polarization} and $\Pf(A)^2=\det A$, Hadamard's inequality bounds its coefficient by
+\[
+ e^{k/2}\,(k/2)!\,(C\sqrt k)^{k/2}\leq C^kk^{3k/4}.
+\]
+A product of $k$ one-forms is bounded by $C^kk^{k/2}$. The choice of the variables for the two parts costs an exponential factor, and derivatives of fixed order cost a polynomial factor. Since $F_T$ acts on the breakpoints by translations and $f$ has bounded degree, $F_T^*f$ contributes a factor $C^{h+m+1}$ and a fixed power of $h+m+1$.
+
+The domain of integration has volume $T^m/m!$. Derivatives with respect to the breakpoints of $x$ can be interchanged with the integration as follows. For $T\leq1$ the function $F_Tx$ changes its combinatorial type only when $T=1+v_j$ for a breakpoint $v_j$. On each of the resulting intervals for $T$ we use the variables $T$ and $t_i/T$, $i<m$, so that only the endpoints for $T$ depend on $x$. For $T\geq1$ the combinatorial type of $F_Tx$ does not depend on $x$. It follows that every derivative of fixed order of the $m$-th term is bounded by
+\begin{equation}\label{eq:mthterm}
+ C^{h+m+1}(1+h+m)^{C'}\frac{(1+m)^{3m/4}}{(m-1)!},
+\end{equation}
+where the sum over $b_1,\dots,b_m$ and over the last group element has been estimated by $\norm{p}_b^{m+1}$. The sum over $m$ converges and is bounded by $C^{h+1}$ with a new constant. The compatibility with omitted and merged steps is preserved, since an integral over a step of length zero vanishes and the boundary terms at the interior walls $T=1+v_j$ cancel in Stokes' theorem. The same bound applies to the double series for products of two operators, because an extension with $m$ steps can be divided in only $m+1$ ways.
+\end{proof}
+
+Hence, as operators on $\cS$,
+\begin{equation}\label{eq:RS}
+ RS=SR,\qquad S^2=Q^2R^2=R^2-R^3 .
+\end{equation}
+
+A \emph{state} is a triple $(b,x,I)$, where $b\in G$, $x\in\cX$ is given by its reduced description and $I$ is a set of breakpoints of $x$. Since $F_Tx$ is independent of $x$ for $T\geq2$, the operators $R$ and $S$ are given by kernels. The row of $R$ with index $(b,x,I)$ is the coefficient of $dv_I$ in $(Rf)_b(x)$, where the differentials in $dv_I$ are ordered increasingly. The columns are indexed by triples $(c,x',I')$, where $c$ is the last group element, $x'$ is the reduced description of $F_Tx$, and $dv'_{I'}$ is the differential on which $f$ is evaluated. Pushing the integrals forward to the set of states, we obtain for each row a measure on the set of states with values in $\End U$. The same applies to $S=DR+\cT(\chi w)R$. Since the function $f$ in~\eqref{eq:Tdef} is evaluated at $F_Tx$, the derivative $d$ in $D$ only acts on the coefficients $z\,a_m$ of $R$.
+
+\begin{lemma}\label{lem:kernelidentity}
+Suppose that the rows of the kernels of $R$ and $S$ have uniformly bounded total variation with respect to the weights introduced in \Cref{subsec:weights}. Then \eqref{eq:RS} holds for the kernels, where products are compositions of kernels.
+\end{lemma}
+
+\begin{proof}
+For a smooth function $\varphi$ on $[-1,0]$ and $g\in G$ the function $f_{g,\varphi}(x)=\int_{-1}^0\varphi(v)\1_{\{x(v)=g\}}dv$ belongs to $\cS$, and so do finite products of such functions and of their differentials. Countably many of these functions separate the points of $\cX$, and on every compact subset of an open simplex they define a homeomorphism onto the image. Given a breakpoint of $x$, choose $\varphi$ with support in a small interval around it and let $g$ be one of the two adjacent values. Then the differential of $f_{g,\varphi}$ is, near $x$, a nonzero multiple of the differential of this breakpoint. Hence products of these differentials, multiplied by functions supported near $x$, distinguish the sets of breakpoints of $x$. By the Stone--Weierstrass theorem a kernel with rows of finite total variation is determined by its values on products of these functions and differentials.
+\end{proof}
+
+We divide the states into even and odd ones according to the parity of $|I|$. Then $R$ preserves the parity and $S$ changes it. With respect to this decomposition we put
+\begin{equation}\label{eq:E}
+ \cE=\begin{pmatrix}R^2&(1+R)S\\ S&1-R^2\end{pmatrix},\qquad
+ \cE^\circ=\begin{pmatrix}0&0\\0&1\end{pmatrix},
+\end{equation}
+where each entry is restricted to the states of the relevant parity and $1$ is the identity on all states of this parity. It follows from~\eqref{eq:RS} that $\cE^2=\cE$. For instance, the upper left entry of $\cE^2$ is $R^4+(1+R)(R^2-R^3)=R^2$.
+
+\begin{lemma}\label{lem:alphazero}
+Let $\alpha=0$. Then $S=0$, and there are operators $\iota$ and $\pi$ with
+\[
+ R=\iota\pi,\qquad \pi\iota=p,\qquad p\pi=\pi .
+\]
+Here $\iota$ maps a vector $f\in\bigoplus_GU$ to the constant function on $\cX$ with value $pf$, and $\pi$ maps $f\in\cS$ to the value of $Rf$, which is a constant function on $\cX$. In particular, $R$ is idempotent, vanishes on odd forms, and
+\[
+ \cE=\begin{pmatrix}R&0\\0&1\end{pmatrix}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $\alpha=0$, then $\Omega_i=0$, $y_i=0$ and $z=1$, and all $w_m$ are constants. Hence the coefficients~\eqref{eq:Rcoeff} only involve differentials of $t_1,\dots,t_m$. Since $F_Tx$ does not depend on $x$ for $T\geq2$, all values of $R$ are constant functions on $\cX$. They are annihilated by $D$. They are also annihilated by the integral part of $Q$, because there are no differentials of the new variables that could be integrated. Hence $S=QR=0$. If $f$ is a constant function, then only the term $-d\chi(T)\wedge w_1=d\chi(T)$ with $m=1$ in~\eqref{eq:Rcoeff} contributes to $-Rf$, and $-\int_0^\infty\chi'(T)dT=1$ gives $Rf=pf$. The remaining assertions follow.
+\end{proof}
+
+\section{The one-form}\label{sec:oneform}
+
+\subsection{Centers of probability measures}
+
+For $r\geq1$ and a probability measure $P$ on $G$ with finite support put
+\[
+ \chi_r(v)=\min\{1,\max\{0,2-v/r\}\},\quad
+ E_r(P,y)=\sum_{h\in G}P_h\chi_r(d(h,y)),\quad
+ q_r(P)=\max_{y\in G}E_r(P,y),
+\]
+and $\phi_r(P)=\max\{q_r(P)-\frac45,0\}\leq\frac15$. The set $\{y\in G:E_r(P,y)>\frac12\}$ has diameter at most $4r$, since for any two of its elements $y$ the balls of radius $2r$ each have measure more than $\frac12$. Its cardinality is thus bounded in terms of $r$. The following is the construction of spatial summaries in~\cite[Section~4]{OAbass}.
+
+\begin{proposition}\label{prop:summary}
+Let $r\geq1$ and $0<\epsilon\leq10^{-3}$, and let $r'=r$ or $r'=6r$. There are a $G$-set $\Lambda$, a $G$-equivariant map $Y$ from the finitely supported probability measures on $G$ to the finitely supported nonnegative functions on $\Lambda$ of total mass at most two, and a $G$-invariant symmetric function $K\colon\Lambda\times\Lambda\to[0,1]$, with bilinear extension $K(\cdot,\cdot)$, with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em]
+\item If a bar denotes the average over a probability space of measures $P$ with common finite support, then
+\begin{equation}\label{eq:summary}
+ \overline{K(Y(P),Y(P))}-K\bigl(\overline{Y(P)},\overline{Y(P)}\bigr)\geq\overline{\phi_r(P)}-\phi_{r'}(\overline P)-30\epsilon .
+\end{equation}
+\item $Y$ is smooth on the measures supported in a fixed finite set. The derivative of a coordinate of $Y$ vanishes where the coordinate vanishes. If $\dot Y$ is the derivative of $Y$ in the direction $\delta_h-\delta_{h'}$, then
+\begin{equation}\label{eq:fisher}
+ \Bigl(\sum_{\omega:Y_\omega>0}\frac{|\dot Y_\omega|^2}{Y_\omega}\Bigr)^{1/2}\leq a\,(1+d(h,h')),\qquad
+ a=C\epsilon^{-10}\cdot\begin{cases}1&\text{if }r'=6r,\\ r^{10}&\text{if }r'=r,\end{cases}
+\end{equation}
+where $C$ depends only on the word metric.
+\item For bounded $r$, the derivatives of $Y$ of any fixed order, as multilinear maps from $\ell^1(G)$ to $\ell^1(\Lambda)$, are bounded by a polynomial in $\epsilon^{-1}$, uniformly in $P$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts (i) and (ii) are~\cite[Proposition~4.2, (4.9), (4.36) and~(4.37)]{OAbass}; there $Y=A\oplus L$ for two functions $A$ and $L$, and $K$ pairs $A$ with $L$. For (iii) we go through the formulas defining $A$ and $L$. The weights in~\cite[(4.11)]{OAbass} are products of a cutoff function and an exponential of $N(E_r(P,y)-\theta)$ with $N=O_r(\epsilon^{-2})$, divided by one plus their sum. Only the points $y$ with $E_r(P,y)>\frac12$ occur, and their number is bounded in terms of $r$. Where a derivative of the cutoff is nonzero, the exponent is negative. The quotient rule gives the bound for $A$, for the second selector in~\cite[(4.11)]{OAbass}, and for $L$ in the case $r'=6r$, see~\cite[(4.20)]{OAbass}. For $r'=r$, the function $L$ contains in addition the normalized exponential weights in~\cite[(4.29)]{OAbass} on a finite set of strings, where the parameters in~\cite[(4.26) and~(4.29)]{OAbass} are $O_r(\epsilon^{-1})$ and $O_r(\epsilon^{-6})$, respectively. If $\pi_i=e^{f_i}/\sum_je^{f_j}$, then $d\pi_i=\pi_i(df_i-\sum_j\pi_jdf_j)$. Repeated differentiation shows that every derivative of $\pi_i$ is bounded by $\pi_i$ times a polynomial in the bounds for the derivatives of the $f_j$, and the same holds for derivatives of logarithms of sums of exponentials. Summation over $i$ therefore does not produce a factor depending on the number of strings.
+\end{proof}
+
+\subsection{Definition of the one-form}\label{subsec:defalpha}
+
+Fix a smooth function $\psi\colon\R\to[0,1]$ with support in $(-\frac34,-\frac14)$ which is equal to one near $-\frac12$, and a smooth even probability density $\mu$ with support in $[-1,1]$. Let $\delta_*,\epsilon_*\in(0,10^{-3}]$ be constants that will be fixed in \Cref{subsec:constants}, and put $\epsilon_j=\epsilon_*(1+j)^{-2}$. Fix an integer $j_*$ with $(3/2)^{j_*-1}>200$.
+
+Let $r_1$ be a large integer. For $j\geq1$ put
+\begin{equation}\label{eq:radii}
+ r_j=6^{\min(j,j_*)-1}r_1,\qquad r=r_{j_*}.
+\end{equation}
+For large $n$ define time scales $\delta_j$ by
+\begin{equation}\label{eq:scales}
+ n\delta_1=r_1,\qquad n\delta_{j+1}=(n\delta_j)^{3/2}\ \ (j<j_*),\qquad \delta_{j+1}=2\delta_j\ \ (j\geq j_*),
+\end{equation}
+and let $J$ be the largest index with $\delta_J\leq\delta_*$. Then $\delta_*/2<\delta_J\leq\delta_*$, and $J=O(1+\log n)$ for fixed $r_1$. The numbers $n\delta_j$ do not depend on $n$. Put $\mu_j(v)=\delta_j^{-1}\mu(v/\delta_j)$ and $\eta_j=\mu_j*\dots*\mu_1$. If $r_1$ is large, then $\eta_j$ is supported in $[-2\delta_j,2\delta_j]$, and $\norm{\eta_j}_\infty\leq C/\delta_j$, $\norm{\eta_j^{(a)}}_1\leq C_a\delta_j^{-a}$.
+
+For a step function $x$, extended by constants, let $P_0(u)=\delta_{x(u)}$ and $P_j=\eta_j*P_0$, so that $P_{j+1}=\mu_{j+1}*P_j$. Let $Y_0=P_0$ and $K_0(h,h')=\chi_{r_1}(d(h,h'))$. For $1\leq j<J$ let $Y_j(u)=Y(P_j(u))$ and $K_j=K$ for the map $Y$ and the function $K$ of \Cref{prop:summary} with parameters $(r_j,r_{j+1},\epsilon_j)$ in place of $(r,r',\epsilon)$; let $a_j$ be the corresponding constant in~\eqref{eq:fisher}. For $0\leq j<J$ put
+\[
+ \rho_j=\mu_{j+1}*\mu_{j+1},\qquad \lag_j(v)=\sign(v)-2\int_0^v\rho_j(w)\,dw .
+\]
+The function $\lag_j$ is odd, bounded by one, and supported in $[-2\delta_{j+1},2\delta_{j+1}]$, and its distributional derivative is $2(\delta_0-\rho_j)$, where $\delta_0$ is the Dirac measure at $0$. We define
+\begin{equation}\label{eq:alphaj}
+ \alpha_j=-\frac12\iint\psi(u)\psi(v)\,\lag_j(v-u)\,K_j\bigl(dY_j(u),Y_j(v)\bigr)\,du\,dv ,
+\end{equation}
+where $d$ is the differential with respect to the breakpoints of $x$. This is a version of~\cite[(5.15)]{OAbass} for functions on an interval. For $j=0$, $dP_0(u)\,du$ is the sum over the breakpoints $v_i$ of the measures $(\delta_{x(v_i-)}-\delta_{x(v_i+)})\,dv_i$ placed at $u=v_i$.
+
+Finally, let $\theta\colon\R\to[0,1]$ be a smooth function with $\theta=0$ on $(-\infty,0.58]$ and $\theta=1$ on $[0.69,\infty)$, and let $\varsigma\colon\R\to(0,\infty)$ be smooth with $\varsigma(v)\geq v$ for all $v$ and $\varsigma(v)=v$ for $v\geq1$. For a probability measure $P$ on $G$ with finite support put
+\[
+ \Theta_P(y)=\theta(E_r(P,y)),\qquad
+ \mathsf C(P)=\frac{\Theta_P}{\varsigma\bigl(\sum_{y\in G}\Theta_P(y)\bigr)},
+\]
+and define, for $x\in\cX$,
+\[
+ \mathsf c(u)=\mathsf C(P_J(u)),\qquad \mathsf c(x)=\mathsf c(-\tfrac12),\qquad q(x)=q_r(P_J(-\tfrac12)).
+\]
+The support of $\mathsf c(u)$ has at most $N_r=|B(1,4r)|$ elements and diameter at most $4r$. If $q(x)>0.7$, then $\Theta_P(y)=1$ for some $y$, and $\mathsf c(x)$ is a probability measure, that is, a point of $P_{4r}(G)$. We call it the center of $x$. The one-form is
+\begin{equation}\label{eq:alpha}
+ \alpha=\tau\Bigl(n\sum_{j=0}^{J-1}\alpha_j-n^{9/8}\bigl\langle \mathsf c'(-\tfrac12),d\mathsf c(-\tfrac12)\bigr\rangle\Bigr),\qquad 0\leq\tau\leq1,
+\end{equation}
+where $\mathsf c'$ is the derivative of $\mathsf c(u)$ with respect to $u$ and $\langle\cdot,\cdot\rangle$ is the inner product of $\ell^2(G)$. The parameter $\tau$ will be used for a homotopy and is not differentiated. The supports of all convolutions with the cutoff $\psi$ lie in the interior of $[-1,0]$, so $\alpha$ is compatible with breakpoints leaving the interval.
+
+\subsection{Decay of the transport}
+
+\begin{lemma}\label{lem:decay}
+There are constants $C_0,c_0>0$, independent of $\delta_*$, $\epsilon_*$, $r_1$ and $n$, such that for all $r_1\geq r_1(\delta_*,\epsilon_*)$, all large $n$, all extensions with $T\leq9$, and $x'=F_Tx$,
+\begin{equation}\label{eq:decayone}
+ \log z\leq\tau\lambda n,\qquad \lambda=C_0(\epsilon_*+\delta_*^2),
+\end{equation}
+and for $2\leq T\leq9$
+\begin{equation}\label{eq:decay}
+ \log z\leq\tau\Bigl(\lambda n-c_0\delta_*n\,\1_{\{\min(q(x),q(x'))\leq0.72\}}-\tfrac19n^{9/8}\norm{\mathsf c(x)-\mathsf c(x')}_2^2\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use absolute time $u\in[-1,T]$ on the extended function. Then $F_s^*\alpha_j$ is given by~\eqref{eq:alphaj} with $\psi(\cdot)$ replaced by $\psi(\cdot-s)$, and the value of $dY_j(u)$ on $V$ is $\partial_uY_j(u)$. For fixed $s$ we write $\psi(u)$ for $\psi(u-s)$. Integrating by parts with respect to $u$ and using that $\lag_j$ is odd and $K_j$ is symmetric, we obtain
+\begin{equation}\label{eq:byparts}
+\begin{split}
+ -\alpha_j(V)={}&\int\psi(u)^2K_j(Y_j(u),Y_j(u))\,du
+ -\iint\psi(u)\psi(v)\rho_j(v-u)K_j(Y_j(u),Y_j(v))\,du\,dv\\
+ &-\frac14\iint\bigl(\psi'(u)\psi(v)-\psi(u)\psi'(v)\bigr)\lag_j(v-u)K_j(Y_j(u),Y_j(v))\,du\,dv .
+\end{split}
+\end{equation}
+For $j=0$ this is justified, since pairing the bounded step function $P_0$ with $\lag_0$ gives a Lipschitz function. In the last integral $|u-v|\leq2\delta_{j+1}$ and the difference in parentheses is $O(|u-v|)$, so the integral is $O(\delta_{j+1}^2)$.
+
+In the second integral write $\rho_j(v-u)=\int\mu_{j+1}(w-u)\mu_{j+1}(w-v)\,dw$. We replace $\psi(u)\psi(v)$ by $\psi(w)^2$. Expanding both around $\frac12(u+v)$, the first has no linear term, and the linear term of the second one integrates to zero, because $\mu_{j+1}(w-u)\mu_{j+1}(w-v)$ is symmetric in $w$ with respect to $\frac12(u+v)$. The error is therefore $O(\delta_{j+1}^2)$. Likewise, $\int\psi(u)^2f(u)\,du$ differs from $\int\psi(w)^2(\mu_{j+1}*f)(w)\,dw$ by $O(\delta_{j+1}^2)$ for bounded $f$. Hence
+\[
+ -\alpha_j(V)=\int\psi(w)^2\Bigl[\bigl(\mu_{j+1}*K_j(Y_j,Y_j)\bigr)(w)-K_j\bigl((\mu_{j+1}*Y_j)(w),(\mu_{j+1}*Y_j)(w)\bigr)\Bigr]dw+O(\delta_{j+1}^2).
+\]
+For $1\leq j<J$ we apply~\eqref{eq:summary} to the average with respect to $\mu_{j+1}(w-u)\,du$ and obtain
+\[
+ -\alpha_j(V)\geq\int\psi^2\bigl(\phi_{r_j}(P_j)-\phi_{r_{j+1}}(P_{j+1})\bigr)-C(\epsilon_j+\delta_{j+1}^2).
+\]
+For $j=0$ we have $K_0(P_0(u),P_0(u))=1$ and $K_0(P_1,P_1)\leq q_{r_1}(P_1)\leq\frac45+\phi_{r_1}(P_1)$. Summation over $j$ gives
+\begin{equation}\label{eq:potential}
+ -\sum_{j<J}\alpha_j(V)\geq\int\psi^2\bigl(\tfrac15-\phi_r(P_J)\bigr)-C(\epsilon_*+\delta_*^2),
+\end{equation}
+where the integrand is nonnegative. The last term of~\eqref{eq:alpha} contributes $\tau n^{9/8}\norm{\mathsf c'(s-\frac12)}_2^2$ to $-\alpha(V)$. This proves~\eqref{eq:decayone}. By the Cauchy--Schwarz inequality,
+\[
+ \int_0^T\norm{\mathsf c'(s-\tfrac12)}_2^2\,ds\geq\tfrac1T\norm{\mathsf c(x')-\mathsf c(x)}_2^2\geq\tfrac19\norm{\mathsf c(x')-\mathsf c(x)}_2^2 .
+\]
+Finally, suppose that $2\leq T\leq9$ and that $q(x)\leq0.72$ or $q(x')\leq0.72$. Since $\norm{P_J'}_1\leq C/\delta_*$ and $q_r$ is Lipschitz with constant one for the $\ell^1$-norm, $q_r(P_J(u))\leq\frac45$ for all $u$ in an interval of length $c\,\delta_*$ around $-\frac12$ or around $T-\frac12$, respectively. On this interval the integrand in~\eqref{eq:potential} equals $\frac15\psi^2$, and $\psi(u-s)=1$ for all $s$ in a subinterval of $[0,T]$ whose length is bounded below. Hence the integral in~\eqref{eq:potential}, integrated over $s\in[0,T]$, is at least $c_0\delta_*$.
+\end{proof}
+
+\subsection{Coefficients}
+
+For an extension as in \Cref{subsec:stepfunctions} we use the absolute positions $v_i\in[-1,0]$ of the breakpoints of $x$ and $t_1,\dots,t_m$ as variables, and call all of them the variable breakpoints $v_i$. The possible jump of the extended function at time $0$ does not move and is not a variable. Put
+\[
+ \Delta_i=\delta_{x(v_i-)}-\delta_{x(v_i+)},\qquad \ell_i=1+d\bigl(x(v_i-),x(v_i+)\bigr),
+\]
+where $x$ denotes the extended function. At the end point $T=t_m$ there is no jump, and we put $\Delta=0$ and $\ell=1$. For fixed $s$ we have
+\begin{equation}\label{eq:dP}
+ \partial_{v_i}P_j(u)=\eta_j(u-v_i)\Delta_i\qquad(j\geq1).
+\end{equation}
+The coefficient of $dv_i$ in $\alpha_0$, pulled back by $F_s$ for fixed $s$, is
+\begin{equation}\label{eq:rawalpha}
+ -\tfrac12\psi(v_i-s)\int\psi(v-s)\lag_0(v-v_i)K_0(\Delta_i,P_0(v))\,dv,
+\end{equation}
+and the coefficient of $dv_i\wedge dv_k$, $v_i<v_k$, in $d\alpha_0$ for fixed $s$ is
+\begin{equation}\label{eq:rawcurvature}
+ \psi(v_i-s)\psi(v_k-s)\lag_0(v_k-v_i)K_0(\Delta_i,\Delta_k).
+\end{equation}
+
+\begin{lemma}\label{lem:coefficients}
+The form $\alpha$ is a $G$-invariant differential form on $\cX$ and satisfies~\eqref{eq:bddcoeff}, with bounds that for every fixed order are polynomial in $n$. Moreover, for fixed $\delta_*$, $\epsilon_*$, $r_1$ and all large $n$, the coefficients of $\beta_s$ and $y_j$ satisfy
+\begin{equation}\label{eq:betabound}
+ |(\beta_s)_i|\leq Cn^{9/8},\qquad |(y_j)_i|\leq Cn^{9/8}l_j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j\geq1$ the form $\alpha_j$ is smooth by \Cref{prop:summary} and~\eqref{eq:dP}. The function~\eqref{eq:rawalpha} is smooth on the closed simplices, since the order of the breakpoints is fixed and the sign function can be treated separately for $v<v_i$ and $v>v_i$. If a step has length zero, its two jumps add up to the jump of the shorter function, and the jump between steps with equal values is zero. Hence $\alpha$ is a form on $\cX$. The invariance is clear.
+
+Differentiating~\eqref{eq:alphaj} gives $d\alpha_j=\frac12\iint\psi(u)\psi(v)\lag_j(v-u)K_j(dY_j(u)\wedge dY_j(v))\,du\,dv$. For $j\geq1$, \Cref{prop:summary}(iii) and~\eqref{eq:dP} show that
+\[
+ \norm{\partial_uY_j(u)}_1\leq C(1+j)^{C}/\delta_j,\qquad \int\norm{\partial_{v_i}Y_j(u)}_1\,du\leq C(1+j)^C
+\]
+with constants depending on $r_1$. Since $\lag_j$ is supported in an interval of length $4\delta_{j+1}$, the coefficients of $\iota_Vd\alpha_j$ are bounded by $C(1+j)^C\delta_{j+1}/\delta_j$, and $\delta_{j+1}/\delta_j$ is bounded for fixed $r_1$. The sum over $j<J$ is bounded by a power of $\log n$. For $j=0$, the coefficient of $dv_i$ in $\iota_Vd\alpha_0$ is, up to sign, the sum over the other jumps $k$ of the expressions~\eqref{eq:rawcurvature}, including the jump at time $0$. As a function of $v_k$ the factor $\psi(v_k-s)\lag_0(v_k-v_i)$ has bounded variation on both sides of $v_i$, and $\Delta_k$ is the jump of the step function $P_0$. Summation by parts shows that the sum is bounded. The center $\mathsf c(u)$ and all its derivatives are bounded, since $\delta_J\geq\delta_*/2$. Multiplying by $n$ and by $n^{9/8}$, respectively, we obtain~\eqref{eq:betabound}. The same arguments apply to derivatives of fixed order, where each derivative of $\eta_j$ costs at most a power of $n$.
+\end{proof}
+
+\subsection{Products of curvature terms}
+
+By a signed average of the forms $\bar\Omega_s$ we mean a finite sum $\sum_e\lambda_e\bar\Omega_{s_e}$ with $\sum_e|\lambda_e|\leq1$ and $s_e\in[0,T]$. For $k\geq1$ and a finite set $H$ of variable breakpoints put
+\begin{equation}\label{eq:weights}
+ \begin{gathered}
+ \mathsf L_k=n^{3/4}k^{1/4}(1+k/n)^{1/4},\qquad
+ N_i(H)=\sum_{k\in H}\vartheta\bigl(n|v_i-v_k|/r_1\bigr),\\
+ W(H)=\prod_{i\in H}\ell_i\bigl(1+N_i(H)/r_1\bigr)^{1/4},
+ \end{gathered}
+\end{equation}
+where $\vartheta\colon[0,\infty)\to[0,1]$ is continuous, equal to one on $[0,2]$ and to zero on $[4,\infty)$. We put $\mathsf L_0^0=1$.
+
+Up to the factor $z$ and the product of matrices, the $m$-th terms of the kernels of $R$ and $S$ are given by forms $a_m$ as in~\eqref{eq:Tdef}. For $R$ these are the forms~\eqref{eq:Rcoeff}. For $S=DR+\cT(\chi w)R$ they are sums of products $\chi w_i\wedge a_{m-i}$ and of the forms which arise when $d+\alpha\wedge$, taken with respect to the breakpoints of $x$, is applied to the coefficients $z\,a_m$ and $z$ is divided out.
+
+\begin{proposition}\label{prop:curvature}
+Let $\delta_*$ and $\epsilon_*$ be fixed. There is a constant $C$ with the following property. For every $\zeta>0$ there is an $r_1(\zeta)$ such that for every $r_1\geq r_1(\zeta)$ the forms $a_m$ occurring in $R$ and $S$ satisfy
+\begin{equation}\label{eq:curvature}
+ \deg a_m\leq m+3,\qquad
+ \bigl|[dv_H]a_m\bigr|\leq e^{o(n)}C^{m+1}(\zeta\mathsf L_k)^kW(H)
+\end{equation}
+for every set $H$ of $k$ variable breakpoints, where $[dv_H]$ denotes the coefficient of $dv_H$. Here $o(n)$ depends on $r_1$ and $\zeta$, but not on $m$, $H$, $\tau$ and the extension.
+\end{proposition}
+
+\begin{proof}
+We write $\varepsilon$ for a positive number that can be made arbitrarily small by the choice of $r_1$.
+
+\emph{Skew-symmetric matrices of small Hilbert--Schmidt norm.} Let $X_1,\dots,X_k$, $k$ even, be vectors in a real Hilbert space, let $\mathcal B$ be an operator on this space with $\norm{\mathcal B}_{\HS}\leq C$, and suppose that the matrix $A=(\langle X_i,\mathcal BX_j\rangle)$ is skew-symmetric. Then
+\begin{equation}\label{eq:pfaffHS}
+ |\Pf(A)|\leq(C/\sqrt k)^{k/2}\prod_i\norm{X_i}.
+\end{equation}
+Indeed, we may compress $\mathcal B$ to the span of the $X_i$. If this span has dimension $k$, then $|\det A|$ is the product of $|\det\mathcal B|$ and of the Gram determinant of the $X_i$. The latter is at most $\prod\norm{X_i}^2$ by Hadamard's inequality, and $|\det\mathcal B|\leq(C^2/k)^{k/2}$ by the inequality between the arithmetic and the geometric mean for the squares of the singular values.
+
+\emph{The smooth stages.} Let $1\leq j<J$. Consider the Hilbert space $L^2([-1,9]\times\Lambda_j)$ with respect to the measure $Y_j(u)_\omega\,du$, where $\Lambda_j$ is the label set of $Y_j$, and the vectors
+\[
+ X_{ij}(u,\omega)=\partial_{v_i}Y_j(u)_\omega/Y_j(u)_\omega,
+\]
+which are zero by definition where $Y_j(u)_\omega=0$. By~\eqref{eq:fisher} and~\eqref{eq:dP},
+\[
+ \norm{X_{ij}}\leq Ca_j\ell_i/\sqrt{\delta_j}.
+\]
+For fixed $s$ the coefficients of $d\alpha_j$ are the numbers $\langle X_{ij},\mathcal B_jX_{kj}\rangle$, where $\mathcal B_j$ has the kernel $\psi(u-s)\psi(v-s)\lag_j(v-u)K_j(\omega,\omega')$. Since this kernel is bounded and supported in $|u-v|\leq2\delta_{j+1}$, we have $\norm{\mathcal B_j}_\HS\leq C\sqrt{\delta_{j+1}}$. The vectors $X_{ij}$ do not depend on $s$, so the same bound holds for signed averages over $s$. We form the direct sum of these Hilbert spaces over $j$, multiply $X_{ij}$ by $\sqrt n\,\gamma_j$ and $\mathcal B_j$ by $\gamma_j^{-2}$, where $\gamma_j^2=(1+j)\sqrt{\delta_{j+1}}$. The resulting operator has bounded Hilbert--Schmidt norm, because $\sum_j(1+j)^{-2}<\infty$. The squared norm of the $i$-th vector is at most
+\begin{equation}\label{eq:columns}
+ Cn\,\ell_i^2\sum_{1\leq j<J}(1+j)a_j^2\frac{\sqrt{\delta_{j+1}}}{\delta_j}
+ =Cn^{3/2}\ell_i^2\sum_{1\leq j<J}(1+j)a_j^2\frac{\sqrt{n\delta_{j+1}}}{n\delta_j}.
+\end{equation}
+For $j<j_*$ the last quotient is $(n\delta_j)^{-1/4}$ and $a_j$ does not depend on $r_1$. For $j\geq j_*$ it is $\sqrt2(n\delta_j)^{-1/2}$, where $n\delta_j=2^{j-j_*}n\delta_{j_*}$ and $n\delta_{j_*}\geq r_1^{200}$ by the choice of $j_*$, while $a_j^2\leq C(1+j)^{40}r^{20}$ and $r\leq Cr_1$. Hence the sum in~\eqref{eq:columns} tends to zero as $r_1\to\infty$, uniformly in $n$.
+
+The last term of~\eqref{eq:alpha} can be included. For fixed $s$ its differential is $-n^{9/8}\langle d\mathsf c'\wedge d\mathsf c\rangle$, evaluated at $u=s-\frac12$. We use the vectors $n^{9/16}(\partial_{v_i}\mathsf c,\partial_{v_i}\mathsf c')$ in the Sobolev space $H^1([-1,9];\ell^2(G)\oplus\ell^2(G))$, whose norm is at most $Cn^{9/16}$ with $C$ depending on $r_1$. Evaluation at a point is bounded on this space, and the derivatives of $\mathsf c(u)$ are supported on the at most $N_r$ points $y$ with $E_r(P_J(u),y)>0.58$. So the coefficients are given by an operator of rank at most $2N_r$ and of bounded norm, and its Hilbert--Schmidt norm is bounded in terms of $r_1$. The same is true for signed averages. Since $\frac9{16}<\frac34$, this term can be added as a further direct summand, and for large $n$ all vectors have norm at most $\varepsilon n^{3/4}\ell_i$, while the operator has Hilbert--Schmidt norm bounded by an absolute constant. The factor $\tau$ is absorbed in the operator.
+
+Let $\bar\Omega_s^{\mathrm{sm}}$ be the part of $\bar\Omega_s$ coming from these terms. By~\eqref{eq:polarization}, applied to the product of $k/2$ forms $\bar\Omega^{\mathrm{sm}}_{s_e}$ with possibly different $s_e$, and by~\eqref{eq:pfaffHS}, the coefficients of such a product at a set $H$ with $|H|=k$ are at most
+\begin{equation}\label{eq:smoothbound}
+ e^{k/2}(k/2)!\,(C/\sqrt k)^{k/2}(\varepsilon n^{3/4})^k\prod_{i\in H}\ell_i
+ \leq\bigl(C\varepsilon n^{3/4}k^{1/4}\bigr)^k\prod_{i\in H}\ell_i .
+\end{equation}
+
+\emph{The initial stage.} The function $\chi_{r_1}$ is Lipschitz with constant $1/r_1$. Therefore $|K_0(\Delta_i,\Delta_k)|\leq2\ell_i/r_1$, and by~\eqref{eq:rawcurvature} the $i$-th row of the matrix of a signed average of the forms $n\,d\alpha_0$ has at most $N_i(H)$ nonzero entries, each of size at most $2n\ell_i/r_1$. Hadamard's inequality and~\eqref{eq:polarization} bound the coefficients of products of $k/2$ such forms by
+\begin{equation}\label{eq:rawbound}
+ e^{k/2}(k/2)!\prod_{i\in H}\Bigl(\frac{2n\ell_i}{r_1}\Bigr)^{1/2}N_i(H)^{1/4}
+ \leq\bigl(Cn^{1/2}k^{1/2}r_1^{-1/4}\bigr)^kW(H)\leq\bigl(Cr_1^{-1/4}\mathsf L_k\bigr)^kW(H).
+\end{equation}
+
+\emph{The terms $dt_i\wedge\beta_{t_i}$ and $y_i$.} By~\eqref{eq:Omegai}, $\Omega_i=\bar\Omega_{t_i}+dt_i\wedge\beta_{t_i}$. In a nonzero product of $a$ forms $dt_i\wedge\beta_{t_i}$ the indices are distinct. Once the $dt_i$ are moved to the front, the coefficient is a determinant of size $a$, and~\eqref{eq:betabound} bounds it by $(Cn^{9/8}\sqrt a)^a$, which is at most $(\varepsilon\mathsf L_{2a})^{2a}$ for large $n$. In a nonzero product of $a$ forms $y_i$ the indices are distinct as well. Since the product of the corresponding lengths $l_i$ is at most $(9/a)^a$, the coefficients of this product are bounded by
+\begin{equation}\label{eq:ybound}
+ (Cn^{9/8}/\sqrt a)^a\leq e^{o(n)}(\varepsilon\mathsf L_a)^a .
+\end{equation}
+Indeed, the quotient of the two sides without the factor $e^{o(n)}$ is at most $(C'n^{3/8}a^{-3/4})^a$, whose logarithm is $O(n^{1/2})$ uniformly in $a$.
+
+\emph{Conclusion.} By \Cref{lem:recursion} and~\eqref{eq:Rcoeff}, the form $a_m$ for $R$ is a combination, with coefficients of total size at most $C^{m+1}$, of products of forms $\Omega_i$, $y_i$, functions with values in $[0,1]$ and at most one factor $d\chi$. Its degree is at most $m+2$. We expand each $\Omega_i$ into its three parts and distribute the variables in $H$ among the factors of the four types. The number of ways is at most $C^{m+1}$. Since $\mathsf L_k$ is increasing in $k$ and since $W(H_1)W(H_2)\leq W(H)$ for disjoint $H_1,H_2$ with union $H$, the estimates \eqref{eq:smoothbound}--\eqref{eq:ybound} give~\eqref{eq:curvature} with $C\varepsilon$ in place of $\zeta$. The factor $d\chi$ is bounded and can be estimated separately at the cost of a constant. The products $\chi w_i\wedge a_{m-i}$ in $S$ are treated in the same way, where one has in addition to choose $i\leq m$. In $DR$, the differential $d$ with respect to the breakpoints of $x$ is applied to one factor or to $z$, or the factor $\alpha$ is added. By \Cref{lem:coefficients} the factors that are affected, which involve a bounded number of variables, are bounded by a fixed power of $n(m+1)$. This can be absorbed in $e^{o(n)}C^{m+1}$. The degree is at most $m+3$ in both cases.
+\end{proof}
+
+\section{Controlled idempotents}\label{sec:transfer}
+
+\subsection{Weights and row sums}\label{subsec:weights}
+
+From now on we consider sequences $p=(p_n)$, where $p_n\in\ell^1(G;\End U_n)$ is idempotent, $U_n$ is a finite-dimensional inner product space, and $p_n$ may depend continuously on a point of a finite simplicial complex $Z$, which does not depend on $n$. We assume that there are $\kappa>0$ and $M<\infty$ such that for all $n$ and all points of $Z$
+\begin{equation}\label{eq:moment}
+ \norm{p_n}_\kappa:=\sum_{g\in G}e^{\kappa|g|}(1+|g|)^2\norm{p_n(g)}_\op\leq M .
+\end{equation}
+The norm $\norm\cdot_\kappa$ is submultiplicative. We usually omit the index $n$.
+
+\begin{lemma}\label{lem:moment}
+Let $p$ be a continuous family of idempotent matrices over $\ell^1(G)$ parametrized by a finite simplicial complex $Z$. Then $p$ is homotopic to a continuous family of idempotents which satisfies~\eqref{eq:moment} for some $\kappa>0$ and $M$. If $p$ already satisfies such a condition on a subcomplex $Z_0$, the homotopy can be chosen constant on $Z_0$.
+\end{lemma}
+
+\begin{proof}
+After a homotopy which is constant on $Z_0$ we may assume that $p$ is, on a neighborhood of $Z_0$, the pullback of its restriction to $Z_0$ along a retraction. Let $\varphi\colon Z\to[0,1]$ be a continuous function with support in this neighborhood and with $\varphi=1$ on $Z_0$. Choose a continuous family $a'$ which is close to $p$ and whose values are supported in a fixed finite subset of $G$, and put $a=(1-\varphi)a'+\varphi p$. Then $a=p$ on $Z_0$, and $a$ is a continuous family with respect to $\norm\cdot_{\kappa_0}$ for some $\kappa_0>0$. Since $a^2-a$ is small in the norm of $\ell^1(G;\End U)$, it is also small with respect to the weight $e^{\kappa|g|}$ if $\kappa\in(0,\kappa_0)$ is sufficiently small. Therefore $\mathfrak p(a)$ from~\eqref{eq:correction} satisfies~\eqref{eq:moment} for every smaller $\kappa$, and the idempotents $\mathfrak p((1-u)p+ua)$, $0\leq u\leq1$, form the required homotopy.
+\end{proof}
+
+Let $\zeta>0$ be a parameter to be fixed in \Cref{subsec:constants}. For a set $I$ of $k$ breakpoints of $x\in\cX$ put
+\begin{equation}\label{eq:rowweight}
+ \fz(I)=(\zeta\mathsf L_k)^kW(I),\qquad \fz(\varnothing)=1 .
+\end{equation}
+From now on we replace the kernels $\mathcal K$ of $R$ and $S$ by $\fz^{-1}\mathcal K\fz$, that is, we multiply the entry with row $(b,x,I)$ and column $(c,x',I')$ by $\fz(I')/\fz(I)$. Compositions are not affected. The norm $\norm{\mathcal K}$ is the supremum over all rows of the total variation of the row, summed over $c$ and $I'$ and measured with the operator norm on $\End U$. It is submultiplicative. For fixed $n$ the weights $\fz(I)$ are bounded below by a positive constant, so that \Cref{lem:kernelidentity} applies as soon as $\norm R$ and $\norm S$ are finite.
+
+For a finite set $H$ of variable breakpoints let
+\[
+ \cN(H)=\prod_{i\in H}\bigl(1+N_i(H)/r_1\bigr)^{1/4}.
+\]
+
+\begin{lemma}\label{lem:occupancy}
+There is an absolute constant $C$ with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em]
+\item $\cN(H_1\cup H_2)\leq C^{|H_1|+|H_2|}\cN(H_1)\cN(H_2)$ for disjoint sets of indices $H_1$, $H_2$.
+\item If $t_1\leq\dots\leq t_m$ are distributed uniformly on $0\leq t_1\leq\dots\leq t_m\leq9$ and $n\geq r_1$, then the expected value of $\cN(\{t_1,\dots,t_m\})$ is at most $C^m(1+m/n)^{m/4}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Divide the time axis into boxes whose lengths lie in $[r_1/n,2r_1/n]$, and let $\mathsf p_b$ be the number of points of $H$ in the box $b$. Then
+\begin{equation}\label{eq:boxes}
+ \prod_b(1+\mathsf p_b/r_1)^{\mathsf p_b/4}\leq\cN(H)\leq C^{|H|}\prod_b(1+\mathsf p_b/r_1)^{\mathsf p_b/4}.
+\end{equation}
+The lower bound holds because points in the same box have distance at most $2r_1/n$. For the upper bound, let $\mathsf q_b\geq\mathsf p_b$ be the number of points in the boxes of distance at most $4r_1/n$ from $b$. Then $N_i(H)\leq\mathsf q_b$ for $i$ in the box $b$, and
+\[
+ \mathsf p_b\log\frac{r_1+\mathsf q_b}{r_1+\mathsf p_b}\leq\mathsf q_b-\mathsf p_b,
+\]
+where $\sum_b\mathsf q_b\leq C|H|$. Now (i) follows from~\eqref{eq:boxes} and the inequality
+\[
+ (1+(u+v)/r_1)^{u+v}\leq2^{u+v}(1+u/r_1)^u(1+v/r_1)^v\qquad(u,v\geq0).
+\]
+To see the latter, note that the quotient of $(r_1+u+v)^{u+v}$ and $(r_1+u)^u(r_1+v)^v$ is decreasing in $r_1$ and that its value $(u+v)^{u+v}/(u^uv^v)$ at $r_1=0$ is at most $2^{u+v}$.
+
+For (ii) we may replace $t_1,\dots,t_m$ by $m$ independent uniformly distributed points. Divide $[0,9]$ into $B$ boxes of equal length in $[r_1/n,2r_1/n]$. By~\eqref{eq:boxes} and Jensen's inequality it suffices to show that the expected value of $\prod_b(1+\mathsf p_b/r_1)^{\mathsf p_b}$ is at most $C^m(1+m/n)^m$. Since
+\[
+ (1+\mathsf p/r_1)^{\mathsf p}\leq e^{\mathsf p}\frac{(r_1+\mathsf p)!}{r_1!\,r_1^{\mathsf p}},
+\]
+the multinomial distribution of $(\mathsf p_b)$ shows that this expected value is at most
+\[
+ \frac{e^mm!}{(Br_1)^m}[t^m](1-t)^{-B(r_1+1)}\leq\frac{e^m\bigl(B(r_1+1)+m\bigr)^m}{(Br_1)^m}\leq C^m(1+m/n)^m,
+\]
+because $Br_1$ and $n$ are bounded by constant multiples of each other.
+\end{proof}
+
+\begin{proposition}\label{prop:rowsum}
+Let $\delta_*$, $\epsilon_*$, $\kappa$ and $M$ be fixed. There is a constant $C_M$, independent of $\zeta$, $r_1$, $n$ and $\tau$, such that the following holds for every $\zeta>0$, every $r_1\geq r_1(\zeta)$ and all large $n$. In the term with $m$ steps of the kernel of $R$ or $S$, omit the factor $z$, replace the product of matrices by
+\[
+ p^{(0)}(g_0)p^{(1)}(g_1)\cdots p^{(m)}(g_m),\qquad g_i=b_i^{-1}b_{i+1},\ b_0=b,\ b_{m+1}=c,
+\]
+where $\norm{p^{(i)}}_\kappa\leq M$ for all $i$, and multiply by $\exp(\kappa\sum_i|g_i|)$. Then the integral of the norm over each row is at most
+\begin{equation}\label{eq:rowsum}
+ e^{o(n)}\Bigl[C_M\zeta\,(n/m)^{3/4}(1+m/n)^{1/2}\Bigr]^m .
+\end{equation}
+In particular, for every $\varepsilon>0$ there is a $\zeta_0(\varepsilon,M)>0$ such that for $\zeta\leq\zeta_0(\varepsilon,M)$ the sum of these bounds over $m\geq1$ is at most $e^{\varepsilon n}$ for large $r_1$ and $n\geq n(r_1)$.
+\end{proposition}
+
+\begin{proof}
+Fix a row $(b,x,I)$, $k=|I|$. Let $[m]$ be the set of the new variables $t_1,\dots,t_m$. The breakpoints of $x'=F_Tx$ are among the $t_i-T$ with $i<m$, and their differentials are $dt_i-dT$. Thus a set $I'$ of breakpoints of $x'$ corresponds to a subset of $[m]$, and if $dv'_{I'}$ is expanded, at most one factor $dt_i$ is replaced by $-dT$. Let $I''\subset[m]$ be the set of the variables whose differentials are taken from $dv'_{I'}$ and put $q=|I'|=|I''|$. The form $a_m$ has to provide the remaining differentials, so its coefficient at
+\[
+ H=I\cup([m]\setminus I''),\qquad|H|=k+m-q,
+\]
+enters. Since $\deg a_m\leq m+3$, we have $k\leq q+3\leq m+2$.
+
+We estimate $(\zeta\mathsf L_{|H|})^{|H|}W(H)\fz(I')/\fz(I)$. The powers of $\zeta$ combine to $\zeta^m$. As $|H|+q=k+m$ and $\mathsf L$ is increasing,
+\[
+ \frac{\mathsf L_{|H|}^{|H|}\,\mathsf L_q^q}{\mathsf L_k^k}\leq\frac{\mathsf L_{k+m}^{k+m}}{\mathsf L_k^k}\leq C^{m+1}\mathsf L_m^m,
+\]
+where we used the inequality in the proof of \Cref{lem:occupancy} with $r_1=0$ and $r_1=n$. The numbers $\ell_i$ with $i\in I$ cancel. For $i<m$ the value of $\ell$ at $t_i$ is $1+|g_i|$, and each of these numbers occurs at most twice in the remaining product. If we count neighbors in $I\cup[m]$ instead of $H$ and $I'$, then at most one factor occurs twice, and it is at most $(1+(k+m)/r_1)^{1/4}$. The numbers $N_i$ do not change under the translation by $T$. By \Cref{lem:occupancy}(i), $\cN(H)\cN(I')/\cN(I)\leq C^{m+1}\cN([m])$. Altogether,
+\begin{equation}\label{eq:weightratio}
+ (\zeta\mathsf L_{|H|})^{|H|}W(H)\frac{\fz(I')}{\fz(I)}\leq C^{m+1}(\zeta\mathsf L_m)^m\cN([m])\prod_{i=0}^m(1+|g_i|)^2 .
+\end{equation}
+There are at most $(m+1)2^m$ choices of $I'$ and $I''$. We insert~\eqref{eq:weightratio} into~\eqref{eq:curvature}, sum over $g_0,\dots,g_m$ using~\eqref{eq:moment}, and integrate over $0\leq t_1\leq\dots\leq t_m\leq9$, a domain of volume $9^m/m!$, using \Cref{lem:occupancy}(ii). This bounds the row by
+\[
+ e^{o(n)}C^{m+1}M^{m+1}\frac{(\zeta\mathsf L_m)^m}{m!}(1+m/n)^{m/4}\leq e^{o(n)}\Bigl[C_M\zeta\,\frac{n^{3/4}m^{1/4}}{m}(1+m/n)^{1/2}\Bigr]^m,
+\]
+which is~\eqref{eq:rowsum}.
+
+For $m\leq n$ the logarithm of the $m$-th power in~\eqref{eq:rowsum} is at most
+\[
+ n\,\max_{t>0}\,t\log\bigl(\sqrt2\,C_M\zeta\,t^{-3/4}\bigr)=C(C_M\zeta)^{4/3}n .
+\] For $m\geq n$ the expression in brackets is at most $\sqrt2C_M\zeta$. Both statements together give the last assertion.
+\end{proof}
+
+\subsection{Choice of the constants}\label{subsec:constants}
+
+Let $\kappa$ and $M$ be given. Let $c_0$ and $C_0$ be the constants of \Cref{lem:decay}. We fix $\delta_*$ and then $\epsilon_*$ so small that
+\[
+ \lambda=C_0(\epsilon_*+\delta_*^2)<10^{-4}c_0\delta_*,\qquad\text{and put}\qquad\gamma=10^{-3}c_0\delta_* .
+\]
+Then we choose $\zeta$ according to \Cref{prop:rowsum} with $\varepsilon=\gamma/2$ and with $M+1$ in place of $M$, and finally a sufficiently large $r_1$. This also fixes $r$. These choices depend only on the metric, $\kappa$ and $M$. In the following, $n$ is sufficiently large, and $c>0$ denotes a constant that may change from line to line. The \emph{part} of the kernel of $R$ or $S$ defined by a condition on the extension is obtained by restricting the sums and integrals accordingly.
+
+\begin{corollary}\label{cor:kernelbounds}
+Let $p$ satisfy~\eqref{eq:moment}.
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em]
+\item For $0\leq\tau\leq1$ we have $\norm R,\norm S\leq e^{\gamma n}$. The parts of $R$ and $S$ with $m>n^2$ or $\sum_i|g_i|>n^2$ have norm at most $e^{-cn^2}$.
+\item Let $\tau=1$. The parts of $R$ and $S$ with
+\[
+ \min\{q(x),q(x')\}\leq0.72\qquad\text{or}\qquad\norm{\mathsf c(x)-\mathsf c(x')}_2>\tfrac12n^{-1/32}
+\]
+have norm at most $e^{-100\gamma n}$.
+\item If $p$ is replaced, in the products of matrices that define the kernels of $R$ and $S$, by matrices $\hat p$ with $\norm{p-\hat p}_\kappa\leq e^{-n^3}$, then the kernels change by at most $e^{-cn^2}$. This also holds for the parts of $R$ and $S$ defined by arbitrary measurable conditions.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:decayone}, $z\leq e^{\lambda n}\leq e^{\gamma n/10}$, and the first statement of (i) follows from \Cref{prop:rowsum}. For $m>n^2$ we use~\eqref{eq:rowsum} directly, and for $\sum|g_i|>n^2$ the factor $\exp(\kappa\sum|g_i|)$. In (ii), \eqref{eq:decay} gives $z\leq e^{(\lambda-c_0\delta_*)n}$ in the first case and $z\leq\exp(\lambda n-\frac1{36}n^{17/16})$ in the second case. For (iii) we write the difference of the two products as a telescoping sum over the $m+1$ factors and apply \Cref{prop:rowsum}. The additional factor $m+1$ is absorbed in the constant.
+\end{proof}
+
+In particular the kernels of $R$ and $S$ satisfy~\eqref{eq:RS} by \Cref{lem:kernelidentity}, and $\cE=\cE_\tau$ in~\eqref{eq:E} is an idempotent kernel.
+
+\subsection{Finite matrices}\label{subsec:finite}
+
+We replace the kernels by matrices. Call a state $(b,x,I)$ \emph{short} if the successive values $h_0,\dots,h_e$ of the reduced function $x$ satisfy
+\begin{equation}\label{eq:short}
+ e\leq n^2\qquad\text{and}\qquad d(h_0,h_1)+\dots+d(h_{e-1},h_e)+d(h_e,b)\leq n^2 .
+\end{equation}
+The function $x'=F_Tx$ takes as its values a final section of the sequence $b_1,\dots,b_m$. Hence the columns of $R$ and $S$ that are not short only occur for $m>n^2$ or $\sum|g_i|>n^2$. If $\Pi$ denotes the projection to the short states, then
+\[
+ \norm{R(1-\Pi)}+\norm{S(1-\Pi)}\leq e^{-cn^2}.
+\]
+Consequently \eqref{eq:RS} holds for $\Pi R\Pi$ and $\Pi S\Pi$ up to errors of norm at most $e^{-cn^2}$, since every product which leaves the set of short states contains one of these factors.
+
+Up to the action of $G$ there are only finitely many sequences $(b;h_0,\dots,h_e)$ with~\eqref{eq:short}. For each sequence with $b=1$ we divide the open simplex of possible breakpoints into finitely many Borel sets of small diameter and choose a point in each of them. We obtain a finite set of states $(1,x,I)$, where $x$ is one of the chosen points and $I$ is an arbitrary set of breakpoints of $x$. The partition is transported to all $b$ by the group action. To $\Pi R\Pi$ we associate the matrix over $\ell^1(G)\otimes\End U$ whose coefficient at $g$, in the row of a chosen state $(1,x,I)$ and the column of a chosen state $(1,x',I')$, is the measure which the row $(1,x,I)$ of $R$ assigns to the set of states $(g,gx'',I')$, with $x''$ in the Borel set of $x'$. We proceed in the same way with $S$. Each state contributes a block $U$, and the norm of these matrices as in \Cref{subsec:ctrlcat}(e) is at most the norm of the kernel.
+
+For fixed $n$, the rows of $R$ and $S$ depend continuously, in total variation, on the breakpoints of $x$ in an open simplex, and they have continuous extensions to its closure. Indeed, since $T\geq2$, the function $F_Tx$, its differentials and the Borel set to which it belongs do not depend on $x$. The breakpoints of $x$ only enter through the coefficients and the weights, which are continuous, and \Cref{prop:rowsum} provides a summable bound. The same argument gives continuity in $\tau$ and in the parameters of a family $p$, uniformly on compact sets. If two kernels are composed first and discretized afterwards, the result differs from the product of the discretized kernels by at most the norm of the first factor times the maximal oscillation of the rows of the second factor on the Borel sets. Hence for a sufficiently fine partition, depending on $n$, the matrices associated with $R$ and $S$ satisfy~\eqref{eq:RS} up to errors of norm at most $e^{-cn^2}$. We can also achieve that on each Borel set $q$ varies by less than $0.01$ and $\mathsf c$ varies by less than $\frac14n^{-1/32}$ in $\ell^2(G)$. The same partition can be used for finitely many families $p$ at the same time.
+
+From now on $R_\tau$ and $S_\tau$ denote these matrices and $\cE_\tau$ denotes the matrix formed from them as in~\eqref{eq:E}. We have
+\begin{equation}\label{eq:almostidem}
+ \norm{\cE_\tau^2-\cE_\tau}_e\leq e^{-cn^2},\qquad\norm{\cE_\tau}_e\leq e^{3\gamma n}.
+\end{equation}
+By \Cref{lem:alphazero} there are matrices $\iota$ and $\pi$ of norm at most $e^{2\gamma n}$, where $\iota$ is the column whose block at each state $(1,x,\varnothing)$ is $p$ and $\pi$ is the row of $R_0$ which belongs to the constant function $x=1$ and $I=\varnothing$, such that
+\begin{equation}\label{eq:discretealphazero}
+ R_0=\iota\pi,\qquad\pi\iota=p,\qquad p\pi=\pi,\qquad S_0=0
+\end{equation}
+up to errors of norm at most $e^{-cn^2}$.
+
+\subsection{Idempotents of small propagation}
+
+We place the block of a chosen state $(1,x,I)$ at the point
+\begin{equation}\label{eq:position}
+ o(x)=\begin{cases}\mathsf c(x)&\text{if }q(x)>0.7,\\ \delta_1&\text{if }q(x)\leq0.7,\end{cases}
+\end{equation}
+of $P_{4r}(G)$. Then the state $(b,bx,I)$ is placed at $bo(x)$. These positions do not depend on $\tau$ and on $p$. Let $R^{\mathrm c}$ and $S^{\mathrm c}$ be the matrices obtained from $R_1$ and $S_1$ by omitting all blocks for which the row or the column belongs to a state with $q\leq0.7$, and all blocks between a state with center $\mathsf c(x)$ and a state with center $g\mathsf c(x')$, where $g$ is the group element of the block, for which $\norm{\mathsf c(x)-g\mathsf c(x')}_2>n^{-1/32}$. Let $\cE^{\mathrm c}$ be the matrix formed from $R^{\mathrm c}$ and $S^{\mathrm c}$ as in~\eqref{eq:E}. By the choice of the partition, all extensions which contribute to the omitted blocks satisfy one of the conditions in \Cref{cor:kernelbounds}(ii). Hence
+\begin{equation}\label{eq:Ec}
+ \norm{\cE^{\mathrm c}-\cE_1}_e\leq e^{-90\gamma n},\qquad
+ \norm{(\cE^{\mathrm c})^2-\cE^{\mathrm c}}_e\leq e^{-80\gamma n}.
+\end{equation}
+The centers of the remaining states are probability measures with at most $N_r$ points in their support. Since the entries of $\cE^{\mathrm c}$ are polynomials of degree at most two in $R^{\mathrm c}$ and $S^{\mathrm c}$, its propagation is at most $2\sqrt{2N_r}\,n^{-1/32}$.
+
+To improve the second estimate in~\eqref{eq:Ec}, we use the polynomial $\mathsf f(v)=3v^2-2v^3$. With $\mathsf d(v)=v^2-v$ we have
+\begin{equation}\label{eq:smoothstep}
+ \mathsf f(v)-v=(1-2v)\,\mathsf d(v),\qquad
+ \mathsf d(\mathsf f(v))=\mathsf d(v)^2(4\mathsf d(v)-3).
+\end{equation}
+Let $\nu(n)\to\infty$ be a sequence of integers with $3^{\nu(n)}\leq n^{1/64}$ and let $\mathsf f^{[\nu]}$ be the $\nu$-fold iterate.
+
+\begin{lemma}\label{lem:iterate}
+Let $v_n$ be matrices with $\norm{v_n}_e\leq e^{O(n)}$.
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em]
+\item If $\norm{\mathsf d(v_n)}_e\leq e^{-cn}$ with $c>0$, then $\norm{\mathsf f^{[\nu(n)]}(v_n)}_e\leq e^{O(n)}$ and $\norm{\mathsf d(\mathsf f^{[\nu(n)]}(v_n))}_e\leq e^{-\omega(n)}$. If $\norm{\mathsf d(v_n)}_e\leq e^{-\omega(n)}$, then also $\norm{\mathsf f^{[\nu(n)]}(v_n)-v_n}_e\leq e^{-\omega(n)}$.
+\item If $v_n'$ is a second such sequence and $\norm{v_n-v_n'}_e\leq e^{-cn^2}$ with $c>0$, then $\norm{\mathsf f^{[\nu(n)]}(v_n)-\mathsf f^{[\nu(n)]}(v'_n)}_e\leq e^{-\omega(n)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf d_i$ be the value of $\mathsf d$ at the $i$-th iterate. By~\eqref{eq:smoothstep}, $\norm{\mathsf d_{i+1}}\leq4\norm{\mathsf d_i}^2$ as long as $\norm{\mathsf d_i}\leq\frac14$, hence $\norm{\mathsf d_i}\leq\frac14(4\norm{\mathsf d_0})^{2^i}$. Moreover, $1+2\norm{\mathsf f(v)}\leq(1+2\norm v)(1+2\norm{\mathsf d(v)})$. This implies (i). The polynomial $\mathsf f^{[\nu]}$ has degree $3^\nu$, and the sum of the absolute values of its coefficients is at most $5^{3^\nu}$. So the difference in (ii) is at most $e^{O(n3^{\nu(n)})}e^{-cn^2}$.
+\end{proof}
+
+By \Cref{lem:iterate}(i), $\mathsf f^{[\nu(n)]}(\cE^{\mathrm c})$ is an idempotent modulo negligible matrices. Its propagation is at most $3^{\nu(n)}\cdot2\sqrt{2N_r}\,n^{-1/32}$, which tends to zero. It is therefore an idempotent of the category $\cC_e(P_{4r}(G))$. We define
+\begin{equation}\label{eq:Theta}
+ \Theta(p)=\bigl[\mathsf f^{[\nu(n)]}(\cE^{\mathrm c})\bigr]-[\cE^\circ].
+\end{equation}
+If $p$ is a family over $Z$, this is an element of the group $[Z,\Omega^\infty\bF_e(P_{4r}(G))]$ described in \Cref{lem:families}.
+
+\begin{proposition}\label{prop:transfer}
+Let finitely many sequences of families of idempotents be given which satisfy~\eqref{eq:moment} with the same $\kappa$ and $M$, and let all choices in the construction be the same for these families.
+\begin{enumerate}[label=(\roman*),leftmargin=2.5em]
+\item If $p$, $p'$ and $p\oplus p'$ are among the families, then $\Theta(p\oplus p')=\Theta(p)+\Theta(p')$. If $p$ is a family over $Z\times[0,1]$, then the restrictions of $\Theta(p)$ to $Z\times\{0\}$ and $Z\times\{1\}$ agree in $[Z,\Omega^\infty\bF_e(P_{4r}(G))]$.
+\item If the positions are forgotten, $\Theta(p)$ is mapped to the class of $(p_n)$ in the group $[Z,\Omega^\infty\bF_e(*)]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The kernels for $p\oplus p'$ are the direct sums of those for $p$ and $p'$. The only difference is that each state carries one block $U\oplus U'$ instead of two blocks $U$ and $U'$. The identity matrix between the two objects has norm at most two in both directions, so they are isomorphic. All constructions are continuous in the parameters. This proves (i).
+
+For (ii) we may ignore the propagation. For $0\leq u\leq1$ let $\cE^u=(1-u)\cE^{\mathrm c}+u\,\cE_1$. The identity
+\[
+ \mathsf d\bigl((1-u)A+uB\bigr)=(1-u)\mathsf d(A)+u\,\mathsf d(B)-u(1-u)(A-B)^2
+\]
+together with~\eqref{eq:almostidem} and~\eqref{eq:Ec} shows that $\norm{\mathsf d(\cE^u)}_e\leq e^{-cn}$ for all $u$. By \Cref{lem:iterate}(i) the matrices $\mathsf f^{[\nu(n)]}(\cE^u)$ form a homotopy of idempotents from $\mathsf f^{[\nu(n)]}(\cE^{\mathrm c})$ to $\mathsf f^{[\nu(n)]}(\cE_1)$, and the latter equals $\cE_1$ modulo negligible matrices. The matrices $\cE_\tau$ form a homotopy from $\cE_1$ to $\cE_0$. By~\eqref{eq:discretealphazero}, $\cE_0$ is the direct sum of $R_0$ on the even states and the identity on the odd states, and $\iota$ and $\pi$ are inverse isomorphisms between the idempotents $p$ and $R_0$. Hence $\Theta(p)$ is mapped to $[R_0]=[p]$.
+\end{proof}
+
+\section{Comparison of positions}\label{sec:positions}
+
+We now consider idempotents that already have small propagation. Let $X=P_D(G)$ and let $p=(p_n)$ be a sequence of families over $Z$ as in \Cref{subsec:weights}. Suppose that $U_n=\F^{I_n}$ and that $o\colon I_n\to X$ is a controlled object of $\cC_b(X)$, so that the points $o_i$ lie in a compact set which does not depend on $n$. Suppose further that there are continuous families of matrices $\hat p_n$ over $\ell^1(G)$ with
+\begin{equation}\label{eq:hatp}
+ \norm{\hat p_n-p_n}_\kappa\leq e^{-n^3},\qquad\prop(\hat p_n)\leq n^{-6},
+\end{equation}
+where the propagation refers to the points $o_i$. If we declare $I_n$ to be a single block, then $(\hat p_n)$ defines an idempotent over $Z$ in $\cC_e(X)$. We denote it by $[p;o]$. The construction of \Cref{sec:transfer} places the same class over $P_{4r}(G)$ in a different way.
+
+\begin{proposition}\label{prop:positions}
+There is a $D'\geq\max\{D,4r\}$, which does not depend on $n$, such that
+\[
+ \Theta(p)=[p;o]\qquad\text{in }[Z,\Omega^\infty\bF_e(P_{D'}(G))].
+\]
+\end{proposition}
+
+\begin{proof}
+Besides the position~\eqref{eq:position}, which is the same for the whole block $U_n$ of a state, we consider a second position. We place the index $i\in I_n$ in the block of the state $(b,x,I)$ at the point $bo_i\in X$. We call these the centered and the original positions, respectively.
+
+\emph{Step 1: the original positions.} In the definition of the matrices of \Cref{subsec:finite} we replace $p$ by $\hat p$ in all products and omit all extensions with $m>n^2$. By \Cref{cor:kernelbounds} this changes $R_\tau$, $S_\tau$, $R^{\mathrm c}$ and $S^{\mathrm c}$ by at most $e^{-cn^2}$. By \Cref{lem:iterate}(ii) the new matrices represent the same idempotents in all constructions of \Cref{prop:transfer}.
+
+Suppose that the entry with row index $i$ and column index $j$ in the product for the group elements $b,b_1,\dots,b_m,c$ is nonzero. Then there are indices $i_1,\dots,i_m$ such that consecutive points of the sequence
+\begin{equation}\label{eq:chain}
+ bo_i,\ b_1o_{i_1},\ \dots,\ b_mo_{i_m},\ co_j
+\end{equation}
+have distance at most $n^{-6}$. Hence, with respect to the original positions, the propagation of the new matrices is at most $(n^2+1)n^{-6}$, and the propagation of $\mathsf f^{[\nu(n)]}$, applied to a matrix formed from them as in~\eqref{eq:E}, is at most $2\cdot3^{\nu(n)}(n^2+1)n^{-6}$. Both tend to zero. Therefore the homotopies in the proof of \Cref{prop:transfer}(ii) are homotopies in $\cC_e(X)$ for the original positions. The isomorphisms $\iota$ and $\pi$ also have small propagation, since $\iota$ is given by $\hat p$ and $\pi$ by a row of $R_0$. It follows that the element~\eqref{eq:Theta}, formed with the original positions, is equal to $[p;o]$.
+
+\emph{Step 2: the two positions are close.} Let $\Phi\subset G$ be a finite set that contains the supports of all points $o_i$. For large $n$ the length of the chain~\eqref{eq:chain} is less than one, so the supports of any two of its points intersect. Hence $b$ and all $b_s$ lie in $c\,\Phi\Phi^{-1}$. Consider a nonzero block of the new matrix $R^{\mathrm c}$ or $S^{\mathrm c}$, with row $(b,x,I)$ and column $(c,x',I')$. The values of $x'$ are among the $b_s$, and every point in the support of $\mathsf c(x')$ has distance at most $2r$ from one of them. Since $\norm{\mathsf c(x)-\mathsf c(x')}_1$ is small, the supports of $\mathsf c(x)$ and $\mathsf c(x')$ intersect, and $\mathsf c(x)$ has support of diameter at most $4r$. Consequently there is a constant $D_0$ such that
+\begin{equation}\label{eq:near}
+ \supp \mathsf c(x)\subset B(b,D_0),\qquad\supp \mathsf c(x')\subset B(c,D_0)
+\end{equation}
+whenever this block is nonzero.
+
+\emph{Step 3: interpolation.} Both conditions in~\eqref{eq:near} concern a single state. The rows and columns of $R^{\mathrm c}$ and $S^{\mathrm c}$ vanish for all states $(b,x,I)$ with $q(x)\leq0.7$ or $\supp \mathsf c(x)\not\subset B(b,D_0)$. On these states $\mathsf f^{[\nu(n)]}(\cE^{\mathrm c})$ agrees with $\cE^\circ$, and there are no entries between them and the other states. They cancel in~\eqref{eq:Theta} for both choices of the positions. For the remaining states and $0\leq u\leq1$ consider the positions
+\[
+ (1-u)\,\mathsf c(x)+u\,bo_i .
+\]
+By~\eqref{eq:near} they lie in $P_{D'}(G)$ for a constant $D'$. The distance between two such points is at most the maximum of the distances for $u=0$ and $u=1$. Thus $\mathsf f^{[\nu(n)]}(\cE^{\mathrm c})$ has propagation tending to zero, uniformly in $u$. For $0\leq u\leq1$ let $e_u$ be this idempotent with the positions for $u$. The identity matrices define an isomorphism
+\[
+ \bigoplus_{i=0}^{n-1}e_{i/n}\cong\bigoplus_{i=1}^{n}e_{i/n}
+\]
+in $\cC_e(P_{D'}(G))$, where every copy retains its blocks, because the positions of corresponding indices have distance at most $2/n$. Cancelling the terms with $0<i<n$ we obtain $[e_0]=[e_1]$. The same argument applies to $\cE^\circ$. Hence the element~\eqref{eq:Theta} is the same for the centered and the original positions.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:proof}
+
+In this section we prove \Cref{thm:main}, which we restate.
+
+\mainBost*
+
+Let first $G$ be finitely generated.
+
+\begin{proof}[Proof of surjectivity for finitely generated $G$]
+Let $y\in K_j(\ell^1(G))$. Choose $a\geq0$ such that $k=j+\varpi a\geq1$. By \Cref{lem:topK} and \Cref{lem:families}, $\beta^ay\in\pi_k\k(*)$ is represented by a formal difference $[p]-[p']$ of families of idempotent matrices over $\ell^1(G)$ parametrized by $S^k$, whose restriction to the base point is zero. By \Cref{lem:moment} we may assume that $p$ and $p'$ satisfy~\eqref{eq:moment} for some $\kappa$ and $M$. We apply the construction of \Cref{sec:transfer} to the constant sequences $p_n=p$ and $p'_n=p'$. Subtracting from $\Theta(p)-\Theta(p')$ the pullback of its restriction to the base point, we obtain an element $\vartheta\in\pi_k\bF_e(P_{4r}(G))$. Consider
+\[
+ \ev(\vartheta)\in\pi_k\Bigl(\pprod H^G(P_{4r}(G);\K)\Bigr)=\prod_nH^G_k(P_{4r}(G);\K)\Big/\bigoplus_nH^G_k(P_{4r}(G);\K).
+\]
+By \Cref{lem:evproperties} and \Cref{prop:transfer}(ii), the assembly map sends $\ev(\vartheta)$ to the constant sequence $\beta^ay$. Hence for large $n$ the $n$-th component of a representative of $\ev(\vartheta)$ is mapped to $\beta^ay$. Since $\beta$ acts invertibly on $H^G_*(-;\K)$ and on $K_*(\ell^1(G))$, the element $y$ is in the image of $H^G_j(P_{4r}(G);\K)\to H^G_j(\EG;\K)\to K_j(\ell^1(G))$.
+\end{proof}
+
+\begin{proof}[Proof of injectivity for finitely generated $G$]
+Let $\xi\in H^G_j(\EG;\K)$ with $\mu_j(\xi)=0$. Since $\EG$ is the union of the complexes $P_D(G)$, and since $\K$ is the telescope of desuspensions of $\k$, some multiple $\beta^a\xi$ is the image of an element $\xi_0\in\pi_kH^G(X;\k)$, where $X=P_D(G)$ and $k=j+\varpi a\geq1$, and we may assume that the image of $\xi_0$ under assembly vanishes already in $\pi_k\k(*)$.
+
+\emph{Step 1: idempotents and homotopies without positions.} Let $\rho(\xi_0)\in\pi_k\bF_b(X)$ be the element of \Cref{prop:representatives}. We represent it by a difference $[p]-[p']$ of idempotent families over $S^k$ in $\cC_b(X)$ and denote the representing matrices by $p_n,p'_n$. Adding the constant families given by the values of $p$ and $p'$ at the base point crosswise, we may assume that the restriction of $[p]-[p']$ to the base point is zero. By \Cref{prop:representatives} the class of $[p]-[p']$ is invariant under the shift, that is,
+\begin{equation}\label{eq:shift}
+ [(p_{n+1})]+[(p'_n)]=[(p'_{n+1})]+[(p_n)].
+\end{equation}
+By \Cref{lem:families} there are an object with identity $e=(e_n)$ and a homotopy of idempotents over $S^k\times[0,1]$ in $\cC_b(X)$ from $(p_{n+1}\oplus p'_n\oplus e_n)$ to $(p'_{n+1}\oplus p_n\oplus e_n)$. We choose representatives of this homotopy which at the two ends are the given matrices.
+
+From now on we forget the positions. As explained in \Cref{subsec:ctrlcat}, for large $n$ all these matrices are supported in a finite subset of $G$ which does not depend on $n$. Let $A$ be so large that $\sum_ge^{(2-A)|g|}<\infty$. On matrices with support in a fixed finite set, $\norm\cdot_A$ is bounded by a multiple of $\norm\cdot_b$. Therefore the matrices are bounded with respect to $\norm\cdot_A$, and their deviation from being idempotent tends to zero in this norm. By~\eqref{eq:correction} we can replace them for large $n$ by idempotents, which are bounded in $\norm\cdot_A$, and by homotopies of idempotents. Let $p_n^\sharp$ and $p_n'^\sharp$ be the idempotents obtained from $p_n$ and $p'_n$. They satisfy $\norm{p_n^\sharp-p_n}_A\to0$ and $\norm{p_n'^\sharp-p'_n}_A\to0$. If $(h_n)$ is any of the resulting sequences of families, then $\norm{h_n(g)}_\op\leq Ce^{-A|g|}(1+|g|)^{-2}$, and hence
+\begin{equation}\label{eq:sup}
+ \sum_{g\in G}e^{|g|}(1+|g|)^2\sup_n\norm{h_n(g)}_\op<\infty,
+\end{equation}
+where the supremum includes the parameters.
+
+\emph{Step 2: stable homotopies with uniform bounds.} By \Cref{prop:representatives}, $\rho(\xi_0)$ is mapped to zero in $\pi_k\bigl(\pprod\k(*)\bigr)$ if the positions are forgotten. Since the difference $[p]-[p']$ is zero at the base point, $[p_n^\sharp]=[p_n'^\sharp]$ in the Grothendieck group of idempotent families over $S^k$ for all large $n$. Fix an $n_0$ such that this holds for $n=n_0$ and such that the constructions of Step~1 are possible for $n\geq n_0$. By \Cref{lem:families} and \Cref{lem:moment} there are an identity matrix $e'$ and a homotopy from $p_{n_0}^\sharp\oplus e'$ to $p_{n_0}'^\sharp\oplus e'$ which satisfies~\eqref{eq:moment} for some $\kappa>0$.
+
+For $n>n_0$ we form the direct sum of this homotopy and of the homotopies from $p^\sharp_{i+1}\oplus p'^\sharp_i\oplus e_i$ to $p'^\sharp_{i+1}\oplus p_i^\sharp\oplus e_i$ for $n_0\leq i<n$. With
+\[
+ d_n=e'\oplus\bigoplus_{i=n_0}^{n-1}\bigl(p_i^\sharp\oplus p_i'^\sharp\oplus e_i\bigr)
+\]
+we obtain, after a permutation of the summands at both ends, a homotopy
+\begin{equation}\label{eq:stablehomotopy}
+ p_n^\sharp\oplus d_n\simeq p_n'^\sharp\oplus d_n .
+\end{equation}
+After adding a zero coordinate, the permutations can be connected to the identity by paths of orthogonal matrices with determinant one, which act by conjugation without changing the norms $\norm{\cdot(g)}_\op$. Since the operator norm of a direct sum is the maximum of the norms, \eqref{eq:sup} implies that the homotopies~\eqref{eq:stablehomotopy} satisfy~\eqref{eq:moment} with constants $\kappa>0$ and $M$ which do not depend on $n$, although the number of summands of $d_n$ grows.
+
+\emph{Step 3: transfer.} By~\eqref{eq:colimw} there is a sequence $w_n\to\infty$ such that $(p_n)$ and $(p'_n)$ are idempotents in $\cC_{b,w}(X)$ and represent a preimage of $\rho(\xi_0)$ in $\pi_k\bF_{b,w}(X)$. Choose a strictly increasing sequence $j(n)$ such that $w_{j(n)}\geq n$, such that the propagations of $p_{j(n)}$ and $p'_{j(n)}$ are at most $n^{-6}$, and such that
+\[
+ \norm{p_{j(n)}-p^\sharp_{j(n)}}_\kappa\leq e^{-n^3},\qquad\norm{p'_{j(n)}-p'^\sharp_{j(n)}}_\kappa\leq e^{-n^3}.
+\]
+We apply the construction of \Cref{sec:transfer} to the homotopies~\eqref{eq:stablehomotopy} for the subsequence $j(n)$ and to the direct summands of their ends. By \Cref{prop:transfer}(i),
+\[
+ \Theta\bigl((p_{j(n)}^\sharp)\bigr)+\Theta\bigl((d_{j(n)})\bigr)=\Theta\bigl((p_{j(n)}'^\sharp)\bigr)+\Theta\bigl((d_{j(n)})\bigr),
+\]
+and therefore $\Theta((p^\sharp_{j(n)}))=\Theta((p'^\sharp_{j(n)}))$. The sequences $(p^\sharp_{j(n)})$ and $(p'^\sharp_{j(n)})$ satisfy the hypothesis~\eqref{eq:hatp} with $\hat p_n=p_{j(n)}$ and $\hat p'_n=p'_{j(n)}$. Thus \Cref{prop:positions} shows that the idempotents $(p_{j(n)})$ and $(p'_{j(n)})$ have the same class in $[S^k,\Omega^\infty\bF_e(P_{D'}(G))]$ for some $D'\geq D$. In other words, the image of the preimage of $\rho(\xi_0)$ under
+\[
+ \pi_k\bF_{b,w}(X)\xrightarrow{\ \eqref{eq:btoe}\ }\pi_k\bF_e(X)\longrightarrow\pi_k\bF_e(P_{D'}(G))
+\]
+vanishes.
+
+\emph{Step 4: evaluation.} We apply $\ev_{P_{D'}(G)}$. By \Cref{prop:representatives}, \Cref{lem:evproperties} and the compatibility of~\eqref{eq:btoe} with evaluation, the result is the constant sequence whose value is the image of $\xi_0$ in $H^G_k(P_{D'}(G);\K)$. A constant sequence which vanishes in $\prod_n/\bigoplus_n$ is zero. Hence $\xi_0$ is mapped to zero in $H_k^G(P_{D'}(G);\K)$, and $\beta^a\xi=0$ in $H^G_k(\EG;\K)$. Since $\beta$ acts invertibly, $\xi=0$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main} for arbitrary $G$]
+It remains to pass from the finitely generated subgroups $H\leq G$ to $G$; compare~\cite[Theorem~0.8(ii)]{BEL08}. For a group $H$ let $P(H)$ be the simplicial complex of all probability measures on $H$ with finite support. It is a model for $\underline EH$. The subcomplex of $P(G)$ consisting of the measures supported in a left coset of $H$ is $G\times_HP(H)$, and $P(G)$ is the union of these subcomplexes over the directed set of finitely generated subgroups $H$, because every finite subset of $G$ lies in a left coset of such a subgroup. For a subgroup $L\leq H$ the functor $\cA(H/L)\to\cA(G/L)$, formed for the groups $H$ and $G$, respectively, is an equivalence, since an element $g\in G$ with $ghL=h'L$ for $h,h'\in H$ belongs to $H$. Hence $H^G(G\times_HP(H);\K)\simeq H^H(P(H);\K)$, compatibly with assembly, and
+\[
+ H^G_n(\EG;\K)\cong\colim_HH^H_n(\underline EH;\K).
+\]
+
+On the other side, $K_n(\ell^1(G))\cong\colim_HK_n(\ell^1(H))$. Indeed, a family of idempotent matrices over $\ell^1(G)$ with a compact space of parameters can be approximated uniformly by a family with support in a fixed finite subset of $G$, and~\eqref{eq:correction} gives a homotopic family over $\ell^1(H)$ for some finitely generated $H$. The same argument applies to homotopies, where the approximation can be chosen so that the ends, if they are defined over $\ell^1(H)$, are not changed. Now \Cref{lem:families,lem:topK} give the claim. Since the assembly maps are isomorphisms for all finitely generated $H$ and are compatible with the colimits, $\mu_n$ is an isomorphism for $G$.
+\end{proof}
+
+\subsection*{AI Declaration}
+The proof was discovered by OpenAI's GPT-6.3 Astra under the substantial direction of the author. The manuscript was written by Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\begin{thebibliography}{OAI26a}
+
+\bibitem[BC20]{BC20}
+Ulrich Bunke and Denis-Charles Cisinski.
+\newblock A universal coarse {$K$}-theory.
+\newblock {\em New York J. Math.}, 26:1--27, 2020.
+
+\bibitem[BCH94]{BCH94}
+Paul Baum, Alain Connes, and Nigel Higson.
+\newblock Classifying space for proper actions and {$K$}-theory of group {$C^*$}-algebras.
+\newblock In {\em {$C^*$}-algebras: 1943--1993 (San Antonio, TX, 1993)}, volume 167 of {\em Contemp. Math.}, pages 240--291. Amer. Math. Soc., Providence, RI, 1994.
+
+\bibitem[BCM04]{BCM04}
+A.~Jon Berrick, Indira Chatterji, and Guido Mislin.
+\newblock From acyclic groups to the {B}ass conjecture for amenable groups.
+\newblock {\em Math. Ann.}, 329(4):597--621, 2004.
+
+\bibitem[BEL08]{BEL08}
+Arthur Bartels, Siegfried Echterhoff, and Wolfgang L\"uck.
+\newblock Inheritance of isomorphism conjectures under colimits.
+\newblock In {\em {$K$}-theory and noncommutative geometry}, EMS Ser. Congr. Rep., pages 41--70. Eur. Math. Soc., Z\"urich, 2008.
+
+\bibitem[DL98]{DL98}
+James~F. Davis and Wolfgang L\"uck.
+\newblock Spaces over a category and assembly maps in isomorphism conjectures in {$K$}- and {$L$}-theory.
+\newblock {\em $K$-Theory}, 15(3):201--252, 1998.
+
+\bibitem[HLS02]{HLS02}
+Nigel Higson, Vincent Lafforgue, and Georges Skandalis.
+\newblock Counterexamples to the {B}aum--{C}onnes conjecture.
+\newblock {\em Geom. Funct. Anal.}, 12(2):330--354, 2002.
+
+\bibitem[HS25]{HS25}
+Fabian Hebestreit and Wolfgang Steimle.
+\newblock Stable moduli spaces of hermitian forms.
+\newblock With an appendix by Yonatan Harpaz. Preprint, arXiv:2103.13911v5, 2025.
+
+\bibitem[Kar68]{Kar68}
+Max Karoubi.
+\newblock Alg\`ebres de {C}lifford et {$K$}-th\'eorie.
+\newblock {\em Ann. Sci. \'Ecole Norm. Sup. (4)}, 1(2):161--270, 1968.
+
+\bibitem[Laf02]{Laf02}
+Vincent Lafforgue.
+\newblock {$K$}-th\'eorie bivariante pour les alg\`ebres de {B}anach et conjecture de {B}aum--{C}onnes.
+\newblock {\em Invent. Math.}, 149(1):1--95, 2002.
+
+\bibitem[LS26]{LS26}
+Wolfgang L\"uck and Thomas Schick.
+\newblock Perspectives concerning the conjectures of {B}ost, {B}aum--{C}onnes, {F}arrell--{J}ones, and {N}ovikov, and the {S}table {G}romov--{L}awson--{R}osenberg conjecture.
+\newblock Preprint, arXiv:2612.09636, 2026.
+
+\bibitem[L\"uc02]{Luc02}
+Wolfgang L\"uck.
+\newblock The relation between the {B}aum--{C}onnes conjecture and the trace conjecture.
+\newblock {\em Invent. Math.}, 149(1):123--152, 2002.
+
+\bibitem[MY02]{MY02}
+Igor Mineyev and Guoliang Yu.
+\newblock The {B}aum--{C}onnes conjecture for hyperbolic groups.
+\newblock {\em Invent. Math.}, 149(1):97--122, 2002.
+
+\bibitem[OAI26a]{OAinj}
+OpenAI.
+\newblock A torsion-free counterexample to reduced {B}aum--{C}onnes injectivity.
+\newblock Preprint, September 23, 2026, \url{https://github.com/openai/math}.
+
+\bibitem[OAI26b]{OAsur}
+OpenAI.
+\newblock An irrational-trace counterexample to reduced {B}aum--{C}onnes.
+\newblock Preprint, September 23, 2026, \url{https://github.com/openai/math}.
+
+\bibitem[OAI26c]{OAbass}
+OpenAI.
+\newblock The {$\ell^1$}-{B}ass conjecture for discrete groups.
+\newblock Preprint, October 5, 2026, \url{https://github.com/openai/math}.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

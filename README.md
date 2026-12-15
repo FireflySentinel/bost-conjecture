@@ -1,0 +1,9 @@
+# The Bost conjecture for discrete groups
+
+Qiyuan (Alex) Gu
+
+**Theorem.** Let $G$ be a discrete group and let $\mathbb F$ be $\mathbb R$ or $\mathbb C$. The assembly map $H^G_n(\underline{E}G;\mathbf K)\to K_n(\ell^1(G;\mathbb F))$ is an isomorphism for every $n\in\mathbb Z$.
+
+As a consequence, the Baum–Connes assembly map of $G$ is injective, respectively surjective, if and only if the map $K_\ast(\ell^1(G))\to K_\ast(C^\ast_r(G))$ is, and the canonical trace of every idempotent matrix over $\ell^1(G)$ is rational.
+
+Paper: [`paper/bost.pdf`](paper/bost.pdf) (LaTeX source in `paper/`).
