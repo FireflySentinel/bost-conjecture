@@ -6,4 +6,4 @@ Qiyuan (Alex) Gu
 
 As a consequence, the Baum–Connes assembly map of $G$ is injective, respectively surjective, if and only if the map $K_\ast(\ell^1(G))\to K_\ast(C^\ast_r(G))$ is, and the canonical trace of every idempotent matrix over $\ell^1(G)$ is rational.
 
-Paper: [`paper/bost.pdf`](paper/bost.pdf) (LaTeX source in `paper/`).
+Paper: [`paper/bost.pdf`](paper/bost.pdf) (LaTeX source in `paper/`). Zenodo: [10.5281/zenodo.25253121](https://doi.org/10.5281/zenodo.25253121) (all versions).
