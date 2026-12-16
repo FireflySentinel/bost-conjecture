@@ -4,12 +4,12 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{cite,graphicx,enumitem}
+\usepackage{cite,enumitem}
 \usepackage{tikz}
 \usetikzlibrary{calc,arrows.meta}
 \usepackage{needspace}
-\usepackage[hidelinks,hypertexnames=false,pdfauthor={Qiyuan (Alex) Gu},pdftitle={The Bost conjecture for discrete groups}]{hyperref}
-\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage[hidelinks,hypertexnames=false,pdfauthor={Qiyuan (Alex) Gu},pdftitle={A proof of the Bost conjecture}]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalize]{cleveref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -27,17 +27,10 @@
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
 \newcommand{\Z}{\mathbb Z}
-\newcommand{\kk}{\mathbf k}
-\newcommand{\K}{\mathbf K}
-\newcommand{\HH}{\mathbf H}
-\newcommand{\A}{\mathcal A}
 \newcommand{\T}{\mathcal T}
 \newcommand{\cP}{\mathcal P}
 \newcommand{\cD}{\mathcal D}
-\newcommand{\fin}{\mathrm{Fin}}
-\newcommand{\EG}{E_{\fin}G}
-
-\newcommand{\per}{\mathrm{per}}
+\newcommand{\EG}{\underline E G}
 \newcommand{\LG}{L_G(A)}
 \newcommand{\ci}{\mathrm{CI}}
 \newcommand{\Ktop}{K^{\mathrm{top}}}
@@ -45,19 +38,16 @@
 \DeclareMathOperator{\Ad}{Ad}
 \DeclareMathOperator{\GL}{GL}
 \DeclareMathOperator{\Res}{Res}
-\newcommand{\lf}{\ell^1(G;\F)}
-
 \newcommand{\one}{\mathbf 1}
 \newcommand{\dd}{\mathop{}\!d}
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\prop}{prop}
 
-\DeclareMathOperator{\Idem}{Idem}
-\DeclareMathOperator{\Or}{Or}
 \DeclareMathOperator*{\colim}{colim}
 \newcommand{\corr}{\mathfrak p}
-\newcommand{\Eref}{E_{\mathrm{ref}}}
-\newcommand{\ind}{\mathcal I}
+\newcommand{\Gh}{\widehat G}
+\newcommand{\ban}{\mathrm{ban}}
+\newcommand{\Ind}{\operatorname{Ind}}
 \setlist[enumerate]{leftmargin=2.5em,label=\textup{(\roman*)},itemsep=2pt}
 \setlength{\emergencystretch}{1em}
 \allowdisplaybreaks[1]
@@ -66,275 +56,387 @@
   \belowdisplayskip=9pt plus 2pt minus 4pt
   \belowdisplayshortskip=6pt plus 2pt minus 3pt
 }
-\title{The Bost conjecture for discrete groups}
+\title{A proof of the Bost conjecture}
 \author{Qiyuan (Alex) Gu\thanks{University of Chicago, Chicago, IL, USA.
 Email: \texttt{phoenix1203@uchicago.edu}.}}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove the Bost conjecture with coefficients in arbitrary real or complex \(G\)-\(C^*\)-algebras for every discrete group \(G\). Given a family of idempotents over the \(\ell^1\) crossed product, we construct matrices of small propagation on the simplex of probability measures on \(G\). Exterior multiplication by Bott classes turns small propagation into an exact equality of positions. The construction preserves any positions already given on a subfamily, which yields injectivity. We prove the analytic form of the conjecture by descent and localization in equivariant \(KK\)-theory.
+We prove that the Bost assembly map is an isomorphism for every second countable locally compact group and every real or complex \(C^*\)-algebra with a strongly continuous action of the group. The main step is a vanishing theorem for \(L^1\) crossed products. It suffices to prove vanishing for the open almost connected subgroups. We establish this reduction by transferring an idempotent to a matrix of small propagation on a space of probability measures and taking exterior products with Bott classes. The resulting matrices decompose over stabilizers of finite sets of cosets.
 \end{abstract}
 \displayglue
 
 \section{Introduction}
 
-Let \(G\) be a discrete group. Each finite subgroup \(H\leq G\) gives an idempotent in the Banach algebra \(\ell^1(G)\), namely
+If \(U\) is a compact open subgroup of a locally compact group \(G\) with left Haar measure \(dg\), then
 \[
-                    e_H=\frac{1}{|H|}\sum_{h\in H}h .
+                      e_U=\frac{\one_U}{\operatorname{vol}(U)}
 \]
-More generally, every finite-dimensional complex representation of \(H\) determines a class in \(K_0(\ell^1(G))\) by extension of scalars. In degree one an element of \(G\) gives both a loop in \(BG\) and a unit of \(\ell^1(G)\). The Bost assembly map includes these constructions in a single homomorphism defined on equivariant \(K\)-homology.
+is an idempotent in the convolution algebra \(L^1(G)\). The left translates of \(e_U\) are indexed by the points of the discrete space \(G/U\). More generally, a matrix whose \(ij\)-entry is supported on the elements carrying one prescribed coset \(x_j\) to another \(x_i\) can be written as a matrix over \(L^1(U)\) by translating its rows and columns. We will use this observation to study arbitrary idempotents, for which no support conditions are given.
 
-Let \(A\) be a real or complex \(C^*\)-algebra on which \(G\) acts by \(*\)-automorphisms. We write \(\F=\R\) or \(\C\) for the ground field and
+Bost's conjecture describes the topological \(K\)-theory of \(L^1(G)\) in terms of the equivariant \(K\)-homology of the classifying space \(\EG\) for proper actions~\cite[Section~2.5]{Ska}, \cite[Section~1.2]{Laf}. The domain of the assembly map is the same as for the Baum--Connes conjecture~\cite{BCH}. The map to \(K_*(L^1(G))\) can be defined by descent in Banach \(KK\)-theory. This also gives the formulation with coefficients~\cite[Section~1.7]{LafInv}, \cite[Section~1.8]{Laf}.
+
+Throughout the paper \(G\) is a second countable locally compact Hausdorff group. A \(G\)-\(C^*\)-algebra is a real or complex \(C^*\)-algebra \(A\) with a strongly continuous action \(g\mapsto\alpha_g\) by \(*\)-automorphisms. We write
 \[
- L_G(A)=A\rtimes_{\ell^1}G
-   =\left\{\sum_{g\in G}a_g u_g:\ a_g\in A,\ \sum_g\|a_g\|<\infty\right\}.
+                  L_G(A)=L^1(G,A)
 \]
-The norm is \(\sum_g\|a_g\|\) and multiplication is given by
+for the Banach algebra of Bochner integrable functions, with norm \(\int_G\|f(g)\|\dd g\) and product
 \begin{equation}\label{eq:twist}
-             (a u_g)(b u_h)=a(g\cdot b)u_{gh}.
+          (f*k)(h)=\int_G f(g)\alpha_g\big(k(g^{-1}h)\big)\dd g .
 \end{equation}
-For \(A=\F\) this gives the group algebra \(\lf\). We use topological \(K\)-theory over the ground field throughout.
-
-Bost's conjecture for \(L^1(G)\) is recorded by Skandalis~\cite[Section~2.5, p.~115]{Ska} and Lafforgue~\cite[Section~1.2]{Laf}. For the formulation with coefficients see Bartels, Echterhoff and L\"uck~\cite[(1.4)]{BEL} and L\"uck and Schick~\cite[Sections~3.a, 3.b and~4.e]{LS}. Let \(\EG\) be the classifying space for proper \(G\)-actions~\cite{BCH}. It is characterized up to \(G\)-homotopy among \(G\)-CW complexes by having contractible fixed point sets for finite subgroups and empty fixed point sets for infinite subgroups~\cite[Theorem~1.9(ii)]{Lue}. The coefficient spectrum \(\K_A\) assigns to \(G/H\) the topological \(K\)-theory of \(L_H(A)\). We give its construction on the orbit category in \Cref{sec:orbits}.
-
-For groups in his class \(\mathcal C'\), Lafforgue proved an isomorphism theorem for unconditional completions of \(C_c(G)\)~\cite[Theorem~0.0.2]{LafInv}. Taking \(L^1(G)\) gives the Bost conjecture with complex \(C^*\)-algebra coefficients for these groups. Examples include countable discrete groups with the Haagerup property and those acting properly by isometries on uniformly locally finite affine Bruhat--Tits buildings. For a word-hyperbolic group, Mineyev and Yu~\cite[Theorem~17]{MY} constructed a left-invariant metric quasi-isometric to the word metric that is weakly geodesic and strongly bolic. This places the group in \(\mathcal C'\). Bartels, Echterhoff and L\"uck~\cite[Theorem~1.9(iii)]{BEL} proved the Bost conjecture with \(C^*\)-algebra coefficients for every subgroup of a directed colimit of hyperbolic groups.
+We take topological \(K\)-theory over the ground field \(\F=\R\) or \(\C\).
 
 \begin{theorem}\label{thm:bost}
-For every discrete group \(G\), every real or complex \(G\)-\(C^*\)-algebra \(A\) and every \(j\in\Z\), the Bost assembly map induced by the projection to a point
+For every second countable locally compact group \(G\), every real or complex \(G\)-\(C^*\)-algebra \(A\) and every \(j\in\Z\), the Bost assembly map
 \[
-       \mu_{G,A}\colon H_j^G(\EG;\K_A)\longrightarrow K_j(\LG)
+            \mu^1_{G,A}\colon \Ktop_j(G,A)\longrightarrow K_j(L_G(A))
 \]
 is an isomorphism.
 \end{theorem}
 
-\Needspace{9\baselineskip}
-\begin{corollary}\label[corollary]{cor:free}
-If \(G\) is torsion-free, then
+The coefficient algebra need not be separable or unital. In particular, taking \(A=\C\) with the trivial action gives the conjecture for \(L^1(G)\).
+
+\begin{corollary}\label[corollary]{cor:comparison}
+The Baum--Connes assembly map for \(G\) with coefficients in \(A\) is injective, respectively surjective, in degree \(j\) if and only if the comparison map
 \[
- K_j(\ell^1(G;\C))\cong KU_j(BG),\qquad
- K_j(\ell^1(G;\R))\cong KO_j(BG).
+                   K_j(L_G(A))\longrightarrow K_j(A\rtimes_rG)
 \]
+is injective, respectively surjective.
 \end{corollary}
 \begin{proof}
-The action on \(\EG\) is free. On free cells the coefficient spectrum is the \(K\)-theory of the ground field, with trivial action. The equivariant homology is therefore the ordinary \(K\)-homology of the quotient \(BG\).
+The composite of the Bost map with the comparison map is the Baum--Connes map, as recalled in \Cref{sec:assembly}.
 \end{proof}
 
-There is also an analytic definition of assembly, using equivariant Kasparov theory and descent~\cite[Section~1.7]{LafInv}. We give a separate argument for this map. It uses the surjectivity in \Cref{thm:bost} for algebras whose restrictions to finite subgroups vanish in the Kasparov category.
+Lafforgue proved the isomorphism for every unconditional completion of \(C_c(G)\) when \(G\) belongs to his class \(\mathcal C'\)~\cite[Theorem~0.0.2]{LafInv}. Taking \(L^1(G)\) gives the Bost conjecture with complex coefficients for these groups. Examples include groups with the Haagerup property and groups acting properly by isometries on symmetric spaces of noncompact type. In the discrete case the class also contains word-hyperbolic groups by the metric construction of Mineyev and Yu~\cite[Theorem~17]{MY}. Bartels, Echterhoff and L\"uck~\cite[Theorem~1.9(iii)]{BEL} proved the conjecture with coefficients for subgroups of directed colimits of hyperbolic groups. For a discussion of the relations between assembly maps for discrete groups see L\"uck and Schick~\cite{LS}.
 
-\begin{theorem}\label{thm:analytic}
-Let \(G\) be a countable discrete group and let \(A\) be a real or complex \(G\)-\(C^*\)-algebra. For every \(j\in\Z\) the analytic Bost assembly map
+Write \(G^\circ\) for the identity component. A group \(H\) is \emph{almost connected} if \(H/H^\circ\) is compact. The open almost connected subgroups of \(G\) are exactly the inverse images of compact open subgroups of \(G/G^\circ\). The following is our main reduction.
+
+\begin{theorem}\label{thm:open}
+Let \(A\) be a separable complex \(G\)-\(C^*\)-algebra. If
 \[
-   \mu^1_{G,A}\colon \Ktop_j(G,A)\longrightarrow K_j(\LG)
+                    K_*(L_H(A))=0
 \]
-is an isomorphism.
+for every open almost connected subgroup \(H\) of \(G\), then \(K_*(L_G(A))=0\).
 \end{theorem}
 
-In particular, the Baum--Connes assembly map with coefficients in \(A\) is injective, respectively surjective, if and only if
+To deduce \Cref{thm:bost}, we apply \Cref{thm:open} to the cone of a Dirac morphism in the sense of Meyer and Nest~\cite{MN}. The cone is zero in equivariant \(KK\)-theory upon restriction to every compact subgroup. For an almost connected group we pass to a Lie quotient with amenable kernel. Lafforgue's homotopy on the symmetric space of the quotient then gives the required vanishing.
+
+We explain how the support condition at the beginning of the introduction arises in the proof of \Cref{thm:open}. Let \(X\) be the coset space of \(G/G^\circ\) by a compact open subgroup. To every row of a matrix we assign a finitely supported probability measure \(z_i\) on \(X\). An entry at \(g\) in position \(ij\) has propagation \(\|z_i-gz_j\|_1\). Starting with an idempotent, we construct almost idempotents in its stable class with propagation tending to zero. The number of points supporting any one \(z_i\) stays bounded. A gap between consecutive masses of \(z_i\) singles out a finite subset of \(X\) which is unchanged by small perturbations. Bott products make the corresponding sets agree exactly under translation on each cell of a parameter space. The matrix then splits into blocks over the crossed products by the stabilizers. On a common face all the matching conditions from the adjacent cells hold simultaneously.
+
+The construction of the small propagation matrices uses paths in \(X\). A word in the convolution product determines a sequence of cosets, which we append to a path at variable times. Once more than one unit of time has elapsed, the last unit interval has lost all its original labels. This allows us to replace integral operators on the paths by finite matrices. The action on \(X\) can have a noncompact kernel. We keep the coefficients in \(L_G(A)\) throughout, integrating words with prescribed coset labels along the multiplication map to \(G\).
+
+\Cref{sec:assembly} reduces assembly to vanishing on weakly contractible algebras. In \Cref{sec:almost} we treat almost connected groups and deduce \Cref{thm:bost} from \Cref{thm:open}. In \Cref{sec:graph} we state the transfer theorem and use Bott products to prove \Cref{thm:open}. We construct the path operators in \Cref{sec:index} and the connection in \Cref{sec:connection}. The estimates of \Cref{sec:bounds} allow us to pass to finite matrices and complete the proof of the transfer theorem in \Cref{sec:finite}. The public repository \url{https://github.com/FireflySentinel/bost-conjecture} contains a Lean formalization of the proof and the latest version of this manuscript.
+
+\section{Assembly and weakly contractible algebras}\label{sec:assembly}
+
+For a separable \(G\)-\(C^*\)-algebra \(N\) we say that \(N\) is \emph{weakly contractible} if
 \[
-                   K_j(\LG)\longrightarrow K_j(A\rtimes_r G)
+                     \Res_K^G N=0\quad\text{in }KK^K
+                     \qquad(K\le G\text{ compact}).
 \]
-is injective, respectively surjective. Indeed the composite with \(\mu^1_{G,A}\) is the Baum--Connes map. We discuss the extension by directed unions to arbitrary discrete groups in \Cref{sec:unions}.
+Here \(KK^G\) denotes the equivariant Kasparov category over the given ground field~\cite[Section~1.1]{MN}. We first show that the same vanishing statement suffices for both injectivity and surjectivity of assembly.
 
-The \(\ell^1\) Hattori--Stallings trace of an idempotent matrix over \(\ell^1(G;\C)\) is obtained by summing the coefficients of its diagonal entries over each conjugacy class. Berrick, Chatterji and Mislin~\cite[Theorem~1.4 and Conjecture~2.2]{BCM} proved that, for a countable group, rational surjectivity of the complex Bost map in degree zero implies that every such trace is supported on finitely many conjugacy classes of finite-order elements. OpenAI~\cite[Theorem~1.1]{Bass} proved this assertion, the \(\ell^1\)-Bass conjecture, for all discrete groups. We use a pairing of probability measures from that work in \Cref{sec:connection}.
-
-A family of idempotents on a sphere can have constant trace and nonzero reduced class, even for the trivial group. To retain the class we assign to each row of a matrix a position, a finitely supported probability measure on \(G\). If the coefficient of \(g\) in entry \(ij\) is nonzero, we ask that \(g\) carry the position of row \(j\) to that of row \(i\). Assembly forgets these positions. The product in \eqref{eq:twist} explains why the same geometry works with coefficients. Along a path the group labels multiply to the displacement between its endpoints. The action on successive coefficients changes neither this displacement nor the bounds on their norms.
-
-We construct a preimage in two steps. First we transfer the given family to matrices for which the two positions are close in the \(\ell^1\) metric. The size of the support of each position stays bounded as the distance tends to zero. Next we take a Bott product on each of a finite number of spheres. A gap between consecutive masses of a probability measure singles out a finite subset of \(G\). We arrange that on the support of the product a large gap is available and the corresponding sets agree under translation. For injectivity we apply both steps to a nullhomotopy, preserving the given positions at its initial end.
-
-\Cref{sec:orbits,sec:geometry} describe classes with positions and the Bott products. In \Cref{sec:reduction} we state the transfer theorem and deduce \Cref{thm:bost}. In \Cref{sec:index} we construct an index idempotent on a space of paths of length one. Moving forward more than one unit of time removes the initial path from the terminal interval. This allows us to sample the integral kernels by finite matrices in \Cref{sec:finite}, using the estimates of \Cref{sec:connection,sec:bounds}. We prove \Cref{thm:analytic} in \Cref{sec:analytic}. The public repository \url{https://github.com/FireflySentinel/bost-conjecture} contains a Lean formalization of the proof and the latest version of this manuscript.
-
-\section{The Bost assembly map}\label{sec:orbits}
-
-We use the orbit category \(\Or G\) and the description of assembly by Davis and L\"uck~\cite[Sections~2, 4 and~5.3]{DL}. We begin with a unital \(A\). For \(g\in G\) put \(B_g=A u_g\subset\LG\) and denote by \(a[g]\) the term \(a_g u_g\) in \(a=\sum_g a_g u_g\). In particular
-\begin{equation}\label{eq:grading}
- B_g B_h\subset B_{gh},\qquad
- \|a[g]\|=\|a_g\|_A,\qquad
- (a b)[k]=\sum_{gh=k}a[g]b[h].
-\end{equation}
-The same notation will be used entrywise for matrices. Keeping the symbol \(u_g\) in \(a[g]\) allows us to use ordinary matrix multiplication over \(\LG\) on a larger index set.
-
-The transport groupoid of a \(G\)-set \(T\) has objects \(v\in T\) and arrows \(v\xrightarrow{g}gv\) for \(g\in G\)~\cite[proof of Lemma~7.1]{BEL}. Form an additive category \(\A_A(T)\) whose objects are finite lists of points of \(T\), including the empty list. A morphism \((v_j)\to(w_i)\) is a matrix over \(\LG\) satisfying
-\[
-                a_{ij}[g]\ne0\quad\Longrightarrow\quad gv_j=w_i.
-\]
-We compose by matrix multiplication. Equivalently, use the matrix with group coordinates \(b,c\in G\) and entries
-\begin{equation}\label{eq:free}
-              a_{(b,i),(c,j)}=a_{ij}[b^{-1}c]\in B_{b^{-1}c}.
-\end{equation}
-Indeed summing over the intermediate group coordinate gives exactly \eqref{eq:grading}. A nonzero entry joins equal points \(bw_i=cv_j\).
-
-A \(G\)-map acts on the lists and leaves the matrices unchanged. On \(T=G/H\) every point is isomorphic to \(H\) by a single arrow with coefficient \(1_A\). The endomorphism algebra of \(H\) is \(L_H(A)\). Thus choosing arrows to \(H\) gives an equivalence with the category of finite free \(L_H(A)\)-modules. Under these equivalences the map \(G/H\to G/K\) taking \(H\) to \(sK\) acts by
-\[
-             a u_h\longmapsto (s^{-1}\cdot a)u_{s^{-1}hs}.
-\]
-Changing the chosen arrows gives naturally isomorphic functors. Keeping all objects makes the functors strictly compatible with composition.
-
-Write \(K^\oplus\) for the connective spectrum of the group completion of the isomorphism groupoid under direct sum. Our notation for an additive category \(\cD\) with simplex parameters is
-\begin{equation}\label{eq:simp}
- k(\cD)=\big|K^\oplus(\Idem\cD_{\Delta^\bullet})\big|,\qquad
- k(\cD)^{\per}=\colim_{a\ge0}\Sigma^{-ab}k(\cD).
-\end{equation}
-Here \(\Idem\) denotes idempotent completion. In \(\A_A(T)_{\Delta^s}\) the objects stay fixed and the matrices vary continuously in norm. Set
-\[
- \kk_A(T)=k(\A_A(T)),\qquad \K_A(T)=\kk_A(T)^{\per},\qquad
- b=\begin{cases}2&\F=\C,\\8&\F=\R.\end{cases}
-\]
-The structure maps are exterior products with the scalar Bott class \(\beta\) of degree \(b\). Tensoring with scalar matrices is additive in each variable and hence gives a product after group completion. One may also realize the isomorphism groupoids before group completion, since group completion preserves colimits and realization preserves grouplike commutative monoids.
-
-For \(\mathbf E=\kk_A\) or \(\K_A\) set
-\[
- \HH^G(X;\mathbf E)= X^{?}_+\wedge_{\Or G}\mathbf E(G/{?}),
- \qquad H_j^G(X;\mathbf E)=\pi_j\HH^G(X;\mathbf E).
-\]
-Here \(X^{?}\) assigns \(X^H\) to \(G/H\), and the smash product denotes the homotopy coend. Under \(\HH^G(*;\mathbf E)\simeq\mathbf E(*)\), assembly is induced by \(X\to *\). On the base object of \(G/H\) it is given by the inclusion \(L_H(A)\to\LG\).
-
-This is the transport groupoid construction over \(G\) of~\cite[Sections~7 and~8]{BEL}. In fact, for any discrete groupoid with a functor \(\lambda\) to the one-object groupoid \(G\), take absolutely summable \(A\)-valued combinations of arrows between given objects. For composable arrows use
-\[
-            (a[s])(b[t])=a(\lambda(s)\cdot b)[st].
-\]
-A functor over \(G\) acts by summing over fibres of the arrow map, a contraction which respects composition by absolute convergence. An equivalence of groupoids gives an equivalence of the additive categories, since it is bijective on each arrow set and every object is isomorphic to one in the image. Applying \eqref{eq:simp} gives a functor to spectra. For the transport groupoid of \(T\) with its label map to \(G\) this recovers the functor above, including the projection to a point.
-
-\subsection{Families of idempotents}
-
-Let \(P\) be the simplex of finitely supported probability measures on \(G\), with the weak topology of a CW complex. The action is by left translation. If \(T_\bullet\) is the nerve of the poset of nonempty finite subsets of \(G\), then \(|T_\bullet|=P\) by barycentric subdivision. A vertex \(U\) represents the uniform measure on \(U\). The action on a flag preserves its order. The fixed point space of a finite subgroup is nonempty and convex, and an infinite subgroup fixes no point. Thus \(P\) is a model for \(\EG\). We take products and realizations in compactly generated spaces. Commutative monoids in spaces and their group completions are understood in the homotopy coherent sense.
-
-For \(X=P\), a point, or a discrete \(G\)-set, let \(\ind(X)\) be the following topological groupoid. Its objects are finite lists \(x_1,\ldots,x_d\in X\) and idempotents \(p\in M_d(\LG)\) satisfying
-\begin{equation}\label{eq:match}
-            p_{ij}[g]\ne0\quad\Longrightarrow\quad x_i=gx_j.
-\end{equation}
-We call the \(x_i\) the positions of the rows. An arrow from \(p\) to \(q\) consists of two rectangular matrices \(u,v\) with
-\[
- u=qup,\qquad v=pvq,\qquad vu=p,\qquad uv=q,
-\]
-each satisfying \eqref{eq:match} with the positions of its target and source. For each choice of sizes we use the subspace topology on positions and matrices, including the inverse data. Write \(M(X)\) for the realization of the nerve, taking the singular complex in each nerve degree.
-
-\begin{proposition}\label[proposition]{prop:positions}
-There is an equivalence
-\[
-        \Omega^\infty\HH^G(P;\kk_A)\simeq M(P)^{\mathrm{gp}},
-\]
-where the right side denotes group completion for direct sum. Under this equivalence the connective assembly map forgets positions. The equivalence respects exterior products with scalar idempotent families.
+\begin{proposition}\label[proposition]{prop:criterion}
+Fix \(G\). Suppose that for every weakly contractible separable complex \(G\)-\(C^*\)-algebra \(N\) we have \(K_*(L_G(N))=0\). Then \Cref{thm:bost} holds for \(G\).
 \end{proposition}
-\begin{proof}
-For an orbit the assertion follows from the coend formula and \eqref{eq:simp}. For a discrete \(G\)-set it follows by taking sums over the orbits. There are no arrows between distinct orbits, and each object uses only finitely many orbits. Since taking fixed points commutes with realization of the flags, \(\HH^G(P;\kk_A)\) is the realization of \(d\mapsto\kk_A(T_d)\). We may compute this realization in grouplike commutative monoids and commute realization with group completion. It remains to compare the spaces before group completion.
 
-In nerve degree \(q\), evaluation of all flags at the same barycentric parameter gives a homeomorphism
-\begin{equation}\label{eq:flags}
-       |\,d\longmapsto N_q\ind(T_d)\,|\ \longrightarrow\ N_q\ind(P).
-\end{equation}
-Indeed, triangulate a product of copies of \(P\) by flags in the product poset. In the interior of a simplex of this triangulation the equality \(x_i=gx_j\) holds precisely when it holds at every vertex. To see this, delete repeats in the individual flags. The resulting barycentric representations are unique, and the partial sums of the original positive weights are strictly increasing. Hence the two flags change vertices at the same indices.
+\subsection{Descent and suspension}
 
-On a closed simplex the matrices allowed in its interior are still allowed everywhere. The faces supply any additional matrices permitted there. Each of these pieces is closed, by the support conditions and the matrix equations. On a compact set all positions lie in a finite subcomplex, where this description involves only finitely many closed pieces. This proves continuity of the inverse in \eqref{eq:flags}. The degeneracies in the flag direction have images which are unions of open and closed summands. Thus taking singular realizations levelwise gives the same weak homotopy type. Evaluation leaves the matrices unchanged, so it commutes with direct sum, exterior product and forgetting positions.
-\end{proof}
+For a separable \(G\)-\(C^*\)-algebra \(B\) put
+\[
+       F_j(B)=K_j(L_G(B)),\qquad R_j(B)=K_j(B\rtimes_rG).
+\]
+The reduced norm is bounded by the \(L^1\)-norm, giving a comparison homomorphism \(i_B\colon F_j(B)\to R_j(B)\).
 
-\begin{lemma}\label[lemma]{lem:families}
-For \(k>0\), every element of \(H^G_k(P;\kk_A)\) is the reduced class of a single continuous family of objects of \(\ind(P)\) over \(S^k\). The corresponding assertion holds at a point. There a family has zero reduced class if and only if, after adjoining constant identity and zero blocks, it is homotopic through idempotents to its value at the base point.
+We recall two facts about topological \(K\)-theory of Banach algebras. First, if \(B\) is the closure of a directed union of closed subalgebras, its \(K\)-groups are the colimits of theirs. In the unitization approximate a compact family of invertibles and its inverse in a common stage, keeping the scalar parts fixed. A finite partition of unity gives such approximations. When both products differ from the identity by less than one in norm, the Neumann series gives a left and a right inverse in that stage. Close approximations are joined to the original family by line segments in the full algebra. For a homotopy one can join the approximated ends to the given ends in a common larger stage. One may normalize at a base point by multiplication by the inverse there. The assertion follows using the stable homotopy groups of invertibles and periodicity.
+
+Second, an extension admitting a bounded linear section gives a long exact sequence on \(K\)-groups. Indeed, write \(\GL_d^1(B)\) for the invertible matrices over the unitization with scalar part equal to the identity. The quotient map on these groups admits a continuous section near the identity, obtained by lifting the difference from the identity. Translation makes the resulting group map a locally trivial bundle over its image, an open subgroup containing the identity component. Its fibre is \(\GL_d^1\) of the kernel. Take the homotopy exact sequence in positive degrees, stabilize and apply Bott periodicity~\cite[Theorem~2.3.3 and Proposition~2.3.8]{Kar}.
+
+\begin{lemma}\label[lemma]{lem:descent}
+The functors \(F_j,R_j\) extend to homological functors on \(KK^G\) commuting with countable direct sums. The maps \(i_B\) are natural for morphisms in \(KK^G\).
 \end{lemma}
 \begin{proof}
-We first pass from group completion to the space \(M=M(X)\) for \(X=P\) or \(*\). Take \(u\) to be two copies of the unit at \(\delta_e\) or at the point. Adding the complementary idempotent at the same positions gives an object isomorphic to a list of units. Move its positions along straight lines to \(\delta_e\) and, if necessary, add one more unit. Thus every component has a complement in a multiple of \(u\).
+For \(R_j\) we use reduced descent followed by \(K\)-theory~\cite[Section~3.2]{MN}. For \(F_j\) we use the universal property of equivariant \(KK\)-theory~\cite[Theorem~6.6 and Section~9]{Mey}. An equivariant homotopy induces a homotopy of maps on the \(L^1\) crossed products by dominated convergence. An extension split by an equivariant \(*\)-homomorphism stays split on applying \(L_G\), so the preceding exact sequence gives split exactness.
 
-Form the telescope \(M_\infty\) of right addition of \(u\). Left addition of \(u\) is homotopic to right addition on this telescope. On each level use the block interchange. On successive cylinders the interchanges differ by the permutation of the last two copies of \(u\), which is joined to the identity in \(\mathrm{SO}(4)\) at their common position. This gives the homotopy on the cylinders. Right addition is inverse up to homotopy to the shift. By the complement property, all left translations are equivalences on \(M_\infty\).
-
-The projection \(B(*,M,M_\infty)\to BM\) has fiber \(M_\infty\) in each simplicial degree, with maps on fibers given by identities or left translations. Segal's realization theorem~\cite[Proposition~1.6]{Seg} identifies \(M_\infty\) with the homotopy fiber after realization. The total space is a telescope of contractible spaces \(B(*,M,M)\). Hence \(M_\infty\simeq\Omega BM\), with level \(a\) subtracting the constant \(a[u]\). A finite complex and a homotopy on it can be taken in a single level. Subtracting the base point value removes the constant.
-
-We next explain why a map of a finite complex into \(M\) can be represented by a family of objects. Use the thick realization in the nerve direction, identifying faces only. After taking singular complexes the degeneracies are inclusions of subcomplexes, so the projection from thick to ordinary realization is a weak equivalence. This follows also by attaching the bisimplices one at a time, since the thick realization of a standard simplex contracts by prepending its first vertex. Evaluation of singular simplices gives a weak equivalence of thick realizations by the filtration attaching \(N_q\ind(X)\times\Delta^q\) along \(N_q\ind(X)\times\partial\Delta^q\). We can therefore work on a finite subcomplex of the singular thick realization and describe the homotopy after evaluation.
-
-A chain of isomorphisms with barycentric weights divides \([0,1]\) into successive intervals of these lengths. For fixed \(s\in(0,1)\), on the open set where \(s\) lies in the interior of an interval choose the corresponding vertex. This choice is unchanged by deletion of intervals of length zero. Choose finitely many such open sets, subdivide them according to the sizes of the chosen objects \(p_i\), and take a subordinate partition of unity \((\phi_i)\). Composition along the chain, using inverses when necessary, gives continuous matrices \(u_{ij}\) on overlaps with
+For equivariant stability let \(U\) be a strongly continuous unitary or orthogonal representation on a nonzero separable Hilbert space \(V\). Denote the compact operators by \(\cK(V)\). For the two actions \(\Ad U\otimes\alpha\) and \(1\otimes\alpha\) on \(\cK(V)\otimes B\), the map
+\begin{equation}\label{eq:inner}
+                  f(g)\longmapsto f(g)(U_g\otimes1)
+\end{equation}
+is an isometric isomorphism from the first \(L^1\) crossed product onto the second. Right multiplication of a fixed compact operator by \(U_g\) is norm continuous in \(g\), as one sees by finite rank approximation. Thus the formula preserves Bochner measurability. Multiplicativity follows from
 \[
-         u_{ii}=p_i,\qquad u_{ij}u_{jk}=u_{ik}.
+ c_g(\Ad U_g\otimes\alpha_g)(d_h)(U_{gh}\otimes1)
+     =c_g(U_g\otimes1)(1\otimes\alpha_g)(d_h)(U_h\otimes1).
 \]
-Concatenate the local lists of positions, extending each list from \(\supp\phi_i\) by a cutoff and linear interpolation to \(\delta_e\) outside its open set. The block matrix
-\[
-                  p=\big(\sqrt{\phi_i\phi_j}\,u_{ij}\big)_{ij},
-\]
-with undefined blocks set to zero, is a continuous idempotent satisfying \eqref{eq:match}. From any vertex \(a\) of the chain to \(p\) we have the column \((\sqrt{\phi_i}\,u_{ia})_i\) and inverse row \((\sqrt{\phi_i}\,u_{ai})_i\). Append \(p\) to the chain with weight \(t\) and multiply the old weights by \(1-t\). This homotopy is continuous on each closed cell and respects faces by the composition rule.
+The inverse multiplies each coefficient on the right by \(U_g^*\otimes1\). The isomorphisms respect corner embeddings for \(V\subset V\oplus V'\). With the trivial action on the first factor, take finite matrix corners in any orthonormal basis extending one of \(V\). Their union is dense and
+\(L_G(M_l(B))\cong M_l(L_G(B))\) as topological algebras for each finite \(l\). Matrix stability and continuity therefore give an isomorphism on \(F_j\) for the corner embedding.
 
-At a point, two families representing the same class become homotopic in \(M\) after adding common units. Triangulate the parameter space to lift the endpoint families as vertices of the singular thick realization. The weak equivalence above gives a homotopy there. Applying the construction to the homotopy gives a family whose endpoint images are continuously isomorphic to the original images. If \(u,v\) give such an isomorphism between \(p\) and \(q\), the idempotent
+The universal property gives the unique extension of \(F_j\) to \(KK^G\). Applying it also to \(B\mapsto(F_j(B)\xrightarrow{i_B}R_j(B))\), with values in the arrow category of abelian groups, gives the asserted naturality. For countable \(C^*\)-direct sums, finite subsums give a dense union in either crossed product, so both functors commute with such sums.
+
+It remains to verify exactness on triangles for \(F_j\). Every exact triangle is isomorphic to the mapping cone triangle of an equivariant \(*\)-homomorphism \(f\colon B\to C\)~\cite[Sections~2.1 and~2.3]{MN}. Consider the mapping cylinder
 \[
-        \binom{p\cos t}{u\sin t}
-        \big(p\cos t,\ v\sin t\big),\qquad 0\le t\le\pi/2,
+   Z_f=\{(b,h)\in B\oplus C([0,1],C):h(1)=f(b)\}.
 \]
-joins \(p\oplus0\) to \(0\oplus q\). The same rotation moves blocks through additional zero summands. Taking one endpoint to be the constant base point family gives the criterion.
+Evaluation at zero has kernel \(\operatorname{cone}(f)\) and bounded equivariant linear section \(c\mapsto(0,t\mapsto(1-t)c)\). After applying \(L_G\) this section acts pointwise and the sequence remains exact. The inclusion \(B\to Z_f\), \(b\mapsto(b,\operatorname{const} f(b))\), is an equivariant homotopy equivalence and its composite with evaluation at zero is \(f\). This gives exactness at the middle term of
+\[
+    F_j(\operatorname{cone}(f))\longrightarrow F_j(B)
+                         \xrightarrow{F_j(f)} F_j(C).
+\]
+Rotating triangles gives the assertion.
 \end{proof}
 
-For a unital Banach algebra \(B\) and a finite complex \(Z\), differences of idempotent families represent precisely the elements of \(K_0(C(Z,B))\). Nearby idempotents have isomorphic images, and isomorphic images become homotopic by the rotation in the proof of \Cref{lem:families}. On a sphere, trivializing the image over the two hemispheres and adding a constant complement gives a clutching function on the equator. Conversely a clutched bundle admits a split embedding in a trivial bundle by a partition of unity. For the Banach category of finitely generated projective \(B\)-modules, Karoubi's periodicity theorems and clutching isomorphism~\cite[Theorems~2.3.2 and~2.3.3, Proposition~2.3.8]{Kar} identify the positive groups with \(\pi_{j-1}\mathrm{GL}_\infty(B)\). The periodicity maps tensor with the scalar clutching data, multiplication by \(z\) on \(S^1\) or Clifford multiplication between the two half-spinor spaces on \(S^7\). Applying this also to \(C(Z,B)\) and splitting off constants identifies the transition maps in \eqref{eq:simp}. In particular \(\pi_j\K_A(*)=K_j(\LG)\) in every degree.
-
-\subsection{Nonunital coefficients}\label{sec:nonunital}
-
-Adjoin a new unit to \(A\), fixed by \(G\), and denote the resulting algebra by \(A^+\). For arbitrary \(A\) use the homotopy fibre
-\begin{equation}\label{eq:fibre}
-              \K_A=\operatorname{fib}(\K_{A^+}\longrightarrow\K_{\F}).
+Write \(SB=C_0((0,1),B)\) and \(S^j B=C_0(\R^j,B)\) for \(j\ge0\), identifying \((0,1)\) with \(\R\). For an arbitrary integer \(j\) we use a nonnegative representative modulo the period, two over \(\C\) and eight over \(\R\). Evaluation gives a natural map
+\begin{equation}\label{eq:suspension}
+                        L_G(SB)\longrightarrow S L_G(B)
 \end{equation}
-For unital \(A\) the splitting \(A^+\cong A\times\F\) gives back the preceding spectrum. Indeed the two projections give a product decomposition on each orbit, naturally with respect to orbit maps.
+which induces an isomorphism on \(K\)-theory. Compare the extension given by evaluation of \(C_0([0,1),B)\) at zero after applying \(L_G\) with the evaluation extension of \(C_0([0,1),L_G(B))\). Both have bounded linear sections, their middle algebras are contractible and the map on the quotients is the identity. The exact sequences give the assertion for the kernels. Iterating identifies \(F_0(S^j B)\) with \(F_j(B)\). These identifications commute with the maps to reduced crossed products and are natural on \(KK^G\) by the same arrow category argument.
 
-To identify \eqref{eq:fibre} on an orbit, consider the split extension
-\[
-       0\longrightarrow L_H(A)\longrightarrow L_H(A^+)
-          \xrightarrow{q}\ell^1(H;\F)\longrightarrow0
-\]
-with scalar section \(s\). Its quotient contains all the group labels. For a Banach algebra \(I\), write \(\GL_d^1(I)\) for the group of invertibles over its unitization with scalar part \(1_d\). The map
-\[
- v\longmapsto\big(vs(qv)^{-1},qv\big)
-\]
-is a homeomorphism from \(\GL_d(L_H(A^+))\) onto
-\(\GL_d^1(L_H(A))\times\GL_d(\ell^1(H;\F))\), with inverse \((w,t)\mapsto ws(t)\). In fact the first component and its inverse differ from \(1_d\) by matrices over the ideal. Passing to stable homotopy groups and using periodicity identifies the kernel on \(K_j\) with \(K_j(L_H(A))\). The section splits the homotopy exact sequence, giving
-\[
-                         \pi_j\K_A(G/H)=K_j(L_H(A)).
-\]
-This construction is natural for all equivariant \(*\)-homomorphisms by adjoining units. The homotopy coend preserves cofibre sequences of spectra and hence fibre sequences. Thus \Cref{thm:bost} for \(A^+\) and \(\F\) implies the theorem for \(A\). In \Cref{sec:geometry,sec:reduction,sec:index,sec:connection,sec:bounds,sec:finite} we take \(A\) unital.
+\subsection{The cutoff projection}
 
-\section{From small propagation to equality of positions}\label{sec:geometry}
-
-For matrices over \(\LG\) we use the row norm and, given positions \(z_i\in P\), the propagation
+Take a second countable locally compact model for \(\EG\) as in~\cite[Section~7]{MN}. Let \(Y\) range over its closed \(G\)-invariant subspaces with \(Y/G\) compact. The domain of assembly is
+\begin{equation}\label{eq:top}
+ T_j(A)=\Ktop_j(G,A)=\colim_Y KK^G(C_0(Y),S^jA).
+\end{equation}
+The transition maps are induced by restriction of functions. Choose \(c\in C_c(Y)\), \(c\ge0\), with
 \[
-    \|v\|=\max_i\sum_{j,g}\|v_{ij}[g]\|,\qquad
-    \prop_z(v)=\sup_{v_{ij}[g]\ne0}\|z_i-gz_j\|_1,
+                     \int_G c(g^{-1}y)\dd g=1 .
 \]
-where the propagation of zero is zero. By \eqref{eq:grading} the norm is submultiplicative and the propagation of a product is at most the sum of the propagations of its factors. For \(\|v^2-v\|<1/4\) the binomial series defines the idempotent
+Such a function is obtained by taking a nonnegative compactly supported function positive on a compact set meeting every orbit and dividing by its orbital integral. For the convention \(f^*(g)=\Delta_G(g^{-1})\alpha_g(f(g^{-1})^*)\) on the involution, set
+\begin{equation}\label{eq:cutoffelem}
+           e_Y(g)(y)=\Delta_G(g)^{-1/2}\sqrt{c(y)c(g^{-1}y)} .
+\end{equation}
+Properness makes the support in \(G\) compact. In the convolution square the modular factors multiply to \(\Delta_G(g)^{-1/2}\) and the integral of the middle factor is one. Thus \(e_Y\) is a self-adjoint idempotent in \(L_G(C_0(Y))\). Varying the exponent from \(-1/2\) to zero gives a homotopy of idempotents. Interpolating between two cutoff functions also gives a homotopy, and restriction to a smaller \(Y\) preserves the cutoff class.
+
+In degree zero the two assembly maps are given by
+\begin{equation}\label{eq:cutoffprojection}
+        \mu^1_A(x)=F_0(x)[e_Y],\qquad
+        \mu^r_A(x)=R_0(x)i_{C_0(Y)}[e_Y],
+         \qquad x\in KK^G(C_0(Y),A).
+\end{equation}
+Here we have suppressed \(G\) from the subscripts. Use suspension for other degrees. The second formula is the Baum--Connes map. By \Cref{lem:descent} both maps are natural on \(KK^G\) and
+\begin{equation}\label{eq:factor}
+                          i_A\mu^1_A=\mu^r_A.
+\end{equation}
+
+For complex coefficients the first formula is Lafforgue's assembly map for the unconditional completion \(L^1\)~\cite[pp.~42--43]{LafInv}. His descent followed by the action on \(K\)-theory respects Kasparov products by~\cite[Proposition~1.6.10]{LafInv}. On an equivariant \(*\)-homomorphism it gives the map induced by the homomorphism of completions, by descent of the standard module~\cite[Proposition-Definition~1.5.5 and Proposition~1.6.1]{LafInv}. Uniqueness in \Cref{lem:descent} identifies the action with \(F_j\). Naturality and \eqref{eq:factor} in the complex case also follow from~\cite[Propositions~1.7.4 and~1.7.6]{LafInv}. Over the reals we use the same cutoff projection and the real universal property.
+
+\subsection{Compact induction and the Dirac morphism}
+
+Write \(\ci\) for the objects of \(KK^G\) isomorphic to \(\Ind_K^G C\) for a compact subgroup \(K\) and a separable \(K\)-\(C^*\)-algebra \(C\). Let \(\langle\ci\rangle\) be the localizing subcategory they generate.
+
+We will use real descent twice. For a real Banach algebra \(D\), Karoubi's descent theorem~\cite[Theorem~3]{KarDes} identifies its \(K\)-theory space with the homotopy fixed points of the \(K\)-theory space of \(D_\C\) under conjugation. For a nonunital algebra one takes the homotopy fibre of the map from the unitization to the scalars, which commutes with homotopy fixed points. It follows that a real homomorphism inducing an isomorphism on the \(K\)-groups of the complexifications induces an isomorphism on real \(K\)-groups. In particular, vanishing after complexification implies real vanishing.
+
+\begin{lemma}\label[lemma]{lem:comparison}
+If \(B\in\langle\ci\rangle\), then \(i_B\colon F_j(B)\to R_j(B)\) is an isomorphism for all \(j\).
+\end{lemma}
+\begin{proof}
+By \Cref{lem:descent} and \eqref{eq:suspension} the class of such objects is closed under suspension and its inverse, satisfies two out of three for exact triangles and is closed under countable direct sums. It suffices to consider \(B=\Ind_K^G C\).
+
+For complex \(B\) this is a proper \(G\)-algebra over \(G/K\). By Lafforgue's comparison lemma~\cite[Lemma~1.7.8]{LafInv} the maps from the common auxiliary completion of \(C_c(G,B)\) to \(L_G(B)\) and to \(B\rtimes_rG\) both induce isomorphisms on \(K\)-theory. The second map factors through the first by the comparison homomorphism, proving the assertion.
+
+For real \(B\), complexification commutes with induction and with the reduced crossed product, as one sees from the defining functions and the regular representation, respectively. Also \(L_G(B)_\C\cong L_G(B_\C)\) as topological algebras by pointwise complexification, with inverse given by the bounded real and imaginary part maps. The complexified comparison is therefore the comparison just proved. Real descent gives the result.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:criterion} for separable coefficients]
+The vanishing hypothesis applies over both fields. Indeed, complexification preserves weak contractibility by~\cite[Proposition~10.6]{MN}, so we may apply real descent to \(L_G(N)\).
+
+Meyer and Nest~\cite[Theorem~4.7]{MN} give an exact triangle
+\[
+             S N_A\longrightarrow P_A\xrightarrow{D_A} A
+                             \longrightarrow N_A
+\]
+with \(P_A\in\langle\ci\rangle\) and \(N_A\) weakly contractible. By the hypothesis and \Cref{lem:descent}, \(F_j(D_A)\) is an isomorphism. By~\cite[Theorem~5.2]{MN}, \(T_j(D_A)\) and \(\mu^r_{P_A}\) are isomorphisms. Applying \eqref{eq:factor} at \(P_A\) and using naturality gives
+\begin{equation}\label{eq:dirac}
+          \mu_A^1=F_j(D_A)\,i_{P_A}^{-1}\,\mu^r_{P_A}\,T_j(D_A)^{-1}.
+\end{equation}
+The inverse of the comparison map here exists by \Cref{lem:comparison}. Hence all four factors are isomorphisms.
+\end{proof}
+
+\subsection{Arbitrary coefficients}
+
+\begin{proof}[Completion of the proof of \Cref{prop:criterion}]
+Choose a countable dense subgroup \(\Gamma\le G\). The \(\Gamma\)-translates of any countable subset of \(A\) generate a separable \(G\)-invariant \(C^*\)-subalgebra by strong continuity. Such subalgebras \(B\) form a directed family. The union of the \(L_G(B)\) is dense in \(L_G(A)\), giving \(\colim_B F_j(B)=F_j(A)\). On the topological side, for each \(Y\) in \eqref{eq:top} we have
+\begin{equation}\label{eq:separable}
+    \colim_B KK^G(C_0(Y),S^jB)\ \cong\ KK^G(C_0(Y),S^jA).
+\end{equation}
+
+We give the argument for \(j=0\) using cycles on countably generated Hilbert modules. Start with a cycle \((E,\varphi,T)\) and a countable set of module generators. For the compactness conditions on a countable dense \(*\)-subalgebra of \(C_0(Y)\) over \(\mathbb Q\) or \(\mathbb Q(i)\) and on \(\Gamma\), approximate each compact operator by a sequence of finite sums of rank one operators. Include all the vectors in these sums. Close the resulting countable set under \(\Gamma\), the grading, \(T,T^*\) and the action of the dense subalgebra, obtaining a countable set \(W\). Take \(B\) to contain all inner products of pairs of elements of \(W\). The submodule \(E_B=\overline{\operatorname{span}(WB)}\) contains \(W\), by applying an approximate identity of \(B\) to each vector. The operators and their adjoints restrict to \(E_B\), which is \(G\)-invariant by continuity. The finite rank approximations still work on \(E_B\). For every \(a\in C_0(Y)\), norm continuity of \(g\mapsto(g(T)-T)\varphi(a)\) extends the equivariance condition from \(\Gamma\) to \(G\). The natural isometry \(E_B\otimes_B A\to E\) is onto since its range contains the generators.
+
+For a homotopy carry out the same construction over \(C([0,1],A)\), including in \(B\) the ranges of the countably many inner product paths. For given end cycles defined over a smaller algebra include that algebra as well. To restrict the endpoint unitary identifications, approximate the images of the chosen generators by finite sums of generators of the end modules times coefficients in \(A\). Do the same for the inverse images of the end generators using the evaluated homotopy generators. Including the coefficients in these countably many approximations in \(B\) makes both unitaries and their inverses restrict. This proves injectivity in \eqref{eq:separable}. For suspensions also include the ranges of the corresponding \(C_0(\R^j,A)\)-valued coefficients, which are separable.
+
+Thus assembly for an arbitrary \(A\) is computed by applying \eqref{eq:cutoffprojection} over a separable \(B\) and passing to \(A\). Naturality makes this independent of \(B\) and preserves \eqref{eq:factor}. Taking the colimit over \(B\) and then over \(Y\) proves the proposition.
+\end{proof}
+
+\section{Almost connected groups}\label{sec:almost}
+
+For an almost connected group we will use a symmetric space on which the stabilizers are amenable. This distinction matters here. The group acting properly on the symmetric space will be a quotient, whereas the coefficient algebra carries an action of the original group.
+
+\begin{proposition}\label[proposition]{prop:almost}
+Let \(H\) be almost connected and \(N\) a weakly contractible separable complex \(H\)-\(C^*\)-algebra. Then \(K_*(L_H(N))=0\).
+\end{proposition}
+
+\begin{proof}
+There is a quotient homomorphism \(q\colon H\to Q\) with amenable kernel such that \(Q\) is a Lie group with finitely many components and \(Q^\circ\) is semisimple with trivial centre. Indeed, first divide by a compact normal subgroup to obtain a Lie group \(L\)~\cite[Section~3.1]{MN}. Its component group is compact and discrete, hence finite. Let \(R\) be the connected solvable radical of \(L^\circ\), and put \(S=L^\circ/R\). Then \(R\) is characteristic in \(L^\circ\) and \(Z(S)\) is characteristic in \(S\), so we may take
+\[
+                            Q=(L/R)/Z(S).
+\]
+The centre of \(S\) is discrete. If an element of \(S\) is central modulo \(Z(S)\), its commutator with a variable element of \(S\) is a continuous map from the connected group \(S\) to \(Z(S)\), equal to the identity at the identity. This proves the assertion about the centre of \(Q^\circ\). The successive kernels are compact, solvable and abelian, so their extension is amenable.
+
+Let \(K\) be a maximal compact subgroup of \(Q\), \(J=q^{-1}(K)\) and \(X=Q/K=H/J\). The group \(J\) is amenable. Since \(N|_J\) is weakly contractible, Meyer and Nest~\cite[Theorem~8.5]{MN} give
+\begin{equation}\label{eq:amenable}
+                             N|_J=0\quad\text{in }KK^J .
+\end{equation}
+If \(Q\) is compact this proves the proposition by \Cref{lem:descent}. Otherwise, \(Q=Q^\circ K\) and \(K\cap Q^\circ\) is a maximal compact subgroup of \(Q^\circ\). Thus \(X\) is the symmetric space of \(Q^\circ\), with a \(Q\)-invariant metric~\cite[proofs of Lemma~4.4 and Proposition~4.5]{CEN}. Indeed \(K\) preserves the Killing form and the orthogonal complement of the compact subalgebra. The space \(X\) is complete and simply connected with nonpositive sectional curvature. Its curvature tensor is bounded and parallel, and \(Q\) acts properly by isometries.
+
+Let \(C_\tau(X)\) be the graded algebra of sections vanishing at infinity of the complex Clifford algebra bundle of \(T^*X\). The Dirac and dual Dirac elements give
+\[
+          \gamma_X=\eta_X\otimes_{C_\tau(X)}[d_X]\in KK^Q(\C,\C).
+\]
+Put \(\ell_X(u)=d_X(K,uK)\). By Lafforgue~\cite[Section~3.1 and Theorem~3.2.1]{LafInv}, for every \(s>0\) we have
+\begin{equation}\label{eq:gamma}
+             \iota(\gamma_X)=1
+                  \quad\text{in }KK^{\ban}_{Q,s\ell_X}(\C,\C).
+\end{equation}
+Here \(\iota\) denotes passage to Banach \(KK\)-theory with the indicated growth bound.
+
+We first pull back the Dirac factorization to \(H\) in ordinary \(KK\)-theory. Under the equivalence
+\[
+                 KK^{H\ltimes(H/J)}\simeq KK^J
+\]
+given by the fibre over \(J\)~\cite[Section~3.2]{MN}, the \(H\)-algebra \(C_0(X,N)\) with diagonal action corresponds to \(N|_J\). By \eqref{eq:amenable} its identity class vanishes over \(X\). Take the fibrewise exterior product with \(q^* C_\tau(X)\) and forget the \(X\)-structure. The resulting identity class is that of
+\[
+       C_0(X,N)\otimes_{C_0(X)}q^* C_\tau(X)
+                     \cong N\otimes q^* C_\tau(X).
+\]
+The fibrewise product here is the exterior product followed by restriction to the diagonal~\cite[Section~3.2]{MN}. With the Clifford grading, tensoring a cycle with the identity uses the graded tensor product. Compactness is preserved since the tensor product of a compact module operator with left multiplication by a section is compact, and restriction to the diagonal respects homotopies. It follows that the exterior product of \(q^*\gamma_X\) with the identity of \(N\) factors through a zero object. In particular
+\begin{equation}\label{eq:gammaordinary}
+                 \sigma_N(q^*\gamma_X)=0\quad\text{in }KK^H(N,N).
+\end{equation}
+
+Now pull back the homotopy in \eqref{eq:gamma}. With \(\ell=\ell_X\circ q\), precomposition of the actions with \(q\) gives growth bound \(e^{s\ell(h)}\) on the right module and the corresponding bound for \(h^{-1}\) on the left module. The compactness and continuity conditions are preserved. The definitions of length and of these cycles~\cite[Definitions~1.2.1 and~1.2.2]{LafInv} allow \(\ell\) to vanish on the kernel of \(q\). We can now tensor over \(H\) with \(N\), with its given action. Compatibility of the exterior products~\cite[Lemma~1.6.3 and the formula following Theorem~1.7.12]{LafInv} gives
+\begin{equation}\label{eq:gammaban}
+       1_N=\sigma_N^{\ban}\big(\iota(q^*\gamma_X)\big)
+           =\iota\big(\sigma_N(q^*\gamma_X)\big)=0
+              \quad\text{in }KK^{\ban}_{H,s\ell}(N,N)
+\end{equation}
+by \eqref{eq:gammaordinary}. In this application both tensor comparison maps identify \(\C\widehat\otimes_\pi N\) with \(N\).
+
+The lengths \(\ell/i\) tend to zero uniformly on compact sets. By~\cite[Proposition~1.7.1]{LafInv}, \eqref{eq:gammaban} implies that the unweighted identity class acts by zero on \(K_*(L_H(N))\) after descent for the unconditional completion \(L^1(H)\). Descent of the identity is the standard module and acts by the identity~\cite[Proposition~1.2.9, Lemma~1.5.2 and Proposition-Definition~1.5.5]{LafInv}. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:bost} assuming \Cref{thm:open}]
+Let \(N\) be a weakly contractible separable complex \(G\)-\(C^*\)-algebra. For each open almost connected subgroup \(H\), its restriction to \(H\) is weakly contractible because every compact subgroup of \(H\) is compact in \(G\). Thus \Cref{prop:almost} gives \(K_*(L_H(N))=0\). By \Cref{thm:open} we have \(K_*(L_G(N))=0\). Apply \Cref{prop:criterion}.
+\end{proof}
+
+\section{The transfer theorem and the open subgroups}\label{sec:graph}
+
+We work over \(\C\) with a separable \(G\)-\(C^*\)-algebra \(A\). Put \(I=L_G(A)\) and let \(B=I^+\) be its unitization, adjoining a new identity even if \(I\) already has one. Write \(\epsilon\colon B\to\C\) for the scalar quotient and \(s\colon\C\to B\) for the scalar inclusion.
+
+\subsection{Propagation on a graph}
+
+Suppose \(G\) acts continuously and transitively by automorphisms on the discrete vertex set \(X\) of a connected locally finite graph. Write \(d\) for graph distance, fix \(o\in X\), and put \(\lambda_X(g)=d(o,go)\). This is a continuous symmetric subadditive length. Transitivity gives a uniform bound on the degree, hence
+\begin{equation}\label{eq:growth}
+                    \log|B(x,r)|\le C_X r\qquad(r\ge1).
+\end{equation}
+
+For the scalar part of \(B\) give \(\Gh=\{\star\}\sqcup G\) the measure \(d\widehat g=\delta_\star+dg\). Write \(\bar\star=e\), \(\bar g=g\) for \(g\in G\). A product in \(\Gh\) is \(\star\) if every factor is \(\star\), and the product of the barred elements in \(G\) otherwise. Thus \(\star\) is the new identity, distinct from \(e\) even for a discrete group. A coefficient at \(\star\) belongs to \(\C1\subset A^+\), and a coefficient on \(G\) belongs to \(A\). Extend the action on \(A\) to fix the scalars.
+
+For matrices of any finite size over \(B\), put
+\[
+       \|v\|=\max_i\sum_j\int_{\Gh}\|v_{ij}(g)\|\dd\widehat g .
+\]
+A \emph{position} is a finitely supported probability measure on \(X\). Given a list \(z=(z_i)\) of positions, one per row and column of a square matrix, set
+\begin{equation}\label{eq:prop}
+    \prop_z(v)=\max_{i,j}\operatorname*{ess\,sup}_{g:\,v_{ij}(g)\ne0}
+                                   \|z_i-\bar g z_j\|_1 ,
+\end{equation}
+with the empty supremum taken to be zero. By \eqref{eq:twist} the norm is submultiplicative and the propagation of a product is at most the sum of the propagations of its factors. In the latter assertion the intermediate position is translated by the first group element. A matrix of defect \(\|v^2-v\|<1/4\) has an idempotent correction given by the binomial series
 \begin{equation}\label{eq:corr}
  \corr(v)=\tfrac12+(v-\tfrac12)\big(1+4(v^2-v)\big)^{-1/2}.
 \end{equation}
-This correction preserves \eqref{eq:match}, since the matrices satisfying it for given positions form a closed unital subalgebra. For positive propagation the infinite series can enlarge the support. We will arrange equality of positions before correcting.
+This correction stays in every closed unital subalgebra containing \(v\).
 
-Write \(e^{-\omega(n)}\) for a bound which is \(o(e^{-cn})\) for every fixed \(c>0\). Given a family on \(Z\times(S^b)^m\), its reduced component in the new spheres is obtained by subtracting, in each sphere in turn, the pullback of the value at its base point. In the stable splitting of the product this is the component on \(Z_+\wedge S^{bm}\).
-
-\begin{proposition}\label[proposition]{prop:localization}
-Let \(a_n\) be continuous matrix families over a finite complex \(Z\), with a fixed list of positions \(z_i\) for each \(n\). Suppose that \(|\supp z_i|\le m\) independently of \(i,n\), and that uniformly on \(Z\)
-\begin{equation}\label{eq:small}
- \|a_n\|\le e^{O(n)},\qquad
- \|a_n^2-a_n\|\le e^{-\omega(n)},\qquad
- \prop_z(a_n)\longrightarrow0 .
+Fix the input size \(d_0\) and put \(\cD=M_{d_0}(B)\). For a matrix of coefficients over \(A^+\) let \(|\cdot|_{\mathrm r}\) denote the maximum row sum of the norms of its entries. For \(p\in\cD\) and \(a\ge0\) put
+\begin{equation}\label{eq:moment}
+         \|p\|_a=\int_{\Gh}e^{a\lambda_X(\bar g)}
+                                 |p(g)|_{\mathrm r}\dd\widehat g .
 \end{equation}
-For each sufficiently large \(n\) there is an idempotent family with positions satisfying \eqref{eq:match} on \(Z\times(S^b)^m\). After forgetting positions its reduced component in the new spheres is \(\beta^m[\corr(a_n)]\).
+The finite norm part is a Banach algebra by \eqref{eq:twist} and subadditivity. We give \(\cD\) the norm \(\|\cdot\|_0\), so that \(\|p\|\le\|p\|_0\le d_0\|p\|\). For block matrices the corresponding norm
+\begin{equation}\label{eq:row}
+                         \max_i\sum_j\|v_{ij}\|_0
+\end{equation}
+dominates the row norm after the blocks are written out.
 
-If on a subspace of \(Z\) there are continuous positions \(y_i\) satisfying \eqref{eq:match} for \(a_n\), the same identity holds there in the group with positions, with \(y_i\) on the right. The construction commutes with restriction of parameters.
-\end{proposition}
+We write \(e^{-\omega(n)}\) for a bound which is \(o(e^{-cn})\) for every fixed \(c>0\).
 
-\begin{proof}
-Write the masses of \(z\) in decreasing order, padded with zeros, and put
+\begin{theorem}\label{thm:transfer}
+Let \(p\in\cD\) be an idempotent with \(\|p\|_a\le M<\infty\) for some \(a>0\). Then there are finite square matrices \(a_n\) over \(B\) and lists of positions \(z^{(n)}\) on \(X\) such that \(|\supp z^{(n)}_i|\) is bounded independently of \(n,i\) and
+\begin{equation}\label{eq:small}
+       \prop_{z^{(n)}}(a_n)\longrightarrow0,\qquad
+       \|a_n\|\le e^{O(n)},\qquad \|a_n^2-a_n\|\le e^{-\omega(n)} .
+\end{equation}
+For all sufficiently large \(n\), there is an integer \(r_n\ge0\) such that
+\begin{equation}\label{eq:class}
+                  [\corr(a_n)]=[p]+[1_{r_n}]\quad\text{in }K_0(B).
+\end{equation}
+\end{theorem}
+
+We prove \Cref{thm:transfer} in \Cref{sec:index,sec:connection,sec:bounds,sec:finite}. In the rest of this section we use it to prove \Cref{thm:open}. The support bound in the theorem will fix the number of Bott products, and the last two estimates in \eqref{eq:small} will allow us to take these products before correcting the matrices.
+
+\subsection{Bott products and finite subsets}
+
+Let \(m\ge1\) be a bound for the support sizes and suppress \(n\) in the positions. Write
+\[
+                        \Sigma=(S^2)^m,\qquad S^2=(\R_r\times\R_t)^+ .
+\]
+For a class in \(K_0(C(\Sigma,B))\) write \([\,\cdot\,]_{\mathrm{red}}\) for its component reduced in all the spheres, obtained by subtracting successively the pullback of its value at each base point. Evaluation at the base point is split by constant functions, and its kernel on the algebra is a double suspension. Thus exterior multiplication by the \(m\) Bott classes gives an injection
+\begin{equation}\label{eq:bottinj}
+               \beta^m\colon K_0(B)\longrightarrow K_0(C(\Sigma,B))
+\end{equation}
+onto the fully reduced summand by Bott periodicity~\cite[Theorem~2.3.3 and Proposition~2.3.8]{Kar}.
+
+Write the masses of a position \(z\) supported on at most \(m\) points in decreasing order, padded with zeros, and put
 \[
         l_j(z)=j\big(z_{(j)}-z_{(j+1)}\big),\qquad 1\le j\le m.
 \]
-These translation invariant functions are nonnegative, sum to one and are \(2j\)-Lipschitz. If \(l_j(z)>0\), let \(U_j(z)\) be the uniform measure on the \(j\) points of greatest mass. The set of these points is unchanged by perturbations of \(\ell^1\)-norm less than \(l_j(z)/(2j)\). For a zero gap put \(U_j(z)=z\). We only evaluate \(U_j\) on the fixed list of positions.
+These invariant functions are nonnegative, sum to one and are \(2j\)-Lipschitz. If \(l_j(z)>0\), let \(U_j(z)\) be the uniform measure on the \(j\) points of greatest mass. The set of these points is unchanged by perturbations of \(\ell^1\)-norm less than \(l_j(z)/(2j)\). For a zero gap put \(U_j(z)=z\). We only evaluate \(U_j\) on the fixed list of positions.
 
-\medskip
-\noindent\emph{The Bott product.}
-Let \(\delta=1/(20m)\) and write \(S^b=(\R^{b-1}\times\R)^+\) with coordinates \((r,t)\). Represent the scalar Bott class by a clutching matrix \(Y(r)\) equal to the identity off a compact set. This can be arranged by collapsing a small neighbourhood of the base point in \(S^{b-1}\). Choose continuous functions \(\chi,\eta\) with values in \([0,1]\) such that
+Set \(\delta=1/(20m)\). For a finite parameter \((r,t)\in\R^{2m}\) define
+\[
+                         J(t)=\{j:t_j\ge6\delta\}.
+\]
+A matrix \(q\) on \(\Sigma\) has the \emph{matching condition} at \((r,t)\) if, for all indices \(i,i'\) and almost every \(g\in\Gh\),
+\begin{equation}\label{eq:match}
+        q_{ii'}(r,t)(g)\ne0
+      \quad\Longrightarrow\quad
+        U_j(z_i)=\bar g U_j(z_{i'})\quad\text{for all }j\in J(t).
+\end{equation}
+When a row is copied, all copies inherit its position.
+
+\begin{lemma}\label[lemma]{lem:bott}
+For \(a_n\) as in \Cref{thm:transfer} and \(n\) sufficiently large, there is an idempotent \(q\) over \(C(\Sigma,B)\) with
+\[
+                 [q]_{\mathrm{red}}=\beta^m[\corr(a_n)] .
+\]
+It satisfies \eqref{eq:match} at every finite parameter. If some sphere is at infinity or \(t_j\le6\delta\) for every \(j\), then \(q=s\epsilon(q)\).
+\end{lemma}
+
+\begin{proof}
+Take a continuous function \(Y\colon\R\to S^1\) equal to one off a compact interval, of winding number one on the one-point compactification of \(\R\). Choose continuous functions \(\chi,\eta\) with values in \([0,1]\) such that
 \[
  \begin{aligned}
  \chi(s)&=1\quad(s\le-\delta),& \chi(s)&=0\quad(s\ge\delta),\\
  \eta(s)&=1\quad(|s|\le 2\delta),& \eta(s)&=0\quad(|s|\ge 3\delta).
  \end{aligned}
 \]
-Start with \(v=a_n\). At step \(j\), use the \(j\)-th sphere and take diagonal matrices \(D,H\) with entries
+Start with \(v=a_n\). At step \(j\), write \((r,t)=(r_j,t_j)\) and \(Y=Y(r)\). Take diagonal matrices \(D,H\) with entries
 \[
        D_i=\chi(t-l_j(z_i)),\qquad H_i=\eta(t-l_j(z_i)).
 \]
 All copies of index \(i\) inherit its position and its diagonal entries. Set
 \[
 \begin{split}
- U&=1+Dv\otimes(Y-1),\qquad V=1+Dv\otimes(Y^{-1}-1),\\
+ U&=1+Dv(Y-1),\qquad V=1+Dv(Y^{-1}-1),\\
  W&=\begin{pmatrix}1&U\\0&1\end{pmatrix}
     \begin{pmatrix}1&0\\-V&1\end{pmatrix}
     \begin{pmatrix}1&U\\0&1\end{pmatrix}
@@ -367,103 +469,153 @@ This is \(P_0\) near infinity. Repeat for \(j=1,\ldots,m\).
 
 \medskip
 \noindent\emph{The truncation error.}
-The matrix \(E\) is an idempotent and a polynomial of degree at most six in \(v\). Each step increases propagation by at most a factor of six. Since the number of steps is fixed, along every nonzero product of at most six entries of \(v\) the variation of \(l_j\) is less than \(\delta\) for large \(n\). Here we use translation invariance to compare successive indices. If \(H\ne1\) at either end of the product, \(D\) is therefore constant, either zero or one, along the whole product (\Cref{fig:Bott}).
+The matrix \(E\) is an idempotent and a polynomial of degree at most six in \(v\). Each step increases propagation by at most a factor of six. Since the number of steps is fixed, along every nonzero product of at most six entries of \(v\) the variation of \(l_j\) is less than \(\delta\) for large \(n\). Indeed the gaps are invariant under the group action, and the propagation bound holds almost everywhere in each factor of the convolution integral. Fubini's theorem therefore gives the same variation bound for almost every contributing list of increments. If \(H\ne1\) at either end of the product, \(D\) is therefore constant, either zero or one, along the whole product (\Cref{fig:Bott}).
 
 For each affected entry the endpoint with \(H\ne1\) determines the same value of \(D\) for all contributing products. We may thus use this constant in \(E-P_0\) and multiply the resulting entry by a scalar of absolute value at most one to compute \(E-v'\). For \(D=0\) the entry vanishes. For \(D=1\),
 \[
-      UV-1=VU-1=(v^2-v)\otimes(Y-1)(Y^{-1}-1).
+      UV-1=VU-1=(v^2-v)(Y-1)(Y^{-1}-1).
 \]
-Here \(v\) acts on the original factor and \(Y\) on the scalar factor. The off-diagonal blocks of \(W\) are \(UV-1\) and \(1-VU\). Using \(E-P_0=[W,P_0]W^{-1}\) and the row norm gives
+The off-diagonal blocks of \(W\) are \(UV-1\) and \(1-VU\). Using \(E-P_0=[W,P_0]W^{-1}\) and the row norm gives
 \[
        \|E-v'\|\le C(1+\|v\|)^C\|v^2-v\|.
 \]
 It follows by induction that \(\|v'\|\le e^{O(n)}\) and \(\|(v')^2-v'\|\le e^{-\omega(n)}\). These estimates are uniform if all centres \(l_j\) are simultaneously replaced by \(s l_j\), \(0\le s\le1\).
 
 \medskip
-\noindent\emph{Positions.}
-Use the original centres. If \(H_i=0\) at one step, the copies of \(i\) become isolated from all other original indices and their block has only the group label \(e\). The same holds for all indices if \(Y=1\). Subsequent polynomials and diagonal cutoffs preserve this property. Thus any entry of the final matrix between original indices \(i,i'\) with label \(g\), where \(i\ne i'\) or \(g\ne e\), can be nonzero only if, for every \(j\),
-\[
-     |t_j-l_j(z_i)|<3\delta,\qquad r_j\in\supp(Y-1),
-\]
-and likewise for \(i'\).
+\noindent\emph{The class.}
+Let \(q\) be the correction \eqref{eq:corr} after the last step. By the uniform estimates we can move all centres to zero, correcting the final matrix throughout this homotopy. Next move the input \(a_n\) along the segment to \(\corr(a_n)\). The length of this segment is at most \(C(1+\|a_n\|)\|a_n^2-a_n\|\), and at zero centres the truncation estimate needs no propagation bound.
 
-On sphere \(j\) take a continuous \(0\le w_j\le1\) compactly supported in the coordinate region \(t_j>5\delta\), with \(w_j=1\) for \(7\delta\le t_j\le2\) and \(r_j\in\supp(Y-1)\). Put \(w_0=(1-\sum_j w_j)_+\) and assign to all copies of \(i\) the continuous position
-\[
-                z'_i=\frac{w_0 z_i+\sum_j w_j U_j(z_i)}
-                               {w_0+\sum_jw_j}.
-\]
-For the nonzero entries just considered, some gap is at least \(1/m=20\delta\), so \(w_0=0\). Every \(j\) with \(w_j>0\) has \(l_j(z_i)>2\delta\). Small propagation now implies \(U_j(z_i)=gU_j(z_{i'})\) for each such \(j\), proving \eqref{eq:match}. Apply \eqref{eq:corr} to the final matrix.
+For an exact idempotent \(v\) and \(D=\chi(t)\), the truncation leaves \(E\) unchanged. On the kernel of \(v\) it equals \(P_0\). On the image it is the scalar clutching projection. Indeed \(W\) is \(\operatorname{diag}(Y,Y^{-1})\) at the negative end and the identity at the positive end. The frames \(W\binom10 Y^{-1}\) and \(W\binom10\) on the two half-planes extend by the standard frame at infinity and differ by \(Y\) along the equator. With this orientation for \(\beta\), subtraction of the base point value is exterior multiplication by \(\beta\). Apply this in each sphere to obtain the asserted class.
 
 \medskip
-\noindent\emph{The class.}
-All operations preserve any exact positions \(y_i\) on the indicated subspace. There the corrected matrix satisfies \eqref{eq:match} for both lists, so we may interpolate linearly from \(z'_i\) to \(y_i\). Keeping \(y_i\) fixed, or forgetting positions on all of \(Z\), move the centres to zero and correct at the end of each construction. Next move \(a_n\) along the line segment to \(\corr(a_n)\). The length is \(O((1+\|a_n\|)\|a_n^2-a_n\|)\), and at zero centres the error estimate needs no propagation bound.
+\noindent\emph{Matching at the original centres.}
+If \(H_i=0\) at some step, the copies of \(i\) become isolated from all other original indices and their block has only scalar entries. If \(Y=1\) or the sphere is at infinity this holds for all indices. Subsequent polynomials and diagonal cutoffs preserve the property. Thus before the final correction every nonzero \(I\)-component, and every nonzero scalar component between distinct original indices, has both endpoints satisfying
+\begin{equation}\label{eq:ends}
+                  |t_j-l_j(z_i)|<3\delta\qquad(1\le j\le m).
+\end{equation}
+In particular \(l_j(z_i)>3\delta\) for every \(j\in J(t)\). For large \(n\) the propagation before correction is less than \(\delta/m\). Stability of the \(j\) largest masses gives \eqref{eq:match} for all these \(j\) at once. Scalar entries between copies of the same index satisfy it automatically. At a fixed parameter \eqref{eq:match} defines a closed unital subalgebra by the convolution formula, so it holds after correction.
 
-For an exact idempotent \(v\) and \(D=\chi(t)\), \eqref{eq:Bott} is \(P_0\) on the complement of \(v\). On its image it is the scalar clutching projection. Indeed \(W\) is \(\operatorname{diag}(Y,Y^{-1})\) at the negative end and the identity at the positive end. The frames \(W\binom10 Y^{-1}\) and \(W\binom10\) on the two half-spaces extend by the standard frame at infinity and differ by \(Y\) along the equator. With the orientation defining \(\beta\), subtraction of the base point value is exterior multiplication by \(\beta\). Taking this component in each sphere proves the assertion.
+Finally, for each \(i\) some gap \(l_j(z_i)\) is at least \(1/m=20\delta\). If all \(t_j\le6\delta\), \eqref{eq:ends} is impossible. In that region and at infinity the matrix is therefore scalar, also after correction.
 \end{proof}
 
-\section{A transfer theorem for idempotents}\label{sec:reduction}
+\subsection{The algebra on a cell}
 
-Let \(G\) be finitely generated, with word length \(|\,\cdot\,|\) for a finite symmetric generating set. Fix the size \(d_0\) of the input matrix. Put
+For the proof of \Cref{thm:open} put \(Q=G/G^\circ\) and take a compact open subgroup \(U\) of \(Q\)~\cite[Section~3.1]{MN}. Suppose first that \(Q\) is compactly generated. Choose a compact symmetric generating set \(C\) containing the identity. On \(X=Q/U\) join \(xU\) to \(xkU\) for \(k\in UCU\), omitting loops. This is a connected locally finite graph since \(UCU\) has finite image in \(Q/U\). The action of \(G\) through \(Q\) is continuous and transitive. Take \(o=U\).
+
+Represent each sphere by a closed square with its boundary collapsed to infinity, identifying its interior with \(\R^2\) by increasing homeomorphisms in the two coordinates. Cut the product of the squares by all the hyperplanes \(t_j=6\delta\). For fixed positions as in \Cref{lem:bott} let \(\mathcal J\) be the algebra of continuous \(M_D(I)\)-valued functions on the product which vanish on the outer boundary and on the region where all \(t_j\le6\delta\), and which satisfy \eqref{eq:match} elsewhere. Here \(D\) is the size of \(q\). We may view \(\mathcal J\) as a closed subalgebra of \(C(\Sigma,M_D(I))\).
+
+\begin{lemma}\label[lemma]{lem:cells}
+Under the hypotheses of \Cref{thm:open}, \(K_*(\mathcal J)=0\).
+\end{lemma}
+\begin{proof}
+On every open cell \(\sigma\) the allowed algebra \(I_\sigma\subset M_D(I)\) is constant. Outside the prescribed zero region, row \(i\) has a nonempty tuple of labels
 \[
-     \cD=M_{d_0}(\LG),\qquad \cD_g=M_{d_0}(B_g),\qquad
-     \|w\|_{\cD}=\max_i\sum_j\|w_{ij}\|_{L_G(A)} .
+                            a_i=(U_j(z_i))_{j\in J(t)}.
 \]
-For \(p\in\cD\) and \(a\ge0\) set
-\begin{equation}\label{eq:moment}
-              \|p\|_a=\sum_{g\in G}e^{a|g|}\|p[g]\|_{\cD}.
+Group the indices according to the \(G\)-orbits of these tuples. By \eqref{eq:match} entries between different orbits vanish. In one orbit choose a representative \(a\), elements \(s_i\in G\) with \(a_i=s_i a\), and let \(H=G_a\). In \(Q\) the stabilizer of \(a\) contains the pointwise stabilizer of the union of the supports of its coordinates. The latter is an intersection of finitely many compact open subgroups and has finite index in the former, since the union is finite and nonempty. Thus \(H/G^\circ\) is compact open in \(Q\), and \(H\) is open and almost connected.
+
+The \(ii'\)-entry in this orbit is supported on \(s_iHs_{i'}^{-1}\). If there are \(b\) indices in the orbit, the corresponding block is isomorphic as a Banach algebra to \(M_b(L_H(A))\). Use the restriction of Haar measure to \(H\), extend each entry by zero to \(G\), and take
+\begin{equation}\label{eq:translate}
+              (f_{ii'})\longmapsto
+                        \big(u_{s_i} f_{ii'} u_{s_{i'}}^{-1}\big)_{ii'} .
 \end{equation}
-By \eqref{eq:grading}, \(\cD_g\cD_h\subset\cD_{gh}\) and \eqref{eq:moment} is submultiplicative. In particular
-\(\|p\|_{\cD}\le\|p\|_0\le d_0\|p\|_{\cD}\). For larger matrices we will sum norms of blocks in \(\cD\).
+Here \(u_s\) acts as a multiplier. On the measure \(f(g)\dd g\), left multiplication translates \(g\) to \(sg\) and applies \(\alpha_s\) to the coefficient. Right multiplication translates \(g\) to \(gs\). Both preserve total variation and absolute continuity. In particular right translation includes the modular factor when written in terms of densities. Adjacent multipliers cancel in a product, and translating back gives the inverse. This proves \eqref{eq:translate} also for nonunital \(A\). By hypothesis and matrix stability, \(K_*(I_\sigma)=0\).
 
-\begin{theorem}\label{thm:transfer}
-Let \(p\colon Z\to\cD\) be a continuous family of idempotents on a finite complex \(Z\). Suppose \(\|p\|_a\le M\) uniformly for some \(a>0\). Then there are families \(a_n\) and lists of positions as in \Cref{prop:localization}, satisfying \eqref{eq:small}. After forgetting positions, \(\corr(a_n)\) is homotopic to an idempotent whose image is isomorphic to that of \(p\) plus a fixed free summand.
+If \(\tau\) is a face of \(\sigma\), then \(I_\tau\subseteq I_\sigma\). Indeed \(J(t)\) includes the index \(j\) at equality \(t_j=6\delta\), and the prescribed zero set is a union of closed cells. Restriction of sections from the \(k\)-skeleton to the \((k-1)\)-skeleton is surjective and has a bounded linear section. On each closed \(k\)-cell take the given boundary values in \(I_\sigma\) and extend linearly along radii, taking value zero at the centre. The kernel is
+\[
+                  \bigoplus_{\dim\sigma=k} C_0(\sigma,I_\sigma),
+\]
+a finite sum of suspensions of the cell algebras. Its \(K\)-groups vanish. Starting with the vertices, the exact sequences of the skeleton restrictions give the result.
+\end{proof}
 
-On any subspace where \(p\) has continuous positions \(y_i\) satisfying \eqref{eq:match}, every copy of index \(i\) in \(a_n\) can be assigned position \(y_i\). The matrices, homotopy and isomorphism above satisfy \eqref{eq:match} for these assignments. The construction uses the same lists and the same operations at all parameters. In particular a constant input subfamily gives a constant output subfamily.
-\end{theorem}
+\begin{proof}[Proof of \Cref{thm:open} assuming \Cref{thm:transfer}]
+Continue to assume that \(Q\) is compactly generated. Let \(p\) be an idempotent over \(B\). Truncate its density on \(G\) to \(\lambda_X\le R\), keeping the scalar part. For large \(R\) the defect along the segment from \(p\) to this truncation has norm less than \(1/8\) in \(\|\cdot\|_0\). The defect at the truncated end is supported on \(\lambda_X\le2R\), so its norm in \eqref{eq:moment} is less than \(1/4\) for sufficiently small \(a>0\). Correcting the segment by \eqref{eq:corr} we may therefore assume \(\|p\|_a<\infty\).
 
-\begin{proof}[Proof of \Cref{thm:bost} assuming \Cref{thm:transfer}]
-By \eqref{eq:fibre} we may assume \(A\) unital. We first explain the reduction to a finitely generated group. On a compact parameter space a continuous family of matrices over \(\LG\) can be approximated uniformly by truncation to a common finite subset of \(G\). If the original matrices are idempotents, arrange that the defect of the truncation has norm less than \(1/8\) in \eqref{eq:moment} with \(a=0\), and likewise on the straight segment from the original family. Correction by \eqref{eq:corr} gives a homotopy. Restrict the action on \(A\) to a finitely generated subgroup containing the finite set. The defect of the truncated family has common finite support, so its norm in \eqref{eq:moment} is less than \(1/4\) for sufficiently small \(a>0\). The correction series then gives the required uniform bound in \eqref{eq:moment}. If a family at one end of a homotopy has positions satisfying \eqref{eq:match}, the union of their supports lies in a finite set \(K\) by compactness in \(P\). All coefficients at that end are supported in \(KK^{-1}\). We may include \(K\) and \(KK^{-1}\) in our finite set and therefore preserve that end exactly. The inclusion of crossed products and extension of probabilities by zero take the resulting matrices and positions back to \(G\).
+Apply \Cref{thm:transfer,lem:bott}. We have
+\[
+                              q-s\epsilon(q)\in\mathcal J .
+\]
+Let \(\mathcal S\) be the algebra of continuous scalar matrices on \(\Sigma\) satisfying \eqref{eq:match} at all finite parameters. Then \(\epsilon(q)\in\mathcal S\), and \(s\mathcal S\) preserves \(\mathcal J\) on either side. The algebra \(\mathcal J+s\mathcal S\) is closed by continuity of \(\epsilon\). In the split extension
+\[
+         0\longrightarrow\mathcal J\longrightarrow
+          \mathcal J+s\mathcal S\xrightarrow{\epsilon}\mathcal S
+          \longrightarrow0
+\]
+the ideal has zero \(K\)-groups by \Cref{lem:cells}. Thus \([q]=[s\epsilon(q)]\). Map this equality to \(K_0(C(\Sigma,B))\) and take the reduced component in every sphere. By \Cref{lem:bott} and \eqref{eq:class}, the free summands cancel and we obtain
+\[
+                       \beta^m\big([p]-[s\epsilon(p)]\big)=0.
+\]
+Injectivity in \eqref{eq:bottinj} gives \([p]=[s\epsilon(p)]\). These differences generate \(K_0(I)\), so \(K_0(I)=0\). Applying the same argument to \(S^jA\) gives all degrees by \eqref{eq:suspension}, both for the hypothesis on \(H\) and for the conclusion on \(G\).
 
-\medskip
-\noindent\emph{Surjectivity.}
-Represent an element of the target at a positive degree \(k\) in the Bott colimit by the reduced class of an idempotent on \(S^k\). After the preceding approximation apply \Cref{thm:transfer,prop:localization}. Take the reduced component on the original sphere as well as on the \(m\) added spheres. The constant free summand disappears. The image of this class is the product of the given representative with \(\beta^m\), which represents the original class in the colimit.
-
-\medskip
-\noindent\emph{Injectivity.}
-Take a class in the kernel and pass to a positive degree \(k\) where its image already vanishes at the connective level. By \Cref{prop:positions,lem:families} it is represented by the reduced class of one family \((p,y)\) over \(S^k\). Forget positions, add fixed unit and zero blocks and choose a homotopy of idempotents from \(p\) to its base point value. At the initial end give the added blocks constant positions. The preceding truncation preserves both ends, since the final end is constant with value on the initial sphere.
-
-Apply \Cref{thm:transfer} once over \(S^k\times[0,1]\), then apply \Cref{prop:localization}. At the final end the reduced component on \(S^k\) is zero. At the initial end the comparison with \(y\) identifies the fully reduced component with \(\beta^m\) times the original class. Any unit blocks with variable positions make zero contribution, since their positions can be moved linearly to \(\delta_e\). The two ends are homotopic with positions, so the original class vanishes after periodization.
+In general \(Q\) is the directed union of its compactly generated open subgroups containing \(U\). Indeed, any compact subset together with \(U\) generates such a subgroup. Their inverse images \(G_i\) in \(G\) are open with identity component \(G^\circ\). Every open almost connected subgroup of \(G_i\) is open and almost connected in \(G\), so \(K_*(L_{G_i}(A))=0\). Extension by zero identifies these crossed products with closed subalgebras of \(L_G(A)\). Their union contains \(C_c(G,A)\), hence is dense. Continuity of \(K\)-theory proves the theorem.
 \end{proof}
 
 \section{An index idempotent on a space of paths}\label{sec:index}
 
-We return to a finitely generated group. The following algebraic form of the index idempotent will be convenient. On a \(\mathbb Z/2\)-graded space let \(R\) be even and \(S\) odd, with
+We now prove \Cref{thm:transfer}. Return to the graph \(X\) and the idempotent \(p\in\cD\) of that theorem. The following algebraic form of the index idempotent will be convenient. On a \(\mathbb Z/2\)-graded space let \(R\) be even and \(S\) odd, with
 \begin{equation}\label{eq:relations}
                        RS=SR,\qquad S^2=R^2-R^3.
 \end{equation}
-Then the two matrices
+Then the matrix
 \begin{equation}\label{eq:index}
  \operatorname{Ind}(R,S)=
- \begin{pmatrix} R^2 &(1+R)S\\ S&1-R^2\end{pmatrix},
- \qquad \Eref=\begin{pmatrix}0&0\\0&1\end{pmatrix}
+ \begin{pmatrix} R^2 &(1+R)S\\ S&1-R^2\end{pmatrix}
 \end{equation}
-are idempotents. Each entry denotes the block of the indicated parity. For instance the upper left entry of the square is \(R^4+(1+R)(R^2-R^3)=R^2\), and the other entries follow by commutation. We use the Connes--Skandalis index idempotent~\cite[p.~1172]{CS} with the convention of Connes and Moscovici~\cite[p.~377]{CM}. In the parametrix construction the two remainders are the restrictions of \(R\) to the even and odd summands. Indeed, if \(Q\) is odd in the corner of an even idempotent \(p\), we may take
+is idempotent. Each entry denotes the block of the indicated parity. For instance the upper left entry of the square is \(R^4+(1+R)(R^2-R^3)=R^2\), and the other entries follow by commutation. We use the Connes--Skandalis index idempotent~\cite[p.~1172]{CS} with the convention of Connes and Moscovici~\cite[p.~377]{CM}. In the parametrix construction the two remainders are the restrictions of \(R\) to the even and odd summands. Indeed, if \(Q\) is odd in the corner of an even idempotent \(\mathsf P\), we may take
 \[
-                            R=p-Q^2,\qquad S=QR.
+                            R=\mathsf P-Q^2,\qquad S=QR.
 \]
 The two parts of \(Q\) are then parametrices for each other modulo the two parts of \(R\). The identity in \eqref{eq:index} acts on the whole odd space.
 
-Our \(Q\) will have a differential part. We will obtain \(R,S\) as integral operators. We construct them so that the final path in every integral is independent of the initial path. This permits approximation in the norm \eqref{eq:row}.
+We will construct \(Q\) from exterior differentiation and integration over intervals appended to a path. The kernels of \(R,S\) will involve only paths that have moved for at least two units of time. Since we retain just the last unit interval, the terminal path will be independent of the initial one.
+
+\subsection{Products of coefficients}
+
+For a list \(\boldsymbol g=(g_0,\ldots,g_m)\in\Gh^{m+1}\) put
+\[
+ b_0=e,\quad b_i=\bar g_0\cdots\bar g_{i-1},\quad h=b_{m+1},
+ \qquad \Delta=\sum_{i=0}^m\lambda_X(\bar g_i).
+\]
+Write \(h^\natural\) for the product in \(\Gh\), so that \(\overline{h^\natural}=h\). Choose a Borel representative of \(p\) and form the ordered product
+\begin{equation}\label{eq:product}
+         W_{\boldsymbol g}=p(g_0)\alpha_{b_1}(p(g_1))\cdots
+                                          \alpha_{b_m}(p(g_m)).
+\end{equation}
+Since the action is isometric, \eqref{eq:moment} and Fubini's theorem give
+\begin{equation}\label{eq:productbound}
+        \int_{\Gh^{m+1}} e^{a\Delta}|W_{\boldsymbol g}|_{\mathrm r}
+               \dd\widehat{\boldsymbol g}\le\|p\|_a^{m+1}.
+\end{equation}
+Here \(d\widehat{\boldsymbol g}\) is the product measure.
+
+For a measurable set \(E\subseteq\Gh^{m+1}\) push \(\one_E W_{\boldsymbol g}\dd\widehat{\boldsymbol g}\) forward under \(\boldsymbol g\mapsto h^\natural\). The result has a density \(P_m(E)\in\cD\). To see this, fix which of the variables are \(\star\). If all of them are \(\star\) we obtain a scalar matrix. Otherwise take the last \(g_j\) belonging to \(G\). For fixed values of the other variables \(h=b_jg_j\), so left invariance of Haar measure changes \(dg_j\) to \(dh\). Bochner integration in the remaining variables gives the required \(A\)-valued entries. In particular, for any measurable \(V\subseteq\Gh\),
+\begin{equation}\label{eq:density}
+ \begin{split}
+     \|P_m(E)\|_0&\le\int_E |W_{\boldsymbol g}|_{\mathrm r}\dd\widehat{\boldsymbol g},\\
+     \one_V P_m(E)&=P_m\big(E\cap\{h^\natural\in V\}\big).
+ \end{split}
+\end{equation}
+
+We use two consequences of this description. The product in \(\cD\) of the coefficients for two independent lists \(\boldsymbol g,\boldsymbol k\) is obtained on the joint space of increments by pushing forward
+\[
+                      W_{\boldsymbol g}\alpha_h(W_{\boldsymbol k})
+\]
+under multiplication, with the indicated restrictions on each list. This follows from \eqref{eq:twist} by Fubini's theorem. Also, if all other factors and restrictions depend on two adjacent increments \(g,k\) only through their product in \(\Gh\), we may replace them by one increment. Indeed, for prefix \(b\) the two adjacent factors are
+\(\alpha_b(p(g)\alpha_{\bar g}(p(k)))\). Their integral along multiplication gives \(\alpha_b(p*p)=\alpha_b(p)\), including the scalar part.
 
 \subsection{Moving intervals}
 
-Let \(\cP\) consist of step functions \(x\colon[-1,0]\to G\) with finitely many jumps, ignoring values at the cuts. For a fixed list of labels we have a simplex
+Let \(\cP\) consist of step functions \(x\colon[-1,0]\to X\) with finitely many jumps, ignoring values at the cuts. For a fixed list of labels we have a simplex
 \[
                          -1\le a_1\le\cdots\le a_d\le0.
 \]
-Zero length intervals are deleted and consecutive equal labels are identified. Forms on \(\cP\) are smooth up to each face and agree under tangential restriction for deletions and pullback for identifications. We use the parity of the form degree. The group acts by simultaneous left translation.
+Zero length intervals are deleted and consecutive equal labels are identified. Forms on \(\cP\) are smooth up to each face and agree under tangential restriction for deletions and pullback for identifications. We use the parity of the form degree. The group acts simultaneously on all labels.
 
-Append to \(x\) intervals with labels \(b_1,\ldots,b_m\) and lengths \(u_i\ge0\). Put \(t_i=\sum_{j\le i}u_j,\ t_0=0,\ T=t_m\). Write \(F_sx\) for the restriction of the resulting function to \([s-1,s]\) in coordinates relative to \(s\). When \(T>1\), all the jumps of \(F_Tx\) come from the appended intervals. If \(t_i\) survives, its coordinate and differential are
+Append to \(x\) intervals with labels \(b_1o,\ldots,b_mo\) and lengths \(u_i\ge0\). Put \(t_i=\sum_{j\le i}u_j,\ t_0=0,\ T=t_m\). Write \(F_sx\) for the restriction of the resulting function to \([s-1,s]\) in coordinates relative to \(s\). The path used for the column of the kernel is
+\begin{equation}\label{eq:column}
+                                y=h^{-1}F_Tx .
+\end{equation}
+Thus both the row and the column are expressed relative to \(o\). When \(T>1\), all jumps of \(y\) come from the appended intervals. If \(t_i\) survives, its coordinate and differential are
 \begin{equation}\label{eq:terminal}
                               t_i-T,\qquad dt_i-dT .
 \end{equation}
@@ -477,7 +629,7 @@ The change of coordinates illustrated in \Cref{fig:cuts} will also determine the
  \draw (-1,0)--(2.6,0);
  \foreach \x/\lab in {-1/{-1},-.66/{a_1},-.32/{a_2},0/{0},.47/{t_1},.91/{t_2},1.29/{t_3},1.91/{t_4},2.23/{t_5},2.6/{T}}
     \draw (\x,.085)--(\x,-.085) node[below,inner sep=3pt] {$\lab$};
- \foreach \x/\lab in {-.83/h_0,-.49/h_1,-.16/h_2,.235/b_1,.69/b_2,1.10/b_3,1.475/b_4,2.07/b_5,2.415/b_6}
+ \foreach \x/\lab in {-.83/x_0,-.49/x_1,-.16/x_2,.235/b_1o,.69/b_2o,1.10/b_3o,1.475/b_4o,2.07/b_5o,2.415/b_6o}
     \node at (\x,.31) {$\lab$};
  \draw (-1,.66)--(-1,.80)--(0,.80)--(0,.66);
  \node at (-.50,1.06) {$x$};
@@ -489,59 +641,53 @@ The change of coordinates illustrated in \Cref{fig:cuts} will also determine the
  \foreach \x/\lab in {.65/{-1},1.208/{t_4-T},1.784/{t_5-T},2.45/0}
     \draw (\x,-1.515)--(\x,-1.685) node[below,inner sep=2.5pt] {$\lab$};
  \node[left] at (.49,-1.6) {$F_Tx$};
- \node[fill=white,inner sep=.5pt] at (.982,-1.39) {$b_4$}; \node[fill=white,inner sep=.5pt] at (1.516,-1.39) {$b_5$}; \node[fill=white,inner sep=.5pt] at (2.117,-1.39) {$b_6$};
+ \node[fill=white,inner sep=.5pt] at (.982,-1.39) {$b_4o$}; \node[fill=white,inner sep=.5pt] at (1.516,-1.39) {$b_5o$}; \node[fill=white,inner sep=.5pt] at (2.117,-1.39) {$b_6o$};
 \end{tikzpicture}
-\caption{Restriction to the last unit interval and translation by \(-T\), with the lower interval enlarged. Here \(t_3<T-1<t_4\). For distinct adjacent labels the terminal path has two jumps, and its area form pulls back to \((dt_4-dT)\wedge(dt_5-dT)\).}\label{fig:cuts}
+\caption{Restriction to the last unit interval and translation by \(-T\), with the lower interval enlarged. Here \(t_3<T-1<t_4\). Applying \(h^{-1}\) to the labels gives the column path. For distinct adjacent labels the terminal path has two jumps, and its area form pulls back to \((dt_4-dT)\wedge(dt_5-dT)\).}\label{fig:cuts}
 \end{figure}
 
-Take a \(G\)-invariant real one-form \(\alpha\) with curvature \(\Omega=d\alpha\). We use forms depending on an interior subinterval. For the moment assume that in the coordinates just described the coefficients of \(\alpha,\Omega\), their contractions with \(\partial_s\) after pullback by \((s,x,t)\mapsto F_sx\), and all their derivatives of each fixed order are bounded independently of the lists of labels and cuts. These are bounds for each coordinate separately. The forms in \Cref{sec:connection} have these properties for fixed values of their parameters.
+For fixed initial labels \(x_0,\ldots,x_d\) partition \(\Gh^{m+1}\) according to the values of
+\begin{equation}\label{eq:partition}
+        (b_i o)_{1\le i\le m},\quad
+        (h^{-1}x_j)_{0\le j\le d},\quad
+        (h^{-1}b_i o)_{1\le i\le m}.
+\end{equation}
+This is a countable measurable partition since \(X\) is countable and the action is continuous. It is independent of the cuts and interval lengths. On each part \(E\), appending intervals and forming the column path are piecewise affine maps in the cut coordinates. Write \(L_E\) for the latter map. When \(T>1\) we can omit the middle list in \eqref{eq:partition}. Whenever labels disappear we can combine the corresponding parts by absolute additivity in \eqref{eq:density}.
+
+Take a \(G\)-invariant real one-form \(\vartheta\) with curvature \(\Omega=d\vartheta\). We use forms depending on an interior subinterval. For the moment assume that in the coordinates just described the coefficients of \(\vartheta,\Omega\), their contractions with \(\partial_s\) after pullback by \((s,x,t)\mapsto F_sx\), and all their derivatives of each fixed order are bounded independently of the lists of labels and cuts. These are bounds for each coordinate separately. The forms in \Cref{sec:connection} have these properties for fixed values of their parameters.
 
 Write \(F(s,x,t)=F_sx\), \(V=\partial_s\), and use a subscript \(i\) on a form for pullback at the variable time \(s=t_i\). Define
 \begin{equation}\label{eq:parallel}
  \begin{split}
- z&=\exp\int_0^T(F^*\alpha)(V)\dd s,\qquad
+ z&=\exp\int_0^T(F^*\vartheta)(V)\dd s,\qquad
  F^*\Omega=\bar\Omega_s+ds\wedge\beta_s,\\
- y_i&=\int_{t_{i-1}}^{t_i}\beta_s\dd s,\qquad B=\sum_{i=1}^m y_i .
+ y_i&=\int_{t_{i-1}}^{t_i}\beta_s\dd s,\qquad B_1=\sum_{i=1}^m y_i .
  \end{split}
 \end{equation}
 Exterior differentiation in the coordinates \(a_i,t_j\) gives
 \begin{equation}\label{eq:transgress}
           dy_i=\Omega_i-\Omega_{i-1},\qquad
-          d\log z=\alpha_m-\alpha_0-B,\qquad
+          d\log z=\vartheta_m-\vartheta_0-B_1,\qquad
           \Omega_i=\bar\Omega_{t_i}+dt_i\wedge\beta_{t_i}.
 \end{equation}
 Indeed, separating off \(ds\) in the exterior derivative and integrating gives the fixed-time terms, and differentiating the limits supplies the remaining terms. Under concatenation \(z\) multiplies and the integrals of \(\beta_s\) add after pullback. For the second assertion the change from \(s\) to \(s-t_i\) adds a multiple of the velocity in the second argument of \(\Omega\), which pairs to zero with the first.
 
-Fix an idempotent \(p\in\cD\). Its action on a group-indexed vector with entries in \(\cD\) is
-\[
-             (pf)_b=\sum_c p[b^{-1}c]f_c .
-\]
-Here each block acts by left multiplication on \(\cD\) with operator norm equal to its norm in \(\cD\), as is seen by testing on the identity. For group row \(b=b_0\), intermediate labels \(b_1,\ldots,b_m\) and group column \(c'=b_{m+1}\), put \(g_i=b_i^{-1}b_{i+1}\) and \(\Delta=\sum_{i=0}^m |g_i|\). The block product satisfies
-\begin{align}
- W_{\boldsymbol g}
-       &=p[g_0]\cdots p[g_m]\in\cD_{b^{-1}c'},\label{eq:product}\\
- \sum_{b_1,\ldots,b_m,c'} e^{a\Delta}\|W_{\boldsymbol g}\|_{\cD}
-       &\le \|p\|_a^{m+1} .\label{eq:productbound}
-\end{align}
-Indeed, writing \(p[g]=p_g u_g\) with \(p_g\in M_{d_0}(A)\), we have
-\[
- W_{\boldsymbol g}
-   =p_{g_0}(g_0\cdot p_{g_1})\cdots
-      \big((g_0\cdots g_{m-1})\cdot p_{g_m}\big)u_{b^{-1}c'} .
-\]
-The action on the matrix entries is isometric. Taking norms and summing independently over the increments gives \eqref{eq:productbound}.
-
-Write \(E_b\) for the group coordinate projection. For a scalar coefficient form \(a_m\) compactly supported in total time put
+For a compatible scalar coefficient form \(a_m\) on the concatenated path, invariant under simultaneous translation of the labels and compactly supported in total time, define
 \begin{equation}\label{eq:integral}
- \T_m(a_m)f=
- \sum_{b_1,\ldots,b_m}pE_{b_1}p\cdots E_{b_m}p
-             \int_{u_i\ge0}z\,a_m\wedge F_T^*f.
+ \T_m(a_m)f=\sum_E P_m(E)
+            \int_{u_i\ge0} z\,a_m\wedge L_E^*f
 \end{equation}
-The integral takes the coefficient of \(du_1\cdots du_m\) in front, equivalently \(dt_1\cdots dt_m\). The zero-length list gives multiplication by \(p a_0\). Write \(\T(a)=\sum_m\T_m(a_m)\) and \(D=p(d+\alpha\wedge)\).
+on \(\cD\)-valued forms. Here we use the partition \eqref{eq:partition} for the given initial labels, and the coefficients act by left multiplication. We integrate the coefficient of \(du_1\cdots du_m\) in front, equivalently \(dt_1\cdots dt_m\). Write \(\T(a)=\sum_m\T_m(a_m)\) and \(\mathsf P=\T_0(1)\). The latter applies \(f\) to \(\bar g^{-1}x\) and multiplies on the left by the restriction of \(p\) to each corresponding set of increments. For the inclusion \(J\) of \(\cD\) as constant zero-forms this gives \(\mathsf P J=Jp\).
+
+The inverse in \eqref{eq:column} makes composition agree with concatenation. To see this, let \(b'_i,h'\) be the prefixes and total element of a second list \(\boldsymbol g'\). In the coordinates of the first path the new labels are \(hb'_i o\), and the final path is \((hh')^{-1}F_{T+T'}x\). The scalar factors transform by the same formula by invariance of \(\vartheta\). Sum over the intermediate partition before combining the two lists. Then \(g_m,g'_0\) occur in the new labels and the total element only through their product. The two multiplication rules following \eqref{eq:density} give precisely the list
+\[
+                   (g_0,\ldots,g_{m-1},\,g_mg'_0,\,g'_1,\ldots,g'_k).
+\]
+On the face \(u_i=0\) the label \(b_i o\) disappears and the same argument combines \(g_{i-1},g_i\). In particular \(\mathsf P^2=\mathsf P\), all the operators \eqref{eq:integral} lie in its corner, and \(\mathsf P\) commutes with \(d+\vartheta\wedge\). Put \(D=\mathsf P(d+\vartheta\wedge)\).
 
 \subsection{Cancellation for small total time}
 
-The equations for \(Q^2=p\) at small total time couple lists of different lengths, since a boundary face deletes an interval. We solve them by one quadratic equation in an algebra of words. The calculation is formal in the length of the list. We justify integration and composition on test forms in \Cref{prop:remainders}.
+The equations for \(Q^2=\mathsf P\) at small total time couple lists of different lengths, since a boundary face deletes an interval. We solve them by one quadratic equation in an algebra of words. The calculation is formal in the length of the list. We justify integration and composition on test forms in \Cref{prop:remainders}.
 
 \Needspace{13\baselineskip}
 \begin{lemma}\label[lemma]{lem:algebra}
@@ -549,7 +695,7 @@ Give \(y_i\) degree one and \(\Omega_i\) degree two. In the free graded-commutat
 \[
                       Q=D+\T(\chi(T)w),\qquad w_0=0.
 \]
-Then \(Q^2-p=\T(c)\), where \(c_0=0\) and
+Then \(Q^2-\mathsf P=\T(c)\), where \(c_0=0\) and
 \begin{equation}\label{eq:cutoff}
  c_m=(-1)^m d\chi(T)\wedge w_m+
        \sum_{i=1}^{m-1}(-1)^{m-i}
@@ -559,9 +705,9 @@ In a product the second polynomial starts at the endpoint of the first. In parti
 \end{lemma}
 
 \begin{proof}
-Use the free associative algebra on \(H,Y,O\), completed in the number of intervals. The letters \(H,Y\) are one interval with coefficient \(1,y_1\), respectively, and \(O\) is the curvature on a list of length zero. An occurrence of \(O\) after \(i\) intervals represents \(\Omega_i\). The unit is the identity of the \(p\)-corner. The parity of a word is its form degree minus its number of intervals modulo two, so only \(H\) is odd.
+Use the free associative algebra on \(H,Y,O\), completed in the number of intervals. The letters \(H,Y\) are one interval with coefficient \(1,y_1\), respectively, and \(O\) is the curvature on a list of length zero. An occurrence of \(O\) after \(i\) intervals represents \(\Omega_i\). The unit is the identity of the \(\mathsf P\)-corner. The parity of a word is its form degree minus its number of intervals modulo two, so only \(H\) is odd.
 
-In evaluating a product \(uv\), with \(v\) of length \(j\), multiply the concatenated forms by \((-1)^{j|u|}\). Indeed in \eqref{eq:integral} the \(j\) integration differentials cross the first coefficient and then the first set of integration differentials. The two adjacent factors of \(p\) at the join multiply to \(p\).
+In evaluating a product \(uv\), with \(v\) of length \(j\), multiply the concatenated forms by \((-1)^{j|u|}\). Indeed in \eqref{eq:integral} the \(j\) integration differentials cross the first coefficient and then the first set of integration differentials. At the join the two adjacent increments combine by \(p*p=p\).
 
 The graded commutator with \(D\) is represented on words by the odd derivation
 \begin{equation}\label{eq:derivation}
@@ -569,9 +715,9 @@ The graded commutator with \(D\) is represented on words by the odd derivation
 \end{equation}
 To verify this, for \(m\) integrations use
 \[
-       d\int_m\theta=(-1)^m\left(\int_m d\theta-\int_{\partial}\theta\right).
+       d\int_m\omega=(-1)^m\left(\int_m d\omega-\int_{\partial}\omega\right).
 \]
-By \eqref{eq:transgress} the interior term on a coefficient \(a_m\) is \((-1)^m(da_m-B\wedge a_m)\). For \(H\) this gives \(y_1\), and the boundary at length zero contributes \(-1\) since the label disappears and \(\sum_b pE_bp=p\). For \(Y\) the face vanishes and the interior term is \(-dy_1=\Omega_0-\Omega_1\). The curvature is closed. On concatenation split \(B\) at the join. A zero interval deletes the corresponding \(H\) with the graded sign of the preceding factors, and internal faces cancel by compatibility. This proves the derivation rule without integrating over unbounded time.
+By \eqref{eq:transgress} the interior term on a coefficient \(a_m\) is \((-1)^m(da_m-B_1\wedge a_m)\). For \(H\) this gives \(y_1\), and the boundary at length zero contributes \(-1\) since the label disappears and \(p*p=p\). For \(Y\) the face vanishes and the interior term is \(-dy_1=\Omega_0-\Omega_1\). The curvature is closed. On concatenation split \(B_1\) at the join. A zero interval deletes the corresponding \(H\) with the graded sign of the preceding factors, and internal faces cancel by compatibility. This proves the derivation rule without integrating over unbounded time.
 
 Define an even series \(K\) and an odd series \(W\) by
 \begin{equation}\label{eq:quadratic}
@@ -593,7 +739,7 @@ Take \(w_m\) to be the coefficient of \(W\) in length \(m\). For example \(w_1=\
 \]
 analytic at zero. This gives the exponential bound.
 
-Since \(D^2=p\,\Omega\wedge\), the equation \(F=0\) is precisely cancellation of the terms of \(Q^2-p\) before insertion of the cutoff. Every face preserves total time. Thus insertion of \(\chi\) leaves only its derivative and the difference of cutoffs in \eqref{eq:cutoff}, supported as in \Cref{fig:support}.
+Since \(D^2=\mathsf P\,\Omega\wedge\), the equation \(F=0\) is precisely cancellation of the terms of \(Q^2-\mathsf P\) before insertion of the cutoff. Every face preserves total time. Thus insertion of \(\chi\) leaves only its derivative and the difference of cutoffs in \eqref{eq:cutoff}, supported as in \Cref{fig:support}.
 \end{proof}
 
 \begin{figure}[htbp]
@@ -629,68 +775,68 @@ Since \(D^2=p\,\Omega\wedge\), the equation \(F=0\) is precisely cancellation of
 \Needspace{11\baselineskip}
 \subsection{The two integral operators}
 
-We use compatible \(\cD\)-valued test forms of bounded degree, independent of the path on a neighbourhood of \(-1\) which may depend on the form. On a simplex with \(d\) cuts we require each coefficient and its derivatives of order \(r\) to be bounded by \(C_r^{d+1}\), uniformly in the labels and group index. The constants may depend on the test form. Moving a path forward, taking exterior derivatives and using a connection supported in an interior subinterval all preserve independence near \(-1\).
+We use compatible \(\cD\)-valued test forms of bounded degree, independent of the path on a neighbourhood of \(-1\) which may depend on the form. On a simplex with \(d\) cuts we require each coefficient and its derivatives of order \(r\) to be bounded by \(C_r^{d+1}\), uniformly in the labels. The constants may depend on the test form. Moving a path forward, taking exterior derivatives and using a connection supported in an interior subinterval all preserve independence near \(-1\).
 
 \begin{proposition}\label[proposition]{prop:remainders}
-The operators \(R=-\T(c)\) and \(S=QR\) are kernels supported on lists of total time between \(2\) and \(9\). After factoring out \(z\) and the matrix product in \eqref{eq:integral}, their coefficient forms in length \(m\) have degree at most \(m+3\). They are sums of products of the forms in \eqref{eq:transgress} and cutoff factors, with at most one covariant derivative in the initial jump coordinates \(a_i\). They satisfy \eqref{eq:relations} on test forms. When \(\alpha=0\), we have
+The operators \(R=-\T(c)\) and \(S=QR\) are kernels supported on lists of total time between \(2\) and \(9\). After factoring out \(z\) and \(P_m(E)\) in \eqref{eq:integral}, their coefficient forms in length \(m\) have degree at most \(m+3\). They are sums of products of the forms in \eqref{eq:transgress} and cutoff factors, with at most one covariant derivative in the initial jump coordinates \(a_i\). They satisfy \eqref{eq:relations} on test forms. When \(\vartheta=0\), we have
 \begin{equation}\label{eq:constant}
               S=0,\qquad R=JB',\qquad B'J=p,\qquad pB'=B',
 \end{equation}
-where \(J\) includes group-indexed vectors as constant zero-forms.
+where \(J\) includes \(\cD\) as constant zero-forms.
 \end{proposition}
 
 \begin{proof}
-On the support of \(c\), the pullback of the input depends only on \(t_1,\ldots,t_m\). Thus in \(DR\) we may take the coefficient of \(dt_1\cdots dt_m\) in front and apply \(d_x+\alpha(x)\wedge\) to the resulting form in the \(a_i\). The first \(p\) is absorbed by the matrix product. No derivative of the input is needed. The other part of \(QR\) is a concatenation with at most three more units of time. The bound on the degree follows from \eqref{eq:cutoff}, which has degree at most \(m+2\).
+On the support of \(c\), the pullback of the input depends only on \(t_1,\ldots,t_m\). Thus in \(DR\) we may take the coefficient of \(dt_1\cdots dt_m\) in front and apply \(d_x+\vartheta(x)\wedge\) to the resulting form in the \(a_i\). The first \(\mathsf P\) is absorbed by the concatenation rule. No derivative of the input is needed. The other part of \(QR\) is a concatenation with at most three more units of time. The bound on the degree follows from \eqref{eq:cutoff}, which has degree at most \(m+2\).
 
 To justify the operator calculation, choose a smooth nondecreasing map which is \(-1\) on \((-\infty,-1]\) and is the identity beyond the indicated neighbourhood of \(-1\). Apply it to every terminal cut \(v-T\), including the join between the initial and appended intervals. This does not change the pullback of the test form. It gives a smooth formula as a cut passes the left endpoint, so derivatives can be taken without moving integration boundaries.
 
-The exterior product estimate in \Cref{lem:exterior} below bounds a coefficient of a product of two-forms with bounded entries on \(k\) coordinates by \(C^k k^{3k/4}\). For one-forms the corresponding determinant bound is \(C^k k^{k/2}\). Choosing their respective coordinates costs at most an exponential factor. The input has bounded degree, so its pullback introduces at most a fixed power of \(1+d+m\) besides the exponential bound for the test form. Fixed order derivatives cost only a further polynomial and a change of constants. In a fixed group row \eqref{eq:productbound} with \(a=0\) bounds the sum of the norms of the matrix products by \(\|p\|_0^{m+1}\). The simplex \(T\le9\) has volume \(9^m/m!\). Hence for each derivative order a summable majorant is
+The exterior product estimate in \Cref{lem:exterior} below bounds a coefficient of a product of two-forms with bounded entries on \(k\) coordinates by \(C^k k^{3k/4}\). For one-forms the corresponding determinant bound is \(C^k k^{k/2}\). Choosing their respective coordinates costs at most an exponential factor. The input has bounded degree, so its pullback introduces at most a fixed power of \(1+d+m\) besides the exponential bound for the test form. Fixed order derivatives cost only a further polynomial and a change of constants. By \eqref{eq:productbound} and \eqref{eq:density} we have \(\sum_E\|P_m(E)\|_0\le\|p\|_0^{m+1}\). The simplex \(T\le9\) has volume \(9^m/m!\). Hence for each derivative order a summable majorant is
 \[
              C^{d+m+1}(1+d+m)^{C'}\,\frac{(1+m)^{3m/4}}{m!}.
 \]
-Integration removes \(m\) differentials, keeping the output degree bounded. Restrictions to faces agree by the deletion and identification rules. The same estimate for any fixed concatenation uses the corresponding bound on total time, with the triangular change from consecutive lengths to absolute cuts of determinant one. These estimates justify integration and composition in norm. Stokes' formula follows also by applying continuous linear functionals on \(\cD\). Now \(R=p-Q^2\) and \(S=QR\) give \eqref{eq:relations}.
+Integration removes \(m\) differentials, keeping the output degree bounded. Restrictions to faces agree by the deletion and identification rules. The same estimate for any fixed concatenation uses the corresponding bound on total time, with the triangular change from consecutive lengths to absolute cuts of determinant one. These estimates justify integration and composition in norm. Stokes' formula follows also by applying continuous linear functionals on \(\cD\). Now \(R=\mathsf P-Q^2\) and \(S=QR\) give \eqref{eq:relations}.
 
-For the zero connection all \(w_m\) are constants or zero. Hence the output of \(R\) is a constant zero-form, say \(JB'f\). Both differentiation and the integral part of \(Q\) annihilate such forms, the latter for lack of integration differentials. On a constant input only the \(m=1\) term containing \(d\chi\) contributes to \(R\). Since \(w_1=-1\) and \(-\int_0^\infty d\chi=1\), this gives \(RJ=Jp\). The initial matrix factor gives \(pB'=B'\).
+For the zero connection all \(w_m\) are constants or zero. Hence the output of \(R\) is a constant zero-form, say \(JB'f\). Both differentiation and the integral part of \(Q\) annihilate such forms, the latter for lack of integration differentials. On a constant input only the \(m=1\) term containing \(d\chi\) contributes to \(R\). Since \(w_1=-1\) and \(-\int_0^\infty d\chi=1\), this gives \(RJ=Jp\). Since \(\mathsf P R=R\) and \(\mathsf P J=Jp\), this also gives \(pB'=B'\).
 \end{proof}
 
-To specify the kernels, write a row as \((b,x,I)\), where \(x\) has its reduced list of jumps and \(I\) indexes an increasing differential monomial \(da_I\). Columns have the form \((c',x',J)\). Expand the input in these coordinates and push the time integrals forward by \(x'=F_Tx\). Adjacent equal labels are combined before taking coordinates, and a cut exactly at a moving endpoint can be omitted on a null set. Each row is a sum of \(\cD\)-valued measures \(W_{\boldsymbol g}\rho_{\boldsymbol g}\), with \(\rho_{\boldsymbol g}\) a scalar measure from the integration in \eqref{eq:integral}. By \eqref{eq:product} the part at group column \(c'\) takes values in the closed subspace \(\cD_{b^{-1}c'}\).
+A row of either kernel is indexed by \((x,I)\), where \(x\) has its reduced list of jumps and \(I\) specifies an increasing differential monomial \(da_I\). A column is indexed by \((y,J')\). Expand the input in these coordinates and push the time integrals forward by \eqref{eq:column}. Combine adjacent equal labels before taking coordinates. Cuts exactly at the moving endpoint can be ignored on a null set. Each row is a countable sum of \(\cD\)-valued measures \(P_m(E)\rho_{m,E}\), with \(\rho_{m,E}\) a scalar measure from \eqref{eq:integral}. All the group variables have already been integrated into \(L^1\) densities and scalar parts.
 
 \begin{lemma}\label[lemma]{lem:measure}
-Suppose a positive diagonal weight \(\mathsf Z(b,x,I)\) has positive infimum and the conjugated kernels \(\mathsf Z^{-1}R\mathsf Z,\mathsf Z^{-1}S\mathsf Z\) have uniformly bounded row variation. Then \eqref{eq:relations} holds as an identity of measure kernels.
+Suppose a positive diagonal weight \(\mathsf Z(x,I)\) has positive infimum and the conjugated kernels \(\mathsf Z^{-1}R\mathsf Z,\mathsf Z^{-1}S\mathsf Z\) have uniformly bounded row variation. Then \eqref{eq:relations} holds as an identity of measure kernels.
 \end{lemma}
 \begin{proof}
 For a row \(\mu\) of the first weighted kernel and rows \(\nu_x\) of the second, the product on a Borel set \(E\) is
 \[
                          \int \mu(\dd x)\,\nu_x(E)
 \]
-where \(x\) here includes all intermediate indices. For fixed \(E\) the integrand is strongly measurable, being a countable sum of measurable scalar functions times fixed block products. Define the integral first for simple functions in the indicated order of multiplication and then by approximation against \(|\mu|\). Summing over finite partitions gives the variation bound \(\|\mu\|_{\rm var}\sup_x\|\nu_x\|_{\rm var}\). Absolute convergence of the scalar integrals for fixed concatenations gives associativity. The weights cancel at intermediate indices. Since they are bounded below, undoing them leaves each fixed row of a product of finite variation.
+where \(x\) here includes all intermediate indices. For fixed \(E\) the integrand is strongly measurable, being a countable sum of measurable scalar functions times fixed elements of \(\cD\). Define the integral first for simple functions in the indicated order of multiplication and then by approximation against \(|\mu|\). Summing over finite partitions gives the variation bound \(\|\mu\|_{\rm var}\sup_x\|\nu_x\|_{\rm var}\). Absolute convergence of the scalar integrals for fixed concatenations gives associativity. The weights cancel at intermediate indices. Since they are bounded below, undoing them leaves each fixed row of a product of finite variation.
 
-To separate these measures take the functions
+To separate these measures take, for \(g\in X\), the functions
 \[
            f_{g,\varphi}(x)=\int_{-1}^0\varphi(v)\one_{\{x(v)=g\}}\dd v
 \]
 with \(\varphi\in C^\infty_c((-1,0))\). Products of these functions and their differentials times \(1_{\cD}\) are test forms. A countable family separates the paths, and generates their Borel structure since each open simplex is a countable union of compact sets on which the coordinate map is a homeomorphism onto its image.
 
-Fix an input group index and a product of differentials of these functions. Its coefficients are uniformly bounded for fixed degree. Apply any continuous linear functional on \(\cD\) to the output. Testing against all polynomials in the functions determines the resulting finite measure by Stone--Weierstrass on the product of their compact coordinate intervals. For any given list of jumps, localize \(\varphi\) near a single jump and take \(g\) to be one of its two labels. On a neighborhood in that simplex the differential is a nonzero multiple of the corresponding cut differential. Countably many such neighborhoods suffice to separate every monomial, including degree zero. Since the dual separates points of \(\cD\), the operator identities on these tests give the kernel identities.
+Fix a product of differentials of these functions. Its coefficients are uniformly bounded for fixed degree. Apply any continuous linear functional on \(\cD\) to the output. Testing against all polynomials in the functions determines the resulting finite measure by Stone--Weierstrass on the product of their compact coordinate intervals. For any given list of jumps, localize \(\varphi\) near a single jump and take \(g\) to be one of its two labels. On a neighborhood in that simplex the differential is a nonzero multiple of the corresponding cut differential. Countably many such neighborhoods suffice to separate every monomial, including degree zero. Since the dual separates points of \(\cD\), the operator identities on these tests give the unweighted kernel identities. Conjugating back gives the result.
 \end{proof}
 
 \section{A connection on the path space}\label{sec:connection}
 
-We now construct a one-form \(\alpha\), a number \(q(x)\) and a measure \(\pi(x)\) for every path \(x\). Where \(q(x)>.70\), this measure is a probability of uniformly bounded support size. Parallel transport will suppress the part of the integral in which either endpoint has small \(q\) or the two measures are far apart.
+We now construct a one-form \(\vartheta\), a number \(q(x)\) and a measure \(\pi(x)\) for every path \(x\). Where \(q(x)>.70\), this measure is a probability of uniformly bounded support size. Parallel transport will suppress the part of the integral in which either endpoint has small \(q\) or the two measures are far apart.
 
 \subsection{A pairing at a fixed radius}
 
-For a finitely supported probability \(P\) write
+For a finitely supported probability \(P\) on \(X\) write
 \[
  \begin{aligned}
  \chi_r(v)&=\min\{1,(2-v/r)_+\}, & E_y(P)&=\sum_h P_h\chi_r(d(h,y)),\\
  q_r(P)&=\max_y E_y(P), & \phi(P)&=(q_r(P)-.80)_+ .
  \end{aligned}
 \]
-Here \(d(g,h)=|g^{-1}h|\) is the word metric. We use the scores and bilinear pairing of OpenAI~\cite[Proposition~4.2 and (4.8)--(4.9)]{Bass}. The following construction gives a derivative estimate independent of the radius, allowing us to keep \(r\) fixed at all time scales.
+Here \(d\) is the graph distance on \(X\). We use the scores and bilinear pairing of OpenAI~\cite[Proposition~4.2 and (4.8)--(4.9)]{Bass}. The following construction gives a derivative estimate independent of the radius, allowing us to keep \(r\) fixed at all time scales.
 
 \begin{lemma}\label[lemma]{lem:pairing}
-For \(r\ge1\) and \(0<\epsilon\le10^{-3}\) there is a smooth equivariant nonnegative vector \(Y(P)\) of mass at most two and an invariant symmetric bilinear pairing \(K\) with entries bounded by one in absolute value. For any average over probabilities of common finite support,
+For \(r\ge1\) and \(0<\epsilon\le10^{-3}\) there is a smooth equivariant nonnegative vector \(Y(P)\) of mass at most two and an invariant symmetric bilinear pairing \(K\) with entries bounded by one in absolute value. For any average over probabilities supported on a common finite set,
 \begin{equation}\label{eq:spatial}
  \overline{K(Y,Y)}-K(\overline Y,\overline Y)
           \ge \overline{\phi(P)}-\phi(\overline P)-4\epsilon .
@@ -698,13 +844,13 @@ For \(r\ge1\) and \(0<\epsilon\le10^{-3}\) there is a smooth equivariant nonnega
 In a direction \(\delta_h-\delta_{h'}\) the zero coordinates have zero derivative and
 \begin{equation}\label{eq:fisher}
  \left(\sum_{Y_\omega>0}\frac{|\dot Y_\omega|^2}{Y_\omega}\right)^{1/2}
-          \le C_G\,d(h,h')/\epsilon .
+          \le C_X\,d(h,h')/\epsilon .
 \end{equation}
-For fixed \(r\), each fixed order derivative in directions of \(\ell^1\)-norm at most one has \(\ell^1\)-norm bounded by a polynomial in \(1/\epsilon\), uniformly in the support of \(P\).
+For fixed \(r\), each derivative of fixed order in directions of \(\ell^1\)-norm at most one has \(\ell^1\)-norm bounded by a polynomial in \(1/\epsilon\), uniformly in the support of \(P\).
 \end{lemma}
 
 \begin{proof}
-Centres with \(E_y>.55\) are pairwise at distance less than \(4r\), since each of their open \(2r\)-balls has mass greater than one half. The logarithm of their number is thus at most \(C_G r\). The same bound, with a change of constant, holds for the size of any ball of radius \(6r\) by counting words. Take \(\lambda=C_G r/\epsilon\), with the constant sufficiently large.
+Centres with \(E_y>.55\) are pairwise at distance less than \(4r\), since each of their open \(2r\)-balls has mass greater than one half. The logarithm of their number is thus at most \(C_X r\). The same bound holds for the logarithm of the size of a ball of radius \(6r\) by \eqref{eq:growth}. Take \(\lambda=C_X r/\epsilon\), with the constant sufficiently large.
 
 For a triple \((a,b,c)\), let \(f\) be a smooth function with values in \([0,1]\), zero below \(a\) and one above \(b\). Normalize the weights
 \[
@@ -740,7 +886,7 @@ Completing the square in \(J\) gives the estimate uniform in the radius
 \begin{equation}\label{eq:scoreder}
        \left(\sum_h\dot Q_h^2/Q_h\right)^{1/2}
         \le \tfrac{\lambda}{2}\|\dot p\|_\infty
-        \le C_G d(h,h')/\epsilon .
+        \le C_X d(h,h')/\epsilon .
 \end{equation}
 
 For higher derivatives write the equation as
@@ -753,7 +899,7 @@ For unit input directions the lower order terms in \(R\) are polynomially bounde
 
 \medskip
 \noindent\emph{The pairing.}
-Put \(Y=U\oplus(D_zQ_{z,h})_{z,h}\). Use zero diagonal blocks in \(K\) and the off-diagonal block \(\one_{\{y\in F_z\}}T_{yh}/2\) and its transpose. The construction commutes with left translation. The mass bound is immediate, and \eqref{eq:scoreder} gives \eqref{eq:fisher} since \(\sum_h\dot Q_{z,h}=0\) cancels the mixed term. The second component supplies to each \(y\) the score
+Put \(Y=U\oplus(D_zQ_{z,h})_{z,h}\). Use zero diagonal blocks in \(K\) and the off-diagonal block \(\one_{\{y\in F_z\}}T_{yh}/2\) and its transpose. All choices commute with graph automorphisms, by uniqueness of the minimizer. The mass bound is immediate, and \eqref{eq:scoreder} gives \eqref{eq:fisher} since \(\sum_h\dot Q_{z,h}=0\) cancels the mixed term. The second component supplies to each \(y\) the score
 \[
                      \sum_{z:\,y\in F_z}D_z(TQ_z)_y.
 \]
@@ -787,25 +933,30 @@ Here \(0\le\theta\le1\) is smooth, zero below \(.58\) and one above \(.69\), and
  q(x)=q_r(P_\ell(-1/2)),\qquad
  \pi(x)=(\mu_{\ell+1}*Y_\ell)(-1/2).
 \end{equation}
-If \(q(x)>.70\), the average defining \(\pi(x)\) consists of probabilities. Each centre in its support has score greater than \(.57\) at the midpoint. The support therefore has at most \(N_r=|B(e,\lceil4r\rceil)|\) elements.
+If \(q(x)>.70\), the average defining \(\pi(x)\) consists of probabilities. Each centre in its support has score greater than \(.57\) at the midpoint. The support therefore has at most \(N_r=|B(o,\lceil4r\rceil)|\) elements.
 
 Let \(\sigma_{\ell+1}\) be the point mass at \(-1/2\), and successively set \(\sigma_j=\mu_{j+1}*\sigma_{j+1}\) for \(j=\ell,\ldots,1\). At scale \(j\) take \(w\) with law \(\sigma_{j+1}\) and, conditionally on \(w\), independent \(u,v\) with density \(\mu_{j+1}(w-\cdot)\). All intervals needed for these convolutions are interior to \((-1,0)\), since \(\rho+\sum_{j=1}^{\ell}\delta_j<1/8\). With the integral from \(v\) to \(u\) oriented, define
 \begin{equation}\label{eq:alpha}
  \begin{aligned}
  A_j&=-\mathbf E\,K_j\left(\int_v^u dY_j(t)\dd t,\ Y_j(u)\right),\\
- \alpha&=\tau\left(n\sum_{j=1}^{\ell-1} A_j+n^{1+\nu} A_\ell\right),
+ \vartheta&=\tau\left(n\sum_{j=1}^{\ell-1} A_j+n^{1+\nu} A_\ell\right),
        \qquad 0\le\tau\le1,\qquad \nu=1/8 .
  \end{aligned}
 \end{equation}
-The exterior differential is taken in the path cuts. In particular \(\alpha\) is invariant under translation by \(G\).
+The exterior differential is taken in the path cuts. In particular \(\vartheta\) is invariant under translation by \(G\).
 
-For a row \((b,x,I)\) write \(V_b(x)\) for the sum of the distances at the jumps of \(x\) and the distance from its last label to \(b\). With the increments of \eqref{eq:product}, the total variation of the concatenated path in the word metric is at most \(V_b(x)+\Delta\).
+
+Write \(V(x)\) for the sum of the jump distances of \(x\) and the distance from its last label to \(o\). By \(d(b_i o,b_{i+1}o)=\lambda_X(\bar g_i)\), the total variation of the concatenated path is at most \(V(x)+\Delta\). For \(T>1\), \eqref{eq:column} also gives
+\begin{equation}\label{eq:suffix}
+                    V(y)=V(h^{-1}F_Tx)\le\Delta.
+\end{equation}
+Indeed the final distance in \(V(y)\) is the distance of the last surviving label of \(F_Tx\) to \(ho\).
 
 \begin{lemma}\label[lemma]{lem:transport}
-For \(2\le T\le9\), let \(x'=F_Tx\). The factor \(z\) in \eqref{eq:parallel} satisfies
+For \(2\le T\le9\), let \(x'=F_Tx=hy\). The factor \(z\) in \eqref{eq:parallel} satisfies
 \begin{equation}\label{eq:transport}
  \begin{aligned}
-   \log z\le\tau\bigg(&C\epsilon_* n+\frac{2(V_b(x)+\Delta)}L\\
+   \log z\le\tau\bigg(&C\epsilon_* n+\frac{2(V(x)+\Delta)}L\\
        &-c_0 n\,\one_{\{\min(q(x),q(x'))\le.72\}}
         -c_1 n^{1+\nu}\|\pi(x)-\pi(x')\|_2^2\bigg),
  \end{aligned}
@@ -831,7 +982,7 @@ For the second integral in \eqref{eq:telescope}, use \(x(u)\) as centre on the t
 \[
           1-q_r(P_1(u))\le r^{-1}\operatorname{Var}_{[u-\delta_1,u+\delta_1]}x .
 \]
-Integrating first over \(s\in[0,T]\), each jump is counted for at most \(2\delta_1\) units of time. Averaging with \(\sigma_1\) and multiplying by \(n\) gives the loss \(2(V_b(x)+\Delta)/L\). The first integrand is nonnegative. If either endpoint has \(q\le.72\), throughout the adjacent interval of length \(\rho\) all scores sampled by \(\sigma_\ell\) are below \(.80\). This yields the term \(c_0 n\).
+Integrating first over \(s\in[0,T]\), each jump is counted for at most \(2\delta_1\) units of time. Averaging with \(\sigma_1\) and multiplying by \(n\) gives the loss \(2(V(x)+\Delta)/L\). The first integrand is nonnegative. If either endpoint has \(q\le.72\), throughout the adjacent interval of length \(\rho\) all scores sampled by \(\sigma_\ell\) are below \(.80\). This yields the term \(c_0 n\).
 
 On the absolute time interval set \(M(s)=(\mu_{\ell+1}*Y_\ell)(s-1/2)\). Since \(\int\mu_{\ell+1}'=0\), subtract the mean \(M(s)\) before applying Cauchy--Schwarz to the derivative. This gives
 \[
@@ -856,7 +1007,7 @@ Denote all variable absolute cuts \(a_i,t_i\) by \(v_i\), using disjoint index s
 For the last coordinate \(T\) put \(J_i=0,\ell_i=1\). Although it carries no jump, this coordinate contributes to the pullback at the moving endpoint in \eqref{eq:transgress}.
 
 \begin{lemma}\label[lemma]{lem:regularity}
-The forms \(\alpha\) of \eqref{eq:alpha} satisfy the regularity assumptions of \Cref{sec:index}. Each fixed order coordinate derivative has a polynomial bound in \(n\), uniformly in the number of cuts. Moreover
+The forms \(\vartheta\) of \eqref{eq:alpha} satisfy the regularity assumptions of \Cref{sec:index}. Each fixed order coordinate derivative has a polynomial bound in \(n\), uniformly in the number of cuts. Moreover
 \begin{equation}\label{eq:beta}
           |(\beta_s)_i|\le C_L n^{1+\nu},\qquad
           |(y_j)_i|\le C_L n^{1+\nu}u_j .
@@ -905,7 +1056,7 @@ Fix the concatenated path. Use absolute time on its full interval, extending by 
 \]
 with value zero at zero denominator. These vectors are independent of the time \(s\) at which we evaluate \(\bar\Omega_s\). By \eqref{eq:fisher} and \eqref{eq:jump},
 \[
-       \|X_{ij}\|\le \frac{C_G\ell_i}{\epsilon_j\sqrt{\delta_j}}
+       \|X_{ij}\|\le \frac{C_X\ell_i}{\epsilon_j\sqrt{\delta_j}}
        \quad(j<\ell),\qquad
        \|X_{i\ell}\|\le C_L\ell_i .
 \]
@@ -913,7 +1064,7 @@ The alternating time kernel in the proof of \Cref{lem:regularity}, paired with \
 
 To represent the whole curvature on a direct sum, multiply the \(j\)-th vectors for \(j<\ell\) by \(\sqrt n\,c_j\), where \(c_j^2=(1+j)\sqrt{\delta_{j+1}}\), and divide the corresponding kernels by \(c_j^2\). The sum of squares of the resulting kernel norms is bounded independently of \(L,n\), since \(\sum_j(1+j)^{-2}<\infty\). The sum of squares of the lengths of the corresponding vectors for \(i\) is at most
 \[
-        C_{G,\epsilon_*}n^{3/2}\ell_i^2 L^{-1/2}
+        C_{X,\epsilon_*}n^{3/2}\ell_i^2 L^{-1/2}
                       \sum_{j\ge1}(1+j)^5\,2^{-(j-1)/2}.
 \]
 Multiply the last vector by \(n^{(1+\nu)/2}\). This adds at most \(C_L n^{1+\nu}\ell_i^2\). The factor \(\tau\le1\) can be included in the kernels. As \(\nu<1/2\), given \(\varepsilon>0\) we may choose \(L\), then \(n\), so that the full vector has length at most \(\varepsilon n^{3/4}\ell_i\). Thus by \Cref{lem:exterior}, on a set \(H\) of \(k\) coordinates and at arbitrary times \(s_1,\ldots,s_{k/2}\),
@@ -927,19 +1078,15 @@ Here \([dv_H]\) extracts the indicated coefficient in increasing order.
 
 Let \(\kappa=a/4\), where \(a\) is as in \eqref{eq:moment}. For a positive constant \(\zeta\), set
 \begin{equation}\label{eq:diagonal}
-                 \mathsf Z(b,x,I)=e^{\kappa V_b(x)}(\zeta n)^{|I|}.
+                 \mathsf Z(x,I)=e^{\kappa V(x)}(\zeta n)^{|I|}.
 \end{equation}
-This change of basis is made on the measure kernels after differentiation. We use the supremum of the total variations of the rows of \(\mathsf Z^{-1}R\mathsf Z,\mathsf Z^{-1}S\mathsf Z\), with the norm of \(\cD\) on each block. The weights have lower bound one for sufficiently large \(n\). For finite matrices in blocks indexed by \(i,j\) we use the corresponding norm
-\begin{equation}\label{eq:row}
-             \max_i\sum_{j,g}\|v_{ij}[g]\|_{\cD}.
-\end{equation}
-This dominates the row norm of \Cref{sec:geometry} after the \(d_0\) rows of each block are written out separately.
+This change of basis is made on the measure kernels after differentiation. We use the supremum of the total variations of the rows of \(\mathsf Z^{-1}R\mathsf Z,\mathsf Z^{-1}S\mathsf Z\), with the norm of \(\cD\) on each block. The weights have lower bound one for sufficiently large \(n\). For finite matrices the corresponding block norm is \eqref{eq:row}.
 
 \begin{proposition}\label[proposition]{prop:rows}
 Fix \(a>0\) and \(M<\infty\). For all idempotents \(p\) with \(\|p\|_a\le M\), the following bounds hold for \(R,S\) uniformly for sufficiently large \(n\), with a common choice of \(\epsilon_*,\zeta,L\) and constants \(\gamma,c>0\).
 \begin{enumerate}
 \item For \(0\le\tau\le1\) both row norms are at most \(e^{\gamma n}\). The parts with \(m>n^2\) or \(\Delta>n^2\) have norms at most \(e^{-cn^2}\).
-\item At \(\tau=1\) the parts on which
+\item At \(\tau=1\), with \(x'=hy\) as in \Cref{lem:transport}, the parts on which
 \begin{equation}\label{eq:discard}
        \min(q(x),q(x'))\le .72\quad\text{or}\quad
         \|\pi(x)-\pi(x')\|_2>\tfrac12 n^{-\nu/4}
@@ -950,7 +1097,7 @@ These bounds apply to the absolute integrals before pushforward, hence to all me
 \end{proposition}
 
 \begin{proof}
-In each kernel of length \(m\), factor out \(z\) and the matrix product in \eqref{eq:integral}, writing \(a_m\) for the remaining coefficient form. Given \(\zeta>0\), for \(L\) and then \(n\) sufficiently large, we claim that for \(h=|H|\le m+3\)
+In each kernel of length \(m\), factor out \(z\) and \(W_{\boldsymbol g}\) before pushforward, writing \(a_m\) for the remaining coefficient form. Given \(\zeta>0\), for \(L\) and then \(n\) sufficiently large, we claim that for \(h=|H|\le m+3\)
 \begin{equation}\label{eq:coeff}
     |[dv_H]a_m|\le C^{m+1}e^{o(n)}
          (\zeta n)^h(1+h/n)^{h/4}\prod_{i\in H}\ell_i .
@@ -968,7 +1115,7 @@ For \(d\) factors \(y_i\) the intervals are distinct and have total length at mo
 \]
 After division by \((\zeta n)^d\), take logarithms. Maximizing \(d\log(C_{L,\zeta}n^\nu/\sqrt d)\) over \(d\ge1\) gives an upper bound of order \(n^{2\nu}\). Thus this factor is \(e^{o(n)}\).
 
-Distributing coordinates among these types and expanding the words in \Cref{lem:algebra} costs at most \(C^{m+1}\). The cutoff differentials and the single derivative or multiplication by \(\alpha\) in \(DR\) affect only a bounded number of coordinates in each term. For a derivative of \(z\) use \eqref{eq:transgress} after dividing by \(z\). A derivative of a product differentiates one factor at a time. The resulting polynomial factors in \(n,m\) are absorbed into \(e^{o(n)}C^{m+1}\) by \Cref{lem:regularity}. The separate bounds combine into \eqref{eq:coeff}, since the factors \(1+k/n\) for the various parts are at most \(1+h/n\).
+Distributing coordinates among these types and expanding the words in \Cref{lem:algebra} costs at most \(C^{m+1}\). The cutoff differentials and the single derivative or multiplication by \(\vartheta\) in \(DR\) affect only a bounded number of coordinates in each term. For a derivative of \(z\) use \eqref{eq:transgress} after dividing by \(z\). A derivative of a product differentiates one factor at a time. The resulting polynomial factors in \(n,m\) are absorbed into \(e^{o(n)}C^{m+1}\) by \Cref{lem:regularity}. The separate bounds combine into \eqref{eq:coeff}, since the factors \(1+k/n\) for the various parts are at most \(1+h/n\).
 
 \medskip
 \noindent\emph{The weight.}
@@ -981,23 +1128,23 @@ In particular
    h=|I|+m-|J|,\qquad
    (\zeta n)^h(\zeta n)^{|J|-|I|}=(\zeta n)^m .
 \]
-There is no summation over subsets of the old cuts. The terminal path is a suffix of the appended intervals, so \(V_{c'}(x')\le \Delta\). Each cut in \(H\) occurs at most once, whence
+There is no summation over subsets of the old cuts. By \eqref{eq:suffix} we have \(V(y)\le\Delta\). Each cut in \(H\) occurs at most once, whence
 \[
-            \prod_{i\in H}\ell_i\le C_\kappa^h e^{\kappa(V_b(x)+\Delta)/2}.
+            \prod_{i\in H}\ell_i\le C_\kappa^h e^{\kappa(V(x)+\Delta)/2}.
 \]
 Choose \(2/L\le\kappa/2\). The exponential here, the exponential part of the weight ratio and the variation term in \Cref{lem:transport} have product at most
 \[
-  \exp\!\left(\tfrac\kappa2(V_b(x)+\Delta)+\kappa(\Delta-V_b(x))
-                       +\tfrac\kappa2(V_b(x)+\Delta)\right)
+  \exp\!\left(\tfrac\kappa2(V(x)+\Delta)+\kappa(\Delta-V(x))
+                       +\tfrac\kappa2(V(x)+\Delta)\right)
                        =e^{2\kappa \Delta}.
 \]
-This cancels the dependence on the initial variation. As \(2\kappa=a/2\), we can insert an extra factor \(e^{a\Delta/2}\) in the absolute integral and still sum the group increments using \eqref{eq:moment}.
+This cancels the dependence on the initial variation. As \(2\kappa=a/2\), we can insert an extra factor \(e^{a\Delta/2}\) in the absolute integral and still integrate over the increments using \eqref{eq:productbound}.
 
 \medskip
 \noindent\emph{Summation.}
 The terminal monomial and its pullback give at most \((m+1)2^m\) choices. Since \(h\le m+3\), we have
 \((1+h/n)^{h/4}\le C^{m+1}(1+m/n)^{m/4}\).
-By \eqref{eq:productbound} the sum of the norms of the matrix products with weight \(e^{a\Delta}\) is at most \(M^{m+1}\). Use the simplex volume \(9^m/m!\). Apart from the terms independent of variation in \eqref{eq:transport}, the absolute row integral in length \(m\ge1\), including the extra factor \(e^{a\Delta/2}\), is bounded by
+By \eqref{eq:productbound} the integral of the norms of the matrix products with weight \(e^{a\Delta}\) is at most \(M^{m+1}\). Use the simplex volume \(9^m/m!\). Apart from the terms independent of variation in \eqref{eq:transport}, the absolute row integral in length \(m\ge1\), including the extra factor \(e^{a\Delta/2}\), is bounded by
 \begin{equation}\label{eq:sum}
         e^{o(n)}\left[C_{a,M}\zeta\,\frac nm(1+m/n)^{1/4}\right]^m .
 \end{equation}
@@ -1008,59 +1155,65 @@ Set \(\gamma=c_0/1000\). First choose \(\epsilon_*,\zeta\) so small that the sum
 
 \section{Finite matrices and the proof of the transfer theorem}\label{sec:finite}
 
-The rows of the kernels in \Cref{prop:rows} are indexed by triples \((b,x,I)\), where \(b\in G\), \(x\) is a step function and \(I\) specifies a differential monomial. We replace the step functions by finitely many representatives modulo \(G\). Each triple \((b,x,I)\), with \(x\) now a chosen representative or one of its translates, indexes a block of \(d_0\) rows in the resulting matrices. Throughout this section \(R,S\) denote the conjugated kernels, which satisfy \eqref{eq:relations} by \Cref{lem:measure,prop:rows}.
+Throughout this section \(R,S\) denote the conjugated kernels. By \Cref{lem:measure,prop:rows} they satisfy \eqref{eq:relations} as measure kernels. We now use the fact that for \(T>1\) the column path \(h^{-1}F_Tx\) depends only on the appended intervals and the group increments.
 
 \begin{lemma}\label[lemma]{lem:sample}
-There are finite matrices \(R_\tau,S_\tau\) over \(\LG\), with \(\|R_\tau\|,\|S_\tau\|\le e^{\gamma n}\), satisfying \eqref{eq:relations} up to errors \(e^{-cn^2}\) in \(\|\cdot\|\). They are continuous in the parameters, including \(\tau\). At \(\tau=0\) they satisfy \eqref{eq:constant} up to the same order of error. The block indices are independent of the parameter in \(Z\) and of \(\tau\).
+There are finite matrices \(R_\tau,S_\tau\) in blocks over \(\cD\), continuous in \(0\le\tau\le1\), of norm at most \(e^{\gamma n}\) in \eqref{eq:row}, satisfying \eqref{eq:relations} up to errors of norm at most \(e^{-cn^2}\). At \(\tau=0\) we have \(S_0=0\) and there are rectangular matrices \(J,C,B'\) with
+\[
+       CJ=1,\qquad R_0=JB',\qquad pB'=B',\qquad
+       \|B'J-p\|_0\le e^{-cn^2},\qquad \|J\|,\|C\|\le1.
+\]
+Here \(J\) takes values in degree zero and \(C\) reads only degree zero.
 \end{lemma}
+
 \begin{proof}
-For a path \(x\) with reduced labels \(h_0,\ldots,h_d\) and group coordinate \(b\) retain all its monomials if
+Keep all differential monomials at \(x\) if
 \begin{equation}\label{eq:retain}
-             d\le n^2,\qquad \sum_{i=1}^d d(h_{i-1},h_i)+d(h_d,b)\le n^2 .
+            \#\{\text{jumps of }x\}\le n^2,\qquad V(x)\le n^2.
 \end{equation}
-Here \(d(\cdot,\cdot)\) denotes word distance. Write \(P\) for this restriction. A terminal path is a suffix of the appended intervals, with repeated neighbours merged. Its length sum, including the distance of its last label to the column coordinate, is bounded by \(\sum |g_i|\). Thus \Cref{prop:rows} gives, in row norm,
+Write \(P\) for restriction to these indices. A column path has at most \(m\) jumps and variation at most \(\Delta\) by \eqref{eq:suffix}. Thus \Cref{prop:rows} gives
 \[
                     \|R(1-P)\|+\|S(1-P)\|\le e^{-cn^2}.
 \]
 We decrease \(c>0\) when necessary. This one-sided bound suffices for the compression of every product in \eqref{eq:relations}, since every omitted term first leaves the retained indices through one of the displayed factors.
 
-With \(b=e\) only finitely many label lists satisfy \eqref{eq:retain}. For each such list the remaining parameters form an open ordered simplex. Partition it into finitely many small Borel sets and take a sample point in each. Keep the same partition for all monomials, using singletons for constant paths. Translate these choices by \(G\). A matrix row is the kernel evaluated at its sample point, and a matrix column integrates over its entire set. Simultaneous left translation preserves the increments, the scalar kernel and the weights. By \eqref{eq:product} the block from \(b=e\) to \(c'=g\) belongs to \(\cD_g\), also after integration over the column set. Summing these blocks over \(g\) converges in \(\cD\), since \eqref{eq:row} is bounded by the row variation. The resulting matrices over \(\LG\) have the sampled matrices as their expansions \eqref{eq:free}. In particular multiplication of the samples computes the crossed product multiplication.
+Only finitely many reduced label lists satisfy \eqref{eq:retain} since all their labels lie in \(B(o,n^2)\). For each such list the remaining parameters form an open ordered simplex. Partition it into finitely many small Borel sets and take a sample point in each. Use the same partition for all monomials, with singletons for constant paths. Evaluate the kernel at the sample point of a row and integrate over the entire set of a column. By \eqref{eq:density} the result is a block in \(\cD\), and the norm \eqref{eq:row} is bounded by the row variation.
 
-For fixed \(n\), rows of the compressed kernels are continuous in the variation norm on each simplex of initial paths with a one-sided extension to its closure. Indeed the terminal path, its differential pullback and the partition set of the column are independent of the \(a_i\). The coefficient varies continuously and the weight in \eqref{eq:diagonal} depends only on the labels and degree on this simplex. For finitely many lists of appended labels the assertion follows by dominated convergence on the ordered simplices. The remaining terms are uniformly summable by \eqref{eq:sum} and the group exponential weight. The same argument gives parameter continuity, since a family continuous in the ordinary norm with a common moment bound is continuous for every smaller positive exponent. No matching of nontangential coefficients on distinct simplices is needed.
+For fixed \(n\), rows of the compressed kernels are continuous in the variation norm on each initial simplex with a one-sided extension to its closure. The terminal path, the pullback of its differentials and the partition set of the column are all independent of the old cuts. The coefficients are continuous in those cuts and the weight in \eqref{eq:diagonal} is constant for a fixed list and monomial. With \(m,\Delta\) bounded, the labels \(b_i o\) and \(h^{-1}b_i o\) lie in finite balls, so only finitely many parts of \eqref{eq:partition} are needed. The assertion follows for these terms by dominated convergence in the time variables. The remaining terms are uniformly summable by \eqref{eq:sum} and the extra exponential weight. The argument also gives continuity in \(\tau\), uniformly up to the faces of each simplex.
 
-If \(K_1,K_2\) are two compressed kernels, the error between sampling their product and multiplying the samples is at most the row norm of \(K_1\) times the largest row oscillation of \(K_2\) within a partition set. This follows by subtracting the sampled row under the intermediate integral. The same estimate applied twice handles triples. We may thus choose a partition making all product errors at most \(e^{-cn^2}\) uniformly on the compact parameter space. We also require within each set
+If \(K_1,K_2\) are two compressed kernels, the error between sampling their product and multiplying the samples is at most the row norm of \(K_1\) times the largest row oscillation of \(K_2\) within a partition set. This follows by subtracting the sampled row under the intermediate integral. The same estimate applied twice handles triples. We may thus choose a partition making all product errors at most \(e^{-cn^2}\) uniformly for \(0\le\tau\le1\). We also require within each set
 \begin{equation}\label{eq:osc}
                  \operatorname{osc}q<.01,\qquad
                  \operatorname{osc}_{\ell^2}\pi<\tfrac14 n^{-\nu/4}.
 \end{equation}
-At \(\tau=0\) define \(J\) to copy a vector at group coordinate \(b\) into each degree zero row there, multiplied by \(e^{-\kappa V_b(x)}\), with zero in all other degrees. Write \(C\) for restriction to the degree zero row at the constant path labelled \(b\), so \(CJ=1\). Set \(B'=CR_0\). The weight is constant on each sampling set of a fixed monomial, so \eqref{eq:constant} gives \(S_0=0,\ R_0=JB'\) exactly. The omitted columns contribute at most \(e^{-cn^2}\) to \(B'J-p\) since \(\|J\|\le1\). We also have \(pB'=B'\) up to the same bound. This proves the lemma.
+At \(\tau=0\) let \(J\) copy a vector to every row of degree zero with multiplier \(e^{-\kappa V(x)}\), and let \(C\) read the degree zero row of the constant path \(o\). Thus \(CJ=1\). Set \(B'=CR_0\). Since the weight is constant on every sampling set of a fixed monomial, \eqref{eq:constant} gives \(S_0=0\), \(R_0=JB'\) and \(pB'=B'\) exactly. The omitted columns contribute at most \(e^{-cn^2}\) to \(B'J-p\), since \(\|J\|\le1\). This proves the lemma.
 \end{proof}
 
 \begin{proof}[Proof of \Cref{thm:transfer}]
-Apply \Cref{lem:sample} to the given family and set \(E_\tau=\operatorname{Ind}(R_\tau,S_\tau)\). The index identities give
+Apply \Cref{lem:sample} and set \(E_\tau=\operatorname{Ind}(R_\tau,S_\tau)\). The index identities give
 \begin{equation}\label{eq:sampledefect}
               \|E_\tau^2-E_\tau\|\le e^{-cn^2},\qquad
-              \|E_\tau\|\le e^{3\gamma n}.
+              \|E_\tau\|\le e^{4\gamma n}.
 \end{equation}
-Using \eqref{eq:position}, assign to the summand indexed by \((b,x,I)\) the position
+Using \eqref{eq:position}, assign to the summand indexed by \((x,I)\) the position
 \[
-                z(b,x)=
+                z(x)=
         \begin{cases}
            \pi(x)&q(x)>.70,\\
-           \delta_b&q(x)\le .70.
+           \delta_o&q(x)\le .70.
         \end{cases}
 \]
-All \(d_0\) rows in this block have the same position in \(P\). Its support has at most \(N_r\) elements, independently of \(n\). At \(\tau=1\) retain in \(R_1,S_1\) just the blocks with
+All \(d_0\) rows in this block have the same position on \(X\). Its support has at most \(N_r\) elements, independently of \(n\). For row and column sample points \(x,y\), retain in the corresponding block of \(R_1,S_1\) just the coefficients at \(g\in\Gh\) satisfying
 \begin{equation}\label{eq:near}
-              q(x),q(x')>.70,\qquad
-              \|\pi(x)-\pi(x')\|_2\le n^{-\nu/4}
+             q(x),q(y)>.70,\qquad
+                    \|\pi(x)-\bar g\pi(y)\|_2\le n^{-\nu/4}.
 \end{equation}
-at the sample points, with the column translated as in \eqref{eq:free}. Write \(R^\circ,S^\circ\) for the resulting matrices and put \(E_*=\operatorname{Ind}(R^\circ,S^\circ)\). By \eqref{eq:osc} the entire integral in a discarded block is covered by \eqref{eq:discard}. Thus each change in the two matrices has norm at most \(e^{-100\gamma n}\), giving
+This is a measurable restriction of the densities, including the scalar part with \(\bar\star=e\). Write \(R^\circ,S^\circ\) for the resulting matrices. By \eqref{eq:density} we may impose this restriction before pushforward, with \(\bar g=h\). Since \(q\) is invariant and \(\pi\) is equivariant, the oscillation bounds \eqref{eq:osc} imply that every omitted contribution lies in \eqref{eq:discard}. The change in each of the two matrices therefore has norm at most \(e^{-100\gamma n}\). Setting \(E_*=\operatorname{Ind}(R^\circ,S^\circ)\), we obtain
 \begin{equation}\label{eq:nearerror}
           \|E_*-E_1\|\le e^{-90\gamma n},\qquad
           \|E_*^2-E_*\|\le e^{-80\gamma n}.
 \end{equation}
-The two probabilities have at most \(2N_r\) support points between them. Therefore \(\prop_z(E_*)\le 2\sqrt{2N_r}\,n^{-\nu/4}\).
+The two probabilities have at most \(2N_r\) support points between them. Since \eqref{eq:index} has degree two, \(\prop_z(E_*)\le 2\sqrt{2N_r}\,n^{-\nu/4}\).
 
 For any two matrices \(v,w\), the defect of \((1-t)v+tw\) is
 \[
@@ -1078,187 +1231,12 @@ The propagation in \eqref{eq:finite} is at most \((2h+1)\prop_z(E_*)\), which te
 \]
 Since \(\|\corr(E_*)\|\le e^{O(n)}\), this proves \eqref{eq:small}. Correcting the segment from \(a_n\) to \(\corr(E_*)\), the segment from \(E_*\) to \(E_1\) and the family \(E_\tau\) in reverse order now gives a homotopy from \(\corr(a_n)\) to \(\corr(E_0)\).
 
-For the zero connection use \(J,C,B'\) from the proof of \Cref{lem:sample} and put
+For the zero connection use \(J,C,B'\) from \Cref{lem:sample} and put
 \[
-                       B=pB'+(p-pB'J)C .
+                         B''=pB'+(p-pB'J)C .
 \]
-Then \(BJ=p\) and \(pB=B\) exactly. The idempotent \(JB\) differs from \(R_0\) by at most \(e^{-c''n^2}\). Since \(R_0\) is even and \(C\) reads degree zero, \(B\) reads only even inputs. By \eqref{eq:index} and the segment identity, \(\corr(E_0)\) is homotopic to \(JB\) on the even part plus the identity on the odd part. The maps \(Jp\) and \(B\) identify the image of \(JB\) with that of \(p\).
-
-Finally suppose that on a subspace the input has positions \(y_i\) satisfying \eqref{eq:match}. If entry \(ij\) of \(p[g_0]\cdots p[g_m]\) is nonzero, some summand in its matrix expansion is nonzero. Each factor of that summand is nonzero, whence
-\[
-              y_i=g_0 y_{i_1}=\cdots=g_0\cdots g_m y_j.
-\]
-By \eqref{eq:product} the group label is \(g_0\cdots g_m=b^{-1}c'\). Sampling, retaining whole blocks and multiplying by scalar weights preserve this equality. The maps \(J,C\) copy and read at the same group coordinate, and the corrections, homotopies and image isomorphisms all preserve these positions. The sampling sets and all block restrictions are fixed throughout the parameter space. This proves the transfer theorem and completes the proof of \Cref{thm:bost}.
+Then \(B''J=p\) and \(pB''=B''\) exactly. The idempotent \(JB''\) differs from \(R_0\) by at most \(e^{-c''n^2}\). Since \(R_0\) is even and \(C\) reads degree zero, \(B''\) reads only even inputs. By \eqref{eq:index} and the segment identity, \(\corr(E_0)\) is homotopic to \(JB''\) on the even part plus the identity on the odd part. The maps \(Jp\) and \(B''\) identify the image of \(JB''\) with that of \(p\). This proves \eqref{eq:class} and completes the proof.
 \end{proof}
-
-\section{The analytic assembly map}\label{sec:analytic}
-
-We now prove \Cref{thm:analytic}. We will use \Cref{thm:bost} in the following form. If \(K_*(L_H(A))=0\) for every finite \(H\le G\), then
-\begin{equation}\label{eq:vanish}
-                         K_*(\LG)=0.
-\end{equation}
-Indeed \(\K_A\) is contractible on each orbit occurring in \(\EG\), so the source of assembly vanishes by the equivariant cell filtration. This argument only uses surjectivity and applies also to nonunital \(A\).
-
-Suppose first that \(G\) is countable and the coefficient algebras are separable. For these algebras we use the real or complex Kasparov category \(KK^G\) over the chosen ground field~\cite[Section~1.1]{MN}. Write
-\[
- F_j^G(B)=K_j(L_G(B)),\qquad R_j^G(B)=K_j(B\rtimes_rG).
-\]
-We omit \(G\) from the notation when it is fixed. The reduced norm is bounded by the \(\ell^1\)-norm, giving a natural homomorphism \(i_B\colon F_j(B)\to R_j(B)\).
-
-\subsection{Descent}
-
-We recall a continuity property used below. If a Banach algebra is the closure of a directed union of closed subalgebras, its topological \(K\)-groups are the colimits of theirs. Indeed, in the unitization approximate a compact family of invertibles and its inverse in a common stage, keeping the scalar parts fixed. Such approximations exist by a finite partition of unity. When both products differ from the identity by less than one in norm, the Neumann series gives a left and a right inverse in that stage. Sufficiently close approximations are joined to the original family by line segments in the full algebra. For a homotopy the same argument allows one to join the approximated ends to the given ends in a common larger stage. One may normalize at the base point by multiplication by the inverse there. The assertion follows using stable homotopy groups of invertibles and periodicity.
-
-\begin{lemma}\label[lemma]{lem:descent}
-The functors \(F_j,R_j\) extend to homological functors on \(KK^G\) commuting with countable direct sums. The maps \(i_B\) are natural for morphisms in \(KK^G\).
-\end{lemma}
-\begin{proof}
-For \(R_j\) this functor is given by reduced descent followed by \(K\)-theory~\cite[Section~3.2]{MN}. For \(F_j\) we use the universal property of equivariant \(KK\)-theory~\cite[Theorem~6.6 and Section~9]{Mey}. An equivariant homotopy induces a homotopy of maps on the crossed products by summability of the coefficients. An equivariantly split extension stays split on applying \(L_G\). The formula in \Cref{sec:nonunital} for the invertible groups, using \(\GL_d^1\) throughout, proves split exactness.
-
-To see equivariant stability, let \(U\) be a representation by isometries on a nonzero separable Hilbert space \(V\). For the two actions \(\Ad U\otimes\alpha\) and \(1\otimes\alpha\) on \(\cK(V)\otimes B\), where \(\alpha\) is the given action on \(B\), the map
-\begin{equation}\label{eq:inner}
-                 \sum_g c_g u_g\longmapsto
-                 \sum_g c_g(U_g\otimes1)u_g
-\end{equation}
-is an isometric isomorphism from the first \(\ell^1\) crossed product onto the second. Here \(\cK(V)\) denotes the compact operators and multiplication uses the multiplier algebra. Indeed
-\[
- c_g(\Ad U_g\otimes\alpha_g)(d_h)(U_{gh}\otimes1)
-     =c_g(U_g\otimes1)(1\otimes\alpha_g)(d_h)(U_h\otimes1).
-\]
-The inverse multiplies each coefficient on the right by \(U_g^*\otimes1\). The isomorphisms respect corner embeddings for \(V\subset V\oplus V'\). With the trivial action on the first factor, take finite matrix corners in any orthonormal basis extending one of \(V\). Their union is dense and
-\(L_G(M_l(B))\cong M_l(L_G(B))\) as topological algebras for each finite \(l\). Matrix stability and continuity therefore give an isomorphism on \(F_j\) for the corner embedding.
-
-The universal property gives the unique extension of \(F_j\) to \(KK^G\). Applying it also to \(B\mapsto(F_j(B)\xrightarrow{i_B}R_j(B))\), with values in the arrow category of abelian groups, gives the asserted naturality. For countable \(C^*\)-direct sums, finite subsums give a dense union in either crossed product, so both functors commute with such sums.
-
-It remains to verify exactness on triangles for \(F_j\). Every exact triangle is isomorphic to the mapping cone triangle of an equivariant \(*\)-homomorphism \(f\colon B\to C\)~\cite[Sections~2.1 and~2.3]{MN}. Consider the mapping cylinder
-\[
-   Z_f=\{(b,h)\in B\oplus C([0,1],C):h(1)=f(b)\}.
-\]
-Evaluation at zero has kernel \(\operatorname{cone}(f)\) and bounded equivariant linear section \(c\mapsto(0,t\mapsto(1-t)c)\). Applying \(L_G\) gives an extension with a bounded linear section. On \(\GL_d^1\) there is a continuous section near the identity, obtained by lifting the difference from the identity and adding the identity back. Translation makes the resulting group map a locally trivial bundle over its image, an open subgroup containing the identity component. Its fibre is \(\GL_d^1\) of the kernel. Use the homotopy exact sequence in positive degrees, stabilize and apply periodicity. The inclusion \(B\to Z_f\), \(b\mapsto(b,\operatorname{const} f(b))\), is an equivariant homotopy equivalence and its composite with evaluation at zero is \(f\). This gives exactness at the middle term of
-\[
-    F_j(\operatorname{cone}(f))\longrightarrow F_j(B)
-                         \xrightarrow{F_j(f)} F_j(C).
-\]
-Rotating triangles gives the assertion.
-\end{proof}
-
-Write \(SB=C_0((0,1),B)\). Evaluation gives a natural map
-\begin{equation}\label{eq:suspension}
-                        L_G(SB)\longrightarrow S L_G(B)
-\end{equation}
-which induces an isomorphism on \(K\)-theory. Compare the extension given by evaluation of \(C_0([0,1),B)\) at zero after applying \(L_G\) with the evaluation extension of \(C_0([0,1),L_G(B))\). Both admit bounded linear sections. Their middle algebras are contractible and the map on the quotients is the identity. The homotopy exact sequences just used give the assertion for the kernels. Iterating identifies \(F_0(S^j B)\) with \(F_j(B)\), taking \(j\) nonnegative modulo \(b\). These identifications commute with the maps to reduced crossed products and are natural on \(KK^G\) by the same arrow category argument.
-
-\subsection{The cutoff projection}
-
-Let \(Y\) range over the \(G\)-subcomplexes of \(P\) with finitely many orbits of simplices. Each is locally finite, since only finitely many translates of a given simplex can contain a given vertex. These subcomplexes are cofinal among the \(G\)-compact parts of \(P\) by compactness in \(P/G\). They compute
-\begin{equation}\label{eq:top}
- T_j(A)=\Ktop_j(G,A)=\colim_Y KK^G(C_0(Y),S^jA).
-\end{equation}
-Indeed one can take an increasing cofinal sequence of the \(Y\)'s. Its mapping telescope is a locally compact model for \(\EG\), as is seen on fixed points. Each \(G\)-compact subset has bounded height, and any finite initial segment retracts equivariantly onto its last stage.
-
-Choose \(c\in C_c(Y)\), \(c\ge0\), with \(\sum_g c(g^{-1}y)=1\). One obtains \(c\) by normalizing a nonnegative compactly supported function positive on a compact set meeting all orbits. The formula
-\[
-                    e_Y(g)(y)=\sqrt{c(y)c(g^{-1}y)}
-\]
-gives the coefficient of \(u_g\) in an idempotent of \(L_G(C_0(Y))\). Indeed properness gives finite group support, and the sum over the intermediate coordinate in \eqref{eq:twist} is one. Interpolation between two choices of \(c\) gives a homotopy. Restriction to a smaller subcomplex again gives a cutoff projection. In degree zero the two assembly maps are
-\begin{equation}\label{eq:cutoffprojection}
-        \mu^1_A(x)=F_0(x)[e_Y],\qquad
-        \mu^r_A(x)=R_0(x)i_{C_0(Y)}[e_Y],
-         \qquad x\in KK^G(C_0(Y),A).
-\end{equation}
-Here we have suppressed \(G\) from the subscripts. Use suspension for other degrees. The second formula is the Baum--Connes map. By \Cref{lem:descent} both maps are natural on \(KK^G\) and
-\begin{equation}\label{eq:factor}
-                          i_A\mu^1_A=\mu^r_A.
-\end{equation}
-
-For complex coefficients the first formula is Lafforgue's assembly map for the unconditional completion \(\ell^1\)~\cite[pp.~42--43]{LafInv}. Indeed his descent followed by the action on \(K\)-theory respects Kasparov products by~\cite[Proposition~1.6.10]{LafInv}. On an equivariant \(*\)-homomorphism it is the induced map of the completions, by descent of the standard module~\cite[Proposition-Definition~1.5.5 and Proposition~1.6.1]{LafInv}. Thus uniqueness in \Cref{lem:descent} identifies the action with \(F_j\). In this case naturality and \eqref{eq:factor} also follow directly from~\cite[Propositions~1.7.4 and~1.7.6]{LafInv}. Formula \eqref{eq:cutoffprojection} works over the reals by the real universal property.
-
-\subsection{Induction from finite subgroups}
-
-Write \(\ci\) for the objects of \(KK^G\) isomorphic to \(\operatorname{Ind}_H^G C\), with \(H\) finite and \(C\) an \(H\)-\(C^*\)-algebra. Let \(\langle\ci\rangle\) be the localizing subcategory they generate.
-
-\begin{lemma}\label[lemma]{lem:comparison}
-If \(B\in\langle\ci\rangle\), then \(i_B\colon F_j(B)\to R_j(B)\) is an isomorphism for all \(j\).
-\end{lemma}
-\begin{proof}
-By \Cref{lem:descent} and \eqref{eq:suspension} the class of such objects is closed under suspension and its inverse, satisfies two out of three for exact triangles and is closed under countable direct sums. It suffices to consider \(B=\operatorname{Ind}_H^G C\).
-
-Choose representatives \(s_x\) for \(x\in G/H\). Elements of \(B\) are functions \(a\colon G\to C\) satisfying \(a(sh)=h^{-1}\cdot a(s)\) for \(h\in H\), with \(\|a(s_x)\|\) vanishing at infinity. The action is by left translation. Consider finite sums \(\sum_g a_g u_g\) with each \(a_g\) supported on finitely many cosets. They form the algebra of finite matrices over \(C\rtimes_r H\) indexed by \(G/H\), by the formula
-\begin{equation}\label{eq:indmatrix}
-        \left(\sum_g a_g u_g\right)_{xy}
-           =\sum_{h\in H}a_{s_x h s_y^{-1}}(s_x)u_h .
-\end{equation}
-Indeed if \(g=s_x h s_y^{-1}\), then \(g^{-1}s_x=s_yh^{-1}\), so the next coefficient is acted on by \(h\). This gives precisely matrix multiplication with the crossed product in the entries. Conversely the coefficients of a finite matrix recover the functions by equivariance.
-
-For a finite set of cosets \(D\) the corner on \(D\times D\) uses only the group labels \(s_x h s_y^{-1}\) with \(x,y\in D\) and \(h\in H\). Each coefficient norm is bounded by the reduced norm by compression of the regular representation to a pair of group coordinates. Conversely the reduced norm is bounded by the sum of the coefficient norms. Thus this corner is a closed subalgebra in both completions with equivalent norms. The union of the corners is dense in both, by truncating first in \(G\) and then in \(G/H\). Continuity gives the result.
-\end{proof}
-
-\begin{proof}[Proof of \Cref{thm:analytic} for separable coefficients]
-Meyer and Nest~\cite[Theorem~4.7]{MN} give an exact triangle
-\[
-             S N_A\longrightarrow P_A\xrightarrow{D_A} A
-                             \longrightarrow N_A
-\]
-with \(P_A\in\langle\ci\rangle\) and \(\Res_H^G N_A=0\) in \(KK^H\) for every compact subgroup \(H\). These are exactly the finite subgroups. By reduced descent \(K_*(N_A\rtimes_rH)=0\). As \(H\) is finite the coefficient bounds in the proof of \Cref{lem:comparison} give an isomorphism of topological algebras \(L_H(N_A)\cong N_A\rtimes_r H\). Applying \eqref{eq:vanish} to \(N_A\) gives \(F_*(N_A)=0\). Hence \(F_j(D_A)\) is an isomorphism.
-
-By~\cite[Theorem~5.2]{MN}, \(T_j(D_A)\) and \(\mu^r_{P_A}\) are isomorphisms. Apply \eqref{eq:factor} at \(P_A\) and use \Cref{lem:comparison}. Naturality now gives
-\[
-         \mu_A^1=F_j(D_A)\,i_{P_A}^{-1}\,\mu^r_{P_A}\,T_j(D_A)^{-1}.
-\]
-All four factors are isomorphisms.
-\end{proof}
-
-\subsection{Directed unions}\label{sec:unions}
-
-\begin{proof}[Completion of the proof of \Cref{thm:analytic}]
-Since \(G\) is countable, the translates of any countable subset of \(A\) generate a separable invariant \(C^*\)-subalgebra. These subalgebras \(B\) form a directed family. Consequently \(\colim_B F_j(B)=F_j(A)\). On the topological side, for \(Y\) as in \eqref{eq:top} we have
-\begin{equation}\label{eq:separable}
-    \colim_B KK^G(C_0(Y),S^jB)\ \cong\ KK^G(C_0(Y),S^jA).
-\end{equation}
-
-Here one can use the description by cycles on countably generated Hilbert modules. We give the argument for \(j=0\). For a cycle \((E,\varphi,F)\) take a countable set of generators of \(E\). For each compactness condition on a countable dense \(*\)-subalgebra of \(C_0(Y)\) and each group element, choose a sequence of finite sums of rank one operators approximating the compact operator. Include the vectors in all these sums. Close this countable set under the group action, the grading, \(F,F^*\) and the action of the dense subalgebra, obtaining a countable set \(W\). Take \(B\) to contain all inner products of pairs of elements of \(W\). The submodule \(E_B=\overline{\operatorname{span}(WB)}\) contains \(W\), by applying an approximate identity of \(B\) to each vector. The operators and their adjoints restrict to \(E_B\), and the rank one approximations show that the compactness conditions still hold. The natural isometry \(E_B\otimes_B A\to E\) is onto since its range contains the generators.
-
-For a homotopy carry out the same construction over \(C([0,1],A)\), including in \(B\) the ranges of the countably many inner product paths. For given end cycles defined over a smaller algebra include that algebra as well. To restrict the endpoint unitary identifications, approximate the images of the chosen generators by finite sums of generators of the end modules times coefficients in \(A\). Do the same for the inverse images of the end generators using the evaluated homotopy generators. Including the coefficients in these countably many approximations in \(B\) makes both unitaries and their inverses restrict. This proves injectivity in \eqref{eq:separable}. For suspensions also include the ranges of the corresponding \(C_0(\R^j,A)\)-valued coefficients, which are separable.
-
-Thus we can compute the assembly of a cycle over \(A\) by applying \eqref{eq:cutoffprojection} over a separable \(B\) and then passing to \(A\). Naturality makes the result independent of \(B\) and preserves \eqref{eq:factor}. Taking the colimit over \(Y\) proves the theorem.
-\end{proof}
-
-For completeness we describe the directed union form of analytic assembly for arbitrary discrete \(G\). Take the colimit of \(\Ktop_j(L,B)\) over countable \(L\le G\) and separable \(L\)-invariant \(B\subset A\), ordered by inclusion in both variables. We check the maps for subgroup inclusions, since the action on coefficients enters here as well.
-
-Let \(L\le K\) be countable. For an \(L\)-algebra \(B\) the corner at the identity coset is the isometric homomorphism
-\[
- \begin{aligned}
-    j_B\colon L_L(B)&\longrightarrow L_K(\operatorname{Ind}_L^K B),\\
-    b u_l&\longmapsto f_b u_l,\qquad
-      f_b(k)=\begin{cases}
-        k^{-1}\cdot b& k\in L,\\
-        0& k\notin L .
-      \end{cases}
- \end{aligned}
-\]
-On \(K\)-theory it is natural for morphisms of \(KK^L\). Indeed its two functors are \(F^L_j\) and \(F^K_j\operatorname{Ind}_L^K\), by functoriality of induction~\cite[Section~3.2]{MN}, and we can apply the arrow category argument of \Cref{lem:descent}.
-
-Let \(C\) be a separable \(K\)-algebra and first enlarge the coefficients by \(B\hookrightarrow C|_L\). For \(Y\) in the probability simplex on \(L\), the space \(K\times_LY\) embeds in the simplex on \(K\) by \([k,y]\mapsto ky\), as a disjoint union of copies of \(Y\) on the left cosets. Its function algebra is \(\operatorname{Ind}_L^K C_0(Y)\). Extending a cutoff function by zero off the identity coset gives the cutoff projection \(j_{C_0(Y)}(e_Y)\).
-
-For \(x\in KK^L(C_0(Y),C|_L)\) the induced class on \(K\times_LY\) is \(\epsilon_C\circ\operatorname{Ind}_L^K x\). Here \(\epsilon_C\) is given by the equivariant homomorphism
-\[
-  \operatorname{Ind}_L^K(C|_L)\longrightarrow\cK(V)\otimes C,\qquad
-        f\longmapsto\operatorname{diag}_{kL}\big(k\cdot f(k)\big)\oplus0
-\]
-followed by the \(KK^K\)-inverse of the corner embedding of \(C\) at the last summand of \(V=\ell^2(K/L;\F)\oplus\F\). The representation on \(V\) is the permutation representation plus the trivial representation. The diagonal entries are independent of the representatives and vanish at infinity.
-
-After applying \(F_0^K\), the composite of the identity coset corner with \(\epsilon_C\) induces the inclusion of crossed products. To see this, apply \eqref{eq:inner}. Every \(l\in L\) fixes the identity coset, so the resulting map is the usual inclusion followed by a fixed rank one corner. With the action on \(\cK(V)\) removed, this corner is homotopic to the last summand corner by a plane rotation. Naturality of \(j_B\) and the cutoff formula therefore give
-\[
- \mu^1_{K,C}(\epsilon_C\circ\operatorname{Ind}_L^K x)
-         =(\mathrm{incl})_*\,\mu^1_{L,C|_L}(x).
-\]
-Suspension gives the other degrees. Since the maps at each stage are isomorphisms, this also verifies compatibility of the transition maps with composition. Taking the colimit gives
-\[
-      \colim_{(L,B)}\Ktop_j(L,B)
-             \xrightarrow{\ \cong\ }\colim_{(L,B)}K_j(L_L(B))
-             \xrightarrow{\ \cong\ }K_j(\LG),
-\]
-where the last isomorphism follows by density of the union.
 
 \subsection*{AI Declaration}
 The proof was discovered by OpenAI's GPT-6.3 Astra under the substantial direction of the author. The manuscript and the Lean formalization were written by Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
@@ -1274,16 +1252,16 @@ Classifying space for proper actions and \(K\)-theory of group \(C^*\)-algebras.
 In \emph{\(C^*\)-Algebras: 1943--1993}, Contemp. Math. \textbf{167},
 Amer. Math. Soc., Providence, RI, 1994, 240--291.
 
-\bibitem[BCM04]{BCM}
-A.~J.~Berrick, I.~Chatterji and G.~Mislin.
-From acyclic groups to the Bass conjecture for amenable groups.
-\emph{Math. Ann.} \textbf{329} (2004), 597--621.
-
 \bibitem[BEL08]{BEL}
 A.~Bartels, S.~Echterhoff and W.~L\"uck.
 Inheritance of isomorphism conjectures under colimits.
 In \emph{\(K\)-Theory and Noncommutative Geometry},
 EMS Ser. Congr. Rep., European Mathematical Society, Z\"urich, 2008, 41--70.
+
+\bibitem[CEN03]{CEN}
+J.~Chabert, S.~Echterhoff and R.~Nest.
+The Connes--Kasparov conjecture for almost connected groups and for linear \(p\)-adic groups.
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{97} (2003), 239--278.
 
 \bibitem[CM90]{CM}
 A.~Connes and H.~Moscovici.
@@ -1295,15 +1273,15 @@ A.~Connes and G.~Skandalis.
 The longitudinal index theorem for foliations.
 \emph{Publ. Res. Inst. Math. Sci.} \textbf{20} (1984), 1139--1183.
 
-\bibitem[DL98]{DL}
-J.~F.~Davis and W.~L\"uck.
-Spaces over a category and assembly maps in isomorphism conjectures in \(K\)- and \(L\)-theory.
-\emph{\(K\)-Theory} \textbf{15} (1998), 201--252.
-
 \bibitem[Kar68]{Kar}
 M.~Karoubi.
 Alg\`ebres de Clifford et \(K\)-th\'eorie.
 \emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{1} (1968), 161--270.
+
+\bibitem[Kar01]{KarDes}
+M.~Karoubi.
+A descent theorem in topological \(K\)-theory.
+\emph{\(K\)-Theory} \textbf{24} (2001), 109--114.
 
 \bibitem[Laf02a]{LafInv}
 V.~Lafforgue.
@@ -1315,12 +1293,6 @@ V.~Lafforgue.
 Banach \(KK\)-theory and the Baum--Connes conjecture.
 In \emph{Proceedings of the International Congress of Mathematicians}, Vol.~II, Beijing, 2002,
 Higher Education Press, Beijing, 795--812.
-
-\bibitem[L\"uc05]{Lue}
-W.~L\"uck.
-Survey on classifying spaces for families of subgroups.
-In \emph{Infinite Groups: Geometric, Combinatorial and Dynamical Aspects},
-Progr. Math. \textbf{248}, Birkh\"auser, Basel, 2005, 269--322.
 
 \bibitem[LS26]{LS}
 W.~L\"uck and T.~Schick.
@@ -1347,11 +1319,6 @@ The Baum--Connes conjecture for hyperbolic groups.
 OpenAI.
 \href{https://github.com/openai/math/blob/main/preprints/The-l1-Bass-Conjecture-for-Discrete-Groups-October-5-2026/l1-bass-conjecture.pdf}{The \(\ell^1\)-Bass conjecture for discrete groups}.
 Preprint, October 5, 2026.
-
-\bibitem[Seg74]{Seg}
-G.~Segal.
-Categories and cohomology theories.
-\emph{Topology} \textbf{13} (1974), 293--312.
 
 \bibitem[Ska02]{Ska}
 G.~Skandalis.
