@@ -73,7 +73,7 @@ Email: \texttt{phoenix1203@uchicago.edu}.}}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove the Bost conjecture with coefficients in arbitrary real or complex \(G\)-\(C^*\)-algebras for every discrete group \(G\). Given a family of idempotents over the \(\ell^1\) crossed product, we construct matrices of small propagation on the simplex of probability measures on \(G\). Exterior multiplication by Bott classes turns small propagation into an exact equality of positions. The construction preserves any positions already given on a subfamily, which yields injectivity. We also prove the isomorphism for the analytic assembly map defined by descent.
+We prove the Bost conjecture with coefficients in arbitrary real or complex \(G\)-\(C^*\)-algebras for every discrete group \(G\). Given a family of idempotents over the \(\ell^1\) crossed product, we construct matrices of small propagation on the simplex of probability measures on \(G\). Exterior multiplication by Bott classes turns small propagation into an exact equality of positions. The construction preserves any positions already given on a subfamily, which yields injectivity. We prove the analytic form of the conjecture by descent and localization in equivariant \(KK\)-theory.
 \end{abstract}
 \displayglue
 
@@ -136,7 +136,7 @@ In particular, the Baum--Connes assembly map with coefficients in \(A\) is injec
 \]
 is injective, respectively surjective. Indeed the composite with \(\mu^1_{G,A}\) is the Baum--Connes map. We discuss the extension by directed unions to arbitrary discrete groups in \Cref{sec:unions}.
 
-The \(\ell^1\) Hattori--Stallings trace of an idempotent matrix over \(\ell^1(G;\C)\) is obtained by summing the coefficients of its diagonal entries over each conjugacy class. Berrick, Chatterji and Mislin~\cite[Theorem~1.4 and Conjecture~2.2]{BCM} proved that, for a countable group, rational surjectivity of \(\mu_{G,\C}\) in degree zero implies that every such trace is supported on finitely many conjugacy classes of finite-order elements. OpenAI~\cite[Theorem~1.1]{Bass} proved this assertion, the \(\ell^1\)-Bass conjecture, for all discrete groups. We use a pairing of probability measures from that work in \Cref{sec:connection}.
+The \(\ell^1\) Hattori--Stallings trace of an idempotent matrix over \(\ell^1(G;\C)\) is obtained by summing the coefficients of its diagonal entries over each conjugacy class. Berrick, Chatterji and Mislin~\cite[Theorem~1.4 and Conjecture~2.2]{BCM} proved that, for a countable group, rational surjectivity of the complex Bost map in degree zero implies that every such trace is supported on finitely many conjugacy classes of finite-order elements. OpenAI~\cite[Theorem~1.1]{Bass} proved this assertion, the \(\ell^1\)-Bass conjecture, for all discrete groups. We use a pairing of probability measures from that work in \Cref{sec:connection}.
 
 A family of idempotents on a sphere can have constant trace and nonzero reduced class, even for the trivial group. To retain the class we assign to each row of a matrix a position, a finitely supported probability measure on \(G\). If the coefficient of \(g\) in entry \(ij\) is nonzero, we ask that \(g\) carry the position of row \(j\) to that of row \(i\). Assembly forgets these positions. The product in \eqref{eq:twist} explains why the same geometry works with coefficients. Along a path the group labels multiply to the displacement between its endpoints. The action on successive coefficients changes neither this displacement nor the bounds on their norms.
 
@@ -403,9 +403,9 @@ For an exact idempotent \(v\) and \(D=\chi(t)\), \eqref{eq:Bott} is \(P_0\) on t
 
 \section{A transfer theorem for idempotents}\label{sec:reduction}
 
-Let \(G\) be finitely generated, with word length \(|\,\cdot\,|\) for a finite symmetric generating set. The size \(d\) of the input matrix will be fixed. Put
+Let \(G\) be finitely generated, with word length \(|\,\cdot\,|\) for a finite symmetric generating set. Fix the size \(d_0\) of the input matrix. Put
 \[
-     \cD=M_d(\LG),\qquad \cD_g=M_d(B_g),\qquad
+     \cD=M_{d_0}(\LG),\qquad \cD_g=M_{d_0}(B_g),\qquad
      \|w\|_{\cD}=\max_i\sum_j\|w_{ij}\|_{L_G(A)} .
 \]
 For \(p\in\cD\) and \(a\ge0\) set
@@ -413,7 +413,7 @@ For \(p\in\cD\) and \(a\ge0\) set
               \|p\|_a=\sum_{g\in G}e^{a|g|}\|p[g]\|_{\cD}.
 \end{equation}
 By \eqref{eq:grading}, \(\cD_g\cD_h\subset\cD_{gh}\) and \eqref{eq:moment} is submultiplicative. In particular
-\(\|p\|_{\cD}\le\|p\|_0\le d\|p\|_{\cD}\). For larger matrices we will sum norms of blocks in \(\cD\).
+\(\|p\|_{\cD}\le\|p\|_0\le d_0\|p\|_{\cD}\). For larger matrices we will sum norms of blocks in \(\cD\).
 
 \begin{theorem}\label{thm:transfer}
 Let \(p\colon Z\to\cD\) be a continuous family of idempotents on a finite complex \(Z\). Suppose \(\|p\|_a\le M\) uniformly for some \(a>0\). Then there are families \(a_n\) and lists of positions as in \Cref{prop:localization}, satisfying \eqref{eq:small}. After forgetting positions, \(\corr(a_n)\) is homotopic to an idempotent whose image is isomorphic to that of \(p\) plus a fixed free summand.
@@ -523,7 +523,13 @@ Here each block acts by left multiplication on \(\cD\) with operator norm equal 
  \sum_{b_1,\ldots,b_m,c'} e^{a\Delta}\|W_{\boldsymbol g}\|_{\cD}
        &\le \|p\|_a^{m+1} .\label{eq:productbound}
 \end{align}
-The first assertion follows from \eqref{eq:grading} and the second by summing independently over the increments. In particular every product starts and ends in prescribed group coordinates, even when the individual entries of \(p\) do not commute.
+Indeed, writing \(p[g]=p_g u_g\) with \(p_g\in M_{d_0}(A)\), we have
+\[
+ W_{\boldsymbol g}
+   =p_{g_0}(g_0\cdot p_{g_1})\cdots
+      \big((g_0\cdots g_{m-1})\cdot p_{g_m}\big)u_{b^{-1}c'} .
+\]
+The action on the matrix entries is isometric. Taking norms and summing independently over the increments gives \eqref{eq:productbound}.
 
 Write \(E_b\) for the group coordinate projection. For a scalar coefficient form \(a_m\) compactly supported in total time put
 \begin{equation}\label{eq:integral}
@@ -657,7 +663,7 @@ For a row \(\mu\) of the first weighted kernel and rows \(\nu_x\) of the second,
 \[
                          \int \mu(\dd x)\,\nu_x(E)
 \]
-where \(x\) here includes all intermediate indices. For fixed \(E\) the integrand is strongly measurable, being a limit of countable sums of measurable scalar functions times fixed block products. Define the integral first for simple functions in the indicated order of multiplication and then by approximation against \(|\mu|\). Summing over finite partitions gives the variation bound \(\|\mu\|_{\rm var}\sup_x\|\nu_x\|_{\rm var}\). Absolute convergence of the scalar integrals for fixed concatenations gives associativity. The weights cancel at intermediate indices. Since they are bounded below, undoing them leaves each fixed row of a product of finite variation.
+where \(x\) here includes all intermediate indices. For fixed \(E\) the integrand is strongly measurable, being a countable sum of measurable scalar functions times fixed block products. Define the integral first for simple functions in the indicated order of multiplication and then by approximation against \(|\mu|\). Summing over finite partitions gives the variation bound \(\|\mu\|_{\rm var}\sup_x\|\nu_x\|_{\rm var}\). Absolute convergence of the scalar integrals for fixed concatenations gives associativity. The weights cancel at intermediate indices. Since they are bounded below, undoing them leaves each fixed row of a product of finite variation.
 
 To separate these measures take the functions
 \[
@@ -927,7 +933,7 @@ This change of basis is made on the measure kernels after differentiation. We us
 \begin{equation}\label{eq:row}
              \max_i\sum_{j,g}\|v_{ij}[g]\|_{\cD}.
 \end{equation}
-This dominates the row norm of \Cref{sec:geometry} after the \(d\) rows of each block are written out separately.
+This dominates the row norm of \Cref{sec:geometry} after the \(d_0\) rows of each block are written out separately.
 
 \begin{proposition}\label[proposition]{prop:rows}
 Fix \(a>0\) and \(M<\infty\). For all idempotents \(p\) with \(\|p\|_a\le M\), the following bounds hold for \(R,S\) uniformly for sufficiently large \(n\), with a common choice of \(\epsilon_*,\zeta,L\) and constants \(\gamma,c>0\).
@@ -1002,7 +1008,7 @@ Set \(\gamma=c_0/1000\). First choose \(\epsilon_*,\zeta\) so small that the sum
 
 \section{Finite matrices and the proof of the transfer theorem}\label{sec:finite}
 
-The rows of the kernels in \Cref{prop:rows} are indexed by triples \((b,x,I)\), where \(b\in G\), \(x\) is a step function and \(I\) specifies a differential monomial. We replace the step functions by finitely many representatives modulo \(G\). Each triple \((b,x,I)\), with \(x\) now a chosen representative or one of its translates, indexes a block of \(d\) rows in the resulting matrices. Throughout this section \(R,S\) denote the conjugated kernels, which satisfy \eqref{eq:relations} by \Cref{lem:measure,prop:rows}.
+The rows of the kernels in \Cref{prop:rows} are indexed by triples \((b,x,I)\), where \(b\in G\), \(x\) is a step function and \(I\) specifies a differential monomial. We replace the step functions by finitely many representatives modulo \(G\). Each triple \((b,x,I)\), with \(x\) now a chosen representative or one of its translates, indexes a block of \(d_0\) rows in the resulting matrices. Throughout this section \(R,S\) denote the conjugated kernels, which satisfy \eqref{eq:relations} by \Cref{lem:measure,prop:rows}.
 
 \begin{lemma}\label[lemma]{lem:sample}
 There are finite matrices \(R_\tau,S_\tau\) over \(\LG\), with \(\|R_\tau\|,\|S_\tau\|\le e^{\gamma n}\), satisfying \eqref{eq:relations} up to errors \(e^{-cn^2}\) in \(\|\cdot\|\). They are continuous in the parameters, including \(\tau\). At \(\tau=0\) they satisfy \eqref{eq:constant} up to the same order of error. The block indices are independent of the parameter in \(Z\) and of \(\tau\).
@@ -1044,7 +1050,7 @@ Using \eqref{eq:position}, assign to the summand indexed by \((b,x,I)\) the posi
            \delta_b&q(x)\le .70.
         \end{cases}
 \]
-All \(d\) rows in this block have the same position in \(P\). Its support has at most \(N_r\) elements, independently of \(n\). At \(\tau=1\) retain in \(R_1,S_1\) just the blocks with
+All \(d_0\) rows in this block have the same position in \(P\). Its support has at most \(N_r\) elements, independently of \(n\). At \(\tau=1\) retain in \(R_1,S_1\) just the blocks with
 \begin{equation}\label{eq:near}
               q(x),q(x')>.70,\qquad
               \|\pi(x)-\pi(x')\|_2\le n^{-\nu/4}
@@ -1205,14 +1211,16 @@ All four factors are isomorphisms.
 \subsection{Directed unions}\label{sec:unions}
 
 \begin{proof}[Completion of the proof of \Cref{thm:analytic}]
-For \(G\) countable, the separable \(G\)-invariant \(C^*\)-subalgebras \(B\subset A\) form a directed family containing any prescribed countable set in some member. Consequently \(\colim_B F_j(B)=F_j(A)\). On the topological side, for \(Y\) as in \eqref{eq:top} we have
+Since \(G\) is countable, the translates of any countable subset of \(A\) generate a separable invariant \(C^*\)-subalgebra. These subalgebras \(B\) form a directed family. Consequently \(\colim_B F_j(B)=F_j(A)\). On the topological side, for \(Y\) as in \eqref{eq:top} we have
 \begin{equation}\label{eq:separable}
     \colim_B KK^G(C_0(Y),S^jB)\ \cong\ KK^G(C_0(Y),S^jA).
 \end{equation}
 
-Here one can use the description by cycles on countably generated Hilbert modules. We give the argument for \(j=0\). For a cycle \((E,\varphi,F)\) take a countable set of generators of \(E\). For each compactness condition on a countable dense \(*\)-subalgebra of \(C_0(Y)\) and each group element, choose a sequence of finite sums of rank one operators approximating the compact operator. Include the vectors in all these sums. Close this countable set under the group action, the grading, \(F,F^*\) and the action of the dense subalgebra, obtaining a countable set \(W\). Take \(B\) to contain all inner products of pairs of elements of \(W\). The submodule \(E_B=\overline{\operatorname{span}}\,WB\) contains \(W\), by applying an approximate identity of \(B\) to each vector. The operators and their adjoints restrict to \(E_B\), and the rank one approximations show that the compactness conditions still hold. The natural isometry \(E_B\otimes_B A\to E\) is onto since its range contains the generators.
+Here one can use the description by cycles on countably generated Hilbert modules. We give the argument for \(j=0\). For a cycle \((E,\varphi,F)\) take a countable set of generators of \(E\). For each compactness condition on a countable dense \(*\)-subalgebra of \(C_0(Y)\) and each group element, choose a sequence of finite sums of rank one operators approximating the compact operator. Include the vectors in all these sums. Close this countable set under the group action, the grading, \(F,F^*\) and the action of the dense subalgebra, obtaining a countable set \(W\). Take \(B\) to contain all inner products of pairs of elements of \(W\). The submodule \(E_B=\overline{\operatorname{span}(WB)}\) contains \(W\), by applying an approximate identity of \(B\) to each vector. The operators and their adjoints restrict to \(E_B\), and the rank one approximations show that the compactness conditions still hold. The natural isometry \(E_B\otimes_B A\to E\) is onto since its range contains the generators.
 
-For a homotopy carry out the same construction over \(C([0,1],A)\), including in \(B\) the ranges of the countably many inner product paths. For given end cycles defined over a smaller algebra include that algebra as well. To restrict the endpoint unitary identifications, approximate the images of the chosen generators by finite sums of generators of the end modules times coefficients in \(A\). Do the same for the inverse images of the end generators using the evaluated homotopy generators. Including the coefficients in these countably many approximations in \(B\) makes both unitaries and their inverses restrict. This proves injectivity in \eqref{eq:separable}. For suspensions also include the ranges of the corresponding \(C_0(\R^j,A)\)-valued coefficients, which are separable. Taking the colimit over \(Y\) and using naturality proves the theorem.
+For a homotopy carry out the same construction over \(C([0,1],A)\), including in \(B\) the ranges of the countably many inner product paths. For given end cycles defined over a smaller algebra include that algebra as well. To restrict the endpoint unitary identifications, approximate the images of the chosen generators by finite sums of generators of the end modules times coefficients in \(A\). Do the same for the inverse images of the end generators using the evaluated homotopy generators. Including the coefficients in these countably many approximations in \(B\) makes both unitaries and their inverses restrict. This proves injectivity in \eqref{eq:separable}. For suspensions also include the ranges of the corresponding \(C_0(\R^j,A)\)-valued coefficients, which are separable.
+
+Thus we can compute the assembly of a cycle over \(A\) by applying \eqref{eq:cutoffprojection} over a separable \(B\) and then passing to \(A\). Naturality makes the result independent of \(B\) and preserves \eqref{eq:factor}. Taking the colimit over \(Y\) proves the theorem.
 \end{proof}
 
 For completeness we describe the directed union form of analytic assembly for arbitrary discrete \(G\). Take the colimit of \(\Ktop_j(L,B)\) over countable \(L\le G\) and separable \(L\)-invariant \(B\subset A\), ordered by inclusion in both variables. We check the maps for subgroup inclusions, since the action on coefficients enters here as well.
