@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Bost",
+  "theorem_names": [
+    "Bost.bost",
+    "Bost.bost_on_nerve",
+    "Bost.Proper.Flag.contractible",
+    "Bost.Proper.Flag.empty",
+    "Bost.TopK.coset_coefficients",
+    "Bost.complex_periodicity",
+    "Bost.real_periodicity"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
