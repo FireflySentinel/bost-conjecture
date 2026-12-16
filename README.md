@@ -4,9 +4,9 @@
 
 Qiyuan (Alex) Gu
 
-**Theorem.** Let $G$ be a discrete group and let $\mathbb F$ be $\mathbb R$ or $\mathbb C$. The assembly map $H^G_n(\underline{E}G;\mathbf K)\to K_n(\ell^1(G;\mathbb F))$ is an isomorphism for every $n\in\mathbb Z$.
+**Theorem.** Let $G$ be a discrete group and $A$ a real or complex $G$-$C^*$-algebra. The orbit-category Bost assembly map $H_j^G(\underline{E}G;\mathbf K_A)\to K_j(A\rtimes_{\ell^1}G)$ is an isomorphism for every $j\in\mathbb Z$. For countable $G$, the analytic Bost assembly map is also an isomorphism.
 
-As a consequence, the Baum–Connes assembly map of $G$ is injective, respectively surjective, if and only if the map $K_\ast(\ell^1(G))\to K_\ast(C^\ast_r(G))$ is, and the canonical trace of every idempotent matrix over $\ell^1(G)$ is rational.
+Consequently, the Baum–Connes assembly map with coefficients is injective, respectively surjective, if and only if the comparison map $K_j(A\rtimes_{\ell^1}G)\to K_j(A\rtimes_r G)$ is.
 
 Paper: [`paper/bost.pdf`](paper/bost.pdf) (LaTeX source in `paper/`). Zenodo: [10.5281/zenodo.25253121](https://doi.org/10.5281/zenodo.25253121) (all versions).
 
@@ -19,6 +19,6 @@ cd lean
 lake exe cache get && lake build
 ```
 
-`lean/Challenge.lean` states the main results over Mathlib alone. `Bost.bost` is the theorem above.
+`lean/Challenge.lean` states the main results over Mathlib alone. `Bost.bost` proves the scalar case $A=\mathbb R,\mathbb C$ in every integer degree.
 
 The files in `lean/OAI/` are copied from `lean/OAI/Analysis/Conductivity/` in https://github.com/openai/math (Apache License 2.0).
