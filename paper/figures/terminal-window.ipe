@@ -1,0 +1,154 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="basic">
+<layout paper="361 123" origin="0 0" frame="361 123"/>
+<pen name="main" value="0.52"/>
+<pen name="fine" value="0.33"/>
+<color name="shade" value="0.91"/>
+<color name="guide" value="0.45"/>
+<dashstyle name="dashed" value="[3 2.4] 1.8"/>
+<dashstyle name="guide" value="[2.45 2.2] 0"/>
+<textsize name="small" value="\small"/>
+<textstyle name="math" type="label" begin="$" end="$"/>
+</ipestyle>
+<page>
+<layer name="shading"/>
+<layer name="lines"/>
+<layer name="labels"/>
+<view layers="shading lines labels" active="lines"/>
+<path layer="shading" matrix="1 0 0 1 7.8 16.5" fill="shade">
+252 65 m
+348 65 l
+348 87 l
+252 87 l
+h
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="fine" cap="0" join="0" dash="guide">
+252 87 m
+252 65 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="guide" pen="fine" cap="0" join="0" dash="guide">
+252 49 m
+84 18 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="guide" pen="fine" cap="0" join="0" dash="guide">
+280 49 m
+161 18 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="guide" pen="fine" cap="0" join="0" dash="guide">
+316 49 m
+260 18 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="guide" pen="fine" cap="0" join="0" dash="guide">
+348 49 m
+348 18 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="fine" cap="0" join="0">
+0 89.5 m
+0 93 l
+96 93 l
+96 89.5 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="fine" cap="0" join="0">
+252 89.5 m
+252 93 l
+348 93 l
+348 89.5 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+0 70 m
+348 70 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+84 0 m
+348 0 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+0 66.9 m
+0 73.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+32 66.9 m
+32 73.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+64 66.9 m
+64 73.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+96 66.9 m
+96 73.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+132 66.9 m
+132 73.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+168 66.9 m
+168 73.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+204 66.9 m
+204 73.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+280 66.9 m
+280 73.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+316 66.9 m
+316 73.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+348 66.9 m
+348 73.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+84 -3.1 m
+84 3.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+161 -3.1 m
+161 3.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+260 -3.1 m
+260 3.1 l
+</path>
+<path layer="lines" matrix="1 0 0 1 7.8 16.5" stroke="black" pen="main" cap="0" join="0">
+348 -3.1 m
+348 3.1 l
+</path>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="48 100.4" stroke="black" type="label" halign="center" valign="center" size="small" style="math">x</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="300 100.4" stroke="black" type="label" halign="center" valign="center" size="small" style="math">[T-1,T]</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="0 56.1" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">-1</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="32 56.1" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">a_1</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="64 56.1" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">a_2</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="96 56.1" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">0</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="132 56.1" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">t_1</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="168 56.1" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">t_2</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="204 56.1" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">t_3</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="280 56.1" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">t_4</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="316 56.1" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">t_5</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="348 56.1" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">T</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="16 77.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">x_0</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="48 77.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">x_1</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="80 77.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">x_2</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="114 77.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">b_1o</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="150 77.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">b_2o</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="186 77.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">b_3o</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="242 77.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">b_4o</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="298 77.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">b_5o</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="332 77.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">b_6o</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="73 0" stroke="black" type="label" halign="right" valign="center" size="small" style="math">F_Tx</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="84 -13.9" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">-1</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="161 -13.9" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">t_4-T</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="260 -13.9" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">t_5-T</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="348 -13.9" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">0</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="122.5 7.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">b_4o</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="210.5 7.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">b_5o</text>
+<text layer="labels" matrix="1 0 0 1 7.8 16.5" transformations="translations" pos="304 7.5" stroke="black" type="label" halign="center" valign="baseline" size="small" style="math">b_6o</text>
+</page>
+</ipe>

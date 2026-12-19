@@ -8,7 +8,7 @@ $$
 \mu^1_{G,A}\colon K^{\mathrm{top}}_j(G,A)\longrightarrow K_j(L^1(G,A))
 $$
 
-is an isomorphism. The theorem includes nonunital and nonseparable coefficient algebras.
+is an isomorphism. The theorem includes nonunital and nonseparable coefficient algebras. For discrete groups, [Corollary 8.8](paper/bost.pdf#page=33) gives the same conclusion without a countability assumption.
 
 Consequently, the Baum–Connes assembly map with coefficients in $A$ is injective, respectively surjective, if and only if the comparison map $K_j(L^1(G,A))\to K_j(A\rtimes_r G)$ is.
 

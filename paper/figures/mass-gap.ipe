@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<!DOCTYPE ipe SYSTEM "ipe.dtd">
+<ipe version="70218" creator="Ipe 7.2.29">
+<preamble>\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}</preamble>
+<ipestyle name="basic">
+<layout paper="218 205" origin="0 0" frame="218 205"/>
+<pen name="main" value="0.52"/>
+<pen name="fine" value="0.33"/>
+<color name="shade" value="0.91"/>
+<color name="guide" value="0.45"/>
+<dashstyle name="dashed" value="[3 2.4] 1.8"/>
+<dashstyle name="guide" value="[2.45 2.2] 0"/>
+<textsize name="small" value="\small"/>
+<textstyle name="math" type="label" begin="$" end="$"/>
+</ipestyle>
+<page>
+<layer name="shading"/>
+<layer name="lines"/>
+<layer name="labels"/>
+<view layers="shading lines labels" active="lines"/>
+<path layer="shading" matrix="1 0 0 1 9 16" fill="shade">
+0 0 m
+200 0 l
+100 57.735 l
+h
+</path>
+<path layer="lines" matrix="1 0 0 1 9 16" stroke="black" pen="fine" cap="0" join="0">
+0 0 m
+100 57.735 l
+200 0 l
+</path>
+<path layer="lines" matrix="1 0 0 1 9 16" stroke="black" pen="fine" cap="0" join="0" dash="dashed">
+100 173.205 m
+100 0 l
+</path>
+<path layer="lines" matrix="1 0 0 1 9 16" stroke="black" pen="main" cap="0" join="0">
+0 0 m
+200 0 l
+100 173.205 l
+h
+</path>
+<path layer="lines" matrix="1 0 0 1 9 16" stroke="black" pen="main" cap="0" join="0">
+84 27.713 m
+90 17.321 l
+102 17.321 l
+108 27.713 l
+102 38.105 l
+90 38.105 l
+h
+</path>
+<path layer="lines" matrix="1 0 0 1 9 16" fill="black">
+1.3 0 0 1.3 96 27.713 e
+</path>
+<path layer="lines" matrix="1 0 0 1 9 16" fill="black">
+1.3 0 0 1.3 104 27.713 e
+</path>
+<text layer="labels" matrix="1 0 0 1 9 16" transformations="translations" pos="0 -9" stroke="black" type="label" halign="center" valign="center" size="small" style="math">\delta_{\xi_1}</text>
+<text layer="labels" matrix="1 0 0 1 9 16" transformations="translations" pos="200 -9" stroke="black" type="label" halign="center" valign="center" size="small" style="math">\delta_{\xi_2}</text>
+<text layer="labels" matrix="1 0 0 1 9 16" transformations="translations" pos="100 182.5" stroke="black" type="label" halign="center" valign="center" size="small" style="math">\delta_{\xi_3}</text>
+<text layer="labels" matrix="1 0 0 1 9 16" transformations="translations" pos="105 91" stroke="black" type="label" halign="left" valign="center" size="small" style="math">w_1=w_2</text>
+<text layer="labels" matrix="1 0 0 1 9 16" transformations="translations" pos="78.8 25.78" stroke="black" type="label" halign="right" valign="baseline" size="small" style="math">z</text>
+<text layer="labels" matrix="1 0 0 1 9 16" transformations="translations" pos="113.2 25.78" stroke="black" type="label" halign="left" valign="baseline" size="small" style="math">z'</text>
+</page>
+</ipe>
