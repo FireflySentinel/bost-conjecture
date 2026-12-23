@@ -1,6 +1,9 @@
-import Bost.An.Ops.WordSample
+module
 
-/-! # Splitting the two pieces of S along an itinerary -/
+public import Bost.An.Ops.WordSample
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped unitInterval ENNReal ContDiff

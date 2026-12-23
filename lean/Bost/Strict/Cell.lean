@@ -1,4 +1,9 @@
-import Bost.Strict.Natural
+module
+
+public import Bost.Strict.Natural
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -17,7 +22,6 @@ variable {N : Type} [Fintype N] {j : ℤ} {a : ℕ}
 
 variable {T U : Orbit G}
 
-/-- The point of the balanced product given by `v : T → X` and an idempotent over `T`. -/
 def cell (v : Weight T X) (p : Reduced 𝕜 G T.T ι) : Coend 𝕜 G X ι :=
   Quot.mk _ ⟨T,v,p⟩
 

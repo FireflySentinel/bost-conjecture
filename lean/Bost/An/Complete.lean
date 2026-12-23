@@ -1,9 +1,12 @@
-import Bost.An.Transfer
-import Bost.An.Rows.Regular
-import Bost.An.Rows.TestVector
-import Bost.An.Ops
+module
 
-/-! # Transfer for a group with a word length -/
+public import Bost.An.Transfer
+public import Bost.An.Rows.Regular
+public import Bost.An.Rows.TestVector
+public import Bost.An.Ops
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An
 open Rows Rows.Scale

@@ -1,10 +1,14 @@
-import Bost.DL.Resolve
+module
+
+public import Bost.DL.Resolve
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 open ContinuousMap
 

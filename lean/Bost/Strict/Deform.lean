@@ -1,4 +1,9 @@
-import Bost.Strict.Descend
+module
+
+public import Bost.Strict.Descend
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,9 +15,7 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
-
 
 def tune (s : I) (p : SingleSpace 𝕜 G ι) : SingleSpace 𝕜 G ι :=
   ⟨⟨(p.val.val.1,(toModel p.val).adjust s),(toModel p.val).adjust_idem s,

@@ -1,7 +1,10 @@
-import Bost.Telescope.Expansion
-import Bost.Telescope.Tensor
+module
 
-/-! # Bott suspension preserves the inclusion of a summand -/
+public import Bost.Telescope.Expansion
+public import Bost.Telescope.Tensor
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

@@ -1,13 +1,9 @@
-import Bost.An.Ops.Rows
+module
 
-/-!
-# Realising the cutoff by an extra time coordinate
+public import Bost.An.Ops.Rows
 
-The operator e advances the extra time by the segment length. Thus
-evaluation at zero after extension by χ multiplies the integrand by
-χ of the total elapsed time. Inserting the extension between two strings
-resets the clock exactly once.
--/
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open AddMonoid

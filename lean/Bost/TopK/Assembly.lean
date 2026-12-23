@@ -1,7 +1,10 @@
-import Bost.TopK.Terminal
-import Bost.Telescope.Assembly
+module
 
-/-! # Assembly with values in the topological K-theory of the group algebra -/
+public import Bost.TopK.Terminal
+public import Bost.Telescope.Assembly
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -27,9 +30,6 @@ theorem evaluate_collapse (x : Limit 𝕜 G X j) :
   obtain ⟨a,p,rfl⟩ := Telescope.represents x
   rw [induced_enter,pointEquivalence_enter,image_collapse,evaluate_enter]
 
-/-- The Bost assembly map from the equivariant homology of the classifying space for proper actions to
-the topological K-theory of `ℓ¹(G; 𝕜)`. It views a matrix over a transport groupoid as a matrix over
-`ℓ¹(G; 𝕜)`. -/
 def assembly (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] [NeZero (BottData.d 𝕜)]
     (G : Type*) [Group G] (j : ℤ) :
     Limit 𝕜 G (Proper.Simplex G) j →+ K 𝕜 (Ell1 G 𝕜) j :=

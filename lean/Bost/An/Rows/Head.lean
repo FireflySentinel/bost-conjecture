@@ -1,6 +1,9 @@
-import Bost.An.Rows.Operator
+module
 
-/-! # Independence of the initial letter of a chart -/
+public import Bost.An.Rows.Operator
+
+@[expose] public section
+
 noncomputable section
 open scoped unitInterval
 namespace Bost.An.Rows

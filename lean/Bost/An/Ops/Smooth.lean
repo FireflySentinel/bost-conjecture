@@ -1,11 +1,14 @@
-import Bost.An.Ops.Columns
+module
 
-/-! # Smoothness in every finite history and future chart -/
+public import Bost.An.Ops.Columns
+
+@[expose] public section
+
 noncomputable section
 open scoped ContDiff
 namespace Bost.An.Kernel
 open Gr
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H}
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H}
 
 theorem cd_H (hb : Tame b) (l : ℤ) : GCD ∞ (fun v => C.omega b l v - 1) :=
   ((C.gcd_form hb l).d (m := ∞) (by simp)).sub (GCD.const _)

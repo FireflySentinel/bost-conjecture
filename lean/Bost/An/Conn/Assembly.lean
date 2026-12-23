@@ -1,7 +1,10 @@
-import Bost.An.Conn.Uniform
-import Bost.An.Conn.Patterns
+module
 
-/-! # The connection estimates from the lag, differential and exterior power bounds -/
+public import Bost.An.Conn.Uniform
+public import Bost.An.Conn.Patterns
+
+@[expose] public section
+
 open MeasureTheory Filter
 noncomputable section
 namespace Bost.An.Cn
@@ -12,7 +15,6 @@ namespace Par.Adm
 
 structure Bounds (hn : p.Adm n) (ζ C : ℝ) (e : ℕ) : Prop where
   beta_le : ∀ v b s i, Tame b → Monotone v → |hn.conn.beta v b s i| ≤ C * (n : ℝ) ^ (9 / 8 : ℝ)
-  /-- crude bounds for the coefficients and their first derivatives -/
   a_le : ∀ v b s i, Tame b → Monotone v → |hn.conn.a v b s i| ≤ C * (n : ℝ) ^ e
   pd_M_le : ∀ v b s i j k, Tame b → Monotone v →
     |Conn.pd (fun v => hn.conn.M v b s i j) k v| ≤ C * (n : ℝ) ^ e
@@ -22,7 +24,6 @@ structure Bounds (hn : p.Adm n) (ζ C : ℝ) (e : ℕ) : Prop where
     |deriv (fun s => hn.conn.M v b s i j) s| ≤ C * (n : ℝ) ^ e
   ds_beta_le : ∀ v b s i, Tame b → Monotone v →
     |deriv (fun s => hn.conn.beta v b s i) s| ≤ C * (n : ℝ) ^ e
-  /-- Products of curvatures at different times -/
   curv : ∀ v b (s₀ : ℝ) (ss : List ℝ) (I : Finset ℤ), Tame b → Monotone v →
     (∀ s ∈ ss, s ∈ Set.Icc s₀ (s₀ + 9)) → I.card = 2 * ss.length →
     |((ss.map fun s => Gr.twoForm (hn.conn.M v b s)).foldr (· * ·) 1 : Gr ℝ) I| ≤

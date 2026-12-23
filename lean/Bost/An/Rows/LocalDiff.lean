@@ -1,4 +1,8 @@
-import Bost.An.Rows.Compare
+module
+
+public import Bost.An.Rows.Compare
+
+@[expose] public section
 
 noncomputable section
 open Function Filter Topology

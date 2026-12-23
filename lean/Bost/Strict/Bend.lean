@@ -1,4 +1,9 @@
-import Bost.Strict.Paint
+module
+
+public import Bost.Strict.Paint
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

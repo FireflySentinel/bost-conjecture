@@ -1,5 +1,9 @@
-import Bost.An.Rows.AdmitR
-import Bost.An.Ops.Apply
+module
+
+public import Bost.An.Rows.AdmitR
+public import Bost.An.Ops.Apply
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory

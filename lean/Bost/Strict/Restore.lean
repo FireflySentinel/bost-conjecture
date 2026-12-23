@@ -1,4 +1,9 @@
-import Bost.Strict.Label
+module
+
+public import Bost.Strict.Label
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,9 +15,7 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
-
 
 def Model.shade (p : Model 𝕜 G ι) (i : Slots ι) := 3/2 - 2*p.weight i/p.δ
 

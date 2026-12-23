@@ -1,6 +1,9 @@
-import Bost.An.Channel.Fisher
+module
 
-/-! # Third order bounds uniform in the number of strings -/
+public import Bost.An.Channel.Fisher
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ch.Summary
 open Tests
@@ -36,7 +39,7 @@ theorem higher (c : Cuts) (T : Tests L r r') (hr : 1 ≤ r) :
   have h₂ (x : H) (q : Word L r m) : g (x,some q) ≤
       C * (selρ L r c.d N 0.66 P x * S.W x q P) := by
     have hh := Db.mul (by positivity) (by positivity)
-      (fun P _ => selρ_nonneg L hr c.hd (N := N) (θ := 0.66) (by norm_num) P x)
+      (fun P _ => selρ_nonneg L (r := r) c.hd (N := N) (θ := 0.66) P x)
       (fun P _ => (S.wpos P x q).le) (S.smD x) (S.smW x q) (hd B N hB hp.pos hn x)
       ((hw B N hB hp.pos hn m q).tr x⁻¹)
     exact dirD_le (Y := S.Y) (x,some q) hh js hj P hP

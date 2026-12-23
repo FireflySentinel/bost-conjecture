@@ -1,6 +1,9 @@
-import Bost.OrHom.Cell
+module
 
-/-! # Stable K-theory over an isotropy group -/
+public import Bost.OrHom.Cell
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

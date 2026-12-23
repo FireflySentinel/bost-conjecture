@@ -1,6 +1,9 @@
-import Bost.An.Ops.Apply
+module
 
-/-! # From the chart formula to exterior multiplication under the integral -/
+public import Bost.An.Ops.Apply
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter
 open scoped unitInterval

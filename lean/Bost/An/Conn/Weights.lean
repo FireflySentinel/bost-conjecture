@@ -1,18 +1,23 @@
-import Bost.An.Conn.Iterate
+module
 
-/-! # Uniform estimates for the weights of a block -/
+public import Bost.An.Conn.Iterate
+
+@[expose] public section
+
 open MeasureTheory
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn.Var
-variable {H : Type} [Group H] {b : ℤ → H} {T : Finset ℤ} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {T : Finset ℤ} {E : ℝ → ℝ}
   {B d t : ℝ} {φ : H → ℝ} {v : Path}
 
+omit [Group H] in
 theorem ev_le (hp : ∀ h, |φ h| ≤ B) {P : H →₀ ℝ} (hP : IsProb P) : |ev φ P| ≤ B := by
   change |lin φ P| ≤ B
   exact abs_le.mpr ⟨(lin_const hP (-B)).symm.le.trans (lin_mono hP fun x _ => (abs_le.mp (hp x)).1),
     (lin_mono (b := fun _ => B) hP fun x _ => (abs_le.mp (hp x)).2).trans (lin_const hP _).le⟩
 
+omit [Group H] in
 theorem weighted_step_le (hb : Tame b) (hv : Monotone v) (hE : Dist E t)
     (hT : ∀ i, b i ≠ b (i+1) → i ∈ T) (hp : ∀ h, |φ h| ≤ B) (u : ℝ) :
     |∑ i ∈ T, E (u-v i) * (φ (b i) - φ (b (i+1)))| ≤ 2*B := by
@@ -24,6 +29,7 @@ theorem weighted_step_le (hb : Tame b) (hv : Monotone v) (hE : Dist E t)
     exact (abs_sub _ _).trans ((add_le_add (hp _) (ev_le hp (avg_prob hb hE hv _))).trans (by linarith))
   · exact fun i hi => hT i fun he => hi (by simp [he])
 
+omit [Group H] in
 theorem time_weight_le (hd : 0 < d) (hb : Tame b) (hv : Monotone v) (hE : Dist E t)
     (hT : ∀ i, b i ≠ b (i+1) → i ∈ T) (hp : ∀ h, |φ h| ≤ B) (k : ℕ) (u : ℝ) :
     |∑ i ∈ T, iteratedDeriv k (cv d E) (u-v i) * (φ (b i) - φ (b (i+1)))| ≤

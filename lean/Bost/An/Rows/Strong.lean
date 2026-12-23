@@ -1,5 +1,9 @@
-import Bost.An.Rows.Scale
-import Bost.An.Conn
+module
+
+public import Bost.An.Rows.Scale
+public import Bost.An.Conn
+
+@[expose] public section
 
 noncomputable section
 open scoped unitInterval

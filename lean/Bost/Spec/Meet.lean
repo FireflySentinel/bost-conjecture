@@ -1,4 +1,9 @@
-import Bost.Spec.Carry
+module
+
+public import Bost.Spec.Carry
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

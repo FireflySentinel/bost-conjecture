@@ -1,4 +1,9 @@
-import Bost.Strict.Slides
+module
+
+public import Bost.Strict.Slides
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

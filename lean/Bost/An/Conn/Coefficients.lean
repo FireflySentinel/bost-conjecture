@@ -1,6 +1,9 @@
-import Bost.An.Conn.Extended
+module
 
-/-! # Uniform polynomial bounds and the sharper time contraction bound -/
+public import Bost.An.Conn.Extended
+
+@[expose] public section
+
 open MeasureTheory Filter
 noncomputable section
 namespace Bost.An.Cn.Par

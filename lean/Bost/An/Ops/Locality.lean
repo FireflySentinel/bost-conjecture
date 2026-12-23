@@ -1,12 +1,14 @@
-import Bost.An.Ops.Itinerary
+module
 
-/-! # Locality of the connection on the open simplex of cuts -/
+public import Bost.An.Ops.Itinerary
+
+@[expose] public section
 
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {b b' : ℤ → H} {v : ℤ → ℝ}
+variable {H : Type*} [Group H] {b b' : ℤ → H} {v : ℤ → ℝ}
 
 structure OpenCuts (v : ℤ → ℝ) : Prop where
   strict : StrictMono v

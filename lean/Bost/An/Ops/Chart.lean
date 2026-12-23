@@ -1,7 +1,10 @@
-import Bost.An.Ops.WeightedAction
-import Bost.An.Rows.Order
+module
 
-/-! # Identification of the terminal history with the normalized chart -/
+public import Bost.An.Ops.WeightedAction
+public import Bost.An.Rows.Order
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Rows.Chart
 open Ops Kernel

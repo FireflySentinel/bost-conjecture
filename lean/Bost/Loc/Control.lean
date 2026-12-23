@@ -1,4 +1,9 @@
-import Bost.Loc.Stage
+module
+
+public import Bost.Loc.Stage
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -7,7 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι :
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type*} [TopologicalSpace V] [TopologicalSpace W]
-
 
 structure Control (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (m r : ℕ) (C B δ e : ℝ) : Prop where
   uniform : Uniform 𝕜 C
@@ -80,4 +84,3 @@ theorem choose_control (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (m r : ℕ) :
   · rw [mul_div_cancel₀ _ (by positivity)]
 
 end Bost.Loc
-

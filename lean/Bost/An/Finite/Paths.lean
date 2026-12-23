@@ -1,7 +1,10 @@
-import Bost.An.Finite.Parity
-import Bost.Projection.Kernel
+module
 
-/-! # Paths of graded pairs before and after the cut -/
+public import Bost.An.Finite.Parity
+public import Bost.Projection.Kernel
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

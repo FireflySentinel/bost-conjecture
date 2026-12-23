@@ -1,6 +1,9 @@
-import Bost.An.Conn.Window
+module
 
-/-! # Two-point averaging with reflection about the midpoint -/
+public import Bost.An.Conn.Window
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn

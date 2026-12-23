@@ -1,6 +1,9 @@
-import Bost.Projection.Constant
+module
 
-/-! # The polynomial as a regular family, with propagation control -/
+public import Bost.Projection.Constant
+
+@[expose] public section
+
 noncomputable section
 open Filter Topology
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal

@@ -1,16 +1,9 @@
-import Mathlib
+module
 
-/-!
-# The universal series of Bost kernels
+public import Mathlib
 
-In the algebra of strings, E denotes one empty segment, Y the one-segment
-integral of curvature, and H the initial curvature minus the unit. We use
-the length variable X and the equivalent recursion
-  K = H + Y K + E E K K,   W = E K.
-Here E and Y have length one. This version never differentiates a word
-to generate the next coefficient. It is valid before imposing graded
-commutativity of scalar forms.
--/
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Univ
@@ -55,7 +48,6 @@ theorem fixed (e y h : A) :
     exact Finset.sum_congr rfl fun i hi => by
       simp [min_eq_left (Nat.le_of_lt_succ (Finset.mem_range.mp hi))]
 
-/-- A linear equation with no constant term in either multiplier. -/
 theorem vanish (e y : A) (U V F : A⟦X⟧)
     (hf : F = seg y * F + seg e * seg e * F * U + seg e * seg e * V * F) : F = 0 := by
   have hz (n : ℕ) : coeff n F = 0 := by

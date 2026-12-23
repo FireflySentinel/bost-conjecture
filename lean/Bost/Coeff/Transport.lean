@@ -1,6 +1,9 @@
-import Bost.KDefs
+module
 
-/-! # Transport between the objects of one orbit -/
+public import Bost.KDefs
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff

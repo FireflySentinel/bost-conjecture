@@ -1,35 +1,33 @@
-import Bost.An.Channel.Calc
+module
 
-/-!
-# Scores
+public import Bost.An.Channel.Calc
 
-Linear functionals of finitely supported vectors, the scores `E_r(P,y)`, and the bound for the number of
-centres with score `> 1/2` ([5, Lemma 4.3]).
--/
+@[expose] public section
 
 open scoped BigOperators ContDiff
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 
 namespace Bost.An
 
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
-/-- The linear functional `P ↦ ∑ P_h a_h`. -/
 def lin (a : H → ℝ) (P : H →₀ ℝ) : ℝ := P.sum fun h c => c * a h
 
+omit [Group H] in
 theorem lin_eq (a : H → ℝ) (P : H →₀ ℝ) : lin a P = Finsupp.linearCombination ℝ a P := rfl
 
+omit [Group H] in
 theorem lin_eq_sum (a : H → ℝ) {P : H →₀ ℝ} {S : Finset H} (hP : P.support ⊆ S) :
     lin a P = ∑ h ∈ S, P h * a h :=
   Finsupp.sum_of_support_subset _ hP _ (by simp)
 
+omit [Group H] in
 theorem lin_add_smul (a : H → ℝ) (P J : H →₀ ℝ) (t : ℝ) : lin a (P + t • J) = lin a P + t * lin a J := by
   simp [lin_eq]
 
+omit [Group H] in
 theorem lin_jump (a : H → ℝ) (h h' : H) : lin a (jump h h') = a h - a h' := by
   simp [lin_eq, jump]
 
@@ -37,36 +35,41 @@ theorem lin_tr (a : H → ℝ) (g : H) (P : H →₀ ℝ) : lin a (tr g P) = lin
   unfold lin tr
   rw [Finsupp.sum_mapDomain_index (by simp) (by intros; ring)]
 
+omit [Group H] in
 theorem Sm_lin (a : H → ℝ) : Sm (lin a) := by
   intro S
   simp only [fun x => lin_eq_sum a (emb_support S x)]
   exact ContDiff.sum fun i _ => (contDiff_emb S i).mul contDiff_const
 
+omit [Group H] in
 theorem Dd_lin (a : H → ℝ) (J P : H →₀ ℝ) : Dd J (lin a) P = lin a J := by
   simp only [Dd, lin_add_smul]
   have : HasDerivAt (fun t : ℝ => lin a P + t * lin a J) (1 * lin a J) 0 :=
     ((hasDerivAt_id (0 : ℝ)).mul_const _).const_add _
   rw [this.deriv, one_mul]
 
+omit [Group H] in
 theorem lin_mono {a b : H → ℝ} {P : H →₀ ℝ} (hP : IsProb P) (h : ∀ x, P x ≠ 0 → a x ≤ b x) :
     lin a P ≤ lin b P := by
   refine Finset.sum_le_sum fun x hx => mul_le_mul_of_nonneg_left (h x ?_) (hP.1 x)
   exact Finsupp.mem_support_iff.1 hx
 
+omit [Group H] in
 theorem lin_const {P : H →₀ ℝ} (hP : IsProb P) (c : ℝ) : lin (fun _ => c) P = c := by
   unfold lin
   rw [← Finsupp.sum_mul, hP.2, one_mul]
 
+omit [Group H] in
 theorem lin_nonneg {a : H → ℝ} {P : H →₀ ℝ} (hP : IsProb P) (h : ∀ x, 0 ≤ a x) : 0 ≤ lin a P := by
   rw [← lin_const hP 0]; exact lin_mono hP fun x _ => h x
 
+omit [Group H] in
 theorem lin_le_one {a : H → ℝ} {P : H →₀ ℝ} (hP : IsProb P) (h : ∀ x, a x ≤ 1) : lin a P ≤ 1 := by
   rw [← lin_const hP 1]; exact lin_mono hP fun x _ => h x
 
+omit [Group H] in
 theorem lin_add (a b : H → ℝ) (P : H →₀ ℝ) : lin (fun h => a h + b h) P = lin a P + lin b P := by
   simp only [lin, Finsupp.sum, mul_add, Finset.sum_add_distrib]
-
-/-! ### The tent function -/
 
 theorem tent_nonneg (r s : ℝ) : 0 ≤ tent r s := le_min zero_le_one (le_max_left _ _)
 theorem tent_le_one (r s : ℝ) : tent r s ≤ 1 := min_le_left _ _
@@ -94,8 +97,6 @@ theorem tent_lip {r : ℝ} (hr : 0 < r) (s s' : ℝ) : |tent r s - tent r s'| �
         rw [show (2 - s / r) - (2 - s' / r) = -((s - s') / r) by ring, abs_neg, abs_div,
           abs_of_pos hr]
 
-/-! ### Length functions -/
-
 variable (L : WordLen H)
 
 theorem len_sub (g h y : H) : |(L.len (g⁻¹ * y) : ℝ) - L.len (h⁻¹ * y)| ≤ L.len (g⁻¹ * h) := by
@@ -109,14 +110,12 @@ theorem len_sub (g h y : H) : |(L.len (g⁻¹ * y) : ℝ) - L.len (h⁻¹ * y)| 
   have h2' : (L.len (h⁻¹ * y) : ℝ) ≤ L.len (g⁻¹ * h) + L.len (g⁻¹ * y) := by exact_mod_cast h2
   rw [abs_le]; constructor <;> linarith
 
-/-- The ball about `1`. -/
 def ballF (n : ℕ) : Finset H := (L.finite_ball n).toFinset
 
 theorem mem_ballF {n : ℕ} {g : H} : g ∈ ballF L n ↔ L.len g ≤ n := by simp [ballF]
 
 theorem one_mem_ballF (n : ℕ) : (1 : H) ∈ ballF L n := by simp [mem_ballF, L.len_one]
 
-/-- All balls of radius `k r`, `k ≤ 22`, have at most `e^{γ r}` elements. -/
 theorem exists_growth : ∃ γ : ℝ, 1 ≤ γ ∧ ∀ r k : ℕ, 1 ≤ r → k ≤ 22 * r →
     ((ballF L k).card : ℝ) ≤ Real.exp (γ * r) := by
   obtain ⟨c, hc⟩ := L.growth
@@ -138,8 +137,6 @@ theorem countable_of_wordLen : Countable H := by
   rw [this]
   exact Set.countable_iUnion fun n => (L.finite_ball n).countable
 
-/-! ### Scores -/
-
 variable {L} {r : ℝ}
 
 theorem score_eq (r : ℝ) (P : H →₀ ℝ) (y : H) :
@@ -159,7 +156,6 @@ theorem score_le_one {P : H →₀ ℝ} (hP : IsProb P) (y : H) : score L r P y 
 
 theorem Sm_score (y : H) : Sm fun P => score L r P y := Sm_lin _
 
-/-- The derivative of the score. -/
 def dscore (L : WordLen H) (r : ℝ) (y h h' : H) : ℝ := tent r (L.len (h⁻¹ * y)) - tent r (L.len (h'⁻¹ * y))
 
 theorem Dd_score (y h h' : H) (P : H →₀ ℝ) :
@@ -176,7 +172,6 @@ theorem abs_dscore_le_one (y h h' : H) : |dscore L r y h h'| ≤ 1 := by
 theorem abs_dscore_le (hr : 0 < r) (y h h' : H) : |dscore L r y h h'| ≤ L.len (h⁻¹ * h') / r :=
   (tent_lip hr _ _).trans (div_le_div_of_nonneg_right (len_sub L h h' y) hr.le)
 
-/-- Where scores of vectors supported in `S` can be nonzero. -/
 theorem score_LF (hr : 0 < r) (S : Finset H) : ∃ T : Finset H, ∀ P : H →₀ ℝ, P.support ⊆ S →
     ∀ y, y ∉ T → score L r P y = 0 := by
   classical
@@ -192,7 +187,6 @@ theorem score_LF (hr : 0 < r) (S : Finset H) : ∃ T : Finset H, ∀ P : H →�
     have := (lt_of_tent hr h0).le.trans (Nat.le_ceil _)
     exact_mod_cast this
 
-/-- Two centres of score `> 1/2` have distance at most `4r`. -/
 theorem centres_close (hr : 0 < r) {P : H →₀ ℝ} (hP : IsProb P) {y z : H}
     (hy : 1 / 2 < score L r P y) (hz : 1 / 2 < score L r P z) : (L.len (y⁻¹ * z) : ℝ) ≤ 4 * r := by
   by_contra hcon
@@ -217,7 +211,6 @@ theorem centres_close (hr : 0 < r) {P : H →₀ ℝ} (hP : IsProb P) {y z : H}
   rw [score_eq] at hy hz
   linarith
 
-/-- The finite set of centres of score `> 1/2`. -/
 theorem centres_card {r : ℕ} (hr : 1 ≤ r) {P : H →₀ ℝ} (hP : IsProb P) :
     ∃ T : Finset H, (∀ y, y ∈ T ↔ 1 / 2 < score L r P y) ∧ T.card ≤ (ballF L (4 * r)).card := by
   classical
@@ -261,9 +254,6 @@ theorem phi_le_one (hr : 0 < r) {P : H →₀ ℝ} (hP : IsProb P) : phi L r P �
   have := score_le_one (L := L) (r := r) hP y
   exact max_le zero_le_one (by linarith)
 
-/-! ### Cut-offs of scores -/
-
-/-- A smooth cut-off: `0` on `(-∞, a]`, `1` on `[b, ∞)`. -/
 structure Cut (φ : ℝ → ℝ) (a b : ℝ) : Prop where
   smooth : ContDiff ℝ ∞ φ
   nonneg : ∀ s, 0 ≤ φ s
@@ -271,7 +261,6 @@ structure Cut (φ : ℝ → ℝ) (a b : ℝ) : Prop where
   zero : ∀ s ≤ a, φ s = 0
   one : ∀ s, b ≤ s → φ s = 1
 
-/-- Derivatives of a cut-off of a score. -/
 theorem Cut.db {φ : ℝ → ℝ} {a b : ℝ} (hφ : Cut φ a b) (ha : 1 / 2 < a) (n : ℕ) :
     ∃ K : ℝ, 1 ≤ K ∧ ∀ (L : WordLen H) (r : ℝ) (y : H),
       Db n K (fun P => if 1 / 2 < score L r P y then 1 else 0) fun P => φ (score L r P y) := by
@@ -301,7 +290,6 @@ theorem Cut.db {φ : ℝ → ℝ} {a b : ℝ} (hφ : Cut φ a b) (ha : 1 / 2 < a
     linarith [le_abs_self (C k)]
   · rw [hz k _ (by linarith [not_lt.1 h])]; simp
 
-/-- Existence of cut-offs with `(φ')² ≤ C φ`. -/
 theorem exists_cut {a b : ℝ} (hab : a < b) : ∃ (φ : ℝ → ℝ) (C : ℝ), Cut φ a b ∧ 0 ≤ C ∧
     (∀ s, (deriv φ s) ^ 2 ≤ C * φ s) := by
   set ψ : ℝ → ℝ := fun s => Real.smoothTransition ((s - a) / (b - a))

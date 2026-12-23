@@ -1,4 +1,9 @@
-import Bost.Strict.Point
+module
+
+public import Bost.Strict.Point
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -15,7 +20,6 @@ open ContinuousMap
 open scoped Topology.Homotopy
 variable {N : Type} [Fintype N] {j : ℤ} {a : ℕ}
 
-/-- The product of a labelled idempotent with the Bott class at the point `v`. -/
 def spin (v : Euclid (B 𝕜)) (p : Idems 𝕜 G X ι) : Idems 𝕜 G X (Next 𝕜 ι) :=
   ⟨(fun i => p.val.1 (rootIdx i),tensor p v),
     conjugate_idem (bottMat_idem p.property.1 _) (bottMat_idem base_mul _) _, by
@@ -30,6 +34,7 @@ theorem spin_cont : Continuous fun z : Euclid (B 𝕜) × Idems 𝕜 G X ι => s
       (continuous_bottMat continuous_const ((coord 𝕜).continuous.comp continuous_fst))
       continuous_const)).subtype_mk _
 
+omit [TopologicalSpace X] in
 theorem spin_matrix (v : Euclid (B 𝕜)) {p : Idems 𝕜 G X ι} {q : Y 𝕜 G ι}
     (h : p.val.2 = q.val.2) : (spin v p).val.2 = tensor q v := by
   change tensor p v = _
@@ -47,6 +52,7 @@ theorem spin_equal (v : Euclid (B 𝕜)) {p q : Y 𝕜 G ι} (h : Equal p q) :
   change Center.hom (rate v) (p.val.1 (rootIdx i)) = q.val.1 (rootIdx i)
   rw [rate_small e.2.le,Center.start,h.2 _ e.1]
 
+omit [TopologicalSpace X] in
 theorem spin_inert (v : Euclid (B 𝕜)) {p q : Idems 𝕜 G X ι} (h : Equal p q)
     (f : X → EFin G) (hf : ∀ (g : G) x, f (g • x) = g • f x) : Equal (spin v p) (spin v q) :=
   ⟨spin_matrix v (p := p) (q := push f hf q) h.1,

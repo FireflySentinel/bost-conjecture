@@ -1,6 +1,9 @@
-import Bost.An.Ops.Naturality
+module
 
-/-! # Stokes with the moving lower endpoint in absolute cut coordinates -/
+public import Bost.An.Ops.Naturality
+
+@[expose] public section
+
 noncomputable section
 open Function MeasureTheory
 open scoped ContDiff
@@ -113,7 +116,7 @@ end Bost.An.Ops
 
 namespace Bost.An.Conn
 open Gr Ops
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H}
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H}
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
 def liftForm (A : Type*) [NormedRing A] [NormedAlgebra ℝ A]
@@ -157,7 +160,7 @@ end Bost.An.Conn
 
 namespace Bost.An.Conn
 open Gr Ops
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H}
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H}
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
 def bend (b : ℤ → H) (f : (ℤ → ℝ) → Gr A) (x : ℤ → ℝ) :=

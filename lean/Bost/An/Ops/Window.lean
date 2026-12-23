@@ -1,11 +1,14 @@
-import Bost.An.Ops.Terminal
+module
 
-/-! # Long segments have only finitely many terminal columns -/
+public import Bost.An.Ops.Terminal
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops
 open Gr Kernel
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A}
 
 def Column.ofAbsolute (m : ℕ) (J : Finset ℤ) (h : J ⊆ Finset.Ioo 0 (m : ℤ)) : Column :=

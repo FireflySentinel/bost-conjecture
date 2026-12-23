@@ -1,6 +1,9 @@
-import Bost.An.Conn.Primitive
+module
 
-/-! # Reading the ordered jump kernel on an increasing sequence of cuts -/
+public import Bost.An.Conn.Primitive
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn

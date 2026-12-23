@@ -1,11 +1,14 @@
-import Bost.An.Ops.Gradient
-import Bost.An.Ops.RelativeLinear
+module
 
-/-! # Difference between the two cutoffs in a product -/
+public import Bost.An.Ops.Gradient
+public import Bost.An.Ops.RelativeLinear
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable (C : Conn H) (p : H → A)
 
 def squareField (m n : ℕ) : Field H := fun l y =>

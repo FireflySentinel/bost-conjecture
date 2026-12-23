@@ -1,6 +1,9 @@
-import Bost.An.Ops.WordSplit
+module
 
-/-! # The remaining relative word as a simplex integral -/
+public import Bost.An.Ops.WordSplit
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped unitInterval ENNReal ContDiff

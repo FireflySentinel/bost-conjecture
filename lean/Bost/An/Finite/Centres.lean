@@ -1,6 +1,9 @@
-import Bost.An.Rows.Joint
+module
 
-/-! # Coordinates in the group simplex before and after transfer -/
+public import Bost.An.Rows.Joint
+
+@[expose] public section
+
 noncomputable section
 open scoped unitInterval
 namespace Bost.An.Rows.Scale

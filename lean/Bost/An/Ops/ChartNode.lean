@@ -1,7 +1,10 @@
-import Bost.An.Ops.Trace
-import Bost.An.Ops.Chart
+module
 
-/-! # Starting an integral at a chart point -/
+public import Bost.An.Ops.Trace
+public import Bost.An.Ops.Chart
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Rows.Chart
 open Ops Ops.Node Ops.Fiber Gr

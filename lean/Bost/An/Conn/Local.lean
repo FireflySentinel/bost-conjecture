@@ -1,10 +1,13 @@
-import Bost.An.Conn.RawFace
+module
 
-/-! # Locality of the path coefficients -/
+public import Bost.An.Conn.RawFace
+
+@[expose] public section
+
 open MeasureTheory Set Filter Topology
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b b' : ℤ → H} {v v' : ℤ → ℝ} {s : ℝ}
+variable {H : Type*} [Group H] {b b' : ℤ → H} {v v' : ℤ → ℝ} {s : ℝ}
   {L : WordLen H} {f : Fix} {p : Par L f} {n : ℕ} {E : ℝ → ℝ}
 
 theorem Hs_before (d x : ℝ) {y : ℝ} (hy : y ≤ -(7/8)) : Hs d (-1) x y = 0 := by
@@ -39,7 +42,7 @@ theorem dY_out (F : SmoothField H) (hE : Dist E (1/50)) (i : ℤ)
   funext o
   rw [dY, deriv_dist_out hE ht, zero_mul]; rfl
 
-theorem pair_zero_left {Λ : Type} (K : Λ → Λ → ℝ) (Y : Λ → ℝ) : pair K 0 Y = 0 := by
+theorem pair_zero_left {Λ : Type*} (K : Λ → Λ → ℝ) (Y : Λ → ℝ) : pair K 0 Y = 0 := by
   simp [pair]
 
 theorem lay_out (F : SmoothField H) (K : F.Lab → F.Lab → ℝ) (hE : Dist E (1/50)) (d : ℝ)

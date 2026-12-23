@@ -1,11 +1,14 @@
-import Bost.An.Ops.PrefixGeneral
+module
 
-/-! # The derivative term in the cutoff formula -/
+public import Bost.An.Ops.PrefixGeneral
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A} {x y : Node H} {S : Finset ℤ} {n : ℕ}
 
 abbrev wOp (C : Conn H) (p : H → A) (n : ℕ) :=
@@ -43,7 +46,7 @@ theorem grad_move (u : relative C p) (hx : x.Tail) (hy : (tree p).Reach n x y)
   have hnot : x.l ∉ I ∪ extra x.l n := by simp [hl,extra]
   have hd : (Wfield C n x.l y * dv (x.l+n)) =
       (-1:ℤ)^(n+1) • (dv (x.l+n) * Wfield C n x.l y) := by
-    rw [← bar_bar (Wfield C n x.l y)] -- move the right generator across W
+    rw [← bar_bar (Wfield C n x.l y)]
     rw [bar_mul_dv,bar_bar,show bar (Wfield C n x.l y) = _ from
       (degree_W C y.tame y.v n x.l).parity,mul_smul_comm]
   rw [Gr.mul_congr (fun _ _ => rfl) (fun J hj => slope ht u J

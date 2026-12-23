@@ -1,11 +1,14 @@
-import Bost.An.Conn.Covariance
+module
 
-/-! # Work of one smooth spatial channel -/
+public import Bost.An.Conn.Covariance
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn
-variable {Λ : Type} {K : Λ → Λ → ℝ} {T : Finset Λ} {X Y : Λ → ℝ}
+variable {Λ : Type*} {K : Λ → Λ → ℝ} {T : Finset Λ} {X Y : Λ → ℝ}
 
 theorem pair_abs_fin (hk : ∀ i j, |K i j| ≤ 1)
     (hX : ∀ i ∉ T, X i = 0) (hY : ∀ i ∉ T, Y i = 0) :
@@ -17,7 +20,7 @@ theorem pair_abs_fin (hk : ∀ i j, |K i j| ≤ 1)
   rw [abs_mul,abs_mul]
   exact mul_le_mul_of_nonneg_right (mul_le_of_le_one_left (abs_nonneg _) (hk i j)) (abs_nonneg _)
 
-variable {H : Type} [Group H] {L : WordLen H} {b : ℤ → H} {v : ℤ → ℝ}
+variable {H : Type*} [Group H] {L : WordLen H} {b : ℤ → H} {v : ℤ → ℝ}
   {r r' ε a B d t : ℝ} {E : ℝ → ℝ}
 
 def potential (L : WordLen H) (r : ℝ) (E : ℝ → ℝ) (v : ℤ → ℝ) (b : ℤ → H) (s u : ℝ) :=

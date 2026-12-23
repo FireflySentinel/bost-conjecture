@@ -1,5 +1,10 @@
-import Bost.MatTrans
-import Bost.Loc.Lift
+module
+
+public import Bost.MatTrans
+public import Bost.Loc.Lift
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -8,7 +13,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι :
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type*} [TopologicalSpace V] [TopologicalSpace W]
-
 
 variable {S : Type} [Fintype S] [DecidableEq S] (pt : S) (ref : S → Prop)
 
@@ -91,4 +95,3 @@ theorem slot_idem (p : Mat 𝕜 G ι) (hp : p * p = p) :
   exact congrFun (congrFun hi x) y
 
 end Bost.Loc
-

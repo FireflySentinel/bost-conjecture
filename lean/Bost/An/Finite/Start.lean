@@ -1,6 +1,9 @@
-import Bost.An.Finite.Paths
+module
 
-/-! # From the distinguished coordinate to the flat connection -/
+public import Bost.An.Finite.Paths
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

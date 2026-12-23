@@ -1,11 +1,14 @@
-import Bost.An.Ops.InteriorD
+module
 
-/-! # Derivatives tangent to a fixed endpoint -/
+public import Bost.An.Ops.InteriorD
+
+@[expose] public section
+
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops.Node
 open Gr space Kernel
-variable {H : Type} [Group H] {x : Node H} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {x : Node H} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 variable [CompleteSpace A] {C : Conn H} {p : H → A}
 
 theorem pd_old (x : Node H) (u : relative C p) {i : ℤ} (hi : i ≠ x.l)

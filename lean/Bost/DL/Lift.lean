@@ -1,4 +1,9 @@
-import Bost.DL.Near
+module
+
+public import Bost.DL.Near
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
@@ -7,7 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
 
 open scoped Matrix.Norms.Operator
 
-/-- Idempotent pairs occurring over points with finite stabilizers. -/
 abbrev FinPair (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G] (ι : Type) [Fintype ι] :=
   {p : Pair 𝕜 G ι // (supp p).Finite}
 

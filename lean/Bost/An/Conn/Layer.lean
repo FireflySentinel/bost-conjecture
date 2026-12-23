@@ -1,14 +1,17 @@
-import Bost.An.Conn.Integration
+module
 
-/-! # The smooth layers of the connection -/
+public import Bost.An.Conn.Integration
+
+@[expose] public section
+
 open scoped ContDiff
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
   (F : SmoothField H) (K : F.Lab → F.Lab → ℝ)
 
-theorem pair_fin {Λ : Type} (k : Λ → Λ → ℝ) (a b : Λ → ℝ) (T : Finset Λ)
+theorem pair_fin {Λ : Type*} (k : Λ → Λ → ℝ) (a b : Λ → ℝ) (T : Finset Λ)
     (ha : ∀ i ∉ T, a i = 0) (hb : ∀ i ∉ T, b i = 0) :
     pair k a b = ∑ i ∈ T, ∑ j ∈ T, k i j * a i * b j := by
   unfold pair
@@ -86,7 +89,7 @@ theorem layM_skew (hb : Tame b) (hK : ∀ x y, K x y = K y x)
 end Bost.An.Cn
 
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
   (F : SmoothField H) (K : F.Lab → F.Lab → ℝ)
 
 theorem layF_pd (hb : Tame b) (hE : ContDiff ℝ ∞ E) (v : ℤ → ℝ) (s : ℝ) (i j : ℤ)

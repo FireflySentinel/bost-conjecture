@@ -1,6 +1,9 @@
-import Bost.Projection.Bounds
+module
 
-/-! # Right-multiplied relations, and perturbing the pair -/
+public import Bost.Projection.Bounds
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.Proj
 open scoped unitInterval

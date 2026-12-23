@@ -1,6 +1,9 @@
-import Bost.Projection.Pair
+module
 
-/-! # Polynomial identities on the range of the square of the first operator -/
+public import Bost.Projection.Pair
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.Proj
 

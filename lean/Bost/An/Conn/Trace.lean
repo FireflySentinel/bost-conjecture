@@ -1,7 +1,10 @@
-import Bost.An.Conn.ScaleRep
-import Bost.An.Conn.Bounded
+module
 
-/-! # Point evaluation at the terminal scale by integration of the next derivative -/
+public import Bost.An.Conn.ScaleRep
+public import Bost.An.Conn.Bounded
+
+@[expose] public section
+
 open MeasureTheory Filter Set Topology
 noncomputable section
 namespace Bost.An.Cn.Par

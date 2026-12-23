@@ -1,11 +1,14 @@
-import Bost.An.Rows.Family
+module
 
-/-! # Dependence of the kernel forms on scaling the connection -/
+public import Bost.An.Rows.Family
+
+@[expose] public section
+
 noncomputable section
 open scoped ContDiff
 namespace Bost.An
 open Gr Kernel
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H}
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H}
 
 namespace Conn
 

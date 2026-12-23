@@ -1,11 +1,14 @@
-import Bost.An.Ops.Move
-import Bost.An.Ops.Terminal
+module
 
-/-! # Contraction on an interval containing the jumps -/
+public import Bost.An.Ops.Move
+public import Bost.An.Ops.Terminal
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Kernel
 open Gr
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H} (hb : Tame b) {S : Finset ℤ}
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H} (hb : Tame b) {S : Finset ℤ}
 
 theorem interior_K (hs : hb.toFinset ⊆ S) (v : ℤ → ℝ) (n : ℕ) (l : ℤ)
     (h : ∀ i : ℤ, l ≤ i → i ≤ l+n → i ∈ S) : interior S (K C b v n l) = 0 := by

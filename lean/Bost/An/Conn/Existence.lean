@@ -1,6 +1,9 @@
-import Bost.An.Conn.Total
+module
 
-/-! # The choice of the first scale -/
+public import Bost.An.Conn.Total
+
+@[expose] public section
+
 open MeasureTheory Filter Topology
 noncomputable section
 namespace Bost.An.Cn

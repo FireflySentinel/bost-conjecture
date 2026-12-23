@@ -1,6 +1,9 @@
-import Bost.An.Channel.Summary
+module
 
-/-! # Concentration and the cross pairing -/
+public import Bost.An.Channel.Summary
+
+@[expose] public section
+
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Ch.Summary
@@ -70,7 +73,7 @@ theorem pred_upper (hp : IsProb P) (U : Finset H) (x : H) :
 theorem pred_lower (hp : IsProb P) (ht : ∀ x ∉ U, S.A P x = 0 ∧ S.D P x = 0)
     (x : H) (hx : S.A P x ≠ 0) :
     score L r P x - 5*ε ≤ S.pred U (S.Y P) x := by
-  have hy := sel_pos_score S.hr S.cuts.ha (by norm_num) hx
+  have hy := sel_pos_score S.cuts.ha hx
   have hr : (0:ℝ) < r := by exact_mod_cast S.hr
   have hq := hy.trans_le (score_le_qmax hr P x)
   have hh := sel_D S.hr S.cuts.hd (by norm_num) (by norm_num) S.prec.pos S.hε S.hε'
@@ -79,7 +82,7 @@ theorem pred_lower (hp : IsProb P) (ht : ∀ x ∉ U, S.A P x = 0 ∧ S.D P x = 
       (∑ w, S.testK x z w * S.Y P (z,some w)) + S.D P z * (3*ε) := by
     by_cases hd : S.D P z = 0
     · simp [Y,hd]
-    have hz := sel_pos_score S.hr S.cuts.hd (by norm_num) hd
+    have hz := sel_pos_score S.cuts.hd hd
     have he : L.len (z⁻¹*x) ≤ 4*r := by exact_mod_cast
       (centres_close hr hp (y := z) (z := x) (by linarith) (by linarith))
     have h := (abs_le.mp (S.block_pred hp x z he)).1

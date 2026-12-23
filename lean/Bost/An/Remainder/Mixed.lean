@@ -1,11 +1,14 @@
-import Bost.An.Ops.WordR
+module
 
-/-! # Cutting a mixed product of curvature and connection terms -/
+public import Bost.An.Ops.WordR
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
 def defect (m n d : ℕ) (F G : Field H) : Field H := fun l y => (-1:ℤ)^(n*d) •
   ((cut (len y.v l m) * cut (len y.v (l+m) n) - cut (len y.v l (m+n))) •

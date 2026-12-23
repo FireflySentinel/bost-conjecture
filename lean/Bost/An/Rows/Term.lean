@@ -1,6 +1,9 @@
-import Bost.An.Rows.Budget
+module
 
-/-! # Summation within a single degree -/
+public import Bost.An.Rows.Budget
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter
 open scoped unitInterval ENNReal

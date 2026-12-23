@@ -1,6 +1,9 @@
-import Bost.An.Ops.Columns
+module
 
-/-! # Minors for the change to terminal relative coordinates -/
+public import Bost.An.Ops.Columns
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Kernel
 open Gr

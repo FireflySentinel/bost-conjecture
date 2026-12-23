@@ -1,4 +1,9 @@
-import Bost.Strict.Silent
+module
+
+public import Bost.Strict.Silent
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,9 +15,7 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
-
 
 abbrev Model (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G] (ι : Type)
     [Fintype ι] [DecidableEq ι] :=
@@ -34,7 +37,6 @@ def size (p : Model 𝕜 G ι) (a : DL.Arrow G (Slots ι)) :=
 def near (p : Model 𝕜 G ι) : Set (Mat 𝕜 G (Slots ι)) :=
   {b | DL.Small p.val (b + base ι (Ell1 G 𝕜))}
 
-set_option maxHeartbeats 1000000 in
 theorem near_convex (p : Model 𝕜 G ι) : Convex ℝ (near p) := by
   intro x hx y hy r s hr hs he
   change DL.Small p.val (r • x + s • y + base ι (Ell1 G 𝕜))

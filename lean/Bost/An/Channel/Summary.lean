@@ -1,6 +1,9 @@
-import Bost.An.Channel.Precision
+module
 
-/-! # Combining the two selectors with the prediction labels -/
+public import Bost.An.Channel.Precision
+
+@[expose] public section
+
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Ch
@@ -61,10 +64,10 @@ def cross (l k : Lab L r m) := match l.2,k.2 with
 def K (l k : Lab L r m) := (S.cross l k + S.cross k l)/2
 
 theorem ann (P : H →₀ ℝ) (x : H) : 0 ≤ S.A P x :=
-  sel_nonneg S.hr S.cuts.ha (by norm_num) P x
+  sel_nonneg S.cuts.ha P x
 
 theorem dnn (P : H →₀ ℝ) (x : H) : 0 ≤ S.D P x :=
-  sel_nonneg S.hr S.cuts.hd (by norm_num) P x
+  sel_nonneg S.cuts.hd P x
 
 theorem wpos (P : H →₀ ℝ) (x : H) (w : Word L r m) : 0 < S.W x w P :=
   S.T.prob_pos _ _ _
@@ -114,9 +117,9 @@ def field : SmoothField H where
   Y := S.Y
   equivar := by
     rintro g P ⟨x,_|w⟩
-    · exact sel_tr S.hr S.cuts.ha (by norm_num) g P x
+    · exact sel_tr g P x
     · change S.D (tr g P) (g*x) * S.W (g*x) w (tr g P) = S.D P x * S.W x w P
-      rw [D,sel_tr S.hr S.cuts.hd (by norm_num),W,tr_tr,mul_inv_rev,mul_assoc,inv_mul_cancel,mul_one]
+      rw [D,sel_tr,W,tr_tr,mul_inv_rev,mul_assoc,inv_mul_cancel,mul_one]
       rfl
   finite_supp := by
     intro U

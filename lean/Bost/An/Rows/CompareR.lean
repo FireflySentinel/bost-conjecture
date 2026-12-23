@@ -1,5 +1,9 @@
-import Bost.An.Rows.PureR
-import Bost.An.Ops.Causal
+module
+
+public import Bost.An.Rows.PureR
+public import Bost.An.Ops.Causal
+
+@[expose] public section
 
 noncomputable section
 open Function Filter Topology

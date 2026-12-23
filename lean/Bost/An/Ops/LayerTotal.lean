@@ -1,6 +1,9 @@
-import Bost.An.Ops.Total
+module
 
-/-! # Total integrals of a homogeneous row -/
+public import Bost.An.Ops.Total
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped unitInterval ENNReal ContDiff

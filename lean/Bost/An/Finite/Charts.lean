@@ -1,6 +1,9 @@
-import Bost.An.Rows.Operator
+module
 
-/-! # Summing over the terminal charts -/
+public import Bost.An.Rows.Operator
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter
 open scoped unitInterval ENNReal

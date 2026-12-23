@@ -1,6 +1,9 @@
-import Bost.An.Finite.ScalarRow
+module
 
-/-! # A distinguished column and the initial corner -/
+public import Bost.An.Finite.ScalarRow
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 namespace Bost.An.Rows

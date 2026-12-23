@@ -1,6 +1,8 @@
-import Bost.An.Rows.Alphabet
+module
 
-/-! # The ordered time simplex and its density -/
+public import Bost.An.Rows.Alphabet
+
+@[expose] public section
 
 noncomputable section
 open scoped ENNReal

@@ -1,11 +1,14 @@
-import Bost.An.Rows.Uniform
+module
 
-/-! # Linear operations on smooth families -/
+public import Bost.An.Rows.Uniform
+
+@[expose] public section
+
 noncomputable section
 open scoped ContDiff
 open BoundedContinuousFunction MeasureTheory
 namespace Bost.An.Rows
-variable {ι κ : Type} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {ι κ : Type*} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
 namespace SmoothFamily
 variable {f g : ι → (ℤ → ℝ) → A}

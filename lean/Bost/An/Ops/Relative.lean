@@ -1,12 +1,14 @@
-import Bost.An.Ops.Space
+module
 
-/-! # The relative state space and its clock -/
+public import Bost.An.Ops.Space
+
+@[expose] public section
 
 noncomputable section
 open Function Filter
 namespace Bost.An.Ops.space
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A}
 
 def reset (u : space C p) := (realize_reset u).choose

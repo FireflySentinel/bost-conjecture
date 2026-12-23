@@ -1,6 +1,9 @@
-import Bost.An.Channel.Select
+module
 
-/-! # Uniform simultaneous approximation by a finite string of samples -/
+public import Bost.An.Channel.Select
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Sample
 open Real

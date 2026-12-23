@@ -1,6 +1,9 @@
-import Bost.An.Ops.Remainder
+module
 
-/-! # The matrix of the S series -/
+public import Bost.An.Ops.Remainder
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped unitInterval ENNReal ContDiff

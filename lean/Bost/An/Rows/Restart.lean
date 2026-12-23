@@ -1,14 +1,17 @@
-import Bost.An.Rows.TerminalFace
-import Bost.An.Rows.Seam
-import Bost.An.Rows.Corner
-import Bost.An.Ops.Smooth
+module
 
-/-! # Returning to relative time -/
+public import Bost.An.Rows.TerminalFace
+public import Bost.An.Rows.Seam
+public import Bost.An.Rows.Corner
+public import Bost.An.Ops.Smooth
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops
 open Gr Kernel Rows
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   [CompleteSpace A] {F : State H A} {p : H → A} {k : ℤ} {x : History H}
 
 def centreTime (v : ℤ → ℝ) (i : ℤ) := v i - v 0

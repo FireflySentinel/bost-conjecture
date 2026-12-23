@@ -1,13 +1,10 @@
-import Bost.An.Interface
-import Bost.An.Pf.Prod
-import Bost.An.Pf.Sums
+module
 
-/-!
-# Products of curvatures at different times
+public import Bost.An.Interface
+public import Bost.An.Pf.Prod
+public import Bost.An.Pf.Sums
 
-`M_s = (Hilbert–Schmidt part) + (banded part)`; both parts are put into one Hilbert space, so that no
-expansion into types is necessary.  `abs_prod_curv_le` has the shape of `ConnEst.curv`.
--/
+@[expose] public section
 
 open scoped BigOperators RealInnerProductSpace
 open MeasureTheory
@@ -23,7 +20,6 @@ theorem foldr_eq_prod (L : List (Gr ℝ)) : L.foldr (· * ·) 1 = L.prod := (Lis
 theorem foldr_eq_prod' (L : List (Gr ℝ)) : L.foldr (fun x y => x * y) 1 = L.prod :=
   foldr_eq_prod L
 
-/-- (8.2): products of different banded antisymmetric matrices. -/
 theorem abs_prod_raw_le {σ : Type*} (ss : List σ) (I : Finset ℤ) (hI : I.card = 2 * ss.length)
     (N : σ → ℤ → ℤ → ℝ) (c m : ℤ → ℝ) (hN : ∀ s ∈ ss, ∀ i ∈ I, ∀ j ∈ I, N s i j = -N s j i)
     (hc : ∀ s ∈ ss, ∀ i ∈ I, ∀ j ∈ I, |N s i j| ≤ c i) (hm0 : ∀ i ∈ I, 0 < m i)
@@ -70,7 +66,6 @@ theorem abs_prod_raw_le {σ : Type*} (ss : List σ) (I : Finset ℤ) (hI : I.car
   have : (0 : ℝ) ≤ ((2 * ss.length : ℕ) : ℝ) := Nat.cast_nonneg _
   linarith
 
-/-- Products of sums of a Hilbert–Schmidt form and a banded matrix. -/
 theorem abs_prod_mixed_le {σ : Type*} (ss : List σ) (I : Finset ℤ) (hI : I.card = 2 * ss.length)
     (X : ℤ → E) (B : σ → E →ₗ[ℝ] E →ₗ[ℝ] ℝ) {κ : ℝ} (hκ : 0 ≤ κ)
     (hB : ∀ s ∈ ss, HSq (B s) (κ ^ 2))
@@ -171,7 +166,7 @@ theorem card_le_nbr (n R : ℝ) (v : ℤ → ℝ) (I : Finset ℤ) (i : ℤ) (P 
   · rw [vth_of_le (h j hj hP)]; simp
   · exact vth_nonneg _
 
-theorem one_le_ell {H : Type} [Group H] (L : WordLen H) (b : ℤ → H) (i : ℤ) : 1 ≤ ell L b i := by
+theorem one_le_ell {H : Type*} [Group H] (L : WordLen H) (b : ℤ → H) (i : ℤ) : 1 ≤ ell L b i := by
   unfold ell
   have : (0 : ℝ) ≤ L.len ((b i)⁻¹ * b (i + 1)) := Nat.cast_nonneg _
   linarith
@@ -183,10 +178,8 @@ theorem Lk_mono {n : ℝ} (hn : 0 < n) {k k' : ℕ} (h : k ≤ k') : Lk n k ≤ 
   have : (k : ℝ) ≤ k' := by exact_mod_cast h
   gcongr
 
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
-/-- The curvature bound.  `X`, `B` carry the smooth layers and the last layer,
-`N` is the raw layer. -/
 theorem abs_prod_curv_le (L : WordLen H) {n R : ℝ} (hn : 0 < n) (hR : 1 ≤ R) (v : ℤ → ℝ) (b : ℤ → H)
     {σ : Type*} (ss : List σ) (I : Finset ℤ) (hI : I.card = 2 * ss.length)
     (X : ℤ → E) {ε : ℝ} (hε : 0 ≤ ε) (hX : ∀ i ∈ I, ‖X i‖ ≤ ε * n ^ (3 / 4 : ℝ) * ell L b i)

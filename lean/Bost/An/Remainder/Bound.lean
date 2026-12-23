@@ -1,7 +1,10 @@
-import Bost.An.Rows.Scale
-import Bost.An.Pf.Expand
+module
 
-/-! # Weighted coefficient bounds for the exterior algebra -/
+public import Bost.An.Rows.Scale
+public import Bost.An.Pf.Expand
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Rows.Scale
 open Gr Kernel

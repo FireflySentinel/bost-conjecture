@@ -1,4 +1,9 @@
-import Bost.Strict.Suspension
+module
+
+public import Bost.Strict.Suspension
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

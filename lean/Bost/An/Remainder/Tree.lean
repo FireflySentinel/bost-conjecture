@@ -1,8 +1,11 @@
-import Bost.An.Ops.ChartIntegral
-import Bost.An.Remainder.Matrix
-import Bost.An.Remainder.Dominance
+module
 
-/-! # Boundary operators as nested integrals at every interior point -/
+public import Bost.An.Ops.ChartIntegral
+public import Bost.An.Remainder.Matrix
+public import Bost.An.Remainder.Dominance
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped unitInterval ENNReal

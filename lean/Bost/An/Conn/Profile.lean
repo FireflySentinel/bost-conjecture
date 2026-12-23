@@ -1,10 +1,8 @@
-import Bost.An.Conn.Defs
+module
 
-/-!
-# The one-dimensional profiles
+public import Bost.An.Conn.Defs
 
-The window `ψ`, the mollifier `μ_d`, the lag kernel `U_d` and the distribution functions `cdf δ j`.
--/
+@[expose] public section
 
 open scoped BigOperators ContDiff Convolution
 open MeasureTheory Set
@@ -12,8 +10,6 @@ open MeasureTheory Set
 noncomputable section
 
 namespace Bost.An.Cn
-
-/-! ### The window -/
 
 theorem psi_nonneg (x : ℝ) : 0 ≤ psi x := psiB.nonneg
 theorem psi_le_one (x : ℝ) : psi x ≤ 1 := psiB.le_one
@@ -54,7 +50,6 @@ theorem deriv_psi_zero {x : ℝ} (hx : x ∉ Ioo (-(3 / 4) : ℝ) (-(1 / 4))) : 
 theorem deriv_psi_cont : Continuous (deriv psi) :=
   (psi_smooth (n := 1)).continuous_deriv (by norm_num)
 
-/-- A common bound for `ψ'`, `ψ''` and `(ψ²)''`. -/
 theorem exists_psi_bound : ∃ C : ℝ, 1 ≤ C ∧ (∀ x, |deriv psi x| ≤ C) ∧
     (∀ x, |deriv (deriv psi) x| ≤ C) ∧ (∀ x, |deriv (deriv fun x => psi x ^ 2) x| ≤ C) := by
   have hs : ContDiff ℝ 2 fun x => psi x ^ 2 := (psi_smooth (n := 2)).pow 2
@@ -74,8 +69,6 @@ theorem exists_psi_bound : ∃ C : ℝ, 1 ≤ C ∧ (∀ x, |deriv psi x| ≤ C)
   · exact (h1 x).trans (by simp)
   · exact (h2 x).trans (by simp)
   · exact (h3 x).trans (by simp)
-
-/-! ### The mollifier -/
 
 theorem mu_nonneg (x : ℝ) : 0 ≤ mu x := muB.nonneg_normed x
 theorem mu_smooth {n : ℕ∞} : ContDiff ℝ n mu := muB.contDiff_normed
@@ -122,7 +115,6 @@ theorem mo_int {d : ℝ} (hd : 0 < d) : ∫ x, mo d x = 1 := by
   rw [integral_const_mul, Measure.integral_comp_inv_mul_left mu d, mu_int, abs_of_pos hd]
   simp [hd.ne']
 
-/-- `∫ |μ^{(k)}|`. -/
 def Cmu (k : ℕ) : ℝ := ∫ x, |iteratedDeriv k mu x|
 
 theorem Cmu_nonneg (k : ℕ) : 0 ≤ Cmu k := integral_nonneg fun _ => abs_nonneg _
@@ -142,9 +134,6 @@ theorem mo_iter_int {d : ℝ} (hd : 0 < d) (k : ℕ) :
   simp only [smul_eq_mul]
   field_simp
 
-/-! ### Averages of distribution functions -/
-
-/-- `μ_d * G`. -/
 def cv (d : ℝ) (G : ℝ → ℝ) (t : ℝ) : ℝ := ∫ w, mo d w * G (t - w)
 
 theorem cdf_zero (δ : ℕ → ℝ) : cdf δ 0 = cv (δ 0) heav := rfl
@@ -159,7 +148,6 @@ theorem cv_eq (d : ℝ) (G : ℝ → ℝ) (t : ℝ) : cv d G t = ∫ w, mo d (t 
   rw [cv, ← this]
   simp
 
-/-- A distribution function up to the precision `a`. -/
 structure Dist (G : ℝ → ℝ) (a : ℝ) : Prop where
   mono : Monotone G
   zero : ∀ t, t ≤ -a → G t = 0
@@ -272,8 +260,6 @@ theorem cv_iter_bound {d : ℝ} (hd : 0 < d) {G : ℝ → ℝ} {a : ℝ} (hG : D
   show |iteratedDeriv k (mo d) w * G (t - w)| ≤ |iteratedDeriv k (mo d) w|
   rw [abs_mul]
   exact mul_le_of_le_one_right (abs_nonneg _) (hG.abs_le _)
-
-/-! ### The distribution functions `cdf δ j` -/
 
 section cdf
 variable {δ : ℕ → ℝ} (h0 : ∀ j, 0 < δ j)

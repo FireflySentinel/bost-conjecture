@@ -1,9 +1,12 @@
-import Bost.An.Remainder.Controls
-import Bost.An.Ops.ActsR
-import Bost.An.Ops.RightSquare
-import Bost.An.Rows.Operator
+module
 
-/-! # Operator identities on the range of R² -/
+public import Bost.An.Remainder.Controls
+public import Bost.An.Ops.ActsR
+public import Bost.An.Ops.RightSquare
+public import Bost.An.Rows.Operator
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped unitInterval ENNReal

@@ -1,4 +1,9 @@
-import Bost.Spec.Std
+module
+
+public import Bost.Spec.Std
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -75,9 +80,11 @@ def inverse : KC 𝕜 G X V →+ Std.K 𝕜 G X V :=
     intro c h
     exact normalized_degen (c := c.fam) h))
 
+omit [BottData 𝕜] in
 @[simp] theorem inverse_mk (c : Cyc 𝕜 G X V) : inverse (KC.mk c) = (normalize c.fam).cls :=
   KC.lift_mk _ _ _
 
+omit [BottData 𝕜] in
 theorem inverse_cls (c : Fam 𝕜 G X V ι) : inverse c.cls = (normalize c).cls := by
   let e := Fintype.equivFin ι
   rw [← Fam.mk_toCyc c e,inverse_mk]

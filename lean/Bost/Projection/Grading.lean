@@ -1,6 +1,9 @@
-import Bost.Projection.Polynomial
+module
 
-/-! # The even and odd summands of a graded pair -/
+public import Bost.Projection.Polynomial
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.Proj
 variable {A : Type*} [NormedRing A] {c : Scale} {e f x y : A}

@@ -1,14 +1,16 @@
-import Bost.An.Ops.State
+module
 
-/-! # The common domain of all finite words in exterior differentiation and integration -/
+public import Bost.An.Ops.State
+
+@[expose] public section
+
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 variable {C : Conn H} {p : H → A} {F G : State H A}
 
-/-- Two descriptions of the same row within the unit time window. -/
 structure Row.Same (j k : Row H) (l : ℤ) : Prop where
   marks : j.I = k.I
   start : l ≤ 0

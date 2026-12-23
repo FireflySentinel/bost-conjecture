@@ -1,6 +1,9 @@
-import Bost.Telescope.Natural
+module
 
-/-! # Homotopy of representatives at a common finite stage -/
+public import Bost.Telescope.Natural
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -72,8 +75,6 @@ theorem enter_eq_iff (p q : CubeAt 𝕜 G X j a) :
   rw [includeAt_eq_iff]
   simp only [transition_element,element_eq_iff]
 
-/-- Equality of two classes means that the two prescribed representatives
-are homotopic at a common finite stage, even when their initial sizes differ. -/
 theorem common_stage {c : ℕ} (p : CubeAt 𝕜 G X j a) (q : CubeAt 𝕜 G X j c) :
     enter a p = enter c q ↔ ∃ b, ∃ h : a ≤ b, ∃ k : c ≤ b,
       GenLoop.Homotopic (later h p) (later k q) := by

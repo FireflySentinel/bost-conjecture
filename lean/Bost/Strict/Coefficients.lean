@@ -1,4 +1,9 @@
-import Bost.Strict.Extend
+module
+
+public import Bost.Strict.Extend
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -36,7 +41,6 @@ theorem spin_entry {y z : Idems 𝕜 G X ι} (v : Euclid (B 𝕜)) (i j : Slots 
   · exact hi.sandwich hQ hp
   · exact hi.sandwich hi hp
 
-
 omit [TopologicalSpace X] in
 theorem spin_inactive (p : Idems 𝕜 G X ι) (v : Euclid (B 𝕜)) (i j : Slots (Next 𝕜 ι))
     (h : p.val.2 (rootIdx i) (rootIdx j) = base ι _ (rootIdx i) (rootIdx j)) :
@@ -45,6 +49,7 @@ theorem spin_inactive (p : Idems 𝕜 G X ι) (v : Euclid (B 𝕜)) (i j : Slots
   exact (spin_entry (z := q) v i j h).trans
     (congrArg (fun a => a i j) (conjugate_self (bottMat_idem base_mul (coord 𝕜 v))))
 
+omit [TopologicalSpace X] in
 theorem spin_respects (v : Euclid (B 𝕜)) {p q : Idems 𝕜 G X ι} (h : Equal p q) :
     Equal (spin v p) (spin v q) := by
   refine ⟨Matrix.ext fun i j => spin_entry v i j (by rw [h.1]),?_⟩
@@ -72,7 +77,6 @@ theorem used_block {p : Idems 𝕜 G X ι} {q : Idems 𝕜 G X κ} {i : Slots (�
   · simp at hj
   · exact ⟨_,hj⟩
 
-
 omit [TopologicalSpace X] [BottData 𝕜] in
 theorem block_respects {p p' : Idems 𝕜 G X ι} {q q' : Idems 𝕜 G X κ}
     (h : Equal p p') (k : Equal q q') : Equal (block p q) (block p' q') := by
@@ -87,11 +91,9 @@ theorem block_respects {p p' : Idems 𝕜 G X ι} {q q' : Idems 𝕜 G X κ}
   · exact h.2 _ hu
   · exact k.2 _ hu
 
-/-- The product of a reduced idempotent with the Bott class at the point `v`. -/
 def spinR (v : Euclid (B 𝕜)) : Reduced 𝕜 G X ι → Reduced 𝕜 G X (Next 𝕜 ι) :=
   Quotient.map (spin v) fun _ _ => spin_respects v
 
-/-- The block sum of a reduced idempotent with the reference idempotent of index set `κ`. -/
 def extendRR (κ : Type) [Fintype κ] [DecidableEq κ] (x : X) :
     Reduced 𝕜 G X ι → Reduced 𝕜 G X (ι ⊕ κ) :=
   Quotient.map (fun p => block p (idle 𝕜 G κ x)) fun _ _ h =>

@@ -1,4 +1,9 @@
-import Bost.Spec.Inverse
+module
+
+public import Bost.Spec.Inverse
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

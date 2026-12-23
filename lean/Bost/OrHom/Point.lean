@@ -1,6 +1,9 @@
-import Bost.OrHom.Functor
+module
 
-/-! # Evaluation at a point and block stabilization -/
+public import Bost.OrHom.Functor
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

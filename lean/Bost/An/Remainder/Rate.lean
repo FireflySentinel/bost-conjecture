@@ -1,6 +1,9 @@
-import Bost.An.Rows.Scale
+module
 
-/-! # Summability at fixed scale, for arbitrary exponential factors -/
+public import Bost.An.Rows.Scale
+
+@[expose] public section
+
 noncomputable section
 open Filter Topology
 namespace Bost.An.Rows

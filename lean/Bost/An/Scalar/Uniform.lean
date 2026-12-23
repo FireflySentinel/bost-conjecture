@@ -1,8 +1,8 @@
-import Bost.An.Scalar.Scale
+module
 
-/-!
-# Bounds uniform in the path, the number of cuts, and the deformation
--/
+public import Bost.An.Scalar.Scale
+
+@[expose] public section
 
 open Filter
 open scoped unitInterval
@@ -46,7 +46,6 @@ theorem eventually_scale {ζ : ℝ} (hz : 0 < ζ) :
   exact le_mul_of_one_le_right (by positivity)
     (Real.one_le_rpow (le_add_of_nonneg_right (by positivity)) (by norm_num))
 
-/-- The scalar inequalities at one scale. -/
 structure Size (ζ C : ℝ) (e n : ℕ) (δ : ℝ) : Prop where
   hn : 0 < (n:ℝ)
   scale : 1 ≤ ζ * Lk n 1
@@ -74,7 +73,7 @@ theorem size_eventually {ζ δ : ℝ} (hz : 0 < ζ) (hd : 0 < δ) (C : ℝ) (e :
   exact (h₂ k hk).trans (mul_le_mul_of_nonneg_right h₃
     (pow_nonneg (mul_nonneg hz.le (Lk_nonneg (by positivity) _)) _))
 
-variable {H : Type} [Group H] {L : WordLen H} {ζ δ γ ρ C : ℝ} {e n N : ℕ}
+variable {H : Type*} [Group H] {L : WordLen H} {ζ δ γ ρ C : ℝ} {e n N : ℕ}
 
 namespace Size
 
@@ -83,26 +82,26 @@ variable (u : Size ζ C e n δ) (hz : 0 < ζ) (hd : 0 < δ) (hr : 1 ≤ ρ)
   (hv : Monotone v) (s₀ : ℝ)
 
 def frame : Frame H where
-  L := L
   C := A.toConn.scale τ
   b := b
   v := v
   tame := hb
   mono := hv
-  n := n
-  R := ρ
-  ζ := ζ
+  degreeWeight k := ζ*Lk n k
+  cutWeight := Wt L n ρ v b
   B := max 1 C * (n:ℝ)^(9/8:ℝ)
   P := Real.exp (δ*n)
   E := Real.exp (δ*n)
   start := s₀
-  hn := u.hn
-  hR := hr
-  hζ := hz
+  degree_nonneg k := mul_nonneg hz.le (Lk_nonneg u.hn.le k)
+  degree_mono _ _ hk := mul_le_mul_of_nonneg_left (Lk_mono u.hn hk) hz.le
+  degree_one := u.scale
+  cut_one _ := wt_one L b hr
+  cut_empty := by simp [Wt]
+  cut_mul h := Wt_mul_le L (zero_le_one.trans hr) v b h
   hB := by positivity
   hP := Real.one_le_exp (by positivity)
   hE := Real.one_le_exp (by positivity)
-  scale := u.scale
   short := u.short
   pulse := u.pulse
   beta s i := by
@@ -133,7 +132,6 @@ theorem auxiliary : (u.frame hz hd hr A τ hb hv s₀).Auxiliary := by
 
 end Size
 
-/-- All four homogeneous estimates, at the same weight. -/
 structure Estimates (A : Conn H) (L : WordLen H) (n ρ ζ D : ℝ) : Prop where
   le : ∀ (v : ℤ → ℝ) (b : ℤ → H), Tame b → Monotone v → ∀ (l : ℤ) (m : ℕ),
     len v l m ≤ 9 → ∀ J : Finset ℤ, let r := 256^(m+1) * D * Z L n ρ ζ v b J
@@ -162,7 +160,13 @@ theorem estimates (u : Size ζ C e n δ) (hz : 0 < ζ) (hd : 0 < δ) (hr : 1 ≤
         (pow_le_pow_right₀ (by norm_num) (Nat.le_succ m))) (le_self_pow₀ F.loss_ge (by decide))
       F.loss_nn (by positivity))
   rw [← hD]
-  exact ⟨hk.le J,hw.le J,(Frame.bound_R hF hW).le J,(Frame.bound_S hF hW).le J⟩
+  have hle : F.w 64 J = Z L n ρ (64*ζ) v b J := by simp [F,Frame.w,Size.frame,Z,mul_assoc]
+  have h := And.intro (hk.le J) (And.intro (hw.le J)
+    (And.intro ((Frame.bound_R hF hW).le J) ((Frame.bound_S hF hW).le J)))
+  rw [hle] at h
+  change |K F.C F.b F.v m l J| ≤ _ ∧ |W F.C F.b F.v m l J| ≤ _ ∧
+    |R F.C F.b F.v m l J| ≤ _ ∧ |S F.C F.b F.v m l J| ≤ _
+  exact h
 
 theorem eventually_estimates (L : WordLen H) {ζ ε γ ρ C : ℝ} {N e : ℕ}
     (hz : 0 < ζ) (he : 0 < ε) (hr : 1 ≤ ρ) :

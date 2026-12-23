@@ -1,6 +1,9 @@
-import Bost.An.Ops.Reset
+module
 
-/-! # Relative coordinate forms commute with insertion of a cut -/
+public import Bost.An.Ops.Reset
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Kernel
 open Gr

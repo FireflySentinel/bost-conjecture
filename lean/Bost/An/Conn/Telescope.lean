@@ -1,12 +1,15 @@
-import Bost.An.Conn.Gain
-import Bost.An.Conn.Penalty
-import Bost.An.Conn.Parameters
+module
 
-/-! # Summing the work over all scales -/
+public import Bost.An.Conn.Gain
+public import Bost.An.Conn.Penalty
+public import Bost.An.Conn.Parameters
+
+@[expose] public section
+
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {L : WordLen H} {b : ℤ → H} {v : ℤ → ℝ}
+variable {H : Type*} [Group H] {L : WordLen H} {b : ℤ → H} {v : ℤ → ℝ}
   {f : Fix} {p : Par L f} {n : ℕ}
 
 def Fix.acc (f : Fix) (j : ℕ) := 60 * f.εs * (1 - 1/(1+j : ℝ))

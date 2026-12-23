@@ -1,7 +1,10 @@
-import Bost.Coeff.Matrix
-import Bost.Strict.Orbit
+module
 
-/-! # Maps between the reduced coefficient space and idempotents over a stabilizer -/
+public import Bost.Coeff.Matrix
+public import Bost.Strict.Orbit
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff

@@ -1,11 +1,14 @@
-import Bost.An.Ops.Linear
-import Bost.An.Ops.Kernels
+module
 
-/-! # Causality of finite curvature kernels -/
+public import Bost.An.Ops.Linear
+public import Bost.An.Ops.Kernels
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] (C : Conn H)
+variable {H : Type*} [Group H] (C : Conn H)
 
 theorem Within.sum {ι : Type*} {f : ι → Gr ℝ} {s : Finset ι} {l : ℤ}
     (h : ∀ i ∈ s, Within l (f i)) : Within l (∑ i ∈ s, f i) := by

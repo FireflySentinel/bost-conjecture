@@ -1,10 +1,9 @@
-import Bost.An.Ops.Itinerary
+module
 
-/-! # Iterated sums and integrals on successive cuts
+public import Bost.An.Ops.Itinerary
 
-The relation records ordinary integrability at each step. This allows
-finite linear combinations to be formed before changing integration order.
--/
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 namespace Bost.An.Ops

@@ -1,7 +1,10 @@
-import Bost.OrHom.Functor
-import Bost.Coeff.Weights
+module
 
-/-! # The coefficient system evaluated on an orbit -/
+public import Bost.OrHom.Functor
+public import Bost.Coeff.Weights
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

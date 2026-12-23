@@ -1,9 +1,12 @@
-import Bost.An.Ops.Reset
+module
 
-/-! # Smooth vectors as a concrete additive subgroup of functions on rows -/
+public import Bost.An.Ops.Reset
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 variable (C : Conn H) (p : H → A)
 
 def Stable (r : Row H → A) : Prop :=

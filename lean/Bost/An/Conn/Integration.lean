@@ -1,7 +1,10 @@
-import Bost.An.Conn.Centre
-import OAI.Analysis.Conductivity.Variational.CompactParametricIntegral
+module
 
-/-! # Smooth parameter dependence for the signed lag kernel -/
+public import Bost.An.Conn.Centre
+public import OAI.Analysis.Conductivity.Variational.CompactParametricIntegral
+
+@[expose] public section
+
 open scoped ContDiff
 open MeasureTheory Set Filter Metric Topology
 noncomputable section

@@ -1,6 +1,9 @@
-import Bost.An.Finite.Compression
+module
 
-/-! # Uniform approximation within a time simplex -/
+public import Bost.An.Finite.Compression
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Metric Filter Topology
 open scoped unitInterval ENNReal

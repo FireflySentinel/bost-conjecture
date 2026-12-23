@@ -1,4 +1,9 @@
-import Bost.Strict.Rename
+module
+
+public import Bost.Strict.Rename
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -60,7 +65,6 @@ theorem block_continuous {Z : Type*} [TopologicalSpace Z] {y : Z → Idems 𝕜 
   · exact (continuous_apply _).comp hy.subtype_val.fst
   · exact (continuous_apply _).comp hz.subtype_val.fst
 
-/-- The reference idempotent with all labels equal to `x`. -/
 def idle (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G] (κ : Type) [Fintype κ]
     [DecidableEq κ] [MulAction G X] (x : X) : Idems 𝕜 G X κ :=
   ⟨(fun _ => x,base κ _),base_mul,ctrl_base _⟩

@@ -1,11 +1,14 @@
-import Bost.An.Conn.Concentration
+module
 
-/-! # Loss at a poorly concentrated endpoint -/
+public import Bost.An.Conn.Concentration
+
+@[expose] public section
+
 open scoped ContDiff
 open MeasureTheory Set
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {v : ℤ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {v : ℤ → ℝ}
   {L : WordLen H} {f : Fix} {p : Par L f} {n : ℕ}
 
 def Fix.width (f : Fix) : ℝ := min (1/16) (0.08 / (1 + (f.δs/2)⁻¹ * Cmu 1))

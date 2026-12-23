@@ -1,6 +1,9 @@
-import Bost.An.Conn.Uniform
+module
 
-/-! # Cut and time derivatives of functions on the space of paths -/
+public import Bost.An.Conn.Uniform
+
+@[expose] public section
+
 open MeasureTheory
 open scoped ContDiff
 noncomputable section

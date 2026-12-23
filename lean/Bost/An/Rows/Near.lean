@@ -1,11 +1,14 @@
-import Bost.An.Rows.RestartFace
+module
 
-/-! # The active interval of a history -/
+public import Bost.An.Rows.RestartFace
+
+@[expose] public section
+
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops
 open Gr Kernel
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   {x y : History H} {c d : H} {l : ℤ} {v w : ℤ → ℝ} {F : State H A}
 
 def Early (v : ℤ → ℝ) (i : ℤ) := v i < v 0 - 7/8

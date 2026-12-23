@@ -1,9 +1,12 @@
-import Bost.An.Complete
-import Bost.Strict
-import Bost.Coeff.Colimit
-import Bost.Coeff.Weights
+module
 
-/-! # Assembly for the transport groupoid with ℓ¹ coefficients -/
+public import Bost.An.Complete
+public import Bost.Strict
+public import Bost.Coeff.Colimit
+public import Bost.Coeff.Weights
+
+@[expose] public section
+
 noncomputable section
 namespace Bost
 

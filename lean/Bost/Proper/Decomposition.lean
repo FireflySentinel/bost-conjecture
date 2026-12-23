@@ -1,6 +1,9 @@
-import Bost.Proper.Unique
+module
 
-/-! # Decomposition by successive positive coordinate levels -/
+public import Bost.Proper.Unique
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Proper

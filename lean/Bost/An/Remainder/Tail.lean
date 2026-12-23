@@ -1,12 +1,15 @@
-import Bost.An.Remainder.Words
-import Bost.An.Ops.CausalKernel
+module
 
-/-! # The three long-time kernels and their support -/
+public import Bost.An.Remainder.Words
+public import Bost.An.Ops.CausalKernel
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
 inductive TailTerm where
   | r | kr | cross
@@ -91,16 +94,16 @@ theorem same (h : SameCuts C m b b' v v') (hb : Tame b) (hb' : Tame b') :
     rw [form,form]
     refine Finset.sum_congr rfl fun i hi => ?_
     have := Finset.mem_range.mp hi
-    rw [h.duration (l:=0) (n:=i) (by omega),h.K_eq hb hb' i le_rfl (by omega),
+    rw [h.duration (l:=0) (n:=i) (by omega) (by omega),h.K_eq hb hb' i le_rfl (by omega),
       h.R_eq hb hb' (m-i) (by omega) (by omega)]
   | cross =>
-    rw [form,form,dcut,dcut,h.duration (l:=0) (n:=m) (by omega),
+    rw [form,form,dcut,dcut,h.duration (l:=0) (n:=m) (by omega) (by omega),
       h.K_eq hb hb' m le_rfl (by omega)]
     congr 1
     refine Finset.sum_congr rfl fun i hi => ?_
     have := Finset.mem_range.mp hi
-    rw [gap,gap,h.duration (l:=0) (n:=i) (by omega),
-      h.duration (l:=0+i) (n:=m-i) (by omega),h.duration (l:=0) (n:=i+(m-i)) (by omega),
+    rw [gap,gap,h.duration (l:=0) (n:=i) (by omega) (by omega),
+      h.duration (l:=0+i) (n:=m-i) (by omega) (by omega),h.duration (l:=0) (n:=i+(m-i)) (by omega) (by omega),
       h.K_eq hb hb' i le_rfl (by omega),h.W_eq hb hb' (m-i) (by omega) (by omega),
       h.W_eq hb hb' i le_rfl (by omega),h.K_eq hb hb' (m-i) (by omega) (by omega)]
 

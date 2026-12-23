@@ -1,4 +1,9 @@
-import Bost.Strict.Pack
+module
+
+public import Bost.Strict.Pack
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -9,7 +14,6 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
 open EFin
 
 open Spec Matrix Cyc
-
 
 open scoped Matrix.Norms.Operator
 def Silent (i : Slots ι) (A : Mat 𝕜 G (Slots ι)) :=

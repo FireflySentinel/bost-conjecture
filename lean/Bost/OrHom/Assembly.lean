@@ -1,8 +1,11 @@
-import Bost.OrHom.Terminal
-import Bost.OrHom.Equiv
-import Bost.OrHom.Homotopy
+module
 
-/-! # Assembly induced by the unique equivariant map to a point -/
+public import Bost.OrHom.Terminal
+public import Bost.OrHom.Equiv
+public import Bost.OrHom.Homotopy
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

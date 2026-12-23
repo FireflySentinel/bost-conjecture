@@ -1,11 +1,14 @@
-import Bost.An.Rows.UniformOp
+module
 
-/-! # Summing with uniformly bounded rows -/
+public import Bost.An.Rows.UniformOp
+
+@[expose] public section
+
 noncomputable section
 open scoped ContDiff
 open BoundedContinuousFunction
 namespace Bost.An.Rows
-variable {ι κ : Type} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {ι κ : Type*} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
   {w : ι → κ → A} {C : ℝ}
 
 structure Weight (w : ι → κ → A) (C : ℝ) : Prop where

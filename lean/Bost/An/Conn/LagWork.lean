@@ -1,6 +1,9 @@
-import Bost.An.Conn.Transport
+module
 
-/-! # Integration by parts in the first time variable of the lag form -/
+public import Bost.An.Conn.Transport
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 open scoped ContDiff
 noncomputable section
@@ -80,7 +83,6 @@ theorem smooth_work (hd : 0 < d) (hG : Continuous G) (hD : Continuous D)
   rw [integral_add (kernel_integrable d hD) (edge_int hd hG)] at heq
   linarith
 
-/-- Symmetric form of the error from differentiating the window. -/
 def edgeSymm (d : ℝ) (G : ℝ × ℝ → ℝ) (z : ℝ × ℝ) :=
   (deriv psi z.1 * psi z.2 - psi z.1 * deriv psi z.2) * U d (z.2-z.1) * G z
 
@@ -97,7 +99,7 @@ theorem edge_symm (hd : 0 < d) (hG : Continuous G) (hs : ∀ p, G p.swap = G p) 
   have hj : Integrable (fun z => edge d G z.swap) ((volume : Measure ℝ).prod volume) := hi.swap
   rw [integral_add hi hj, integral_prod_swap (edge d G), two_mul]
 
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
   (F : SmoothField H) (K : F.Lab → F.Lab → ℝ)
 
 def pairing (E : ℝ → ℝ) (v : ℤ → ℝ) (b : ℤ → H) (s : ℝ) (z : ℝ × ℝ) :=

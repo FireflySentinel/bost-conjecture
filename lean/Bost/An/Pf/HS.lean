@@ -1,11 +1,8 @@
-import Mathlib
+module
 
-/-!
-# Bilinear forms with a Hilbert–Schmidt bound, and Hadamard's inequality
+public import Mathlib
 
-`HSq B q` says that the bilinear form `B` on a real inner product space has Hilbert–Schmidt norm at
-most `√q`; it is phrased through the pairing of `B` with finite tensors `∑ x_r ⊗ y_r`.
--/
+@[expose] public section
 
 open scoped BigOperators RealInnerProductSpace
 open MeasureTheory
@@ -14,9 +11,6 @@ noncomputable section
 
 namespace Bost.An
 
-/-! ## Hadamard -/
-
-/-- Hadamard's inequality for real square matrices. -/
 theorem abs_det_le_prod {k : ℕ} (A : Matrix (Fin k) (Fin k) ℝ) (c : Fin k → ℝ)
     (hc : ∀ i, 0 ≤ c i) (h : ∀ i, ∑ j, A i j ^ 2 ≤ c i ^ 2) : |A.det| ≤ ∏ i, c i := by
   let b := EuclideanSpace.basisFun (Fin k) ℝ
@@ -35,8 +29,6 @@ theorem abs_det_le_prod {k : ℕ} (A : Matrix (Fin k) (Fin k) ℝ) (c : Fin k �
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Finitely many vectors have an orthogonal system of vectors of length `0` or `1` in which they can
-be expanded. -/
 theorem exists_frame {k : ℕ} (x : Fin k → E) : ∃ e : Fin k → E,
     (∀ p q, p ≠ q → ⟪e p, e q⟫ = 0) ∧ (∀ p, ⟪e p, e p⟫ ≤ 1) ∧
       (∀ i, x i = ∑ p, ⟪e p, x i⟫ • e p) ∧ ∀ i j, ⟪x i, x j⟫ = ∑ p, ⟪e p, x i⟫ * ⟪e p, x j⟫ := by
@@ -81,7 +73,6 @@ theorem exists_frame {k : ℕ} (x : Fin k → E) : ∃ e : Fin k → E,
     rw [sum_inner]
     simp [inner_smul_left]
 
-/-- Bessel's inequality. -/
 theorem bessel {k : ℕ} {e : Fin k → E} (h0 : ∀ p q, p ≠ q → ⟪e p, e q⟫ = 0)
     (h1 : ∀ p, ⟪e p, e p⟫ ≤ 1) (w : E) : ∑ p, ⟪e p, w⟫ ^ 2 ≤ ‖w‖ ^ 2 := by
   have h := real_inner_self_nonneg (x := w - ∑ p, ⟪e p, w⟫ • e p)
@@ -103,7 +94,6 @@ theorem bessel {k : ℕ} {e : Fin k → E} (h0 : ∀ p q, p ≠ q → ⟪e p, e 
     Finset.sum_le_sum fun p _ => mul_le_of_le_one_right (sq_nonneg _) (h1 p)
   linarith
 
-/-- Hadamard's inequality for a matrix of inner products. -/
 theorem abs_det_inner_le {k : ℕ} (w x : Fin k → E) :
     |(Matrix.of fun a i => ⟪w a, x i⟫).det| ≤ (∏ a, ‖w a‖) * ∏ i, ‖x i‖ := by
   obtain ⟨e, h0, h1, h2, -⟩ := exists_frame x
@@ -121,9 +111,6 @@ theorem abs_det_inner_le {k : ℕ} (w x : Fin k → E) :
   · exact abs_det_le_prod _ _ (fun _ => norm_nonneg _) fun a => bessel h0 h1 (w a)
   · exact abs_det_le_prod _ _ (fun _ => norm_nonneg _) fun a => bessel h0 h1 (x a)
 
-/-! ## Hilbert–Schmidt forms -/
-
-/-- The squared length of the tensor `∑ x_r ⊗ y_r`. -/
 def tensorSq {n : ℕ} (x y : Fin n → E) : ℝ := ∑ r, ∑ s, ⟪x r, x s⟫ * ⟪y r, y s⟫
 
 theorem tensorSq_cross_nonneg {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {n : ℕ}
@@ -146,7 +133,6 @@ theorem tensorSq_cross_nonneg {F : Type*} [NormedAddCommGroup F] [InnerProductSp
 
 theorem tensorSq_nonneg {n : ℕ} (x y : Fin n → E) : 0 ≤ tensorSq x y := tensorSq_cross_nonneg x y
 
-/-- The bilinear form `B` has Hilbert–Schmidt norm at most `√q`. -/
 def HSq (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (q : ℝ) : Prop :=
   ∀ (n : ℕ) (x y : Fin n → E), (∑ r, B (x r) (y r)) ^ 2 ≤ q * tensorSq x y
 
@@ -160,7 +146,6 @@ theorem smul (h : HSq B q) (c : ℝ) : HSq (c • B) (c ^ 2 * q) := fun n x y =>
   simp only [LinearMap.smul_apply, smul_eq_mul, ← Finset.mul_sum, mul_pow, mul_assoc]
   exact mul_le_mul_of_nonneg_left (h n x y) (sq_nonneg c)
 
-/-- The triangle inequality. -/
 theorem add {a a' : ℝ} (ha : 0 ≤ a) (ha' : 0 ≤ a') (h : HSq B (a ^ 2)) (h' : HSq B' (a' ^ 2)) :
     HSq (B + B') ((a + a') ^ 2) := fun n x y => by
   have ht := tensorSq_nonneg x y
@@ -174,7 +159,6 @@ theorem add {a a' : ℝ} (ha : 0 ≤ a) (ha' : 0 ≤ a') (h : HSq B (a ^ 2)) (h'
   rw [e, sq_le_sq, abs_of_nonneg (by positivity : 0 ≤ (a + a') * √(tensorSq x y)), add_mul]
   exact (abs_add_le _ _).trans (add_le_add h1 h2)
 
-/-- Signed combinations. -/
 theorem sum {ι : Type*} (S : Finset ι) {B : ι → E →ₗ[ℝ] E →ₗ[ℝ] ℝ} {a : ι → ℝ}
     (ha : ∀ i ∈ S, 0 ≤ a i) (h : ∀ i ∈ S, HSq (B i) (a i ^ 2)) :
     HSq (∑ i ∈ S, B i) ((∑ i ∈ S, a i) ^ 2) := by
@@ -186,7 +170,6 @@ theorem sum {ι : Type*} (S : Finset ι) {B : ι → E →ₗ[ℝ] E →ₗ[ℝ]
     refine add (ha i (by simp)) (Finset.sum_nonneg fun j hj => ha j (by simp [hj]))
       (h i (by simp)) (ih (fun j hj => ha j (by simp [hj])) fun j hj => h j (by simp [hj]))
 
-/-- On an orthogonal system of vectors of length at most one. -/
 theorem sum_sq_le (h : HSq B q) (hq : 0 ≤ q) {k : ℕ} {e : Fin k → E}
     (h0 : ∀ p q, p ≠ q → ⟪e p, e q⟫ = 0) (h1 : ∀ p, ⟪e p, e p⟫ ≤ 1) :
     ∑ p, ∑ r, B (e p) (e r) ^ 2 ≤ q := by
@@ -215,7 +198,6 @@ theorem sum_sq_le (h : HSq B q) (hq : 0 ≤ q) {k : ℕ} {e : Fin k → E}
   · rw [← h6]; exact hq
   · nlinarith
 
-/-- A form restricted to `k` vectors is a sum of `k` products with summable lengths. -/
 theorem decomp (h : HSq B q) (hq : 0 ≤ q) {k : ℕ} (x : Fin k → E) : ∃ u e : Fin k → E,
     (∀ i j, B (x i) (x j) = ∑ p, ⟪u p, x i⟫ * ⟪e p, x j⟫) ∧
       ∑ p, ‖u p‖ * ‖e p‖ ≤ √k * √q := by
@@ -258,7 +240,6 @@ theorem decomp (h : HSq B q) (hq : 0 ≤ q) {k : ℕ} (x : Fin k → E) : ∃ u 
     rw [Finset.card_univ, Fintype.card_fin] at h5
     exact h5.trans (mul_le_mul_of_nonneg_left h3 (Nat.cast_nonneg k))
 
-/-- Finite orthogonal sums. -/
 theorem of_orthogonal {Λ : Type*} [Fintype Λ] {F : Λ → Type*} [∀ a, NormedAddCommGroup (F a)]
     [∀ a, InnerProductSpace ℝ (F a)] (π : ∀ a, E →ₗ[ℝ] F a)
     (hπ : ∀ x y, ⟪x, y⟫ = ∑ a, ⟪π a x, π a y⟫) {β : ∀ a, F a →ₗ[ℝ] F a →ₗ[ℝ] ℝ}
@@ -290,7 +271,6 @@ theorem of_orthogonal {Λ : Type*} [Fintype Λ] {F : Λ → Type*} [∀ a, Norme
   rw [h1]
   exact h2.trans (mul_le_mul_of_nonneg_left h3 (Finset.sum_nonneg fun a _ => hq a))
 
-/-- Orthogonal sums of two spaces. -/
 theorem of_orthogonal₂ {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [NormedAddCommGroup G] [InnerProductSpace ℝ G] (π : E →ₗ[ℝ] F) (ρ : E →ₗ[ℝ] G)
     (hπ : ∀ x y, ⟪x, y⟫ = ⟪π x, π y⟫ + ⟪ρ x, ρ y⟫) {β : F →ₗ[ℝ] F →ₗ[ℝ] ℝ} {γ : G →ₗ[ℝ] G →ₗ[ℝ] ℝ}
@@ -322,9 +302,6 @@ theorem of_orthogonal₂ {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace
 
 end HSq
 
-/-! ## Matrices -/
-
-/-- The form `∑ b_ij x_i y_j` on `ℝ^ι`. -/
 def matForm {ι : Type*} [Fintype ι] (b : ι → ι → ℝ) :
     EuclideanSpace ℝ ι →ₗ[ℝ] EuclideanSpace ℝ ι →ₗ[ℝ] ℝ :=
   LinearMap.mk₂ ℝ (fun x y => ∑ i, ∑ j, b i j * (x i * y j))
@@ -363,8 +340,6 @@ theorem hsq_matForm {ι : Type*} [Fintype ι] (b : ι → ι → ℝ) :
   rw [h1, h2, ← Fintype.sum_prod_type' (f := fun i j => b i j ^ 2)]
   exact Finset.sum_mul_sq_le_sq_mul_sq _ _ _
 
-/-! ## `L²` kernels -/
-
 section Kernel
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
@@ -382,6 +357,7 @@ theorem norm_toLp_sq {f : α → ℝ} (hf : MemLp f 2 μ) : ‖hf.toLp f‖ ^ 2 
 
 variable [SFinite μ]
 
+omit [SFinite μ] in
 theorem memLp_tensor {f g : α → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     MemLp (fun z : α × α => f z.1 * g z.2) 2 (μ.prod μ) := by
   have hm : AEStronglyMeasurable (fun z : α × α => f z.1 * g z.2) (μ.prod μ) :=
@@ -390,7 +366,6 @@ theorem memLp_tensor {f g : α → ℝ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) 
   simp only [mul_pow]
   exact hf.integrable_sq.mul_prod hg.integrable_sq
 
-/-- The form `∫∫ K(a,b) f(a) g(b)` on `L²`. -/
 def kerForm (K : α × α → ℝ) (hK : MemLp K 2 (μ.prod μ)) :
     Lp ℝ 2 μ →ₗ[ℝ] Lp ℝ 2 μ →ₗ[ℝ] ℝ :=
   have hi : ∀ f g : Lp ℝ 2 μ, Integrable (fun z : α × α => K z * (f z.1 * g z.2)) (μ.prod μ) :=
@@ -417,9 +392,11 @@ def kerForm (K : α × α → ℝ) (hK : MemLp K 2 (μ.prod μ)) :
       filter_upwards [Measure.quasiMeasurePreserving_snd.ae (Lp.coeFn_smul c g)] with z h
       rw [h, Pi.smul_apply, smul_eq_mul]; ring)
 
+omit [SFinite μ] in
 theorem kerForm_apply (K : α × α → ℝ) (hK : MemLp K 2 (μ.prod μ)) (f g : Lp ℝ 2 μ) :
     kerForm K hK f g = ∫ z, K z * (f z.1 * g z.2) ∂(μ.prod μ) := rfl
 
+omit [SFinite μ] in
 theorem kerForm_toLp (K : α × α → ℝ) (hK : MemLp K 2 (μ.prod μ)) {f g : α → ℝ}
     (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     kerForm K hK (hf.toLp f) (hg.toLp g) = ∫ z, K z * (f z.1 * g z.2) ∂(μ.prod μ) := by

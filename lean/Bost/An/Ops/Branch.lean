@@ -1,12 +1,15 @@
-import Bost.An.Ops.Irrel
-import Bost.An.Ops.Smooth
+module
 
-/-! # A single integration in the tree -/
+public import Bost.An.Ops.Irrel
+public import Bost.An.Ops.Smooth
+
+@[expose] public section
+
 noncomputable section
 open Function MeasureTheory
 namespace Bost.An.Ops.Node
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A}
 
 def chart (x : Node H) := History.atCut x.b x.tame x.l

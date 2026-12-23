@@ -1,4 +1,9 @@
-import Bost.DL.Selection
+module
+
+public import Bost.DL.Selection
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL

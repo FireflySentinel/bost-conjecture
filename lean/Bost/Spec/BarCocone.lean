@@ -1,4 +1,9 @@
-import Bost.Spec.BarMul
+module
+
+public import Bost.Spec.BarMul
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

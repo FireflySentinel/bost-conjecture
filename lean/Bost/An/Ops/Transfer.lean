@@ -1,7 +1,10 @@
-import Bost.An.Ops.Matrix
-import Bost.An.Rows.Joint
+module
 
-/-! # Operator products on the disjoint union of time simplices -/
+public import Bost.An.Ops.Matrix
+public import Bost.An.Rows.Joint
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory PowerSeries
 open scoped unitInterval

@@ -1,15 +1,11 @@
-import Bost.An.Channel.Centre
+module
 
-/-!
-# Selectors
+public import Bost.An.Channel.Centre
 
-The normalised exponential weights of [5, (4.11)] and their estimates [5, Lemma 4.4].
--/
+@[expose] public section
 
 open scoped BigOperators ContDiff
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 
@@ -17,14 +13,11 @@ namespace Bost.An
 
 variable {H : Type} [Group H]
 
-/-- The unnormalised weight. -/
 def sW (L : WordLen H) (r : ℝ) (φ : ℝ → ℝ) (N θ : ℝ) (P : H →₀ ℝ) (y : H) : ℝ :=
   φ (score L r P y) * Real.exp (N * (score L r P y - θ))
 
-/-- The partition function. -/
 def sZ (L : WordLen H) (r : ℝ) (φ : ℝ → ℝ) (N θ : ℝ) (P : H →₀ ℝ) : ℝ := 1 + ∑ᶠ y, sW L r φ N θ P y
 
-/-- The selector. -/
 def sel (L : WordLen H) (r : ℝ) (φ : ℝ → ℝ) (N θ : ℝ) (P : H →₀ ℝ) (y : H) : ℝ :=
   sW L r φ N θ P y * (sZ L r φ N θ P)⁻¹
 
@@ -33,9 +26,11 @@ section
 variable {L : WordLen H} {r : ℕ} (hr : 1 ≤ r) {φ : ℝ → ℝ} {a b N θ : ℝ} (hφ : Cut φ a b) (ha : 1 / 2 < a)
 include hr hφ ha
 
+omit hr ha in
 theorem sW_nonneg (P : H →₀ ℝ) (y : H) : 0 ≤ sW L r φ N θ P y :=
   mul_nonneg (hφ.nonneg _) (Real.exp_pos _).le
 
+omit hr ha in
 theorem sW_pos_score {P : H →₀ ℝ} {y : H} (h : sW L r φ N θ P y ≠ 0) : a < score L r P y := by
   by_contra h1
   exact h (by rw [sW, hφ.zero _ (not_lt.1 h1), zero_mul])
@@ -44,50 +39,58 @@ theorem sW_LF : LF fun y P => sW L r φ N θ P y := fun S => by
   obtain ⟨T, hT⟩ := score_LF (L := L) (r := r) (by exact_mod_cast hr) S
   refine ⟨T, fun P hP y hy => ?_⟩
   by_contra h
-  have := sW_pos_score hr hφ ha h
+  have := sW_pos_score hφ h
   rw [hT P hP y hy] at this
   linarith
 
+omit hr ha in
 theorem Sm_sW (y : H) : Sm fun P => sW L r φ N θ P y :=
   (Sm.comp hφ.smooth (Sm_score y)).mul
     (Sm.comp (φ := fun s => Real.exp (N * (s - θ))) (by fun_prop) (Sm_score y))
 
+omit hr ha in
 theorem one_le_sZ (P : H →₀ ℝ) : 1 ≤ sZ L r φ N θ P := by
-  have : 0 ≤ ∑ᶠ y, sW L r φ N θ P y := finsum_nonneg fun y => sW_nonneg hr hφ ha P y
+  have : 0 ≤ ∑ᶠ y, sW L r φ N θ P y := finsum_nonneg fun y => sW_nonneg (r := r) hφ P y
   unfold sZ; linarith
 
-theorem sZ_pos (P : H →₀ ℝ) : 0 < sZ L r φ N θ P := zero_lt_one.trans_le (one_le_sZ hr hφ ha P)
+omit hr ha in
+theorem sZ_pos (P : H →₀ ℝ) : 0 < sZ L r φ N θ P := zero_lt_one.trans_le (one_le_sZ (r := r) hφ P)
 
 theorem Sm_sZ : Sm (sZ L r φ N θ) :=
-  (Sm.const 1).add (Sm.finsum (sW_LF hr hφ ha) (Sm_sW hr hφ ha))
+  (Sm.const 1).add (Sm.finsum (sW_LF hr hφ ha) (Sm_sW hφ))
 
 theorem Sm_sel (y : H) : Sm fun P => sel L r φ N θ P y :=
-  (Sm_sW hr hφ ha y).mul ((Sm_sZ hr hφ ha).inv fun P => (sZ_pos hr hφ ha P).ne')
+  (Sm_sW hφ y).mul ((Sm_sZ hr hφ ha).inv fun P => (sZ_pos (r := r) hφ P).ne')
 
+omit hr ha in
 theorem sel_nonneg (P : H →₀ ℝ) (y : H) : 0 ≤ sel L r φ N θ P y :=
-  mul_nonneg (sW_nonneg hr hφ ha P y) (inv_pos.2 (sZ_pos hr hφ ha P)).le
+  mul_nonneg (sW_nonneg (r := r) hφ P y) (inv_pos.2 (sZ_pos (r := r) hφ P)).le
 
 theorem sel_LF : LF fun y P => sel L r φ N θ P y := fun S => by
   obtain ⟨T, hT⟩ := sW_LF (L := L) (N := N) (θ := θ) hr hφ ha S
   exact ⟨T, fun P hP y hy => by exact mul_eq_zero_of_left (hT P hP y hy) _⟩
 
+omit hr ha in
 theorem sel_pos_score {P : H →₀ ℝ} {y : H} (h : sel L r φ N θ P y ≠ 0) : a < score L r P y :=
-  sW_pos_score hr hφ ha (left_ne_zero_of_mul h)
+  sW_pos_score hφ (left_ne_zero_of_mul h)
 
+omit hr hφ ha in
 theorem sW_tr (g : H) (P : H →₀ ℝ) (y : H) :
     sW L r φ N θ (tr g P) (g * y) = sW L r φ N θ P y := by simp only [sW, score_tr]
 
+omit hr hφ ha in
 theorem sZ_tr (g : H) (P : H →₀ ℝ) : sZ L r φ N θ (tr g P) = sZ L r φ N θ P := by
   unfold sZ
   rw [← finsum_comp_equiv (Equiv.mulLeft g)]
   congr 1
-  exact finsum_congr fun y => sW_tr hr hφ ha g P y
+  exact finsum_congr fun y => sW_tr g P y
 
+omit hr hφ ha in
 theorem sel_tr (g : H) (P : H →₀ ℝ) (y : H) :
     sel L r φ N θ (tr g P) (g * y) = sel L r φ N θ P y := by
-  unfold sel; rw [sW_tr hr hφ ha, sZ_tr hr hφ ha]
+  unfold sel; rw [sW_tr, sZ_tr]
 
-/-- The partition function as a finite sum. -/
+omit hr hφ ha in
 theorem sZ_eq {P : H →₀ ℝ} {T : Finset H} (hT : ∀ y, y ∉ T → sW L r φ N θ P y = 0) :
     sZ L r φ N θ P = 1 + ∑ y ∈ T, sW L r φ N θ P y := by
   unfold sZ
@@ -96,15 +99,17 @@ theorem sZ_eq {P : H →₀ ℝ} {T : Finset H} (hT : ∀ y, y ∉ T → sW L r 
   by_contra h
   exact hy (hT y h)
 
+omit hr ha in
 theorem sW_eq_zero_of_sel {P : H →₀ ℝ} {y : H} (h : sel L r φ N θ P y = 0) : sW L r φ N θ P y = 0 := by
   rcases mul_eq_zero.1 h with h | h
   · exact h
-  · exact absurd h (inv_ne_zero (sZ_pos hr hφ ha P).ne')
+  · exact absurd h (inv_ne_zero (sZ_pos (r := r) hφ P).ne')
 
+omit hr ha in
 theorem sum_sel {P : H →₀ ℝ} {T : Finset H} (hT : ∀ y, y ∉ T → sel L r φ N θ P y = 0) :
     ∑ y ∈ T, sel L r φ N θ P y = 1 - (sZ L r φ N θ P)⁻¹ := by
-  have h1 := sZ_eq hr hφ ha (N := N) (θ := θ) fun y hy => sW_eq_zero_of_sel hr hφ ha (hT y hy)
-  have h2 := (sZ_pos (L := L) (N := N) (θ := θ) hr hφ ha P).ne'
+  have h1 := sZ_eq (N := N) (θ := θ) fun y hy => sW_eq_zero_of_sel (r := r) hφ (hT y hy)
+  have h2 := (sZ_pos (r := r) (L := L) (N := N) (θ := θ) hφ P).ne'
   unfold sel
   rw [← Finset.sum_mul]
   have h3 : ∑ y ∈ T, sW L r φ N θ P y = sZ L r φ N θ P - 1 := by rw [h1]; ring
@@ -113,15 +118,14 @@ theorem sum_sel {P : H →₀ ℝ} {T : Finset H} (hT : ∀ y, y ∉ T → sel L
 theorem sum_sel_le (P : H →₀ ℝ) (T : Finset H) : ∑ y ∈ T, sel L r φ N θ P y ≤ 1 := by
   classical
   obtain ⟨T', hT'⟩ := sel_LF (L := L) (N := N) (θ := θ) hr hφ ha P.support
-  have h1 := sum_sel hr hφ ha (N := N) (θ := θ) (P := P) (T := T ∪ T') fun y hy =>
+  have h1 := sum_sel (r := r) hφ (N := N) (θ := θ) (P := P) (T := T ∪ T') fun y hy =>
     hT' P subset_rfl y fun h => hy (Finset.mem_union_right _ h)
-  have h2 := inv_pos.2 (sZ_pos (L := L) (N := N) (θ := θ) hr hφ ha P)
+  have h2 := inv_pos.2 (sZ_pos (r := r) (L := L) (N := N) (θ := θ) hφ P)
   refine (Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_union_left (s₂ := T'))
-    fun y _ _ => sel_nonneg hr hφ ha P y).trans ?_
+    fun y _ _ => sel_nonneg (r := r) hφ P y).trans ?_
   linarith
 
-/-! ### Concentration -/
-
+omit hr in
 theorem sW_le_exp {P : H →₀ ℝ} (y : H) :
     sW L r φ N θ P y ≤ wt L r y P * Real.exp (N * (score L r P y - θ)) := by
   unfold wt
@@ -130,12 +134,13 @@ theorem sW_le_exp {P : H →₀ ℝ} (y : H) :
   · rw [zero_mul]; unfold sW
     rw [hφ.zero _ (by linarith [not_lt.1 h]), zero_mul]
 
+omit hr in
 theorem sel_bad (hN : 0 ≤ N) {P : H →₀ ℝ} {t ε : ℝ} (ht : Real.exp (N * (t - θ)) ≤ sZ L r φ N θ P)
     {y : H} (hy : score L r P y < t - ε) : sel L r φ N θ P y ≤ wt L r y P * Real.exp (-(N * ε)) := by
-  have hZ := sZ_pos (L := L) (N := N) (θ := θ) hr hφ ha P
+  have hZ := sZ_pos (r := r) (L := L) (N := N) (θ := θ) hφ P
   unfold sel
   rw [← div_eq_mul_inv, div_le_iff₀ hZ]
-  refine (sW_le_exp hr hφ ha y).trans ?_
+  refine (sW_le_exp hφ ha y).trans ?_
   rw [mul_assoc]
   refine mul_le_mul_of_nonneg_left ?_ (wt_nonneg L r y P)
   calc Real.exp (N * (score L r P y - θ)) ≤ Real.exp (-(N * ε) + N * (t - θ)) := by
@@ -144,7 +149,6 @@ theorem sel_bad (hN : 0 ≤ N) {P : H →₀ ℝ} {t ε : ℝ} (ht : Real.exp (N
     _ = Real.exp (-(N * ε)) * Real.exp (N * (t - θ)) := Real.exp_add _ _
     _ ≤ _ := mul_le_mul_of_nonneg_left ht (Real.exp_pos _).le
 
-/-- The averages of a function which is at least `c` at all centres of score `≥ t - ε`. -/
 theorem sel_avg (hN : 0 ≤ N) {P : H →₀ ℝ} (hP : IsProb P) {t ε c : ℝ}
     (ht : Real.exp (N * (t - θ)) ≤ sZ L r φ N θ P) (g : H → ℝ)
     (h1 : ∀ y, t - ε ≤ score L r P y → c ≤ g y) (h2 : ∀ y, c - 1 ≤ g y) (T : Finset H) :
@@ -153,11 +157,11 @@ theorem sel_avg (hN : 0 ≤ N) {P : H →₀ ℝ} (hP : IsProb P) {t ε c : ℝ}
   have h3 : ∑ y ∈ T, (c * sel L r φ N θ P y - wt L r y P * Real.exp (-(N * ε))) ≤
       ∑ y ∈ T, sel L r φ N θ P y * g y := by
     refine Finset.sum_le_sum fun y _ => ?_
-    have h0 := sel_nonneg (L := L) (N := N) (θ := θ) hr hφ ha P y
+    have h0 := sel_nonneg (r := r) (L := L) (N := N) (θ := θ) hφ P y
     by_cases h : t - ε ≤ score L r P y
     · have := mul_nonneg (wt_nonneg L r y P) (Real.exp_pos (-(N * ε))).le
       nlinarith [h1 y h]
-    · have := sel_bad hr hφ ha hN ht (not_le.1 h)
+    · have := sel_bad (r := r) hφ ha hN ht (not_le.1 h)
       nlinarith [h2 y]
   refine le_trans ?_ h3
   rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul]
@@ -170,10 +174,9 @@ theorem exp_le_sZ {P : H →₀ ℝ} {y : H} (hy : b ≤ score L r P y) :
     rw [sW, hφ.one _ hy, one_mul]
   rw [← h1]
   have h2 : sW L r φ N θ P y ≤ ∑ᶠ y, sW L r φ N θ P y :=
-    single_le_finsum y ((sW_LF hr hφ ha).finite P) fun z => sW_nonneg hr hφ ha P z
+    single_le_finsum y ((sW_LF hr hφ ha).finite P) fun z => sW_nonneg (r := r) hφ P z
   unfold sZ; linarith
 
-/-- [5, (4.13)] -/
 theorem sel_A (hb : b ≤ 0.8) (hN : 0 ≤ N) {ε : ℝ} (hε : 0 < ε)
     (hm : (1 + (ballF L (4 * r)).card) * Real.exp (-(N * ε)) ≤ ε) {P : H →₀ ℝ} (hP : IsProb P)
     {T : Finset H} (hT : ∀ y, y ∉ T → sel L r φ N 0.8 P y = 0) :
@@ -182,7 +185,7 @@ theorem sel_A (hb : b ≤ 0.8) (hN : 0 ≤ N) {ε : ℝ} (hε : 0 < ε)
   have he := Real.exp_pos (-(N * ε))
   by_cases hq : qmax L r P ≤ 0.8 + ε
   · have h1 := sel_avg (L := L) (N := N) (θ := 0.8) (t := 0.8) (ε := ε) (c := -ε) hr hφ ha hN hP
-      (by simpa using one_le_sZ hr hφ ha P) (fun y => score L r P y - 0.8)
+      (by simpa using one_le_sZ (r := r) hφ P) (fun y => score L r P y - 0.8)
       (fun y hy => by linarith) (fun y => by have := score_nonneg (L := L) (r := r) hP y; linarith) T
     have h2 := sum_sel_le (L := L) (N := N) (θ := 0.8) hr hφ ha P T
     have h3 : phi L r P ≤ ε := max_le hε.le (by linarith)
@@ -195,16 +198,15 @@ theorem sel_A (hb : b ≤ 0.8) (hN : 0 ≤ N) {ε : ℝ} (hε : 0 < ε)
     have h1 := sel_avg (L := L) (N := N) (θ := 0.8) (t := qmax L r P) (ε := ε)
       (c := qmax L r P - 0.8 - ε) hr hφ ha hN hP hZ (fun y => score L r P y - 0.8)
       (fun y hy => by linarith) (fun y => by have := score_nonneg (L := L) (r := r) hP y; linarith) T
-    rw [sum_sel hr hφ ha hT] at h1
+    rw [sum_sel (r := r) hφ hT] at h1
     have h3 : phi L r P = qmax L r P - 0.8 := max_eq_right (by linarith)
     have h4 : (sZ L r φ N 0.8 P)⁻¹ ≤ Real.exp (-(N * ε)) := by
       rw [Real.exp_neg]
       refine inv_anti₀ (Real.exp_pos _) (le_trans (Real.exp_le_exp.2 ?_) hZ)
       nlinarith
-    have h5 := inv_pos.2 (sZ_pos (L := L) (N := N) (θ := 0.8) hr hφ ha P)
+    have h5 := inv_pos.2 (sZ_pos (r := r) (L := L) (N := N) (θ := 0.8) hφ P)
     nlinarith
 
-/-- [5, (4.14)] -/
 theorem sel_D (hb : b ≤ 0.7) (hN : 0 ≤ N) {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 1000)
     (hm : (1 + (ballF L (4 * r)).card) * Real.exp (-(N * ε)) ≤ ε) {P : H →₀ ℝ} (hP : IsProb P)
     (hq : 0.7 < qmax L r P)
@@ -213,7 +215,7 @@ theorem sel_D (hb : b ≤ 0.7) (hN : 0 ≤ N) {ε : ℝ} (hε : 0 < ε) (hε' : 
   have hr' : (0 : ℝ) < r := by exact_mod_cast hr
   have he := Real.exp_pos (-(N * ε))
   have h0 : 0 ≤ ∑ z ∈ T, sel L r φ N 0.66 P z * min (score L r P z) (score L r P y) :=
-    Finset.sum_nonneg fun z _ => mul_nonneg (sel_nonneg hr hφ ha P z)
+    Finset.sum_nonneg fun z _ => mul_nonneg (sel_nonneg (r := r) hφ P z)
       (le_min (score_nonneg hP _) (score_nonneg hP _))
   by_cases hy : score L r P y < ε
   · linarith
@@ -227,16 +229,15 @@ theorem sel_D (hb : b ≤ 0.7) (hN : 0 ≤ N) {ε : ℝ} (hε : 0 < ε) (hε' : 
     (c := score L r P y - ε) hr hφ ha hN hP hZ (fun z => min (score L r P z) (score L r P y))
     (fun z hz => le_min (by linarith) (by linarith))
     (fun z => le_min (by have := score_nonneg (L := L) (r := r) hP z; linarith) (by linarith)) T
-  rw [sum_sel hr hφ ha hT] at h1
+  rw [sum_sel (r := r) hφ hT] at h1
   have h4 : (sZ L r φ N 0.66 P)⁻¹ ≤ Real.exp (-(N * ε)) := by
     rw [Real.exp_neg]
     refine inv_anti₀ (Real.exp_pos _) (le_trans (Real.exp_le_exp.2 ?_) hZ)
     exact mul_le_mul_of_nonneg_left (by linarith) hN
-  have h5 := inv_pos.2 (sZ_pos (L := L) (N := N) (θ := 0.66) hr hφ ha P)
+  have h5 := inv_pos.2 (sZ_pos (r := r) (L := L) (N := N) (θ := 0.66) hφ P)
   nlinarith
 
-/-! ### The Fisher bound -/
-
+omit hr ha in
 theorem Dd_sW (y h h' : H) (P : H →₀ ℝ) : Dd (jump h h') (fun P => sW L r φ N θ P y) P =
     dscore L r y h h' * ((deriv φ (score L r P y) + N * φ (score L r P y)) *
       Real.exp (N * (score L r P y - θ))) := by
@@ -271,8 +272,6 @@ private theorem fisher_term {c w w' Z Z' S : ℝ} (hc : 0 ≤ c) (hw : 0 ≤ w)
           gcongr
       _ = _ := by field_simp
 
-set_option maxHeartbeats 1000000 in
-/-- [5, (4.15)] -/
 theorem sel_fisher {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ s, (deriv φ s) ^ 2 ≤ C * φ s) (hN : 0 ≤ N)
     {μ : ℝ} (hμ : Real.exp (N * (b - θ)) ≤ μ) (hμ1 : (ballF L (4 * r)).card * μ ≤ 1)
     {P : H →₀ ℝ} (hP : IsProb P) (h h' : H) (T : Finset H) :
@@ -288,9 +287,9 @@ theorem sel_fisher {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ s, (deriv φ s) ^ 2 ≤ C
   set w := fun y => sW L r φ N θ P y
   set w' := fun y => Dd J (fun P => sW L r φ N θ P y) P
   set Z := sZ L r φ N θ P
-  have hZ : 1 ≤ Z := one_le_sZ hr hφ ha P
+  have hZ : 1 ≤ Z := one_le_sZ (r := r) hφ P
   have hZ0 : 0 < Z := by linarith
-  have hw0 : ∀ y, 0 ≤ w y := fun y => sW_nonneg hr hφ ha P y
+  have hw0 : ∀ y, 0 ≤ w y := fun y => sW_nonneg (r := r) hφ P y
   set c := fun y => 2 * d ^ 2 * (C * (wt L r y P * μ) + N ^ 2 * w y)
   have hc0 : ∀ y, 0 ≤ c y := fun y => by
     have := wt_nonneg L r y P
@@ -302,7 +301,7 @@ theorem sel_fisher {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ s, (deriv φ s) ^ 2 ≤ C
   have hw' : ∀ y, w' y ^ 2 ≤ w y * c y := by
     intro y
     have e1 : w' y = dscore L r y h h' * ((deriv φ (score L r P y) + N * φ (score L r P y)) *
-      Real.exp (N * (score L r P y - θ))) := Dd_sW hr hφ ha y h h' P
+      Real.exp (N * (score L r P y - θ))) := Dd_sW hφ y h h' P
     set s := score L r P y
     set E := Real.exp (N * (s - θ))
     have hE : 0 < E := Real.exp_pos _
@@ -335,13 +334,12 @@ theorem sel_fisher {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ s, (deriv φ s) ^ 2 ≤ C
       _ = d ^ 2 * (2 * E * ((deriv φ s) ^ 2 * E) + 2 * N ^ 2 * (φ s * E) ^ 2) := by ring
       _ ≤ d ^ 2 * (2 * E * (C * (wt L r y P * μ) * φ s) + 2 * N ^ 2 * (φ s * E) ^ 2) := by gcongr
       _ = w y * c y := by simp only [c, hwE]; ring
-  -- enlarge `T`
   obtain ⟨T₁, hT₁⟩ := sW_LF (L := L) (N := N) (θ := θ) hr hφ ha (P.support ∪ J.support)
   set T' := T ∪ T₁
   have hT'0 : ∀ y, y ∉ T' → ∀ Q : H →₀ ℝ, Q.support ⊆ P.support ∪ J.support →
       sW L r φ N θ Q y = 0 := fun y hy Q hQ => hT₁ Q hQ y fun h => hy (Finset.mem_union_right _ h)
   have hZe : Z = 1 + ∑ y ∈ T', w y :=
-    sZ_eq hr hφ ha fun y hy => hT'0 y hy P Finset.subset_union_left
+    sZ_eq fun y hy => hT'0 y hy P Finset.subset_union_left
   have hsw : ∑ y ∈ T', w y ≤ Z := by rw [hZe]; linarith
   have hsw0 : 0 ≤ ∑ y ∈ T', w y := Finset.sum_nonneg fun y _ => hw0 y
   set S := ∑ y ∈ T', c y
@@ -359,8 +357,8 @@ theorem sel_fisher {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ s, (deriv φ s) ^ 2 ≤ C
   have hZ' : Z' = ∑ y ∈ T', w' y := by
     have e1 : Z' = ∑ᶠ y, w' y := by
       have := Dd_add (Sm.const (H := H) 1)
-        (Sm.finsum (sW_LF (L := L) (N := N) (θ := θ) hr hφ ha) (Sm_sW hr hφ ha)) J P
-      rw [Dd_const, zero_add, Dd_finsum (sW_LF hr hφ ha) (Sm_sW hr hφ ha)] at this
+        (Sm.finsum (sW_LF (L := L) (N := N) (θ := θ) hr hφ ha) (Sm_sW hφ)) J P
+      rw [Dd_const, zero_add, Dd_finsum (sW_LF hr hφ ha) (Sm_sW hφ)] at this
       exact this
     rw [e1]
     apply finsum_eq_sum_of_support_subset
@@ -380,15 +378,15 @@ theorem sel_fisher {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ s, (deriv φ s) ^ 2 ≤ C
     intro y
     have e1 : Dd J (fun P => sel L r φ N θ P y) P = w' y * Z⁻¹ - w y * (Z' * (Z⁻¹ * Z⁻¹)) := by
       unfold sel
-      rw [Dd_mul (Sm_sW hr hφ ha y) ((Sm_sZ hr hφ ha).inv fun P => (sZ_pos hr hφ ha P).ne'),
-        Dd_inv (Sm_sZ hr hφ ha) fun P => (sZ_pos hr hφ ha P).ne']
+      rw [Dd_mul (Sm_sW hφ y) ((Sm_sZ hr hφ ha).inv fun P => (sZ_pos (r := r) hφ P).ne'),
+        Dd_inv (Sm_sZ hr hφ ha) fun P => (sZ_pos (r := r) hφ P).ne']
       ring
     have e2 : sel L r φ N θ P y = w y * Z⁻¹ := rfl
     rw [e1, e2]
     exact fisher_term (hc0 y) (hw0 y) hZ0 hS0 (hw' y) hZ'2
   calc _ ≤ ∑ y ∈ T', (Dd J (fun P => sel L r φ N θ P y) P) ^ 2 / sel L r φ N θ P y :=
         Finset.sum_le_sum_of_subset_of_nonneg Finset.subset_union_left fun y _ _ =>
-          div_nonneg (sq_nonneg _) (sel_nonneg hr hφ ha P y)
+          div_nonneg (sq_nonneg _) (sel_nonneg (r := r) hφ P y)
     _ ≤ ∑ y ∈ T', (2 * c y / Z + 2 * w y * S / Z ^ 2) := Finset.sum_le_sum fun y _ => hterm y
     _ = 2 * S / Z + 2 * (∑ y ∈ T', w y) * S / Z ^ 2 := by
         rw [Finset.sum_add_distrib, ← Finset.sum_div, ← Finset.sum_div, ← Finset.mul_sum,
@@ -400,9 +398,6 @@ theorem sel_fisher {C : ℝ} (hC0 : 0 ≤ C) (hC : ∀ s, (deriv φ s) ^ 2 ≤ C
 
 end
 
-/-! ### Higher derivatives -/
-
-/-- The weight controlling the derivatives of the selector. -/
 def selρ (L : WordLen H) (r : ℝ) (φ : ℝ → ℝ) (N θ : ℝ) (P : H →₀ ℝ) (y : H) : ℝ :=
   wt L r y P * Real.exp (N * (score L r P y - θ)) * (sZ L r φ N θ P)⁻¹
 
@@ -418,7 +413,7 @@ theorem iteratedDeriv_expW (N θ : ℝ) (k : ℕ) :
       ((((hasDerivAt_id s).sub_const θ).const_mul N).exp).const_mul _
     rw [this.deriv]; ring
 
-/-- Exponentials of functionals with constant derivatives. -/
+omit [Group H] in
 theorem Db.expLin {E : (H →₀ ℝ) → ℝ} (hE : Sm E) (c : H → H → ℝ) (hc : ∀ h h', |c h h'| ≤ 1)
     (hD : ∀ h h' P, Dd (jump h h') E P = c h h') {N B : ℝ} (hB : 1 ≤ B) (hN : |N| ≤ B) (θ : ℝ)
     (n : ℕ) : Db n (B ^ n) (fun P => Real.exp (N * (E P - θ))) fun P => Real.exp (N * (E P - θ)) := by
@@ -440,7 +435,7 @@ theorem sel_db (L : WordLen H) {r : ℕ} (hr : 1 ≤ r) {φ : ℝ → ℝ} {a b 
     have : 0 ≤ 2 ^ n * K₀ * (1 + m) := by positivity
     simp only [K₂]; linarith
   refine ⟨2 ^ n * (2 ^ n * K₀ * (K₁ * K₂ ^ k₁)), n + n * k₁, by positivity, fun B N hB hN hNB y => ?_⟩
-  have hZ0 := fun P => sZ_pos (L := L) (N := N) (θ := θ) hr hφ ha P
+  have hZ0 := fun P => sZ_pos (r := r) (L := L) (N := N) (θ := θ) hφ P
   have hw : ∀ y, Db n (2 ^ n * (K₀ * B ^ n))
       (fun P => wt L r y P * Real.exp (N * (score L r P y - θ))) fun P => sW L r φ N θ P y := fun y =>
     Db.mul (by linarith) (by positivity) (fun P _ => wt_nonneg L r y P) (fun P _ => (Real.exp_pos _).le)
@@ -459,12 +454,12 @@ theorem sel_db (L : WordLen H) {r : ℕ} (hr : 1 ≤ r) {φ : ℝ → ℝ} {a b 
     set T' := T ∪ (hfin P hP).toFinset
     rw [finsum_eq_sum_of_support_subset (s := T') _ (fun y hy => by
       simp only [T', Finset.coe_union, Set.Finite.coe_toFinset]; right; exact hy)]
-    have e1 : sZ L r φ N θ P = 1 + ∑ y ∈ T', sW L r φ N θ P y := sZ_eq hr hφ ha fun y hy =>
+    have e1 : sZ L r φ N θ P = 1 + ∑ y ∈ T', sW L r φ N θ P y := sZ_eq fun y hy =>
       hT P subset_rfl y fun h => hy (Finset.mem_union_left _ h)
     have e2 : ∑ y ∈ T', wt L r y P * Real.exp (N * (score L r P y - θ)) ≤
         ∑ y ∈ T', (sW L r φ N θ P y + wt L r y P) := by
       refine Finset.sum_le_sum fun y _ => ?_
-      have hw0 := sW_nonneg (L := L) (N := N) (θ := θ) hr hφ ha P y
+      have hw0 := sW_nonneg (r := r) (L := L) (N := N) (θ := θ) hφ P y
       by_cases h1 : 1 / 2 < score L r P y
       · have : wt L r y P = 1 := by simp only [wt]; exact ite_eq_left h1
         rw [this, one_mul]
@@ -480,18 +475,18 @@ theorem sel_db (L : WordLen H) {r : ℕ} (hr : 1 ≤ r) {φ : ℝ → ℝ} {a b 
         rw [this, zero_mul, add_zero]; exact hw0
     rw [Finset.sum_add_distrib] at e2
     have e3 := sum_wt_le L hr hP T'
-    have e4 := one_le_sZ (L := L) (N := N) (θ := θ) hr hφ ha P
+    have e4 := one_le_sZ (r := r) (L := L) (N := N) (θ := θ) hφ P
     have e5 : m * 1 ≤ m * sZ L r φ N θ P := mul_le_mul_of_nonneg_left e4 hm
     linarith
   have hBn : 1 ≤ B ^ n := one_le_pow₀ hB
   have hZD : Db n (K₂ * B ^ n) (sZ L r φ N θ) (sZ L r φ N θ) := by
-    have e1 := (Db.finsum hfin (sW_LF (L := L) hr hφ ha) (Sm_sW hr hφ ha) hw).weaken
+    have e1 := (Db.finsum hfin (sW_LF (L := L) hr hφ ha) (Sm_sW hφ) hw).weaken
       (B' := 2 ^ n * (K₀ * B ^ n) * (1 + m)) (g' := sZ L r φ N θ) fun P hP => by
         rw [mul_assoc (2 ^ n * (K₀ * B ^ n))]
         exact mul_le_mul_of_nonneg_left (hle P hP) (by positivity)
-    have e2 := Db.add (Sm.const (H := H) 1) (Sm.finsum (sW_LF (L := L) hr hφ ha) (Sm_sW hr hφ ha))
+    have e2 := Db.add (Sm.const (H := H) 1) (Sm.finsum (sW_LF (L := L) hr hφ ha) (Sm_sW hφ))
       (Db.constFun (c := 1) (B := 1) (g := sZ L r φ N θ) (fun P _ => by
-        rw [abs_one, one_mul]; exact one_le_sZ hr hφ ha P) n) e1
+        rw [abs_one, one_mul]; exact one_le_sZ (r := r) hφ P) n) e1
     refine Db.mono_const (fun P _ => (hZ0 P).le) ?_ e2
     simp only [K₂]
     nlinarith
@@ -499,15 +494,15 @@ theorem sel_db (L : WordLen H) {r : ℕ} (hr : 1 ≤ r) {φ : ℝ → ℝ} {a b 
     (Sm_sZ hr hφ ha) hZ0 hZD
   have := Db.mul (by positivity) (by positivity)
     (fun P _ => mul_nonneg (wt_nonneg L r y P) (Real.exp_pos _).le)
-    (fun P _ => (inv_pos.2 (hZ0 P)).le) (Sm_sW hr hφ ha y)
+    (fun P _ => (inv_pos.2 (hZ0 P)).le) (Sm_sW hφ y)
     ((Sm_sZ hr hφ ha).inv fun P => (hZ0 P).ne') (hw y) hi
   refine Db.mono_const (fun P _ => mul_nonneg (mul_nonneg (wt_nonneg L r y P) (Real.exp_pos _).le)
     (inv_pos.2 (hZ0 P)).le) (le_of_eq ?_) this
   rw [mul_pow, ← pow_mul, pow_add]; ring
 
-theorem selρ_nonneg (L : WordLen H) {r : ℕ} (hr : 1 ≤ r) {φ : ℝ → ℝ} {a b N θ : ℝ} (hφ : Cut φ a b)
-    (ha : 1 / 2 < a) (P : H →₀ ℝ) (y : H) : 0 ≤ selρ L r φ N θ P y :=
-  mul_nonneg (mul_nonneg (wt_nonneg L r y P) (Real.exp_pos _).le) (inv_pos.2 (sZ_pos hr hφ ha P)).le
+theorem selρ_nonneg (L : WordLen H) {r : ℕ} {φ : ℝ → ℝ} {a b N θ : ℝ} (hφ : Cut φ a b)
+    (P : H →₀ ℝ) (y : H) : 0 ≤ selρ L r φ N θ P y :=
+  mul_nonneg (mul_nonneg (wt_nonneg L r y P) (Real.exp_pos _).le) (inv_pos.2 (sZ_pos (r := r) hφ P)).le
 
 theorem selρ_eq_zero (L : WordLen H) {r : ℝ} {φ : ℝ → ℝ} {N θ : ℝ} {P : H →₀ ℝ} {y : H}
     (h : wt L r y P = 0) : selρ L r φ N θ P y = 0 := by simp [selρ, h]
@@ -516,11 +511,11 @@ theorem sum_selρ_le (L : WordLen H) {r : ℕ} (hr : 1 ≤ r) {φ : ℝ → ℝ}
     (ha : 1 / 2 < a) (hb : b ≤ θ) (hN : 0 ≤ N) {P : H →₀ ℝ} (hP : IsProb P) (T : Finset H) :
     ∑ y ∈ T, selρ L r φ N θ P y ≤ 1 + (ballF L (4 * r)).card := by
   classical
-  have hZ := sZ_pos (L := L) (N := N) (θ := θ) hr hφ ha P
-  have hZ1 := one_le_sZ (L := L) (N := N) (θ := θ) hr hφ ha P
+  have hZ := sZ_pos (r := r) (L := L) (N := N) (θ := θ) hφ P
+  have hZ1 := one_le_sZ (r := r) (L := L) (N := N) (θ := θ) hφ P
   have h1 : ∀ y, selρ L r φ N θ P y ≤ sel L r φ N θ P y + wt L r y P := by
     intro y
-    have h0 := sel_nonneg (L := L) (N := N) (θ := θ) hr hφ ha P y
+    have h0 := sel_nonneg (r := r) (L := L) (N := N) (θ := θ) hφ P y
     by_cases h1 : 1 / 2 < score L r P y
     · have : wt L r y P = 1 := by simp only [wt]; exact ite_eq_left h1
       rw [selρ, this, one_mul]

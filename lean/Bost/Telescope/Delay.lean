@@ -1,6 +1,9 @@
-import Bost.Telescope.Cone
+module
 
-/-! # Delayed evaluation of an arbitrary finite representative -/
+public import Bost.Telescope.Cone
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -19,7 +22,6 @@ variable {A : Type*} [AddCommGroup A]
 namespace SeqCone
 variable (c : SeqCone 𝕜 G X j A)
 
-/-- After `k` suspensions the representative fits the prescribed size. -/
 def delayed : ∀ (k a : ℕ) {ι : Type} [Fintype ι] [DecidableEq ι],
     OrbitLoop 𝕜 G X ι (axis 𝕜 j (a+1)) →
     Fintype.card ι ≤ (k+1) * Fintype.card (Width 𝕜 a) → A

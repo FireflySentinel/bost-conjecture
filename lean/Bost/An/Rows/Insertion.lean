@@ -1,6 +1,9 @@
-import Bost.An.Rows.Supported
+module
 
-/-! # Inserting a zero-length letter in the past -/
+public import Bost.An.Rows.Supported
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops
@@ -24,7 +27,7 @@ theorem collapse_old {k : ℤ} (hk : k ≤ 0) {I J : Finset ℤ}
   exact (collapse_pre hk).mp (h _ (by
     rw [← (Reidx.mem_lifts.mp hj).2]; exact Finset.mem_image_of_mem _ h'))
 
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   {C : Conn H} {x y : History H} {F : State H A} {k : ℤ}
 
 structure Inserted (x y : History H) (k : ℤ) : Prop where

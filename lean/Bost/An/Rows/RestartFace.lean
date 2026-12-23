@@ -1,9 +1,13 @@
-import Bost.An.Rows.Restart
+module
+
+public import Bost.An.Rows.Restart
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Ops
 open Gr Kernel
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   [CompleteSpace A] {F : State H A}
 
 omit [CompleteSpace A] [Group H] in

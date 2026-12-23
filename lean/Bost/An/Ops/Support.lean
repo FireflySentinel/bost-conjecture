@@ -1,11 +1,14 @@
-import Bost.An.Ops.Node
+module
 
-/-! # Exterior forms measurable at a given cut -/
+public import Bost.An.Ops.Node
+
+@[expose] public section
+
 noncomputable section
 open Function Filter
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {x y : Node H}
+variable {H : Type*} [Group H] {x y : Node H}
 
 def Within (l : ℤ) (a : Gr ℝ) := ∀ I : Finset ℤ, a I ≠ 0 → ∀ i ∈ I, i ≤ l
 

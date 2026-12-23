@@ -1,4 +1,9 @@
-import Bost.Strict.Coefficients
+module
+
+public import Bost.Strict.Coefficients
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -40,6 +45,7 @@ variable {D : Type*} [TopologicalSpace D] [MulAction G D]
 variable (f : X → D) (hf : ∀ (g : G) x, f (g • x) = g • f x)
 include hf
 
+omit [TopologicalSpace X] [TopologicalSpace D] in
 theorem spinR_map (v : Euclid (B 𝕜)) (p : Reduced 𝕜 G X ι) :
     map f hf (spinR v p) = spinR v (map f hf p) := by
   induction p using Quotient.inductionOn with | _ p =>

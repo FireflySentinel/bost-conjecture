@@ -1,12 +1,14 @@
-import Bost.Proper.Unique
+module
 
-/-! # Standard simplices in the nerve of the poset of finite nonempty subsets -/
+public import Bost.Proper.Unique
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Proper
 variable {G : Type*}
 
-/-- A finite chain of nonempty finite subsets of `G`, a simplex of the nerve. -/
 structure Flag (G : Type*) where
   sets : Finset (Finset G)
   inhabited : ∀ F ∈ sets, F.Nonempty
@@ -16,7 +18,6 @@ namespace Flag
 
 @[ext] theorem ext {S T : Flag G} (h : S.sets = T.sets) : S = T := by cases S; cases T; congr
 
-/-- The standard simplex whose vertices are the members of the chain. -/
 abbrev Points (S : Flag G) := {x : ↥S.sets → ℝ // (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1}
 
 instance compactPoints (S : Flag G) : CompactSpace S.Points := by

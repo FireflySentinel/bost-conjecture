@@ -1,10 +1,8 @@
-import Bost.An.Pf.Curv
+module
 
-/-!
-# Products in the weights `(c L_k)^k W(I)`
+public import Bost.An.Pf.Curv
 
-Submultiplicativity of the weight, and the expansion of a product of sums by types and subsets.
--/
+@[expose] public section
 
 open scoped BigOperators
 
@@ -12,7 +10,7 @@ noncomputable section
 
 namespace Bost.An
 
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
 theorem Wt_nonneg (L : WordLen H) {n R : ℝ} (hR : 0 ≤ R) (v : ℤ → ℝ) (b : ℤ → H) (I : Finset ℤ) :
     0 ≤ Wt L n R v b I :=
@@ -39,7 +37,6 @@ theorem Wt_mul_le (L : WordLen H) {n R : ℝ} (hR : 0 ≤ R) (v : ℤ → ℝ) (
   rw [mul_comm, Wt]
   exact Finset.prod_sdiff hJ
 
-/-- The weight `(c L_k)^k W(I)`, `k = |I|`. -/
 def wgt (L : WordLen H) (n R : ℝ) (v : ℤ → ℝ) (b : ℤ → H) (c : ℝ) (I : Finset ℤ) : ℝ :=
   (c * Lk n I.card) ^ I.card * Wt L n R v b I
 
@@ -75,7 +72,6 @@ theorem abs_mul_apply_le (f g : Gr ℝ) (I : Finset ℤ) :
   rw [zsmul_eq_mul, abs_mul, abs_mul]
   simp
 
-/-- A product of two forms bounded by the weight; the choice of the subset costs `2^|I|`. -/
 theorem abs_mul_le_wgt (L : WordLen H) {n R : ℝ} (hn : 0 < n) (hR : 0 ≤ R) (v : ℤ → ℝ) (b : ℤ → H)
     {c : ℝ} (hc : 0 ≤ c) {F G : ℝ} (hF : 0 ≤ F) {f g : Gr ℝ} {I : Finset ℤ}
     (hf : ∀ J ⊆ I, |f J| ≤ F * wgt L n R v b c J) (hg : ∀ J ⊆ I, |g J| ≤ G * wgt L n R v b c J) :
@@ -98,7 +94,6 @@ theorem abs_mul_le_wgt (L : WordLen H) {n R : ℝ} (hn : 0 < n) (hR : 0 ≤ R) (
     rw [h2, mul_one] at h1
     exact hG h1
 
-/-- Expansion of `∏ (A_s + B_s)` by types. -/
 theorem prod_add_expand {σ : Type*} (A B : σ → Gr ℝ) (ss : List σ)
     (hcomm : ∀ s ∈ ss, ∀ t ∈ ss, Commute (B s) (A t)) :
     ∃ T : List (List σ × List σ), T.length = 2 ^ ss.length ∧
@@ -140,7 +135,6 @@ theorem abs_list_sum_apply_le (T : List (Gr ℝ)) (I : Finset ℤ) {D : ℝ} (h 
     have := abs_add_le (f I) (T.sum I)
     linarith
 
-/-- Products of sums of two types of commuting forms, each type being bounded by the weight. -/
 theorem abs_prod_add_le (L : WordLen H) {n R : ℝ} (hn : 0 < n) (hR : 0 ≤ R) (v : ℤ → ℝ) (b : ℤ → H)
     {c : ℝ} (hc : 0 ≤ c) {σ : Type*} (A B : σ → Gr ℝ) (ss : List σ) (I : Finset ℤ)
     (hcomm : ∀ s ∈ ss, ∀ t ∈ ss, Commute (B s) (A t)) {F G : ℝ} (hF : 0 ≤ F)
@@ -157,7 +151,6 @@ theorem abs_prod_add_le (L : WordLen H) {n R : ℝ} (hn : 0 < n) (hR : 0 ≤ R) 
     exact abs_mul_le_wgt L hn hR v b hc hF (hA _ (h2 p hp).1) (hB _ (h2 p hp).2)
   · rw [List.length_map, h1]; push_cast; ring
 
-/-- A product of two-forms is homogeneous. -/
 theorem prod_twoForm_of_card_ne {σ : Type*} (M : σ → ℤ → ℤ → ℝ) (ss : List σ) {I : Finset ℤ}
     (hI : I.card ≠ 2 * ss.length) : (ss.map fun s => Gr.twoForm (M s)).prod I = 0 := by
   induction ss generalizing I with
@@ -174,8 +167,6 @@ theorem prod_twoForm_of_card_ne {σ : Type*} (M : σ → ℤ → ℤ → ℝ) (s
       omega
     · rw [Gr.twoForm_of_card_ne _ h, zero_mul, smul_zero]
 
-/-- Products of `twoForm (M_s + M'_s)` when both types are bounded by `(c L_k)^k W`: the total is
-bounded by `(3 c L_k)^k W`. -/
 theorem abs_prod_twoForm_add_le (L : WordLen H) {n R : ℝ} (hn : 0 < n) (hR : 0 ≤ R) (v : ℤ → ℝ)
     (b : ℤ → H) {c : ℝ} (hc : 0 ≤ c) {σ : Type*} (M M' : σ → ℤ → ℤ → ℝ) (ss : List σ)
     (I : Finset ℤ) (hI : I.card = 2 * ss.length)

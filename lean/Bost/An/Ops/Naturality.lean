@@ -1,11 +1,14 @@
-import Bost.An.Ops.Transport
+module
 
-/-! # Pullback along reindexings of step paths -/
+public import Bost.An.Ops.Transport
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Conn
 open Gr
-variable {H : Type} [Group H] (C : Conn H)
+variable {H : Type*} [Group H] (C : Conn H)
 variable {b b' : ℤ → H} {π : Reidx}
 
 structure Compatible (b b' : ℤ → H) (π : Reidx) : Prop where

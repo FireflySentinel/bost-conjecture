@@ -1,7 +1,10 @@
-import Bost.An.Ops.Restricted
-import Bost.An.Rows.Formula
+module
 
-/-! # The boundary of the simplex is negligible -/
+public import Bost.An.Ops.Restricted
+public import Bost.An.Rows.Formula
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter
 namespace Bost.An.Ops

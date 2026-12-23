@@ -1,11 +1,14 @@
-import Bost.KDefs
+module
+
+public import Bost.KDefs
+
+@[expose] public section
 
 noncomputable section
 namespace Bost
 
 open AddCommGroup.DirectLimit
 
-/-- An elementwise criterion for an isomorphism of sequential direct limits. -/
 theorem limit_bijective {A B : ℕ → Type*} [∀ i, AddCommGroup (A i)] [∀ i, AddCommGroup (B i)]
     {f : ∀ i j, i ≤ j → A i →+ A j} {g : ∀ i j, i ≤ j → B i →+ B j}
     [DirectedSystem B fun i j h => g i j h]

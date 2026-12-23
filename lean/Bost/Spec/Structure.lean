@@ -1,4 +1,11 @@
-import Bost.Spec.Stable
+module
+
+public import Definitions.Spec.Structure
+
+public import Bost.Spec.Stable
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -13,15 +20,6 @@ variable {N : Type} [Fintype N]
 open Cyc
 variable [Center X] [BottData 𝕜]
 
-/-- The coordinates of the Bott class. Their number is the period. -/
-abbrev B (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] := Fin (BottData.d 𝕜) ⊕ Unit
-
-/-- The identification of `ℝ^(d+1)` with `ℝ^d × ℝ`, scaled by two. -/
-def coord (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] : Euclid (B 𝕜) ≃ₜ BR 𝕜 :=
-  (Homeomorph.sumArrowHomeomorphProdArrow.trans
-    ((Homeomorph.refl _).prodCongr (Homeomorph.funUnique Unit ℝ))).trans
-      (Homeomorph.smulOfNeZero (2 : ℝ) two_ne_zero)
-
 theorem large_coord {v : Euclid (B 𝕜)} (h : 1/2 ≤ ‖v‖) : 1 ≤ ‖coord 𝕜 v‖ := by
   change 1 ≤ ‖(2 : ℝ) • ((fun i => v (.inl i)),v (.inr ()))‖
   rw [norm_smul,Real.norm_eq_abs,abs_of_pos (by norm_num : (0 : ℝ) < 2),Prod.norm_def]
@@ -32,12 +30,8 @@ theorem large_coord {v : Euclid (B 𝕜)} (h : 1/2 ≤ ‖v‖) : 1 ≤ ‖coord
     · exact le_max_right _ _
   linarith
 
-/-- The index set of the product of a matrix with the Bott class. -/
-abbrev Next (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (ι : Type) := (ι ⊕ ι) × BI 𝕜
-/-- The index of the original matrix under an index of the product. -/
 def rootIdx (i : Next 𝕜 ι ⊕ Next 𝕜 ι) : ι ⊕ ι := Sum.elim Prod.fst Prod.fst i
 
-/-- The difference of the products of `y` and of the reference idempotent with the Bott class. -/
 def tensor (y : Idems 𝕜 G X ι) (v : Euclid (B 𝕜)) :=
   conjugate 1 (bottMat y.val.2 (coord 𝕜 v)) (bottMat (base ι (Ell1 G 𝕜)) (coord 𝕜 v))
 
@@ -73,7 +67,6 @@ theorem structure_cont {Z : Type*} [TopologicalSpace Z] {y : Z → Idems 𝕜 G 
     ((continuous_apply (rootIdx i)).comp hy.subtype_val.fst))).prodMk
     (cont_conjugate (continuous_bottMat hy.subtype_val.snd ((coord 𝕜).continuous.comp hv))
       (continuous_bottMat continuous_const ((coord 𝕜).continuous.comp hv)) continuous_const)
-
 
 theorem structure_outer (y : Idems 𝕜 G X ι) {v : Euclid (B 𝕜)} (h : 1 ≤ ‖v‖) :
     structureMap y v = origin _ _ _ _ := by

@@ -1,4 +1,9 @@
-import Bost.Loc.Start
+module
+
+public import Bost.Loc.Start
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -7,8 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι :
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type} [TopologicalSpace V] [TopologicalSpace W]
-
-
 
 def approximate (D : Finset G) (c : Fam 𝕜 G Pt V ι)
     (hp : ∀ z, Ready D (c.p z)) (hq : ∀ z, Ready D (c.q z)) : Fam 𝕜 G Pt V ι where
@@ -63,4 +66,3 @@ theorem stage_surj (hT : MatrixTransfer 𝕜 G) : StageSurj 𝕜 G U := by
   exact deformation_cls b h
 
 end Bost.Loc
-

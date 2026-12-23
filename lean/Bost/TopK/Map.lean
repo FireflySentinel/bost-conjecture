@@ -1,7 +1,12 @@
-import Bost.TopK.MatrixMap
-import Bost.TopK.Limit
+module
 
-/-! # Functoriality of periodic topological K-theory -/
+public import Definitions.TopK.Map
+
+public import Bost.TopK.MatrixMap
+public import Bost.TopK.Limit
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -27,20 +32,12 @@ theorem onStructure (v : Euclid (B 𝕜)) (p : Proj A ι) :
   rw [structureMap,onPad,onBott]
   rfl
 
-def onFamily {a : ℕ} (p : Family 𝕜 A j a) : Family 𝕜 D j a :=
-  post (onProj f) (onProj_continuous f) (onProj_ref f) p
-
 theorem onFamily_val {a : ℕ} (p : Family 𝕜 A j a) (x : axis 𝕜 j (a+1) → I) :
     (onFamily f p x).val = f.toAlgHom.toRingHom.mapMatrix (p x).val := rfl
 
 theorem onFamily_advance {a : ℕ} (p : Family 𝕜 A j a) :
     onFamily f (advance p) = advance (onFamily f p) :=
   GenLoop.ext _ _ fun x => onStructure f (expand 1 (fun i => x (.inr i))) (p (fun i => x (.inl i)))
-
-def onStage (j : ℤ) (a : ℕ) : Stage 𝕜 A j a →+ Stage 𝕜 D j a :=
-  AddMonoidHom.mk' (fun p => Additive.ofMul
-    (onPi _ (onProj f) (onProj_continuous f) (onProj_ref f) p.toMul))
-    (fun p q => congrArg Additive.ofMul (Coeff.onPi_mul _ _ _ p.toMul q.toMul))
 
 theorem onStage_element {a : ℕ} (p : Family 𝕜 A j a) :
     onStage f j a (element p) = element (onFamily f p) := rfl
@@ -60,11 +57,6 @@ theorem onStage_transition (a b : ℕ) (h : a ≤ b) (x : Stage 𝕜 A j a) :
   | succ b h ih =>
     rw [successor _ _ _ a b h,successor _ _ _ a b h,AddMonoidHom.comp_apply,
       AddMonoidHom.comp_apply,onStage_step,ih]
-
-/-- The homomorphism of K-groups induced by a continuous algebra homomorphism. -/
-def map (j : ℤ) : K 𝕜 A j →+ K 𝕜 D j :=
-  AddCommGroup.DirectLimit.map (onStage f j)
-    (fun a b h => AddMonoidHom.ext (onStage_transition f a b h))
 
 theorem map_classOf {a : ℕ} (p : Family 𝕜 A j a) :
     map f j (classOf p) = classOf (onFamily f p) := by

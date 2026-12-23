@@ -1,13 +1,11 @@
-import Bost.An.Channel.Pattern
+module
 
-/-!
-# The terminal centre field
--/
+public import Bost.An.Channel.Pattern
+
+@[expose] public section
 
 open scoped BigOperators ContDiff
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 
@@ -15,7 +13,7 @@ namespace Bost.An
 
 variable {H : Type} [Group H]
 
-/-- Composition with a smooth function of one variable. -/
+omit [Group H] in
 theorem Db.comp {F : (H →₀ ℝ) → ℝ} (hF : Sm F) {B : ℝ} (hB : 0 ≤ B) :
     ∀ {n : ℕ} {φ : ℝ → ℝ}, Db n B (fun _ => 1) F → ContDiff ℝ ∞ φ →
       (∀ k : ℕ, ∃ C : ℝ, ∀ P, IsProb P → |iteratedDeriv k φ (F P)| ≤ C) →
@@ -55,7 +53,6 @@ theorem finsum_abs_le {ι : Type*} {f g : ι → ℝ} (h : ∀ i, |f i| ≤ g i)
     rw [hz i h1] at h2
     exact hi (le_antisymm h2 (abs_nonneg _))
 
-/-- The indicator weight of the centres with score `> 1/2`. -/
 def wt (L : WordLen H) (r : ℝ) (y : H) (P : H →₀ ℝ) : ℝ := if 1 / 2 < score L r P y then 1 else 0
 
 theorem wt_nonneg (L : WordLen H) (r : ℝ) (y : H) (P : H →₀ ℝ) : 0 ≤ wt L r y P := by
@@ -110,7 +107,6 @@ theorem exists_centreField' (L : WordLen H) (r : ℕ) (hr : 1 ≤ r) :
     · simp only [hZ]; linarith [hρ0 (s P)]
   have hZ0 : ∀ P, 0 < Z P := fun P => by linarith [hZh P]
   have hZs : ∀ P, s P ≤ Z P := fun P => by simp only [hZ]; linarith [hρ0 (s P)]
-  -- derivative bounds
   obtain ⟨K, hK, hKb⟩ := hθ.db (H := H) (by norm_num) 4
   have hfD : ∀ y, Db 4 K (wt L r y) (f y) := fun y => hKb L r y
   have hsD : Db 4 (K * m) (fun _ => 1) s :=

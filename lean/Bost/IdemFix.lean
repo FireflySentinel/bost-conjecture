@@ -1,27 +1,16 @@
-import Bost.KDefs
+module
 
-/-!
-# Correction of almost idempotents, and the algebra of controlled matrices
+public import Bost.KDefs
 
-* `Ctrl l A` (zero propagation for the labels `l`) is closed under products and limits.
-* `idemFix a = a + (2 a - 1) ∑_{n ≥ 1} C(2n-1, n) (a - a²)ⁿ`, which is
-  `1/2 + (a - 1/2) (1 + 4 (a² - a))^{-1/2}`.  If `4 ‖a - a²‖ < 1` it is idempotent; it depends
-  continuously on `a`, commutes with continuous (possibly non-unital) ring homomorphisms, and fixes
-  idempotents.
--/
+@[expose] public section
 
 open scoped BigOperators Matrix Topology
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace Bost
 
-/-! ## The coefficients -/
-
-/-- `tc 0 = 0` and `tc n = C(2n-1, n) = C(2n, n) / 2`. -/
 def tc : ℕ → ℕ
   | 0 => 0
   | n + 1 => (2 * n + 1).choose (n + 1)
@@ -40,7 +29,6 @@ theorem two_mul_tc_succ (n : ℕ) : 2 * tc (n + 1) = (n + 1).centralBinom := by
   rw [Nat.centralBinom_eq_two_mul_choose, show 2 * (n + 1) = (2 * n + 1) + 1 by ring,
     Nat.choose_succ_succ', ← Nat.choose_symm_half, tc, two_mul]
 
-/-- The coefficients of `X / (1 - 4 X)`. -/
 def ec : ℕ → ℕ
   | 0 => 0
   | n + 1 => 4 ^ n
@@ -109,15 +97,11 @@ theorem tc_conv (n : ℕ) : ∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, tc 
   simp only [coeff_mk, T] at this
   exact_mod_cast this
 
-/-! ## The series -/
-
 section Fix
 variable {A : Type*} [NormedRing A]
 
-/-- `∑_{n ≥ 1} C(2n-1,n) yⁿ`. -/
 def hT (y : A) : A := ∑' n, tc n • y ^ n
 
-/-- The idempotent attached to an almost idempotent element. -/
 def idemFix (a : A) : A := a + (a + a - 1) * hT (a - a * a)
 
 theorem idemFix_eq (a : A) :
@@ -179,7 +163,6 @@ theorem norm_idemFix_sub_le {a : A} (h : 4 * ‖a - a * a‖ < 1) :
     _ = (2 * ‖a‖ + 1) * ‖hT (a - a * a)‖ := by ring
     _ ≤ _ := by gcongr
 
-/-- A simplified form of `norm_idemFix_sub_le`. -/
 theorem norm_idemFix_sub_le' {a : A} (h : 8 * ‖a - a * a‖ ≤ 1) :
     ‖idemFix a - a‖ ≤ (2 * ‖a‖ + 1) * (2 * ‖a - a * a‖) := by
   refine (norm_idemFix_sub_le (by linarith [norm_nonneg (a - a * a)])).trans ?_
@@ -212,9 +195,9 @@ theorem continuous_idemFix_comp [CompleteSpace A] {Z : Type*} [TopologicalSpace 
     Continuous fun z => idemFix (f z) :=
   continuous_iff_continuousAt.2 fun z => (continuousAt_idemFix (h z)).comp hf.continuousAt
 
-theorem hT_mul_self [CompleteSpace A] {y : A} (h : 4 * ‖y‖ < 1) :
+theorem hT_mul_self_of_summable [CompleteSpace A] {y : A}
+    (hs : Summable fun n => ‖tc n • y ^ n‖) (hgeo : Summable fun n : ℕ => (4 • y) ^ n) :
     (1 - 4 • y) * (hT y * hT y + hT y) = y := by
-  have hs := summable_norm_tc h
   have hcoef : ∀ n, ∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, (tc x.1 • y ^ x.1) * (tc x.2 • y ^ x.2) =
       (∑ x ∈ Finset.HasAntidiagonal.antidiagonal n, tc x.1 * tc x.2) • y ^ n := by
     intro n
@@ -232,8 +215,6 @@ theorem hT_mul_self [CompleteSpace A] {y : A} (h : 4 * ‖y‖ < 1) :
     rw [h1, hT, ← hs1.tsum_add hs.of_norm]
     refine tsum_congr fun n => ?_
     rw [← add_smul, tc_conv]
-  have hy : ‖4 • y‖ < 1 := (norm_nsmul_le).trans_lt (by simpa using h)
-  have hgeo : Summable fun n : ℕ => (4 • y) ^ n := summable_geometric_of_norm_lt_one hy
   have h3 : ∑' n, ec n • y ^ n = y * ∑' n : ℕ, (4 • y) ^ n := by
     have hterm : ∀ n, ec (n + 1) • y ^ (n + 1) = y * (4 • y) ^ n := by
       intro n; rw [ec, smul_pow, mul_smul_comm, pow_succ']
@@ -245,33 +226,105 @@ theorem hT_mul_self [CompleteSpace A] {y : A} (h : 4 * ‖y‖ < 1) :
   rw [h2, h3]
   have h4 : (1 - 4 • y) * (y * ∑' n : ℕ, (4 • y) ^ n) = y * ((1 - 4 • y) * ∑' n : ℕ, (4 • y) ^ n) := by
     noncomm_ring
-  rw [h4, mul_neg_geom_series _ hy, mul_one]
+  rw [h4, hgeo.one_sub_mul_tsum_pow, mul_one]
+
+theorem hT_mul_self [CompleteSpace A] {y : A} (h : 4 * ‖y‖ < 1) :
+    (1 - 4 • y) * (hT y * hT y + hT y) = y :=
+  hT_mul_self_of_summable (summable_norm_tc h)
+    (summable_geometric_of_norm_lt_one ((norm_nsmul_le).trans_lt (by simpa using h)))
 
 theorem commute_hT {a y : A} (h : Commute a y) : Commute a (hT y) :=
   Commute.tsum_right a fun n => (h.pow_right n).smul_right (tc n)
 
-/-- `idemFix a` is idempotent. -/
-theorem idemFix_mul_self [CompleteSpace A] {a : A} (h : 4 * ‖a - a * a‖ < 1) :
+theorem idemFix_mul_self_of_summable [CompleteSpace A] {a : A}
+    (hs : Summable fun n => ‖tc n • (a - a * a) ^ n‖)
+    (hgeo : Summable fun n : ℕ => (4 • (a - a * a)) ^ n) :
     idemFix a * idemFix a = idemFix a := by
   have hc : Commute a (hT (a - a * a)) :=
     commute_hT ((Commute.refl a).sub_right ((Commute.refl a).mul_right (Commute.refl a)))
-  have hk := hT_mul_self h
+  have hk := hT_mul_self_of_summable hs hgeo
   unfold idemFix
   set T := hT (a - a * a) with hTdef
   have hTa : T * a = a * T := hc.eq.symm
   have hTa' : ∀ x, T * (a * x) = a * (T * x) := fun x => by rw [← mul_assoc, hTa, mul_assoc]
   have key : (a + (a + a - 1) * T) * (a + (a + a - 1) * T) - (a + (a + a - 1) * T) =
       (1 - 4 • (a - a * a)) * (T * T + T) - (a - a * a) := by
-    simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc, hTa, hTa', one_mul, 
+    simp only [mul_add, add_mul, mul_sub, sub_mul, mul_assoc, hTa, hTa', one_mul,
       smul_sub, smul_mul_assoc]
     noncomm_ring
   rw [hk, sub_self] at key
   exact sub_eq_zero.1 key
 
-/-- `hT` commutes with continuous ring homomorphisms, which need not preserve `1`. -/
-theorem map_hT {B : Type*} [NormedRing B] [CompleteSpace A] (f : A →ₙ+* B) (hf : Continuous f) {y : A}
-    (h : 4 * ‖y‖ < 1) : f (hT y) = hT (f y) := by
-  have h1 := ((summable_norm_tc h).of_norm.hasSum.map (f : A →+ B) hf).tsum_eq
+theorem idemFix_mul_self [CompleteSpace A] {a : A} (h : 4 * ‖a - a * a‖ < 1) :
+    idemFix a * idemFix a = idemFix a :=
+  idemFix_mul_self_of_summable (summable_norm_tc h)
+    (summable_geometric_of_norm_lt_one ((norm_nsmul_le).trans_lt (by simpa using h)))
+
+section ScaledPowers
+
+variable {𝕜 : Type*} [RCLike 𝕜] [NormedAlgebra 𝕜 A]
+
+theorem norm_tc_term_le_scaled_pow (y : A) (n : ℕ) : ‖tc n • y ^ n‖ ≤ ‖((4 : 𝕜) • y) ^ n‖ := by
+  calc
+    _ = (tc n : ℝ) * ‖y ^ n‖ := by rw [← Nat.cast_smul_eq_nsmul 𝕜, norm_smul, RCLike.norm_natCast]
+    _ ≤ (4 : ℝ) ^ n * ‖y ^ n‖ := by
+      gcongr
+      exact_mod_cast tc_le n
+    _ = _ := by rw [smul_pow, norm_smul, norm_pow (4 : 𝕜), RCLike.norm_ofNat]
+
+theorem idemFix_mul_self_of_summable_scaled_pow [CompleteSpace A] {a : A}
+    (hs : Summable fun n : ℕ => ‖((4 : 𝕜) • (a - a * a)) ^ n‖) :
+    idemFix a * idemFix a = idemFix a := by
+  apply idemFix_mul_self_of_summable
+    (Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (norm_tc_term_le_scaled_pow (𝕜 := 𝕜) _) hs)
+  simpa only [← Nat.cast_ofNat (R := 𝕜) (n := 4), Nat.cast_smul_eq_nsmul] using hs.of_norm
+
+end ScaledPowers
+
+private theorem continuous_tsum_of_tail_le {Z : Type*} [TopologicalSpace Z] [CompleteSpace A]
+    (g : ℕ → Z → A) (hg : ∀ n, Continuous (g n)) (k : ℕ)
+    {u : ℕ → ℝ} (hu : Summable u) (hle : ∀ n z, ‖g (n + k) z‖ ≤ u n) :
+    Continuous fun z => ∑' n, g n z := by
+  have ht : Continuous (fun z => ∑' n, g (n + k) z) :=
+    continuous_tsum (fun n => hg (n + k)) hu hle
+  have hseries (z : Z) : (∑' n, g n z) =
+      (∑ n ∈ Finset.range k, g n z) + ∑' n, g (n + k) z := by
+    have hs : Summable (fun n : ℕ => ‖g (n + k) z‖) :=
+      Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun n => hle n z) hu
+    have hfull : Summable (fun n : ℕ => ‖g n z‖) :=
+      (summable_nat_add_iff (f := fun n : ℕ => ‖g n z‖) k).mp hs
+    have hsum : Summable (fun n : ℕ => g n z) := hfull.of_norm
+    exact (hsum.sum_add_tsum_nat_add k).symm
+  have hprefix : Continuous (fun z => ∑ n ∈ Finset.range k, g n z) :=
+    continuous_finsetSum _ (fun n _ => hg n)
+  rw [show (fun z => ∑' n, g n z) =
+    (fun z => (∑ n ∈ Finset.range k, g n z) + ∑' n, g (n + k) z) from funext hseries]
+  exact hprefix.add ht
+
+section ScaledPowers
+
+variable {𝕜 : Type*} [RCLike 𝕜] [NormedAlgebra 𝕜 A]
+
+theorem continuous_idemFix_of_norm_scaled_pow_tail_le [CompleteSpace A] {Z : Type*} [TopologicalSpace Z]
+    {a : Z → A} (ha : Continuous a) (k : ℕ) {u : ℕ → ℝ} (hu : Summable u)
+    (hle : ∀ n z, ‖((4 : 𝕜) • (a z - a z * a z)) ^ (n + k)‖ ≤ u n) :
+    Continuous fun z => idemFix (a z) := by
+  let y (z : Z) := a z - a z * a z
+  let g (n : ℕ) (z : Z) := tc n • y z ^ n
+  have hy : Continuous y := ha.sub (ha.mul ha)
+  have hg (n : ℕ) : Continuous (g n) := (hy.pow n).const_smul (tc n)
+  have htail (n : ℕ) (z : Z) : ‖g (n + k) z‖ ≤ u n :=
+    (norm_tc_term_le_scaled_pow (𝕜 := 𝕜) (y z) _).trans (hle n z)
+  have hc : Continuous (fun z => hT (y z)) :=
+    continuous_tsum_of_tail_le g hg k hu htail
+  exact ha.add (((ha.add ha).sub continuous_const).mul hc)
+
+end ScaledPowers
+
+theorem map_hT_of_summable {B : Type*} [NormedRing B] [CompleteSpace A]
+    (f : A →ₙ+* B) (hf : Continuous f) {y : A} (hs : Summable fun n => ‖tc n • y ^ n‖) :
+    f (hT y) = hT (f y) := by
+  have h1 := (hs.of_norm.hasSum.map (f : A →+ B) hf).tsum_eq
   refine h1.symm.trans (tsum_congr fun n => ?_)
   have hp : ∀ n, f (y ^ (n + 1)) = f y ^ (n + 1) := by
     intro n
@@ -282,13 +335,37 @@ theorem map_hT {B : Type*} [NormedRing B] [CompleteSpace A] (f : A →ₙ+* B) (
   | zero => simp
   | succ n => exact (map_nsmul (f : A →+ B) _ _).trans (congrArg _ (hp n))
 
-/-- `idemFix` commutes with continuous ring homomorphisms, which need not preserve `1`. -/
-theorem map_idemFix {B : Type*} [NormedRing B] [CompleteSpace A] (f : A →ₙ+* B) (hf : Continuous f)
-    {a : A} (h : 4 * ‖a - a * a‖ < 1) : f (idemFix a) = idemFix (f a) := by
-  rw [idemFix_eq, idemFix_eq]
-  simp only [map_add, map_sub, map_mul, map_hT f hf h]
+theorem map_hT {B : Type*} [NormedRing B] [CompleteSpace A] (f : A →ₙ+* B) (hf : Continuous f) {y : A}
+    (h : 4 * ‖y‖ < 1) : f (hT y) = hT (f y) :=
+  map_hT_of_summable f hf (summable_norm_tc h)
 
-/-- The segment between two nearby idempotents consists of almost idempotents. -/
+theorem map_idemFix_of_summable {B : Type*} [NormedRing B] [CompleteSpace A]
+    (f : A →ₙ+* B) (hf : Continuous f) {a : A} (hs : Summable fun n => ‖tc n • (a - a * a) ^ n‖) :
+    f (idemFix a) = idemFix (f a) := by
+  rw [idemFix_eq, idemFix_eq]
+  simp only [map_add, map_sub, map_mul, map_hT_of_summable f hf hs]
+
+theorem map_idemFix {B : Type*} [NormedRing B] [CompleteSpace A] (f : A →ₙ+* B) (hf : Continuous f)
+    {a : A} (h : 4 * ‖a - a * a‖ < 1) : f (idemFix a) = idemFix (f a) :=
+  map_idemFix_of_summable f hf (summable_norm_tc h)
+
+theorem norm_defect_le_of_idempotent {p q : A} (hp : p * p = p) :
+    ‖q - q * q‖ ≤ ‖q - p‖ * (1 + 2 * ‖p‖ + ‖q - p‖) := by
+  let d := q - p
+  have h : q - q * q = d - p * d - d * p - d * d := by
+    have he : q = p + d := by dsimp [d]; abel
+    rw [he]
+    simp only [mul_add, add_mul, hp]
+    abel
+  rw [h]
+  calc
+    _ ≤ ‖d‖ + ‖p * d‖ + ‖d * p‖ + ‖d * d‖ := by
+      exact ((norm_sub_le _ _).trans (add_le_add ((norm_sub_le _ _).trans
+        (add_le_add (norm_sub_le _ _) le_rfl)) le_rfl))
+    _ ≤ ‖d‖ + ‖p‖ * ‖d‖ + ‖d‖ * ‖p‖ + ‖d‖ * ‖d‖ := by
+      gcongr <;> exact norm_mul_le _ _
+    _ = _ := by change _ = ‖d‖ * (1 + 2 * ‖p‖ + ‖d‖); ring
+
 theorem norm_segment_le [NormedAlgebra ℝ A] {p p' : A} (hp : p * p = p) {s : ℝ} (h0 : 0 ≤ s)
     (h1 : s ≤ 1) : ‖(p + s • (p' - p)) - (p + s • (p' - p)) * (p + s • (p' - p))‖ ≤
       ‖p' - p‖ * (1 + 2 * ‖p‖ + ‖p' - p‖) := by
@@ -311,8 +388,6 @@ theorem norm_segment_le [NormedAlgebra ℝ A] {p p' : A} (hp : p * p = p) {s : �
 
 end Fix
 
-/-! ## Matrices -/
-
 section MatrixFix
 open scoped Matrix.Norms.Operator
 variable {R S : Type*} [NormedRing R] [CompleteSpace R] [NormedRing S] [CompleteSpace S]
@@ -328,12 +403,12 @@ theorem idemFix_reindex (e : ι ≃ κ) {a : Matrix ι ι R} (h : 4 * ‖a - a *
   (map_idemFix (Matrix.reindexRingEquiv R e : Matrix ι ι R →+* Matrix κ κ R).toNonUnitalRingHom
     ((continuous_id (X := Matrix ι ι R)).matrix_reindex e e) h).symm
 
+omit [CompleteSpace S] in
 theorem idemFix_map (f : R →+* S) (hf : Continuous f) {a : Matrix ι ι R} (h : 4 * ‖a - a * a‖ < 1) :
     idemFix (a.map f) = (idemFix a).map f :=
   (map_idemFix (f.mapMatrix : Matrix ι ι R →+* Matrix ι ι S).toNonUnitalRingHom
     ((continuous_id (X := Matrix ι ι R)).matrix_map hf) h).symm
 
-/-- The block sum as a ring homomorphism. -/
 def blockHom (R ι κ : Type*) [NormedRing R] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] :
     Matrix ι ι R × Matrix κ κ R →+* Matrix (ι ⊕ κ) (ι ⊕ κ) R where
   toFun x := Matrix.fromBlocks x.1 0 0 x.2
@@ -363,8 +438,6 @@ theorem idemFix_fromBlocks {a : Matrix ι ι R} {b : Matrix κ κ R} (ha : 4 * �
   exact congrArg₂ (fun x y => Matrix.fromBlocks x 0 0 y) h1 h2
 
 end MatrixFix
-
-/-! ## The algebra of controlled matrices -/
 
 section Ctrl
 variable {G : Type*} [Group G] {X : Type*} [MulAction G X] {R : Type*} [NormedRing R]
@@ -427,7 +500,6 @@ theorem Ctrl.pow {l : ι → X} {A : Matrix ι ι (Ell1 G R)} (hA : Ctrl l A) (n
   | zero => rw [pow_zero]; exact Ctrl.one l
   | succ n ih => rw [pow_succ]; exact ih.mul hA
 
-/-- The controlled matrices form a subalgebra, which is closed by `isClosed_ctrl`. -/
 def ctrlSubalgebra (𝕜 : Type*) [NormedField 𝕜] [NormedAlgebra 𝕜 R] (l : ι → X) :
     Subalgebra 𝕜 (Matrix ι ι (Ell1 G R)) where
   carrier := {A | Ctrl l A}
@@ -439,6 +511,7 @@ def ctrlSubalgebra (𝕜 : Type*) [NormedField 𝕜] [NormedAlgebra 𝕜 R] (l :
 theorem mem_ctrlSubalgebra {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra 𝕜 R] {l : ι → X}
     {A : Matrix ι ι (Ell1 G R)} : A ∈ ctrlSubalgebra 𝕜 l ↔ Ctrl l A := Iff.rfl
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem Ctrl.nsmul {l : ι → X} {A : Matrix ι ι (Ell1 G R)} (hA : Ctrl l A) (n : ℕ) :
     Ctrl l (n • A) := by
   induction n with

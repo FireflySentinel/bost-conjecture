@@ -1,7 +1,10 @@
-import Bost.TopK.Limit
-import Bost.Telescope.Natural
+module
 
-/-! # Forgetting the labels of transport groupoid idempotents -/
+public import Bost.TopK.Limit
+public import Bost.Telescope.Natural
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -15,7 +18,6 @@ open Strict OrHom Telescope
 variable {G : Type*} [Group G] {X : Type*} [TopologicalSpace X] [MulAction G X] [Nonempty X]
     {a : ℕ}
 
-/-- Remove the unique possible labels on the one-point space. -/
 def unlabel : Idems 𝕜 G Pt ι ≃ₜ Proj (Ell1 G 𝕜) ι where
   toFun p := ⟨p.val.2,p.property.1⟩
   invFun p := ⟨(fun _ => default,p.val),p.property,fun _ _ _ _ => rfl⟩
@@ -26,7 +28,6 @@ def unlabel : Idems 𝕜 G Pt ι ≃ₜ Proj (Ell1 G 𝕜) ι where
 
 def point : Coend 𝕜 G Pt ι ≃ₜ Proj (Ell1 G 𝕜) ι := pointEquiv.trans unlabel
 
-/-- On each orbit, the map on coefficient spaces keeps the matrix intact. -/
 def forget (x : Coend 𝕜 G X ι) : Proj (Ell1 G 𝕜) ι :=
   ⟨matrix (Strict.eval x),by
     obtain ⟨T,v,p,rfl⟩ := fromOrbit_surj x

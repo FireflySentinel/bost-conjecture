@@ -1,6 +1,9 @@
-import Bost.An.Channel.Mean
+module
 
-/-! # Loss of concentration under probability averaging -/
+public import Bost.An.Channel.Mean
+
+@[expose] public section
+
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Ch.Summary

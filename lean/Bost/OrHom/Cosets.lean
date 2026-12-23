@@ -1,6 +1,9 @@
-import Bost.OrHom.Stabilizer
+module
 
-/-! # The orbit G/U and inclusion of the Banach algebra of U -/
+public import Bost.OrHom.Stabilizer
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -15,7 +18,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
 open Coeff
 variable {O : Orbit G} {b : O.T}
 
-/-- The orbit `G/U`. -/
 def cosets (U : Subgroup G) : Orbit G where
   T := G ⧸ U
   trans x y := by

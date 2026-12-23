@@ -1,14 +1,8 @@
-import Bost.Spec.Descend
+module
 
-/-!
-# Assembly on the homotopy groups of the additive orbit model
+public import Bost.Spec.Descend
 
-In degree j the positive-dimensional groups use coordinate sets
-`axis 𝕜 j (a+1)`. The geometric realization in each matrix size uses
-the endpoint weights and transport groupoid coefficients of a flag
-of marked orbit diagrams. The maps in the colimit are adjoining
-a base summand and suspension by the real or complex Bott element.
--/
+@[expose] public section
 
 open scoped unitInterval Topology
 noncomputable section

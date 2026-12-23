@@ -1,15 +1,18 @@
-import Bost.An.Ops.WordR
+module
 
-/-! # Changing the continuation after the last cut -/
+public import Bost.An.Ops.WordR
+
+@[expose] public section
+
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops
 open Gr Kernel
-variable {H : Type} [Group H] {C : Conn H}
+variable {H : Type*} [Group H] {C : Conn H}
 variable {b b' : ℤ → H} {v v' : ℤ → ℝ} {m : ℤ}
 
 structure Agreement (C : Conn H) (m : ℤ) (b b' : ℤ → H) (v v' : ℤ → ℝ) : Prop where
-  times : ∀ i ≤ m, v i = v' i
+  times : ∀ i, 0 ≤ i → i ≤ m → v i = v' i
   form : ∀ l, 0 ≤ l → l ≤ m → C.form b l v = C.form b' l v'
   logZ : ∀ l r, 0 ≤ l → l ≤ r → r ≤ m → C.logZ b l r v = C.logZ b' l r v'
 
@@ -28,7 +31,7 @@ theorem agreement (C : Conn H) (hv : OpenCuts v) (hb : Tame b) (hb' : Tame b')
     (he : ∀ i, m < i → b' i = b' (i+1)) : Agreement C m b b' v v' := by
   have ha (s : ℝ) : C.a v b' s = C.a v' b' s :=
     funext fun i => C.irrel _ _ _ _ i fun j hj => ht j (le_of_not_gt fun h => hj (he j h))
-  refine ⟨ht,?_,?_⟩
+  refine ⟨fun i _ hi => ht i hi,?_,?_⟩
   · intro l h h'
     rw [hv.form C hb hb' hl h h']
     unfold Conn.form

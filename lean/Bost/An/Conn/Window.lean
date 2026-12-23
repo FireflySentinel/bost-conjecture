@@ -1,6 +1,9 @@
-import Bost.An.Conn.LagWork
+module
 
-/-! # Quadratic errors from the time window -/
+public import Bost.An.Conn.LagWork
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 open scoped ContDiff
 noncomputable section

@@ -1,11 +1,14 @@
-import Bost.An.Ops.NCover
+module
 
-/-! # Diagonal differentiation of an extended state -/
+public import Bost.An.Ops.NCover
+
+@[expose] public section
+
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops.Node
 open Gr space Kernel
-variable {H : Type} [Group H] {x : Node H} {S : Finset ℤ} {k : ℤ}
+variable {H : Type*} [Group H] {x : Node H} {S : Finset ℤ} {k : ℤ}
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A}
 

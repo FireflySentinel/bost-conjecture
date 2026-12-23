@@ -1,6 +1,9 @@
-import Bost.An.Ops.LayerNorm
+module
 
-/-! # Normally convergent simplex integrals and their sums -/
+public import Bost.An.Ops.LayerNorm
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 namespace Bost.An.Ops.Fiber

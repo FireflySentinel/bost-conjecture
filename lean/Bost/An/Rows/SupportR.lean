@@ -1,6 +1,10 @@
-import Bost.An.Rows.Head
-import Bost.An.Rows.MapR
-import Bost.An.Ops.Integrand
+module
+
+public import Bost.An.Rows.Head
+public import Bost.An.Rows.MapR
+public import Bost.An.Ops.Integrand
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Rows

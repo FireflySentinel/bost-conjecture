@@ -1,6 +1,9 @@
-import Bost.Proper.Layers
+module
 
-/-! # Uniqueness of a nested decomposition -/
+public import Bost.Proper.Layers
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Proper

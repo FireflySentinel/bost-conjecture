@@ -1,6 +1,9 @@
-import Bost.Telescope.Blocks
+module
 
-/-! # Comparison of two choices of extra coordinates -/
+public import Bost.Telescope.Blocks
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -14,7 +17,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
     {α τ ρ : Type} [Fintype α] [Fintype τ] [Fintype ρ]
     [DecidableEq α] [DecidableEq τ] [DecidableEq ρ]
 
-/-- Addition of a reference block, followed by a choice of coordinates. -/
 inductive Expands (p : OrbitLoop 𝕜 G X ι N) (q : OrbitLoop 𝕜 G X κ N) : Prop where
   | mk {α : Type} [Fintype α] [DecidableEq α] (e : ι ⊕ α ≃ κ) (he : place e p = q)
 

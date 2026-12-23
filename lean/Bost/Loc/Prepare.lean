@@ -1,6 +1,11 @@
-import Bost.Loc.Join
-import Bost.Loc.Compact
-import Bost.KStable
+module
+
+public import Bost.Loc.Join
+public import Bost.Loc.Compact
+public import Bost.KStable
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -9,7 +14,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι �
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type} [TopologicalSpace V] [TopologicalSpace W]
-
 
 structure Prepared (a : Fam 𝕜 G (EFin G) V ι) (b : Fam 𝕜 G Pt V κ)
     (H : Fam 𝕜 G Pt (V × I) (ι ⊕ κ)) (P : Set (Mat 𝕜 G (ι ⊕ κ))) (s : Finset G) : Prop where
@@ -77,4 +81,3 @@ theorem supported {D s : Finset G} (hD : quotients s ⊆ D)
     by simp⟩
 
 end Bost.Loc
-

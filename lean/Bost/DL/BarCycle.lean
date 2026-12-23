@@ -1,7 +1,10 @@
-import Bost.DL.Proper
-import Bost.DL.Natural
+module
 
-/-! # Compactly supported families in the flag resolution -/
+public import Bost.DL.Proper
+public import Bost.DL.Natural
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL

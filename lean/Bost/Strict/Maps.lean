@@ -1,4 +1,9 @@
-import Bost.Strict.Extend
+module
+
+public import Bost.Strict.Extend
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -24,13 +29,13 @@ def rightC (κ : Type) [Fintype κ] [DecidableEq κ] (p : CLoop 𝕜 G ι N) : C
 def leftC (κ : Type) [Fintype κ] [DecidableEq κ] (p : CLoop 𝕜 G ι N) : CLoop 𝕜 G (κ ⊕ ι) N :=
   post (extendL κ) extendL_cont extendL_unit p
 
-omit [Fintype N] in
+omit [Fintype N] [BottData 𝕜] in
 theorem right_compress (p : SLoop 𝕜 G ι N) (q : Loops 𝕜 G (EFin G) κ N)
     (h : ∀ x, (q x).val.2 = base κ _) :
     rightC κ (compress p) = compress (padR p q h) :=
   GenLoop.ext _ _ fun x => extendR_pack (p x) (q x) (h x)
 
-omit [Fintype N] in
+omit [Fintype N] [BottData 𝕜] in
 theorem left_compress (p : SLoop 𝕜 G ι N) (q : Loops 𝕜 G (EFin G) κ N)
     (h : ∀ x, (q x).val.2 = base κ _) :
     leftC κ (compress p) = compress (padL q p h) :=

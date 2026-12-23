@@ -1,11 +1,15 @@
-import Bost.An.Conn.Terminal
+module
 
-/-! # Derivatives of a field evaluated on the averaged path -/
+public import Bost.An.Conn.Terminal
+
+@[expose] public section
+
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
 
+omit [Group H] in
 theorem Dd_add_dir {G : (H →₀ ℝ) → ℝ} (hG : Sm G) (P I J : H →₀ ℝ) :
     Dd (I+J) G P = Dd I G P + Dd J G P := by
   classical
@@ -69,7 +73,7 @@ theorem dY_left (hb : Tame b) (E : ℝ → ℝ) (v : ℤ → ℝ) (g : H) (i : �
     dY F E v (fun j => g * b j) i u (g • o) = dY F E v b i u o := by
   simp only [dY_eq, avg_left hb, jmp_left, ← Dd_tr, F.equivar]
 
-theorem dY_smooth {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+theorem dY_smooth {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (hb : Tame b) (hE : ContDiff ℝ ∞ E) {w : X → ℤ → ℝ}
     (hw : ∀ i, ContDiff ℝ ∞ fun x => w x i) {u : X → ℝ} (hu : ContDiff ℝ ∞ u)
     (i : ℤ) (o : F.Lab) : ContDiff ℝ ∞ fun x => dY F E (w x) b i (u x) o := by
@@ -92,16 +96,16 @@ theorem deriv_interchange {G : ℝ × ℝ → ℝ} (hG : ContDiff ℝ ∞ G) (a 
       (Gr.contDiff_updateFinset_apply S w 1))
   simpa [Gr.pd, g, v] using Gr.pd_comm hg 0 1 v
 
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ} (F : SmoothField H)
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ} (F : SmoothField H)
 
-theorem Y_smooth {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+theorem Y_smooth {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (hb : Tame b) (hE : ContDiff ℝ ∞ E) {w : X → ℤ → ℝ}
     (hw : ∀ i, ContDiff ℝ ∞ fun x => w x i) {u : X → ℝ} (hu : ContDiff ℝ ∞ u)
     (o : F.Lab) : ContDiff ℝ ∞ fun x => F.Y (avg E (w x) b (u x)) o := by
   obtain ⟨S,hS⟩ := exists_letters hb
   exact (Y_sm F o).comp_map S _ (fun _ => avg_support hb hS _ _ _) (avg_smooth hb hE hw hu)
 
-theorem tY_smooth {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+theorem tY_smooth {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (hb : Tame b) (hE : ContDiff ℝ ∞ E) {w : X → ℤ → ℝ}
     (hw : ∀ i, ContDiff ℝ ∞ fun x => w x i) {u : X → ℝ} (hu : ContDiff ℝ ∞ u)
     (o : F.Lab) : ContDiff ℝ ∞ fun x => tY F E (w x) b (u x) o := by

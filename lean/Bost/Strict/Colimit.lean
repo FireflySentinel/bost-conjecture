@@ -1,4 +1,9 @@
-import Bost.Strict.Cone
+module
+
+public import Bost.Strict.Cone
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

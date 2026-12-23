@@ -1,6 +1,9 @@
-import Bost.An.Ops.Layer
+module
 
-/-! # A common integrable majorant for a row and its derivatives -/
+public import Bost.An.Ops.Layer
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped unitInterval ENNReal ContDiff

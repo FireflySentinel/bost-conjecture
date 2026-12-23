@@ -1,23 +1,22 @@
-import Bost.DL.Fixed
+module
 
-/-! # The infinite simplex with the weak topology on its finite faces -/
+public import Bost.DL.Fixed
+
+@[expose] public section
+
 noncomputable section
 open scoped unitInterval Topology Classical
 open Topology Filter
 namespace Bost.Proper
 variable {G : Type*} [Group G]
 
-/-- The infinite simplex with vertex set `G`, in the weak topology. -/
 structure Simplex (G : Type*) [Group G] where
   val : EFin G
 
-/-- The face spanned by the finite set `F`. -/
 abbrev Face (F : Finset G) := {p : EFin G // p.val.support ⊆ (F : Set G)}
 
-/-- The inclusions of the finite faces. -/
 def realize (u : Σ F : Finset G, Face F) : Simplex G := ⟨u.2.val⟩
 
-/-- The weak topology defined by the finite faces. -/
 instance : TopologicalSpace (Simplex G) :=
   TopologicalSpace.coinduced realize inferInstance
 

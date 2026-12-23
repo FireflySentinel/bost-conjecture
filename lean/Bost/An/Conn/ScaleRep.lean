@@ -1,6 +1,9 @@
-import Bost.An.Conn.Representation
+module
 
-/-! # A common direct sum for the smooth part of the curvature -/
+public import Bost.An.Conn.Representation
+
+@[expose] public section
+
 open MeasureTheory Set
 noncomputable section
 namespace Bost.An.Cn.Par
@@ -34,7 +37,7 @@ theorem Adm.lagEnergy_le (hn : p.Adm n) (j : ℕ) (b : ℤ → H) (i : ℤ) :
   rw [hh]
 
 theorem Adm.lagRep (hn : p.Adm n) (hb : Tame b) (hv : Monotone v) {j : ℕ} (hj : j < p.lev n)
-    (W : Set ℝ) : Nonempty (Rep W (p.lagEnergy n b j) (lagHS j) (p.lagMat n b v j)) := by
+    (W : Set ℝ) : Nonempty (Rep.{0} W (p.lagEnergy n b j) (lagHS j) (p.lagMat n b v j)) := by
   let A := p.chan j
   let : MeasurableSpace A.Lab := ⊤
   let : MeasurableSingletonClass A.Lab := ⟨fun _ => trivial⟩

@@ -1,11 +1,14 @@
-import Bost.An.Rows.Based
+module
 
-/-! # Finite support of a state and its translates -/
+public import Bost.An.Rows.Based
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   {C : Conn H} {x : History H} {F : State H A} {v w : ℤ → ℝ}
 
 def History.cuts (x : History H) : Finset ℤ := insert 0 x.tame.toFinset

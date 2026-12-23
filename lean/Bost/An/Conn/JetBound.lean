@@ -1,13 +1,17 @@
-import Bost.An.Conn.Weights
+module
 
-/-! # Estimates for compositions in up to three directions -/
+public import Bost.An.Conn.Weights
+
+@[expose] public section
+
 open MeasureTheory
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn.Var
-variable {H : Type} [Group H] {b : ℤ → H} {T : Finset ℤ} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {T : Finset ℤ} {E : ℝ → ℝ}
   {B d t : ℝ} {F G : (H →₀ ℝ) → ℝ} {v : Path}
 
+omit [Group H] in
 theorem term_add (hF : Sm F) (hG : Sm G) (l : Blocks) (v : Path) (u : ℝ) :
     term E b T l (fun P => F P + G P) v u = term E b T l F v u + term E b T l G v u := by
   induction l generalizing F G with
@@ -77,7 +81,7 @@ theorem expand_size (l : List Axis) (hl : l.length ≤ 3) :
   rcases l with _|⟨a,_|⟨b,_|⟨c,_|⟨d,l⟩⟩⟩⟩ <;> simp [expand,insertD,order] at hl ⊢
   all_goals grind [order]
 
-theorem sum_bound {α : Type} (l : List α) (f : α → ℝ) (h : ∀ i ∈ l, |f i| ≤ B) :
+theorem sum_bound {α : Type*} (l : List α) (f : α → ℝ) (h : ∀ i ∈ l, |f i| ≤ B) :
     |(l.map f).sum| ≤ l.length * B := by
   induction l with
   | nil => simp

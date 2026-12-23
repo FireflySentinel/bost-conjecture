@@ -1,7 +1,10 @@
-import Bost.Telescope.Compatible
-import Bost.OrHom.Colimit
+module
 
-/-! # Cofinality of the doubling sequence -/
+public import Bost.Telescope.Compatible
+public import Bost.OrHom.Colimit
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

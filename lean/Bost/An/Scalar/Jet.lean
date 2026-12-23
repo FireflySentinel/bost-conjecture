@@ -1,15 +1,15 @@
-import Bost.An.Scalar.Recurrence
+module
 
-/-!
-# Uniform estimates for a form and its old-coordinate derivatives
--/
+public import Bost.An.Scalar.Recurrence
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Scalar.Frame
 open Gr Kernel
 open scoped ContDiff
 
-variable {H : Type} [Group H] (F : Frame H)
+variable {H : Type*} [Group H] (F : Frame H)
 
 structure Jet (l : ℤ) (c D : ℝ) (f : (ℤ → ℝ) → Gr ℝ) : Prop where
   cd : GCD 1 f

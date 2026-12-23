@@ -1,15 +1,18 @@
-import Bost.DL.Glue
+module
+
+public import Bost.DL.Glue
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
 
-
 namespace Chain
 open Classical
 
-/-- The largest vertex still active at time t is the t-superlevel diagram. -/
 theorem active (p : Pieces 𝕜 G ι) (t : I) (ht : 0 < (t : ℝ)) :
     ∃ D : p.1.Vertex, D.1 = (glue p).2.1.level t ∧ t ≤ p.2.2.1 D := by
   let T := {D : p.1.Vertex | t ≤ p.2.2.1 D}
@@ -39,8 +42,6 @@ theorem timeAt_eq (p : Pieces 𝕜 G ι) (D : p.1.Vertex) :
     · exact (show (t : ℝ) ≤ p.2.2.1 D from (le_of_not_gt ht).trans (p.2.2.1 D).2.1)
   · exact (le_timeAt _ _ _).mpr fun a ha => p.1.le_value (D := D) (u := p.2.2) ha
 
-/-- Inserting a vertex of zero barycentric weight either repeats a cumulative
-time or appends a zero. Endpoint labels and coefficients restrict along the chain. -/
 def Face (p q : Pieces 𝕜 G ι) : Prop :=
   p.2.1.1 = q.2.1.1 ∧
   (∀ D : p.1.Vertex, ∃ E : q.1.Vertex, D.1 = E.1 ∧ p.2.2.1 D = q.2.2.1 E) ∧

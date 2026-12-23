@@ -1,11 +1,14 @@
-import Bost.An.Conn.VectorBound
+module
 
-/-! # Directional derivatives of the vector fields -/
+public import Bost.An.Conn.VectorBound
+
+@[expose] public section
+
 open MeasureTheory
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn.Var
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ} {v : Path}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ} {v : Path}
   {B d t : ℝ} {L : WordLen H} {f : Fix} {p : Par L f} {n : ℕ}
   (F : SmoothField H)
 

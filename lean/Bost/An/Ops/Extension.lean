@@ -1,10 +1,8 @@
-import Bost.An.Ops.Action
+module
 
-/-! # Extension of the identities to bounded operators
+public import Bost.An.Ops.Action
 
-Only the long-time coefficients need bounded extensions. The two error
-series are evaluated on test vectors before passing to the completion.
--/
+@[expose] public section
 
 noncomputable section
 open PowerSeries

@@ -1,6 +1,9 @@
-import Bost.An.Conn.Covariance
+module
 
-/-! # Integrating the lag kernel against a step function -/
+public import Bost.An.Conn.Covariance
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 open scoped ContDiff
 noncomputable section

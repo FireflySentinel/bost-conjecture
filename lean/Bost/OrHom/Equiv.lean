@@ -1,6 +1,9 @@
-import Bost.OrHom.Compare
+module
 
-/-! # Identification with the single-orbit model -/
+public import Bost.OrHom.Compare
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

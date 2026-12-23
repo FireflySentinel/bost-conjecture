@@ -1,12 +1,15 @@
-import Bost.An.Ops.BasicK
-import Bost.An.Ops.WordK
+module
 
-/-! # Shifting the time origin of iterated integrals -/
+public import Bost.An.Ops.BasicK
+public import Bost.An.Ops.WordK
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Function
 namespace Bost.An.Ops.Node
 open Gr
-variable {H : Type} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
 def move (x : Node H) (t : ℝ) : Node H :=
   {x with v := Gr.translate x.v t

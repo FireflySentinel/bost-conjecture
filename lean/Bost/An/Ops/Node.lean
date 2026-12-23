@@ -1,13 +1,16 @@
-import Bost.An.Ops.Nested
-import Bost.An.Ops.Factors
+module
 
-/-! # The tree of continuations of a fixed history -/
+public import Bost.An.Ops.Nested
+public import Bost.An.Ops.Factors
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops
 open Gr
 
-structure Node (H : Type) where
+structure Node (H : Type*) where
   v : ℤ → ℝ
   cuts : OpenCuts v
   b : ℤ → H
@@ -17,7 +20,7 @@ structure Node (H : Type) where
   c : H
 
 namespace Node
-variable {H : Type} {A : Type*} (x : Node H)
+variable {H : Type*} {A : Type*} (x : Node H)
 
 def times (r : ℝ) (i : ℤ) := if i ≤ x.l then x.v i else r + ((i-x.l-1 : ℤ):ℝ)
 def letters (g : H) (i : ℤ) := if i ≤ x.l then x.b i else g

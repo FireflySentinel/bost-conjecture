@@ -1,6 +1,9 @@
-import Bost.Period.Reindex
+module
 
-/-! # Aligning the tails of two sequences of Bott suspensions -/
+public import Bost.Period.Reindex
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 namespace Bost.Period
@@ -13,7 +16,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
 
 variable (e : axis 𝕜 j r ≃ axis 𝕜 k s)
 
-/-- Keep the coordinates of every subsequent Bott suspension fixed. -/
 def extend : ∀ n : ℕ, axis 𝕜 j (r+n) ≃ axis 𝕜 k (s+n)
   | 0 => e
   | n+1 => Equiv.sumCongr (extend n) (Equiv.refl (B 𝕜))

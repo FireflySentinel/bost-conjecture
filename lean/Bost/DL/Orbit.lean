@@ -1,4 +1,9 @@
-import Bost.DL.Coend
+module
+
+public import Bost.DL.Coend
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
@@ -82,7 +87,6 @@ omit [TopologicalSpace X] [Fintype ι] in
 theorem extend_marks (l : Weight X D) (i : ι) : D.extend l (D.marks i) = l.1 i :=
   one_smul G _
 
-/-- Fixed points on a marked union of orbits are exactly the indicated weights. -/
 def weightEquiv : Weight X D ≃ {f : D.Space → X // ∀ g : G, ∀ x, f (g • x) = g • f x} where
   toFun l := ⟨D.extend l, D.equivariant l⟩
   invFun f := ⟨f.1 ∘ D.marks, by
@@ -98,4 +102,3 @@ def weightEquiv : Weight X D ≃ {f : D.Space → X // ∀ g : G, ∀ x, f (g �
 
 end Diagram
 end Bost.DL
-

@@ -1,13 +1,9 @@
-import Bost.An.Grass
-import Bost.An.Pf.HS
+module
 
-/-!
-# Coefficients of products of one- and two-forms
+public import Bost.An.Grass
+public import Bost.An.Pf.HS
 
-The coefficient of `dv_I` in a product of `|I|` one-forms is a determinant.
-Combining this identity with Hilbert–Schmidt factorization bounds the coefficients of
-products of distinct two-forms.
--/
+@[expose] public section
 
 open scoped BigOperators RealInnerProductSpace
 open MeasureTheory
@@ -16,7 +12,6 @@ noncomputable section
 
 namespace Bost.An
 
-/-- The coefficient of a product of one-forms. -/
 theorem prod_oneForm_apply {n : ℕ} (c : Fin n → ℤ → ℝ) (I : Finset ℤ) (hI : I.card = n) :
     (List.ofFn fun a => Gr.oneForm (c a)).prod I =
       (Matrix.of fun a i => c a (I.orderEmbOfFin hI i)).det := by
@@ -60,7 +55,6 @@ theorem prod_oneForm_apply {n : ℕ} (c : Fin n → ℤ → ℝ) (I : Finset ℤ
       simp only [Matrix.of_apply, Matrix.submatrix_apply]
       rw [← h2]
 
-/-- Hadamard's bound for a product of one-forms. -/
 theorem abs_prod_oneForm_le {n : ℕ} (c : Fin n → ℤ → ℝ) (I : Finset ℤ) (hI : I.card = n)
     (D : Fin n → ℝ) (hD : ∀ a, 0 ≤ D a) (h : ∀ a, ∑ i ∈ I, c a i ^ 2 ≤ D a ^ 2) :
     |(List.ofFn fun a => Gr.oneForm (c a)).prod I| ≤ ∏ a, D a := by
@@ -73,7 +67,6 @@ theorem abs_prod_oneForm_le {n : ℕ} (c : Fin n → ℤ → ℝ) (I : Finset �
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The one-form `∑ ⟪w, X_i⟫ dv_i`. -/
 def vf (X : ℤ → E) (w : E) : Gr ℝ := Gr.oneForm fun i => ⟪w, X i⟫
 
 theorem abs_prod_vf_le (X : ℤ → E) (L : List E) (I : Finset ℤ) (hI : I.card = L.length) :
@@ -90,7 +83,6 @@ theorem abs_prod_vf_le (X : ℤ → E) (L : List E) (I : Finset ℤ) (hI : I.car
   rw [h1, prod_oneForm_apply _ I hI, h2, h3]
   exact abs_det_inner_le w fun j => X (I.orderEmbOfFin hI j)
 
-/-- A two-form only sees the entries above the diagonal. -/
 theorem twoForm_congr {M M' : ℤ → ℤ → ℝ} {I : Finset ℤ}
     (h : ∀ i ∈ I, ∀ j ∈ I, i < j → M i j = M' i j) : Gr.twoForm M I = Gr.twoForm M' I := by
   refine Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => ?_
@@ -111,8 +103,6 @@ theorem twoForm_sum {ι : Type*} (S : Finset ι) (M : ι → ℤ → ℤ → ℝ
   · rfl
   · simp
 
-/-- The induction behind the bounds for products of two-forms: a product of one-forms followed by a
-product of two-forms, each of which is (on `I`) a sum of `∑ ‖u_p‖‖e_p‖ ≤ T` products. -/
 theorem abs_prod_aux {σ : Type*} (X : ℤ → E) (I : Finset ℤ) (M : σ → ℤ → ℤ → ℝ) (T : σ → ℝ) {k : ℕ}
     (ss : List σ)
     (h : ∀ s ∈ ss, ∃ u e : Fin k → E, (∀ i ∈ I, ∀ j ∈ I, i < j →
@@ -162,8 +152,6 @@ theorem abs_prod_aux {σ : Type*} (X : ℤ → E) (I : Finset ℤ) (M : σ → �
           mul_le_mul_of_nonneg_right hT (by positivity)
       _ = _ := by rw [List.map_cons, List.prod_cons]; ring
 
-/-- (8.1): the coefficient of `dv_I` in a product of two-forms `∑ B_s(X_i, X_j) dv_i dv_j`, where
-`‖B_s‖_HS ≤ √q_s`. -/
 theorem abs_prod_twoForm_le {σ : Type*} (ss : List σ) (I : Finset ℤ) (hI : I.card = 2 * ss.length)
     (X : ℤ → E) (B : σ → E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (q : σ → ℝ) (hq : ∀ s ∈ ss, 0 ≤ q s)
     (hB : ∀ s ∈ ss, HSq (B s) (q s)) (M : σ → ℤ → ℤ → ℝ)

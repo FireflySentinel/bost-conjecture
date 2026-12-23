@@ -1,6 +1,9 @@
-import Bost.An.Finite.Truncate
+module
 
-/-! # Discarding columns, with estimates in the operator norm -/
+public import Bost.An.Finite.Truncate
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped unitInterval ENNReal

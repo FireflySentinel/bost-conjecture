@@ -1,14 +1,10 @@
-import Bost.Strict.Colimit
-import Bost.Strict.Terminal
+module
 
-/-!
-# Assembly for the single-orbit coend
+public import Bost.Strict.Colimit
+public import Bost.Strict.Terminal
 
-A point in a level is a weight on a transitive G-set and a controlled
-idempotent on that set, modulo the coend relations and unused coordinates.
-The positive-dimensional homotopy groups stabilize under block inclusions,
-permutations and real or complex Bott suspension.
--/
+@[expose] public section
+
 noncomputable section
 namespace Bost.Strict
 open Spec

@@ -1,6 +1,9 @@
-import Bost.Telescope.Later
+module
 
-/-! # Lifting and detecting based homotopies after stabilization -/
+public import Bost.Telescope.Later
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -19,8 +22,6 @@ variable [NeZero (BottData.d 𝕜)]
 
 variable (u : OrHom.Arrow G X Y) {a c : ℕ}
 
-/-- Every based family in the target admits a lift up to based homotopy
-after finitely many applications of the structure map. -/
 theorem lift_after (hf : Function.Surjective (induced 𝕜 j u)) (p : CubeAt 𝕜 G Y j a) :
     ∃ b, ∃ h : a ≤ b, ∃ q : CubeAt 𝕜 G X j b,
       GenLoop.Homotopic (later h p) (u.loop q) := by
@@ -30,8 +31,6 @@ theorem lift_after (hf : Function.Surjective (induced 𝕜 j u)) (p : CubeAt �
   obtain ⟨b,h,k,hb⟩ := (common_stage p (u.loop q)).mp hx.symm
   exact ⟨b,h,later k q,by rw [loop_later]; exact hb⟩
 
-/-- Equality of the images after passage to a common stage is detected
-by a based homotopy in the source at a possibly later stage. -/
 theorem detect_after (hf : Function.Injective (induced 𝕜 j u))
     (p : CubeAt 𝕜 G X j a) (q : CubeAt 𝕜 G X j c) :
     (∃ b, ∃ h : a ≤ b, ∃ k : c ≤ b,

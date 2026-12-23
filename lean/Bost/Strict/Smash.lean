@@ -1,4 +1,11 @@
-import Bost.Strict.Spin
+module
+
+public import Definitions.Strict.Smash
+
+public import Bost.Strict.Spin
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -20,20 +27,6 @@ variable {A D : Type*} [TopologicalSpace A] [TopologicalSpace D] {a₀ : A} {d�
     (f : Euclid (B 𝕜) → A → D)
     (hc : Continuous fun z : Euclid (B 𝕜) × A => f z.1 z.2)
     (hu : ∀ v, f v a₀ = d₀) (ho : ∀ {v}, 1 ≤ ‖v‖ → ∀ x, f v x = d₀)
-
-/-- The loop `(x, y) ↦ f y (p x)` on the product of two cubes. -/
-def smash (p : Ω^ N A a₀) : Ω^ (N ⊕ B 𝕜) D d₀ := by
-  have hl : Continuous fun x : I^(N ⊕ B 𝕜) => (fun i : N => x (.inl i)) :=
-    continuous_pi fun i => continuous_apply _
-  have hr : Continuous fun x : I^(N ⊕ B 𝕜) => expand 1 (fun i : B 𝕜 => x (.inr i)) :=
-    cont_expand continuous_const (continuous_pi fun i => continuous_apply _)
-  refine ⟨⟨fun x => f (expand 1 (fun i => x (.inr i))) (p (fun i => x (.inl i))),
-    hc.comp (hr.prodMk (p.val.continuous.comp hl))⟩,?_⟩
-  rintro x ⟨i,hi⟩
-  change f (expand 1 (fun i => x (.inr i))) (p (fun i => x (.inl i))) = _
-  cases i with
-  | inl i => rw [show p (fun i => x (.inl i)) = a₀ from p.property _ ⟨i,hi⟩,hu]
-  | inr i => exact ho (expand_boundary zero_le_one ⟨i,hi⟩) _
 
 omit [Fintype N] in
 theorem smash_hom {p q : Ω^ N A a₀} (h : GenLoop.Homotopic p q) :

@@ -1,6 +1,9 @@
-import Bost.OrHom.Permutation
+module
 
-/-! # The equivariant homology groups of the periodic coefficient system -/
+public import Bost.OrHom.Permutation
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

@@ -1,6 +1,9 @@
-import Bost.Projection.Start
+module
 
-/-! # Three straight segments from the input to the flat polynomial -/
+public import Bost.Projection.Start
+
+@[expose] public section
+
 noncomputable section
 open scoped unitInterval
 namespace Bost.Proj

@@ -1,6 +1,9 @@
-import Bost.An.Conn.TraceColumn
+module
 
-/-! # Finite-rank kernel for the terminal evaluation -/
+public import Bost.An.Conn.TraceColumn
+
+@[expose] public section
+
 open MeasureTheory Set
 noncomputable section
 namespace Bost.An.Cn.Par

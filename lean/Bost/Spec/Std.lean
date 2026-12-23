@@ -1,4 +1,9 @@
-import Bost.Spec.Formula
+module
+
+public import Bost.Spec.Formula
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -86,6 +91,7 @@ theorem cls_degen {c : Std 𝕜 G X V} (h : c.f.p = c.f.q) : c.cls = 0 :=
 
 variable [BottData 𝕜]
 
+omit [BottData 𝕜] in
 theorem respects (x : FreeAbelianGroup (Std 𝕜 G X V)) (h : Relation 𝕜 G X V x) :
     FreeAbelianGroup.lift (fun c => c.f.cls) x = 0 := by
   cases h with
@@ -100,6 +106,7 @@ def eval : K 𝕜 G X V →+ KC 𝕜 G X V :=
   QuotientAddGroup.lift _ (FreeAbelianGroup.lift (fun c => c.f.cls)) (by
     rw [AddSubgroup.closure_le]; exact fun _ h => respects _ h)
 
+omit [BottData 𝕜] in
 @[simp] theorem eval_cls (c : Std 𝕜 G X V) : eval c.cls = c.f.cls :=
   (QuotientAddGroup.lift_mk _ _ _).trans (FreeAbelianGroup.lift_apply_of _ _)
 

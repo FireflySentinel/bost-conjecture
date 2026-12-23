@@ -1,13 +1,9 @@
-import Bost.TopK.Shift
+module
 
-/-! # Bott periodicity for the K-groups of a normed algebra
+public import Bost.TopK.Shift
 
-The coordinates of a cube in degree j at stage a are ordered, the Bott coordinates of
-later stages being the last ones. If k - j is a multiple of the period, loops in the
-degrees j and k at suitable stages are parametrized by cubes of the same dimension.
-The identification of the cubes which preserves the order of the coordinates gives the
-isomorphism of K-groups. On representatives it is the product with the Bott class.
--/
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -19,7 +15,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜]
     [DecidableEq ι] [DecidableEq κ] [DecidableEq α]
     {j k l : ℤ} {r s r' s' a b : ℕ}
 
-/-- The number of coordinates of a cube in degree j at stage a. -/
 def axisSize (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (j : ℤ) : ℕ → ℕ
   | 0 => (j + (bdim 𝕜 : ℤ) * |j|).toNat
   | a+1 => axisSize 𝕜 j a + bdim 𝕜
@@ -44,11 +39,9 @@ theorem axisSize_cast (a : ℕ) :
   change (((j + (bdim 𝕜 : ℤ) * |j|).toNat + bdim 𝕜 * a : ℕ) : ℤ) = _
   rw [Nat.cast_add,Int.toNat_of_nonneg h,Nat.cast_mul]
 
-/-- The coordinates of one Bott factor, in order. -/
 def bottEnum (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] : B 𝕜 ≃ Fin (bdim 𝕜) :=
   (Equiv.sumCongr (Equiv.refl _) finOneEquiv.symm).trans finSumFinEquiv
 
-/-- The coordinates in degree j at stage a, in order. -/
 def axisEnum (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (j : ℤ) :
     ∀ a : ℕ, axis 𝕜 j a ≃ Fin (axisSize 𝕜 j a)
   | 0 => Equiv.refl _
@@ -60,7 +53,6 @@ theorem axisEnum_inl (x : axis 𝕜 j a) :
 theorem axisEnum_inr (x : B 𝕜) :
     (axisEnum 𝕜 j (a+1) (Sum.inr x)).val = axisSize 𝕜 j a + (bottEnum 𝕜 x).val := rfl
 
-/-- The bijection of coordinates which preserves their order. -/
 def ordered (h : axisSize 𝕜 j a = axisSize 𝕜 k b) : axis 𝕜 j a ≃ axis 𝕜 k b :=
   (axisEnum 𝕜 j a).trans ((finCongr h).trans (axisEnum 𝕜 k b).symm)
 
@@ -112,7 +104,6 @@ section
 variable {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
     [NeZero (BottData.d 𝕜)] [NeZero (BottData.c 𝕜)]
 
-/-- The shift along ordered coordinates, on representatives at any later stage. -/
 theorem shift_ordered (h : axisSize 𝕜 j r = axisSize 𝕜 k s)
     (h' : axisSize 𝕜 j (a+1) = axisSize 𝕜 k (b+1)) (hr : r ≤ a+1)
     (p : Cubes A ι (axis 𝕜 j (a+1))) :
@@ -131,7 +122,6 @@ theorem shift_ordered (h : axisSize 𝕜 j r = axisSize 𝕜 k s)
     unfold renamed
     rw [extend_ordered h (n+1) h']
 
-/-- The shift along ordered coordinates does not depend on the stage. -/
 theorem shift_independent (h : axisSize 𝕜 j r = axisSize 𝕜 k s)
     (h' : axisSize 𝕜 j r' = axisSize 𝕜 k s') :
     shift (A:=A) (ordered h) = shift (ordered h') := by
@@ -160,13 +150,9 @@ section
 variable {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
     [NeZero (BottData.d 𝕜)] [NeZero (BottData.c 𝕜)]
 
-/-- Bott periodicity: the isomorphism between the K-groups in two degrees which differ
-by a multiple of the period. -/
 def periodicity (m : ℤ) (h : k = j + (bdim 𝕜 : ℤ) * m) : K 𝕜 A j ≃+ K 𝕜 A k :=
   shiftEquiv (ordered (size_match h))
 
-/-- The periodicity isomorphism leaves the idempotent matrices of a loop unchanged and
-identifies the two cubes by the order of the coordinates. -/
 theorem periodicity_loop {m : ℤ} (h : k = j + (bdim 𝕜 : ℤ) * m)
     (h' : axisSize 𝕜 j (a+1) = axisSize 𝕜 k (b+1)) (p : Cubes A ι (axis 𝕜 j (a+1))) :
     periodicity m h (classAt a p) = classAt b (changeAxes (ordered h') p) := by
@@ -174,8 +160,6 @@ theorem periodicity_loop {m : ℤ} (h : k = j + (bdim 𝕜 : ℤ) * m)
   rw [shift_independent (size_match h) h']
   exact shift_loop (ordered h') p
 
-/-- On representatives in consecutive stages the periodicity isomorphism is the exterior
-product with the Bott class. -/
 theorem periodicity_bott {m : ℤ} (h : k = j + (bdim 𝕜 : ℤ) * m)
     (h' : axisSize 𝕜 j (a+2) = axisSize 𝕜 k (b+1)) (p : Cubes A ι (axis 𝕜 j (a+1))) :
     periodicity m h (classAt a p) = classAt b (changeAxes (ordered h') (susp p)) := by
@@ -205,14 +189,10 @@ theorem periodicity_zero (h : j = j + (bdim 𝕜 : ℤ) * 0) (x : K 𝕜 A j) : 
 
 end
 
-/-! ## The complex and the real case -/
-
-/-- Complex K-theory is periodic of period 2. -/
 def complexPeriodicity (A : Type*) [NormedRing A] [NormedAlgebra ℂ A] (j : ℤ) :
     K ℂ A j ≃+ K ℂ A (j+2) :=
   periodicity 1 (by rw [show bdim ℂ = 2 from rfl]; norm_num)
 
-/-- Real K-theory is periodic of period 8. -/
 def realPeriodicity (A : Type*) [NormedRing A] [NormedAlgebra ℝ A] (j : ℤ) :
     K ℝ A j ≃+ K ℝ A (j+8) :=
   periodicity 1 (by rw [show bdim ℝ = 8 from rfl]; norm_num)

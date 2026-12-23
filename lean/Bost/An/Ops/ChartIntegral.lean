@@ -1,6 +1,9 @@
-import Bost.An.Ops.ChartRun
+module
 
-/-! # Summing over all complete paths starting at an interior point -/
+public import Bost.An.Ops.ChartRun
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped unitInterval

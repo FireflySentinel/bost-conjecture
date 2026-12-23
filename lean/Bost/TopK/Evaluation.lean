@@ -1,6 +1,9 @@
-import Bost.TopK.Forget
+module
 
-/-! # Evaluation of the coefficient diagram on the idempotents of the group algebra -/
+public import Bost.TopK.Forget
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -14,7 +17,6 @@ open Strict OrHom Telescope
 variable {G : Type*} [Group G] {X : Type*} [TopologicalSpace X] [MulAction G X] [Nonempty X]
     {a : ℕ}
 
-/-- The map of homotopy groups at level `a` induced by forgetting the labels. -/
 def forgetAt (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (G : Type*) [Group G] (X : Type*)
     [TopologicalSpace X] [MulAction G X] [Nonempty X] (j : ℤ) (a : ℕ) :
     Telescope.GroupAt 𝕜 G X j a →+ Stage 𝕜 (Ell1 G 𝕜) j a :=
@@ -48,8 +50,6 @@ theorem forgetAt_transition (a b : ℕ) (h : a ≤ b) (x : Telescope.GroupAt �
     rw [Telescope.successor _ _ _ _ a b h,successor _ _ _ a b h,AddMonoidHom.comp_apply,
       AddMonoidHom.comp_apply,forgetAt_step,ih]
 
-/-- The homomorphism induced by the projection of `X` to a point. It forgets the labels and keeps the
-matrix over `ℓ¹(G; 𝕜)`. -/
 def evaluate (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] [NeZero (BottData.d 𝕜)]
     (G : Type*) [Group G] (X : Type*) [TopologicalSpace X] [MulAction G X] [Nonempty X] (j : ℤ) :
     Limit 𝕜 G X j →+ K 𝕜 (Ell1 G 𝕜) j :=

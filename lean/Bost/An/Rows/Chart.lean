@@ -1,40 +1,19 @@
-import Bost.An.Rows.Scale
-import Bost.An.Ops.Window
+module
 
-/-! # Cut coordinates before and after an itinerary -/
+public import Bost.An.Rows.Scale
+public import Bost.An.Rows.Coordinates
+public import Bost.An.Ops.Window
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Rows
 open Kernel Ops
-variable {H : Type} [Group H] {m : ℕ}
-
-def walk (g : Fin (m+1) → H) (k : ℕ) := ((List.ofFn g).take k).prod
-def endPt (g : Fin (m+1) → H) := (List.ofFn g).prod
-
-@[simp] theorem walk_zero (g : Fin (m+1) → H) : walk g 0 = 1 := by simp [walk]
-
-theorem walk_step (g : Fin (m+1) → H) (i : Fin (m+1)) :
-    walk g (i.val+1) = walk g i.val * g i := by
-  have h : i.val < (List.ofFn g).length := by simpa using i.isLt
-  rw [walk,List.take_succ_eq_append_getElem h,List.prod_append]
-  simp only [List.getElem_ofFn,List.prod_singleton,walk]
-
-theorem walk_end (g : Fin (m+1) → H) {k : ℕ} (h : m+1 ≤ k) :
-    walk g k = endPt g := by
-  rw [walk,List.take_of_length_le (by simpa using h)]
-  rfl
-
-def time (t : Fin m → ℝ) (i : ℤ) :=
-  if i ≤ 0 then (i:ℝ) else
-  if h : (i-1).toNat < m then t ⟨(i-1).toNat,h⟩ else 9
-
-@[simp] theorem time_zero (t : Fin m → ℝ) : time t 0 = 0 := by simp [time]
-@[simp] theorem time_pos (t : Fin m → ℝ) (i : Fin m) : time t (pos i) = t i := by
-  simp [time,pos,show ¬ (i.val:ℤ)+1 ≤ 0 by omega]
+variable {H : Type*} [Group H] {m : ℕ}
 
 def Interior (t : Fin m → ℝ) := t ∈ simplex m ∧ StrictMono t ∧ ∀ i, 0 < t i
 
-structure Chart (H : Type) where
+structure Chart (H : Type*) where
   m : ℕ
   g : Fin (m+1) → H
   J : Finset ℤ
@@ -42,7 +21,7 @@ structure Chart (H : Type) where
 
 namespace Chart
 
-def origin (H : Type) [Group H] : Chart H :=
+def origin (H : Type*) [Group H] : Chart H :=
   ⟨0,fun _ => 1,∅,by simp⟩
 
 variable (x : Chart H)

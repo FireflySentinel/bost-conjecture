@@ -1,10 +1,13 @@
-import Bost.An.Rows.Chart
+module
 
-/-! # Old and new times in the cut charts -/
+public import Bost.An.Rows.Chart
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Rows
 open Ops Kernel
-variable {H : Type} [Group H] {m : ℕ} {t : Fin m → ℝ} {i j : ℤ}
+variable {H : Type*} [Group H] {m : ℕ} {t : Fin m → ℝ} {i j : ℤ}
 
 theorem time_mono (ht : t ∈ simplex m) : Monotone (time t) := by
   intro i j hij

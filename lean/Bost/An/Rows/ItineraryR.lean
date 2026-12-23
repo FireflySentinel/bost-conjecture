@@ -1,4 +1,9 @@
-import Bost.An.Rows.CompareR
+module
+
+public import Bost.An.Rows.CompareR
+public import Bost.An.Rows.Coordinates
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff
@@ -6,12 +11,6 @@ namespace Bost.An.Rows
 open Ops Kernel Gr
 variable {H : Type} [Group H] {m : ℕ} {x y : History H} {v w : ℤ → ℝ}
   {c d k : H} {q : Fin m → H} {u : Fin m → ℝ} {i l : ℤ}
-
-def extendT (v : ℤ → ℝ) (u : Fin m → ℝ) (i : ℤ) :=
-  if i ≤ 0 then v i - v 0 else if i ≤ m then time u i else (i:ℝ) + 10
-
-def extendB (x : History H) (k : H) (q : Fin m → H) (i : ℤ) :=
-  if i ≤ 0 then x.b i else walk (Fin.cons k q) i.toNat
 
 theorem extendT_open (hv : Ordered v) (hu : Interior u) : OpenCuts (extendT v u) := by
   obtain ⟨j,hj,hv'⟩ := hv.past
@@ -45,10 +44,6 @@ theorem extendT_cd {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   · exact ((hv i).sub (hv 0)).comp contDiff_fst
   all_goals fun_prop
 
-theorem extendB_tail (hi : (m:ℤ) < i) : extendB x k q i = extendB x k q (i+1) := by
-  rw [extendB,extendB,ite_eq_right (by omega : ¬i ≤ 0),ite_eq_right (by omega : ¬i+1 ≤ 0),
-    walk_end _ (by omega),walk_end _ (by omega)]
-
 theorem extendB_jump (h : extendB x k q i ≠ extendB x k q (i+1)) :
     i ∈ x.cuts ∪ Finset.Icc 0 (m:ℤ) := by
   by_cases hi : i < 0
@@ -56,9 +51,6 @@ theorem extendB_jump (h : extendB x k q i ≠ extendB x k q (i+1)) :
       (show x.b i ≠ x.b (i+1) by simpa [extendB,hi.le,show i+1 ≤ 0 by omega] using h)))
   exact Finset.mem_union_right _ (Finset.mem_Icc.mpr
     ⟨not_lt.mp hi,le_of_not_gt fun e => h (extendB_tail e)⟩)
-
-theorem extendB_tame (x : History H) (k : H) (q : Fin m → H) : Tame (extendB x k q) :=
-  (x.cuts ∪ Finset.Icc 0 (m:ℤ) : Finset ℤ).finite_toSet.subset fun _ h => extendB_jump h
 
 theorem walk_cons (k : H) (q : Fin m → H) {n : ℕ} (hn : 0 < n) :
     walk (Fin.cons k q) n = k * ((List.ofFn q).take (n-1)).prod := by

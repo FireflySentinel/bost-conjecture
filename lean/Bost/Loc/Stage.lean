@@ -1,5 +1,9 @@
-import Bost.Loc.Estimate
-import Bost.Loc.Limit
+module
+
+public import Bost.Loc.Estimate
+public import Bost.Loc.Limit
+
+@[expose] public section
 
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
@@ -170,4 +174,3 @@ theorem cls_step (f : W ≃ₜ V × BR 𝕜)
 
 end Stage
 end Bost.Loc
-

@@ -1,6 +1,9 @@
-import Bost.An.Finite.Mesh
+module
 
-/-! # Matrices with a repeated row -/
+public import Bost.An.Finite.Mesh
+
+@[expose] public section
+
 noncomputable section
 open scoped Matrix.Norms.Operator ENNReal
 namespace Bost.An.Rows

@@ -1,7 +1,10 @@
-import Bost.An.Finite.Insertion
-import Bost.Column
+module
 
-/-! # The two compressed word kernels -/
+public import Bost.An.Finite.Insertion
+public import Bost.Column
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

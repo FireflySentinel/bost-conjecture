@@ -1,6 +1,9 @@
-import Bost.An.Rows.Near
+module
 
-/-! # Equality of transport over equal recent histories -/
+public import Bost.An.Rows.Near
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops

@@ -1,4 +1,8 @@
-import Bost.An.Conn.Trace
+module
+
+public import Bost.An.Conn.Trace
+
+@[expose] public section
 
 open MeasureTheory Set Filter Topology
 noncomputable section

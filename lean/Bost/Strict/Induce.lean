@@ -1,4 +1,9 @@
-import Bost.Strict.Cell
+module
+
+public import Bost.Strict.Cell
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

@@ -1,11 +1,15 @@
-import Bost.An.Conn.KernelNorm
+module
 
-/-! # Pairing the rescaled columns with the lag kernel -/
+public import Bost.An.Conn.KernelNorm
+
+@[expose] public section
+
 open MeasureTheory Set
 noncomputable section
 namespace Bost.An.Cn
+universe uSheet
 structure Rep (W : Set ℝ) (D : ℤ → ℝ) (B : ℝ) (M : ℝ → ℤ → ℤ → ℝ) where
-  α : Type
+  α : Type uSheet
   [meas : MeasurableSpace α]
   μ : Measure α
   [sf : SFinite μ]
@@ -18,7 +22,7 @@ structure Rep (W : Set ℝ) (D : ℤ → ℝ) (B : ℝ) (M : ℝ → ℤ → ℤ
       ∫ z, K s z * (X j z.1 * X i z.2) ∂μ.prod μ
 
 namespace Fisher
-variable {H : Type} [Group H] {L : WordLen H} {r r' ε a B : ℝ}
+variable {H : Type*} [Group H] {L : WordLen H} {r r' ε a B : ℝ}
   (A : SpatialChannel L r r' ε a B) (T : Finset A.Lab) {b : ℤ → H} {v : ℤ → ℝ}
   {E : ℝ → ℝ} {d : ℝ}
 

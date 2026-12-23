@@ -1,17 +1,16 @@
-import Bost.An.Ops.Kernels
-import Bost.An.Univ
+module
 
-/-! # Action of the universal series on a fixed string of cuts
-The sign for crossing a cut can be attached to its initial position
-instead of to the length of the remaining string. This changes the
-normalisation of odd kernels by a sign depending on the final cut.
--/
+public import Bost.An.Ops.Kernels
+public import Bost.An.Univ
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Kernel
 open PowerSeries
 abbrev Strings := ℕ → Gr ℝ
 abbrev Op := Module.End ℤ Strings
-variable {H : Type} [Group H] (C : Conn H) (b : ℤ → H) (v : ℤ → ℝ)
+variable {H : Type*} [Group H] (C : Conn H) (b : ℤ → H) (v : ℤ → ℝ)
 
 def E : Op where
   toFun f j := (-1 : ℤ)^j • f (j+1)

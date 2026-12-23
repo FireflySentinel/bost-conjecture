@@ -1,6 +1,9 @@
-import Bost.An.Ops.Pack
+module
 
-/-! # A nonnegative majorant for a tree of iterated integrals -/
+public import Bost.An.Ops.Pack
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped ENNReal

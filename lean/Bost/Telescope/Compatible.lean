@@ -1,6 +1,9 @@
-import Bost.Telescope.Delay
+module
 
-/-! # Homotopy, addition and stabilization of delayed representatives -/
+public import Bost.Telescope.Delay
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

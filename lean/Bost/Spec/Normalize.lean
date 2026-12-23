@@ -1,4 +1,9 @@
-import Bost.Spec.Shear
+module
+
+public import Bost.Spec.Shear
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

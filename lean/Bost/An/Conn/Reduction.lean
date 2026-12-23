@@ -1,5 +1,9 @@
-import Bost.An.Conn.Assembly
-import Bost.An.Conn.Coefficients
+module
+
+public import Bost.An.Conn.Assembly
+public import Bost.An.Conn.Coefficients
+
+@[expose] public section
 
 open Filter
 noncomputable section

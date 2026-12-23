@@ -1,6 +1,9 @@
-import Bost.An.Channel.Relative
+module
 
-/-! # A polynomial bound, independent of the number of strings -/
+public import Bost.An.Channel.Relative
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ch.Tests
 variable {H : Type} [Group H] {r : ℕ} {L : WordLen H} {r' : ℝ} (T : Tests L r r')

@@ -1,6 +1,9 @@
-import Bost.TopK.Blocks
+module
 
-/-! # The Bott product in other coordinates and on block sums -/
+public import Bost.TopK.Blocks
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -76,8 +79,6 @@ end
 
 variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- Multiplication of an idempotent matrix by the Bott projection, and of its
-complement by the constant projection. -/
 def productMat (v : Euclid (B 𝕜)) (p : Matrix ι ι A) : Matrix (ι × BI 𝕜) (ι × BI 𝕜) A :=
   skron p (bottE 𝕜 (coord 𝕜 v)) + skron (1-p) (bottE0 𝕜)
 

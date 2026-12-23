@@ -1,10 +1,13 @@
-import Bost.An.Ops.Tangent
+module
 
-/-! # The cutoff derivative in absolute coordinates -/
+public import Bost.An.Ops.Tangent
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Node
 open Gr space Kernel
-variable {H : Type} [Group H] {x : Node H} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {x : Node H} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 variable [CompleteSpace A] {C : Conn H} {p : H → A}
 
 def normal (x : Node H) (u : relative C p) :=

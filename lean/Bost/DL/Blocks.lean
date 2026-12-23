@@ -1,6 +1,9 @@
-import Bost.DL.Components
+module
 
-/-! # Additivity of the orbit coefficients -/
+public import Bost.DL.Components
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
@@ -76,7 +79,6 @@ theorem restrict_idem {p : Matrix ι ι (Ell1 G 𝕜)} (h : D.Controlled p) (hp 
   have he := D.join_mul (D.restrict p) (D.restrict p)
   rw [D.join_restrict h,hp] at he
   exact (congrFun ((D.restrict_join _).symm.trans (congrArg D.restrict he.symm)) a)
-
 
 theorem ctr₁ (p : Coeff 𝕜 D) : D.Controlled p.1.1.1 :=
   fun i j g h => p.2 (a := (i,g,j)) (Or.inl h)

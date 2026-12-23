@@ -1,8 +1,11 @@
-import Bost.OrHom.Isotropy
-import Bost.OrHom.Terminal
-import Bost.OrHom.Assembly
+module
 
-/-! # The orbit calculation and the map to the point -/
+public import Bost.OrHom.Isotropy
+public import Bost.OrHom.Terminal
+public import Bost.OrHom.Assembly
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

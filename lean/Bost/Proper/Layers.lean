@@ -1,13 +1,14 @@
-import Bost.Proper.Weak
+module
 
-/-! # Chains of nonempty finite subsets and their barycentric coordinates -/
+public import Bost.Proper.Weak
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Proper
 variable {G : Type*}
 
-/-- Barycentric coefficients divided by the size of the corresponding set.
-The largest set carries the smallest positive coordinate of the point. -/
 structure Layers (G : Type*) where
   sets : Finset (Finset G)
   weight : Finset G → ℝ

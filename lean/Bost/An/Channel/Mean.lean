@@ -1,6 +1,9 @@
-import Bost.An.Channel.Pair
+module
 
-/-! # Linear scores and integration of finite families of labels -/
+public import Bost.An.Channel.Pair
+
+@[expose] public section
+
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Ch

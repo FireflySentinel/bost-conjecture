@@ -1,6 +1,9 @@
-import Bost.An.Ops.Layer
+module
 
-/-! # Differentiating a single transported entry -/
+public import Bost.An.Ops.Layer
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped unitInterval ENNReal ContDiff

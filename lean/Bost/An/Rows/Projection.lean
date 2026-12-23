@@ -1,13 +1,17 @@
-import Bost.An.Rows.SmoothState
+module
 
-/-! # Projection onto the convolution corner -/
+public import Bost.An.Rows.SmoothState
+
+@[expose] public section
+
 noncomputable section
 open scoped ContDiff ENNReal
 open Function Filter Topology
 namespace Bost.An.Ops
 open Gr Rows
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
-  {F : State H A} {C : Conn H} {p : H → A} {ι : Type}
+universe uState
+variable {H : Type uState} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+  {F : State H A} {C : Conn H} {p : H → A} {ι : Type uState}
 
 structure Projector (p : H → A) : Prop where
   norm : Summable fun g => ‖p g‖

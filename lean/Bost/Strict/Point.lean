@@ -1,4 +1,9 @@
-import Bost.Strict.Compare
+module
+
+public import Bost.Strict.Compare
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

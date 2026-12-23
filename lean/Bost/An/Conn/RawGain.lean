@@ -1,13 +1,17 @@
-import Bost.An.Conn.RawIBP
-import Bost.An.Conn.Telescope
+module
 
-/-! # Initial lag gain and the full transport estimate -/
+public import Bost.An.Conn.RawIBP
+public import Bost.An.Conn.Telescope
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {v : ℤ → ℝ} {d r : ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {v : ℤ → ℝ} {d r : ℝ}
   (L : WordLen H)
 
+omit [Group H] in
 theorem pair_ev (K : H → H → ℝ) (P Q : H →₀ ℝ) :
     pair K P Q = ev (fun y => ev (K y) Q) P := by
   classical

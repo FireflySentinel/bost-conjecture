@@ -1,13 +1,15 @@
-import Bost.An.Ops.History
-import Mathlib.Analysis.Calculus.SmoothSeries
+module
 
-/-! # Termwise covariant differentiation in one row -/
+public import Bost.An.Ops.History
+public import Mathlib.Analysis.Calculus.SmoothSeries
+
+@[expose] public section
 
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 variable [CompleteSpace A]
 
 def Normal (w : H → A) (F : H → (ℤ → ℝ) → Gr A) (v : ℤ → ℝ)
@@ -43,7 +45,6 @@ theorem pd_series {w : H → A} {f : H → (ℤ → ℝ) → Gr A}
   rw [he'.deriv]
   simpa only [G',update_eq_self,pd] using hsu.hasSum
 
-set_option maxHeartbeats 600000 in
 theorem cov_series (C : Conn H) (x : History H) {w : H → A}
     {f : H → (ℤ → ℝ) → Gr A} (hf : ∀ g, GCD 1 (f g)) {v : ℤ → ℝ}
     (hv : Ordered v) {I : Finset ℤ} (hI : ∀ i ∈ I, i ≤ 0)

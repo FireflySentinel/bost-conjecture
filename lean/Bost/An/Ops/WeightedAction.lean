@@ -1,7 +1,10 @@
-import Bost.An.Ops.Window
-import Bost.An.Rows.Entry
+module
 
-/-! # Diagonal conjugation and the terminal column sum -/
+public import Bost.An.Ops.Window
+public import Bost.An.Rows.Entry
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops

@@ -1,7 +1,10 @@
-import Bost.An.Remainder.Entry
-import Bost.An.Ops.Matrix
+module
 
-/-! # Sampling the long-time kernels in a chart -/
+public import Bost.An.Remainder.Entry
+public import Bost.An.Ops.Matrix
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops

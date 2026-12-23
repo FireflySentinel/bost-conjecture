@@ -1,7 +1,10 @@
-import Bost.An.Finite.Oscillation
-import Bost.An.Finite.Centres
+module
 
-/-! # A continuous finite interpolation on each closed simplex -/
+public import Bost.An.Finite.Oscillation
+public import Bost.An.Finite.Centres
+
+@[expose] public section
+
 noncomputable section
 open Filter Topology Metric
 open scoped unitInterval

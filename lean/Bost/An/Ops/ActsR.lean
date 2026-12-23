@@ -1,8 +1,11 @@
-import Bost.An.Ops.FlatBound
-import Bost.An.Ops.Transfer
-import Bost.An.Ops.WordR
+module
 
-/-! # The matrix of the R series -/
+public import Bost.An.Ops.FlatBound
+public import Bost.An.Ops.Transfer
+public import Bost.An.Ops.WordR
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory PowerSeries
 open scoped unitInterval ENNReal

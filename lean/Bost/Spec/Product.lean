@@ -1,4 +1,9 @@
-import Bost.Spec.Pad
+module
+
+public import Bost.Spec.Pad
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

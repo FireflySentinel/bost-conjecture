@@ -1,6 +1,9 @@
-import Bost.An.Finite.RowMatrix
+module
 
-/-! # The convolution idempotent acting on rows -/
+public import Bost.An.Finite.RowMatrix
+
+@[expose] public section
+
 noncomputable section
 open scoped Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

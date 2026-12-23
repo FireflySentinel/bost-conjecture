@@ -1,6 +1,9 @@
-import Bost.An.Finite.Pair
+module
 
-/-! # Evaluation at the flat connection -/
+public import Bost.An.Finite.Pair
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

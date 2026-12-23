@@ -1,6 +1,9 @@
-import Bost.OrHom.Steps
+module
 
-/-! # Positive-dimensional homotopy groups of orbit quotients -/
+public import Bost.OrHom.Steps
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -12,19 +15,16 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
     {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     {N : Type} [Fintype N] {j : ℤ}
 
-/-- Based maps from the cube `I^N` modulo its boundary to the balanced product. -/
 abbrev OrbitLoop (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (G : Type*) [Group G] (X : Type*)
     [TopologicalSpace X] [MulAction G X] [Nonempty X] (ι : Type) [Fintype ι] [DecidableEq ι]
     (N : Type) := Ω^ N (Coend 𝕜 G X ι) (unitAt 𝕜 G X ι)
 
-/-- The homotopy group of the balanced product. -/
 abbrev OrbitPi (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (G : Type*) [Group G] (X : Type*)
     [TopologicalSpace X] [MulAction G X] [Nonempty X] (ι : Type) [Fintype ι] [DecidableEq ι]
     (N : Type) := HomotopyGroup N (Coend 𝕜 G X ι) (unitAt 𝕜 G X ι)
 
 def cls (p : OrbitLoop 𝕜 G X ι N) : OrbitPi 𝕜 G X ι N := Quotient.mk _ p
 
-/-- Block sum of a loop with the reference idempotent. -/
 def right (κ : Type) [Fintype κ] [DecidableEq κ] (p : OrbitLoop 𝕜 G X ι N) :
     OrbitLoop 𝕜 G X (ι ⊕ κ) N :=
   post (padR 𝕜 G ι κ).act cont_padR (padR 𝕜 G ι κ).unit p
@@ -36,7 +36,6 @@ def left (κ : Type) [Fintype κ] [DecidableEq κ] (p : OrbitLoop 𝕜 G X ι N)
 def rename (r : Rename 𝕜 G ι κ) (p : OrbitLoop 𝕜 G X κ N) : OrbitLoop 𝕜 G X ι N :=
   post (changeIndex r).act (cont_change r) (changeIndex r).unit p
 
-/-- The product of a loop with the Bott class. -/
 def susp (p : OrbitLoop 𝕜 G X ι N) : OrbitLoop 𝕜 G X (Next 𝕜 ι) (N ⊕ B 𝕜) :=
   smash (𝕜:=𝕜) (fun v => (beta G ι v).act) cont_beta (fun _ => Transform.unit _) beta_outer p
 

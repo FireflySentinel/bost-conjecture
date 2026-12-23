@@ -1,6 +1,9 @@
-import Bost.An.Finite.Sampling
+module
 
-/-! # Error of inserting interpolation between two operators -/
+public import Bost.An.Finite.Sampling
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

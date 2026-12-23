@@ -1,7 +1,10 @@
-import Bost.Proper.Weak
-import Bost.Loc.Label
+module
 
-/-! # An equivariant map from the norm simplex to the weak simplex -/
+public import Bost.Proper.Weak
+public import Bost.Loc.Label
+
+@[expose] public section
+
 noncomputable section
 open scoped unitInterval Topology Classical
 open Topology Filter
@@ -9,6 +12,7 @@ namespace Bost.Proper
 variable {G : Type*} [Group G]
 open EFin
 
+omit [Group G] in
 theorem has_peak (x : EFin G) : ∃ i, 0 < x.val i ∧ ∀ j, x.val j ≤ x.val i := by
   obtain ⟨g,hg⟩ := x.exists_pos
   obtain ⟨i,_,hi⟩ := Finset.exists_max_image x.finite_supp.toFinset x.val
@@ -21,8 +25,10 @@ theorem has_peak (x : EFin G) : ∃ i, 0 < x.val i ∧ ∀ j, x.val j ≤ x.val 
 
 def peak (x : EFin G) := x.val (has_peak x).choose
 
+omit [Group G] in
 theorem peak_pos (x : EFin G) : 0 < peak x := (has_peak x).choose_spec.1
 
+omit [Group G] in
 theorem le_peak (x : EFin G) (j : G) : x.val j ≤ peak x := (has_peak x).choose_spec.2 j
 
 theorem peak_smul (g : G) (x : EFin G) : peak (g • x) = peak x := by
@@ -31,6 +37,7 @@ theorem peak_smul (g : G) (x : EFin G) : peak (g • x) = peak x := by
   · have h := le_peak (g • x) (g * (has_peak x).choose)
     rwa [EFin.smul_apply,inv_mul_cancel_left] at h
 
+omit [Group G] in
 theorem cont_peak : Continuous (peak (G:=G)) := by
   apply continuous_of_dist1_le continuous_id peak 1
   intro x y
@@ -48,17 +55,21 @@ theorem narrow_smul (g : G) (x : EFin G) : narrow (g • x) = g • narrow x := 
 
 def core (x : EFin G) (g : G) := cut (peak x / 2) x g
 
+omit [Group G] in
 theorem cont_core (g : G) : Continuous fun x : EFin G => core x g :=
   continuous_const.max ((continuous_apply' continuous_id g).sub (cont_peak.div_const _))
 
+omit [Group G] in
 theorem core_pos {x : EFin G} {i : G} : 0 < core x i ↔ peak x / 2 < x.val i := by
   simp [core,cut,sub_pos]
 
+omit [Group G] in
 theorem core_subset (x : EFin G) : (core x).support ⊆ x.val.support := by
   intro g hg
   have hp := (core_pos.mp (lt_of_le_of_ne (le_max_left _ _) (Ne.symm hg)))
   exact (lt_trans (half_pos (peak_pos x)) hp).ne'
 
+omit [Group G] in
 theorem core_total (x : EFin G) : 0 < ∑ᶠ g, core x g := by
   have hf := x.finite_supp.subset (core_subset x)
   have hg : 0 < core x (has_peak x).choose := core_pos.mpr (half_lt_self (peak_pos x))
@@ -77,10 +88,12 @@ theorem narrow_subset (x : EFin G) : (narrow x).val.val.support ⊆ (core x).sup
 
 def window (x : EFin G) := {y | dist1 y x < peak y / 2}
 
+omit [Group G] in
 theorem near (x : EFin G) : window x ∈ 𝓝 x := by
   apply (isOpen_lt (continuous_dist1 continuous_id continuous_const) (cont_peak.div_const _)).mem_nhds
   simpa using half_pos (peak_pos x)
 
+omit [Group G] in
 theorem window_support (x : EFin G) (y : window x) :
     (core y.val).support ⊆ (x.finite_supp.toFinset : Set G) := by
   intro g hg

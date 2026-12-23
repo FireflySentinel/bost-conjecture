@@ -1,11 +1,14 @@
-import Bost.An.Rows.Sections
+module
 
-/-! # The action of a homogeneous path kernel -/
+public import Bost.An.Rows.Sections
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped unitInterval ENNReal
 namespace Bost.An.Rows
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   {L : WordLen H} {a M ε : ℝ} {N : ℕ} {m : ℕ}
 
 def product (p : H → A) (g : Fin (m+1) → H) := ((List.ofFn g).map p).prod

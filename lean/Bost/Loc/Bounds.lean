@@ -1,4 +1,8 @@
-import Bost.Loc.Bott
+module
+
+public import Bost.Loc.Bott
+
+@[expose] public section
 
 open scoped Matrix.Norms.Operator
 noncomputable section

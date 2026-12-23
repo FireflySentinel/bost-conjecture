@@ -1,7 +1,10 @@
-import Bost.An.Remainder.Tail
-import Bost.An.Remainder.Bound
+module
 
-/-! # An exponential majorant for the long-time coefficients at a fixed scale -/
+public import Bost.An.Remainder.Tail
+public import Bost.An.Remainder.Bound
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Rows.Scale
 open Gr Kernel

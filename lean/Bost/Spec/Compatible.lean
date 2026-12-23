@@ -1,4 +1,9 @@
-import Bost.Spec.Suspend
+module
+
+public import Bost.Spec.Suspend
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

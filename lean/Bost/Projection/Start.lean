@@ -1,6 +1,9 @@
-import Bost.Projection.Defect
+module
 
-/-! # The initial corner and the constant rows -/
+public import Bost.Projection.Defect
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.Proj
 

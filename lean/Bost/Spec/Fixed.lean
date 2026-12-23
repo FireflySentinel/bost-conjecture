@@ -1,4 +1,9 @@
-import Bost.Spec.Canonical
+module
+
+public import Bost.Spec.Canonical
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
@@ -6,7 +11,6 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
 
 open scoped Matrix.Norms.Operator
-
 
 def pointedNear (p₀ p : FinPair 𝕜 G ι) : Set (Mats 𝕜 G ι) :=
   nearSet p ∩ {b | p = p₀ → b = p₀.1.1}
@@ -48,4 +52,3 @@ theorem smoothing_at (p₀ : FinPair 𝕜 G ι) : ∃ S : Smoothing 𝕜 G ι, S
   exact le_min le_rfl ((le_div_iff₀ (hb z).1).mpr (by rw [one_mul]; exact (hb z).2.2.2 a h))
 
 end Bost.DL
-

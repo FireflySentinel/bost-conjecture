@@ -1,7 +1,10 @@
-import Bost.An.Ops.Test
-import Bost.An.Ops.Minors
+module
 
-/-! # Restricting to time zero and extending by the smooth cutoff -/
+public import Bost.An.Ops.Test
+public import Bost.An.Ops.Minors
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Kernel
 open Gr
@@ -31,7 +34,7 @@ end Bost.An.Kernel
 
 namespace Bost.An.Ops
 open Kernel Gr
-variable {H : Type} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
 abbrev Column := {J : Finset ℤ // ∀ i ∈ J, i < 0}
 

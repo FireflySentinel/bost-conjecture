@@ -1,13 +1,16 @@
-import OAI.Analysis.Conductivity.Variational.CompactParametricIntegral
-import Bost.An.Interface
-import Bost.An.Ops.Stokes
+module
 
-/-! # Parallel transport and contraction of curvature along a tame path -/
+public import OAI.Analysis.Conductivity.Variational.CompactParametricIntegral
+public import Bost.An.Interface
+public import Bost.An.Ops.Stokes
+
+@[expose] public section
+
 noncomputable section
 open Function
 open scoped ContDiff
 namespace Bost.An.Conn
-variable {H : Type} [Group H] (C : Conn H)
+variable {H : Type*} [Group H] (C : Conn H)
 variable {b : ℤ → H}
 
 theorem cd_a (hb : Tame b) (s : ℝ) (i : ℤ) : Gr.CD ∞ fun v => C.a v b s i := by
@@ -158,7 +161,7 @@ theorem param_moving (F : ℝ → ℝ → ℝ) (hF : ContDiff ℝ 1 F.uncurry) (
 end Bost.An.Ops
 
 namespace Bost.An.Conn
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H}
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H}
 
 theorem theta_joint (hb : Tame b) (v : ℤ → ℝ) (i : ℤ) :
     ContDiff ℝ 1 (fun x : ℝ × ℝ => C.theta (update v i x.1) b x.2) := by
@@ -204,9 +207,8 @@ theorem deriv_logZ (hb : Tame b) (v : ℤ → ℝ) {l r : ℤ} (hlr : v l ≤ v 
 end Bost.An.Conn
 
 namespace Bost.An.Conn
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H}
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H}
 
-/-- The scalar parallel transport. -/
 def z (b : ℤ → H) (l r : ℤ) (v : ℤ → ℝ) := Real.exp (C.logZ b l r v)
 
 theorem pd_z (hb : Tame b) (v : ℤ → ℝ) {l r : ℤ} (hlr : v l ≤ v r) (i : ℤ) :
@@ -228,7 +230,7 @@ end Bost.An.Conn
 
 namespace Bost.An.Conn
 open MeasureTheory Gr
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H}
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H}
 
 theorem cd_logZ (hb : Tame b) (l r : ℤ) : CD ∞ (C.logZ b l r) := by
   intro S v
@@ -310,7 +312,7 @@ end Bost.An.Conn
 
 namespace Bost.An.Conn
 open Gr Ops
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H}
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H}
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
 theorem parallel_transport (hb : Tame b) (v : ℤ → ℝ) {l r : ℤ} (hlr : v l ≤ v r)

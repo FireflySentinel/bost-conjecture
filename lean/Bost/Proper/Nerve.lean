@@ -1,6 +1,9 @@
-import Bost.Proper.Quotient
+module
 
-/-! # The geometric realization of the nerve of nonempty finite subsets -/
+public import Bost.Proper.Quotient
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Proper
@@ -10,16 +13,13 @@ open Topology
 
 namespace Flag
 
-/-- Barycentric coordinates, extended by zero. -/
 def coordinates (u : Pieces G) (F : Finset G) :=
   if h : F ∈ u.1.sets then u.2.val ⟨F,h⟩ else 0
 
-/-- A face is glued by extending its ordinary simplex coordinates by zero. -/
 def Nerve (G : Type*) := Quotient (Setoid.ker (coordinates (G:=G)))
 
 instance : TopologicalSpace (Nerve G) := by unfold Nerve; infer_instance
 
-/-- The projection of the disjoint union of the simplices to the nerve. -/
 def glue : Pieces G → Nerve G := Quotient.mk _
 
 theorem cont_glue : Continuous (glue (G:=G)) := continuous_quotient_mk'

@@ -1,6 +1,9 @@
-import Bost.An.Finite.Coeff
+module
 
-/-! # Vanishing of the discarded inputs on nearby charts -/
+public import Bost.An.Finite.Coeff
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

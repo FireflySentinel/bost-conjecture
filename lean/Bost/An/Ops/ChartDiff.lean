@@ -1,6 +1,9 @@
-import Bost.An.Ops.LayerExchange
+module
 
-/-! # Tangential derivatives of the R operator -/
+public import Bost.An.Ops.LayerExchange
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped unitInterval ENNReal ContDiff

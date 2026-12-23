@@ -1,6 +1,8 @@
-import Bost.An.Ops.Relative
+module
 
-/-! # Product identities by length, without summing the short-time operator -/
+public import Bost.An.Ops.Relative
+
+@[expose] public section
 
 noncomputable section
 open PowerSeries Filter Topology

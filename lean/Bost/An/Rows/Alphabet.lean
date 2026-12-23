@@ -1,15 +1,16 @@
-import Bost.An.Ops.Weights
-import Bost.Regular
+module
 
-/-!
-# Sums over words at fixed degree
--/
+public import Bost.An.Ops.Weights
+public import Bost.Regular
+
+@[expose] public section
+
 noncomputable section
 open scoped ENNReal
 namespace Bost.An.Rows
 open Kernel
 
-variable {H : Type} {m : ℕ}
+variable {H : Type*} {m : ℕ}
 
 def pos (i : Fin m) : ℤ := i.val + 1
 

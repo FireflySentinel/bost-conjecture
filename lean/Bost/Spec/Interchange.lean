@@ -1,4 +1,9 @@
-import Bost.Spec.Permute
+module
+
+public import Bost.Spec.Permute
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

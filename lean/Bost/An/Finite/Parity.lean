@@ -1,7 +1,10 @@
-import Bost.An.Finite.Initial
-import Bost.Projection.Diagonal
+module
 
-/-! # Parity of the differential subsets -/
+public import Bost.An.Finite.Initial
+public import Bost.Projection.Diagonal
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

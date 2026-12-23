@@ -1,7 +1,9 @@
-import Bost.Loc.Simplex
-import Bost.KLemmas
+module
 
-/-! # Equivariant finite-support reduction on compact sets of labels -/
+public import Bost.Loc.Simplex
+public import Bost.KLemmas
+
+@[expose] public section
 
 open scoped Topology unitInterval
 noncomputable section
@@ -10,12 +12,14 @@ namespace Bost
 namespace EFin
 variable {G : Type*} [Group G]
 
+omit [Group G] in
 theorem exists_pos (x : EFin G) : ∃ g, 0 < x.1 g := by
   by_contra! h
   have he : x.1 = 0 := funext fun g => le_antisymm (h g) (x.nonneg g)
   have hs := x.sum_eq
   simp [he] at hs
 
+omit [Group G] in
 theorem threshold {K : Set (EFin G)} (hK : IsCompact K) :
     ∃ a : ℝ, 0 < a ∧ ∀ x ∈ K, ∃ g, a < x.1 g := by
   let U := fun a : Set.Ioi (0 : ℝ) => ⋃ g : G, {x : EFin G | a.1 < x.1 g}
@@ -36,6 +40,7 @@ theorem threshold {K : Set (EFin G)} (hK : IsCompact K) :
   obtain ⟨a,ha⟩ := hK.elim_directed_cover U ho hc hd
   exact ⟨a.1, a.2, fun x hx => Set.mem_iUnion.mp (ha hx)⟩
 
+omit [Group G] in
 theorem uniform_tail {K : Set (EFin G)} (hK : IsCompact K) {a : ℝ} (ha : 0 < a) :
     ∃ s : Finset G, ∀ x ∈ K, ∀ g, a < x.1 g → g ∈ s := by
   classical
@@ -58,6 +63,7 @@ def trim (a : ℝ) (x : EFin G) := ofFun (cut a x) x
 theorem trim_smul (a : ℝ) (g : G) (x : EFin G) : trim a (g • x) = g • trim a x := by
   rw [trim, trim, smul_ofFun]; rfl
 
+omit [Group G] in
 theorem compact_trim {K : Set (EFin G)} (hK : IsCompact K) :
     ∃ a : ℝ, ∃ s : Finset G, (∀ x ∈ K, (trim a x).1.support ⊆ s) ∧
       ContinuousOn (trim a) K := by
@@ -91,6 +97,7 @@ namespace Fam
 variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι : Type*} [Fintype ι]
   {V : Type*} [TopologicalSpace V]
 
+omit [BottData 𝕜] in
 theorem finite_labels (c : Fam 𝕜 G (EFin G) V ι)
     {K : Set (EFin G)} (hK : IsCompact K) (h : ∀ i z, c.lab i z ∈ K) :
     ∃ (d : Fam 𝕜 G (EFin G) V ι) (s : Finset G),

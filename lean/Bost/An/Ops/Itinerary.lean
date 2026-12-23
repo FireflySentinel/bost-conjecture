@@ -1,11 +1,14 @@
-import Bost.An.Ops.Action
+module
 
-/-! # A fixed itinerary in absolute coordinates -/
+public import Bost.An.Ops.Action
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} {A : Type*} [NormedRing A]
+variable {H : Type*} {A : Type*} [NormedRing A]
 
 namespace History
 variable {b : ℤ → H}

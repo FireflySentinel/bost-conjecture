@@ -1,7 +1,9 @@
-import Bost.Loc.Smooth
-import Bost.KRadial
+module
 
-/-! # Continuous Bott steps for pairs of idempotents and their approximants -/
+public import Bost.Loc.Smooth
+public import Bost.KRadial
+
+@[expose] public section
 
 open scoped Matrix.Norms.Operator
 noncomputable section

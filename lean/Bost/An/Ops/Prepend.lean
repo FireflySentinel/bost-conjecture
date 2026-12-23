@@ -1,10 +1,13 @@
-import Bost.An.Ops.PastK
+module
 
-/-! # Prepending one segment, or a pair of empty segments -/
+public import Bost.An.Ops.PastK
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Word
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A} {n : ℕ} {T : AddMonoid.End (space C p)} {F : Field H}
 
 theorem E_eq (C : Conn H) (p : H → A) : (space.ops C p).e = Node.op C p false := by

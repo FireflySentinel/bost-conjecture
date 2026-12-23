@@ -1,6 +1,9 @@
-import Bost.TopK.Blocks
+module
 
-/-! # The rotation interchanging two blocks -/
+public import Bost.TopK.Blocks
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -11,7 +14,6 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 section
 variable {A : Type*} [Ring A]
 
-/-- Conjugation of diag(p,q) by the elementary matrices with entry x. -/
 def swung (x p q : Matrix ι ι A) : Matrix (ι ⊕ ι) (ι ⊕ ι) A :=
   turn x * fromBlocks p 0 0 q * turn (-x)
 
@@ -45,11 +47,12 @@ end
 
 variable (𝕜 : Type) [RCLike 𝕜] {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
 
-/-- The scalar matrix of a real parameter. -/
 def scalarAt (A : Type*) [NormedRing A] [NormedAlgebra 𝕜 A] (ι : Type) [DecidableEq ι] (t : I) :
     Matrix ι ι A := (((t : ℝ) : 𝕜) • (1 : Matrix ι ι A))
 
+omit [Fintype ι] in
 theorem scalarAt_zero : scalarAt 𝕜 A ι 0 = 0 := by simp [scalarAt]
+omit [Fintype ι] in
 theorem scalarAt_one : scalarAt 𝕜 A ι 1 = 1 := by simp [scalarAt]
 
 theorem scalarAt_comm (t : I) (p : Matrix ι ι A) :
@@ -64,7 +67,6 @@ theorem continuous_scalarAt : Continuous (scalarAt 𝕜 A ι) := by
   change Continuous fun t : I => ((t : ℝ) : 𝕜) • (1 : Matrix ι ι A) i j
   exact h.smul continuous_const
 
-/-- The path of idempotents from p ⊕ q to q ⊕ p. -/
 def swing (t : I) (p q : Proj A ι) : Proj A (ι ⊕ ι) :=
   ⟨(swung (scalarAt 𝕜 A (ι ⊕ ι) t) p.val q.val).submatrix (interleave ι ι) (interleave ι ι),by
     rw [submatrix_mul_equiv,swung_idem _ p.property q.property]⟩

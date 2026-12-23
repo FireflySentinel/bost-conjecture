@@ -1,7 +1,10 @@
-import Bost.An.Conn.TraceRep
-import Bost.An.Conn.Reduction
+module
 
-/-! # Exterior powers of the direct sum together with the banded part -/
+public import Bost.An.Conn.TraceRep
+public import Bost.An.Conn.Reduction
+
+@[expose] public section
+
 open MeasureTheory Set
 noncomputable section
 namespace Bost.An.Cn.Par

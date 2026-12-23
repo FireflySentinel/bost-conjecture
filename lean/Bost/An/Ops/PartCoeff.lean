@@ -1,7 +1,10 @@
-import Bost.An.Ops.PartBound
-import Bost.An.Rows.Budget
+module
 
-/-! # Bounds for scalar entries of differentiated kernels -/
+public import Bost.An.Ops.PartBound
+public import Bost.An.Rows.Budget
+
+@[expose] public section
+
 noncomputable section
 open scoped ENNReal
 namespace Bost.An.Rows
@@ -90,7 +93,8 @@ theorem part_le (τ : unitInterval) (h : Track v b t g) (ht : t ∈ simplex m)
     congr 1; push_cast; ring
   rw [← hD]
   have he := (Frame.bound_part hF hW hi).le J
-  change _ ≤ _ * Z L d.n d.ρ (64*(d.ζ/64)) v b J at he
+  change _ ≤ _ * ((64 * (d.ζ/64 * Lk d.n J.card))^J.card * Wt L d.n d.ρ v b J) at he
+  rw [← mul_assoc (64 : ℝ) (d.ζ/64)] at he
   rw [show 64*(d.ζ/64) = d.ζ by ring] at he
   exact he
 

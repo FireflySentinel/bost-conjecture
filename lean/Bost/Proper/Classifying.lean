@@ -1,8 +1,11 @@
-import Bost.Proper.Inversions
-import Bost.Proper.Homotopy
-import Bost.DL.Single
+module
 
-/-! # The classifying complex for the family of finite subgroups -/
+public import Bost.Proper.Inversions
+public import Bost.Proper.Homotopy
+public import Bost.DL.Single
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Proper

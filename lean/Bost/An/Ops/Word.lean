@@ -1,6 +1,9 @@
-import Bost.An.Ops.Prefix
+module
 
-/-! # Exterior kernel of a finite word -/
+public import Bost.An.Ops.Prefix
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open Gr
@@ -52,10 +55,10 @@ theorem extra_le {l : ℤ} {I : Finset ℤ} (hI : ∀ i ∈ I, i ≤ l) (n : ℕ
     omega
   exact (Finset.mem_Ioc.mp h).2
 
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A}
 
-abbrev Field (H : Type) := ℤ → Node H → Gr ℝ
+abbrev Field (H : Type*) := ℤ → Node H → Gr ℝ
 
 def WordPast (n : ℕ) (F : Field H) :=
   ∀ (l : ℤ), 0 ≤ l → ∀ x : Node H, x.l = l+n →

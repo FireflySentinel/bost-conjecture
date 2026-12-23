@@ -1,8 +1,12 @@
-import Bost.TopK.Periodicity
-import Bost.TopK.Assembly
-import Bost.Period.Formula
+module
 
-/-! # Periodicity, algebra homomorphisms and the assembly map -/
+public import Bost.TopK.Periodicity
+public import Bost.TopK.SizedMap
+public import Bost.TopK.Assembly
+public import Bost.Period.Formula
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -18,45 +22,7 @@ section
 variable {A D : Type*} [NormedRing A] [NormedRing D] [NormedAlgebra 𝕜 A] [NormedAlgebra 𝕜 D]
     (f : A →A[𝕜] D)
 
-omit [BottData 𝕜] in
-theorem onRelabel (e : ι ≃ κ) (p : Proj A ι) : onProj f (relabel e p) = relabel e (onProj f p) := rfl
-
-omit [BottData 𝕜] in
-theorem onBlockSum (p : Proj A ι) (q : Proj A κ) :
-    onProj f (blockSum p q) = blockSum (onProj f p) (onProj f q) := by
-  apply Subtype.ext
-  apply Matrix.ext
-  rintro ((i|i)|(i|i)) ((k|k)|(k|k)) <;>
-    first | rfl | exact _root_.map_zero f
-
-def onCubes (p : Cubes A ι N) : Cubes D ι N :=
-  post (onProj f) (onProj_continuous f) (onProj_ref f) p
-
-omit [BottData 𝕜] in
-theorem onCubes_place (e : ι ⊕ α ≃ κ) (p : Cubes A ι N) :
-    onCubes f (Cubes.place e p) = Cubes.place e (onCubes f p) := by
-  apply GenLoop.ext
-  intro x
-  change onProj f (relabel e (blockSum (p x) (reference A α))) =
-    relabel e (blockSum (onProj f (p x)) (reference D α))
-  rw [onRelabel,onBlockSum,onProj_ref]
-
-theorem onCubes_susp (p : Cubes A ι N) :
-    onCubes f (Cubes.susp (𝕜:=𝕜) p) = Cubes.susp (onCubes f p) :=
-  GenLoop.ext _ _ fun x => onBott f (expand 1 (fun i : B 𝕜 => x (.inr i))) (p (fun i => x (.inl i)))
-
 variable [NeZero (BottData.d 𝕜)] [NeZero (BottData.c 𝕜)]
-
-theorem map_classAt (a : ℕ) (p : Cubes A ι (axis 𝕜 j (a+1))) :
-    map f j (classAt a p) = classAt a (onCubes f p) := by
-  refine size_induction j a (fun a {ι} _ _ p => map f j (classAt a p) = classAt a (onCubes f p))
-    ?_ ?_ p
-  · intro a ι _ _ p hp
-    rw [classAt_now a p hp,classAt_now a _ hp,map_classOf]
-    exact congrArg classOf (onCubes_place f (fit hp) p)
-  · intro a ι _ _ p ih
-    rw [← classAt_susp a p,ih,← classAt_susp a (onCubes f p)]
-    exact congrArg (classAt (a+1)) (onCubes_susp f p)
 
 theorem map_shift (e : axis 𝕜 j r ≃ axis 𝕜 k s) (x : K 𝕜 A j) :
     map f k (shift e x) = shift e (map f j x) := by
@@ -64,19 +30,15 @@ theorem map_shift (e : axis 𝕜 j r ≃ axis 𝕜 k s) (x : K 𝕜 A j) :
   rw [shift_family,map_classOf,shift_family]
   exact map_classAt f (s+a) _
 
-/-- Periodicity commutes with the maps induced by continuous algebra homomorphisms. -/
 theorem map_periodicity {m : ℤ} (h : k = j + (bdim 𝕜 : ℤ) * m) (x : K 𝕜 A j) :
     map f k (periodicity m h x) = periodicity m h (map f j x) := map_shift f _ x
 
 end
 
-/-! ## Equivariant homology and assembly -/
-
 open Strict OrHom
 variable {G : Type*} [Group G] {X : Type*} [TopologicalSpace X] [MulAction G X] [Nonempty X]
     {Y : Type*} [TopologicalSpace Y] [MulAction G Y] [Nonempty Y]
 
-/-- The matrices of a loop in the coefficient spaces, in any size. -/
 def matrices (p : OrbitLoop 𝕜 G X ι N) : Cubes (Ell1 G 𝕜) ι N :=
   post forget continuous_forget forget_unit p
 
@@ -116,7 +78,6 @@ theorem evaluate_level (a : ℕ) (p : OrbitLoop 𝕜 G X ι (axis 𝕜 j (a+1)))
     rw [← level_susp a p,← classAt_susp a (matrices p),← matrices_susp]
     exact ih (a+1) (OrHom.susp p) (bound_step hn)
 
-/-- Periodicity of the equivariant homology groups. -/
 def homologyPeriodicity (X : Type*) [TopologicalSpace X] [MulAction G X] [Nonempty X]
     (m : ℤ) (h : k = j + (bdim 𝕜 : ℤ) * m) : Limit 𝕜 G X j ≃+ Limit 𝕜 G X k :=
   (Telescope.comparison.trans (Period.equivalence (ordered (size_match h)))).trans
@@ -148,7 +109,6 @@ theorem evaluate_periodicity {m : ℤ} (h : k = j + (bdim 𝕜 : ℤ) * m) (x : 
   rw [comparison_enter,Period.canonical_high,Period.value,evaluate_level,shift_family]
   rfl
 
-/-- The assembly map commutes with Bott periodicity. -/
 theorem assembly_periodicity {m : ℤ} (h : k = j + (bdim 𝕜 : ℤ) * m)
     (x : Limit 𝕜 G (Proper.Simplex G) j) :
     assembly 𝕜 G k (homologyPeriodicity (Proper.Simplex G) m h x) =

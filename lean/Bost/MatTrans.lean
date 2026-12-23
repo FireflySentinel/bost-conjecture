@@ -1,14 +1,10 @@
-import Bost.KRadial
-import Bost.Loc.Simplex
-import Bost.WordKer
+module
 
-/-!
-# Transfer on compact families of matrices
+public import Bost.KRadial
+public import Bost.Loc.Simplex
+public import Bost.WordKer
 
-The control set in `MatTrans` is independent of the deformation parameter.
-It is closed under complementary diagonal blocks. All entries are indexed
-by the original group, even when the word kernels live on a subgroup.
--/
+@[expose] public section
 
 noncomputable section
 open scoped unitInterval Matrix.Norms.Operator
@@ -19,10 +15,8 @@ abbrev Mat (𝕜 : Type) [RCLike 𝕜] (G : Type*) (ι : Type*) := Matrix ι ι 
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
   {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- A common truncation for all entries of a matrix. -/
 def cutMat (D : Finset G) (p : Mat 𝕜 G ι) : Mat 𝕜 G ι := p.map (Ell1.trunc D)
 
-/-- Return to the space of idempotents after truncation. -/
 def approxMat (D : Finset G) (p : Mat 𝕜 G ι) : Mat 𝕜 G ι := idemFix (cutMat D p)
 
 structure Ready (D : Finset G) (p : Mat 𝕜 G ι) : Prop where
@@ -30,7 +24,6 @@ structure Ready (D : Finset G) (p : Mat 𝕜 G ι) : Prop where
   near : 4 * (‖approxMat D p - p‖ * (1 + 2 * ‖p‖ + ‖approxMat D p - p‖)) < 1
 
 open Classical in
-/-- Place the input in the distinguished slot and put units in the reference slots. -/
 def slotMat {S : Type} [DecidableEq S] (pt : S) (ref : S → Prop) (p : Mat 𝕜 G ι) :
     Mat 𝕜 G (S × ι) :=
   fun x y => if x.1 = y.1 then
@@ -103,7 +96,6 @@ theorem approxMat_of_support {D : Finset G} {p : Mat 𝕜 G ι}
     · exact (Ell1.trunc_apply_of_notMem h _).trans (hs i j g h).symm
   rw [approxMat, he, idemFix_of_idem hp]
 
-/-- The matrix version of the transfer principle. -/
 def MatrixTransfer (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G] : Prop :=
   ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (P : Set (Mat 𝕜 G ι)), IsCompact P →
     (∀ p ∈ P, p * p = p) → ∀ D₀ : Finset G,
@@ -118,7 +110,6 @@ section Blocks
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G] {D : Finset G}
   {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- Taking a diagonal block is contractive in the row sum norm. -/
 theorem diag_norm_le {A : Type*} [NormedRing A] (p : Matrix ι ι A) (q : Matrix κ κ A) :
     ‖p‖ ≤ ‖Matrix.fromBlocks p 0 0 q‖ ∧ ‖q‖ ≤ ‖Matrix.fromBlocks p 0 0 q‖ := by
   constructor

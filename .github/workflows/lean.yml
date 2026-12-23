@@ -3,43 +3,46 @@ name: Lean
 on:
   push:
     branches: [main]
-  pull_request:
-  workflow_dispatch:
+    paths:
+      - '**.lean'
+      - 'lean/lakefile.toml'
+      - 'lean/lake-manifest.json'
+      - 'lean/lean-toolchain'
+      - 'lean/comparator.json'
+      - '.github/workflows/**'
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
+    runs-on: [self-hosted, bost]
+    timeout-minutes: 360
     defaults:
       run:
         working-directory: lean
     steps:
-      - uses: actions/checkout@v4
-      - name: Install elan
+      - uses: actions/checkout@v7
+        with:
+          clean: false
+      - name: Check proofs for sorry
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          if git grep -n -w -e sorry -e admit -- '*.lean' ':!Challenge.lean' ':!Challenge/**'; then
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+      - name: Set up the toolchain path
+        run: |
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          bwrap --ro-bind / / true
       - name: Fetch the Mathlib cache
         run: lake exe cache get
-      - name: Build
-        run: lake build
-      - name: Check axioms of the main theorems
-        run: |
-          printf 'import Bost\n#print axioms Bost.bost\n#print axioms Bost.bost_on_nerve\n#print axioms Bost.Proper.Flag.contractible\n#print axioms Bost.Proper.Flag.empty\n#print axioms Bost.TopK.coset_coefficients\n#print axioms Bost.complex_periodicity\n#print axioms Bost.real_periodicity\n#print axioms Bost.assembly_periodic\n' > /tmp/axioms.lean
-          lake env lean /tmp/axioms.lean | tee /tmp/axioms.out
-          if grep -q sorryAx /tmp/axioms.out; then echo "sorry found"; exit 1; fi
-          if grep -o "axioms: \[[^]]*\]" /tmp/axioms.out | tr -d '\n' | grep -vqE '^(axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\])+$'; then echo "unexpected axioms"; exit 1; fi
-      - name: Install bubblewrap for lake comparator
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq bubblewrap
-          # Ubuntu 24.04 restricts unprivileged user namespaces with AppArmor; the sandbox of
-          # `lake comparator` needs them.
-          if [ "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null)" = 1 ]; then
-            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-          fi
+      - name: Build the proof libraries
+        run: lake build Bost OAI
+      - name: Build the challenge
+        run: lake build Challenge
       - name: Compare the statements with Challenge.lean
-        run: lake comparator --config comparator.json
+        run: |
+          ulimit -s unlimited
+          lake comparator --config comparator.json

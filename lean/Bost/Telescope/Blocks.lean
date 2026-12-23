@@ -1,6 +1,9 @@
-import Bost.Telescope.Reindex
+module
 
-/-! # Coordinate maps on loops -/
+public import Bost.Telescope.Reindex
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

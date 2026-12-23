@@ -1,4 +1,9 @@
-import Bost.Strict.Restore
+module
+
+public import Bost.Strict.Restore
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,9 +15,7 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
-
 
 variable {A : Type*} [TopologicalSpace A] [LocallyCompactSpace A]
 

@@ -1,11 +1,14 @@
-import Bost.An.Ops.RelativeProduct
+module
 
-/-! # Covariant differentiation at an arbitrary endpoint -/
+public import Bost.An.Ops.RelativeProduct
+
+@[expose] public section
+
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops.Node
 open Gr space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A} {x : Node H}
 
 def field (x : Node H) (u : space C p) :=

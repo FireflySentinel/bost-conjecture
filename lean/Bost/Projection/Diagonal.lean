@@ -1,7 +1,10 @@
-import Bost.Projection.Defect
-import Bost.Ell1
+module
 
-/-! # The diagonal grading of a matrix algebra -/
+public import Bost.Projection.Defect
+public import Bost.Ell1
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator
 namespace Bost.Proj

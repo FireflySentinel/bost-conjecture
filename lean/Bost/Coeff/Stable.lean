@@ -1,8 +1,11 @@
-import Bost.Coeff.Point
-import Bost.Coeff.Rotation
-import Bost.Spec.Join
+module
 
-/-! # A based homotopy to constant labels after one stabilization -/
+public import Bost.Coeff.Point
+public import Bost.Coeff.Rotation
+public import Bost.Spec.Join
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff

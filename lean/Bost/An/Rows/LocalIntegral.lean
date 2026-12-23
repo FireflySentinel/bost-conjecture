@@ -1,4 +1,8 @@
-import Bost.An.Rows.LocalDiff
+module
+
+public import Bost.An.Rows.LocalDiff
+
+@[expose] public section
 
 noncomputable section
 open Function Filter Topology

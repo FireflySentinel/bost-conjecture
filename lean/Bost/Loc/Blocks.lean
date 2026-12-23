@@ -1,4 +1,9 @@
-import Bost.Loc.Surj
+module
+
+public import Bost.Loc.Surj
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -7,7 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι �
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type} [TopologicalSpace V] [TopologicalSpace W]
-
 
 def Blocks (f : ι ⊕ κ ≃ ρ) (a : Mat 𝕜 G ι) (b : Mat 𝕜 G κ) (c : Mat 𝕜 G ρ) : Prop :=
   c.submatrix f f = Matrix.fromBlocks a 0 0 b
@@ -96,4 +100,3 @@ theorem approx (h : Blocks f a b c) (m n : ℕ) (L : ℝ) (r : BR 𝕜)
 
 end Blocks
 end Bost.Loc
-

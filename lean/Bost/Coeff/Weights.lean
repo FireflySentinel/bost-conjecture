@@ -1,9 +1,12 @@
-import Bost.Coeff.Stabilizer
-import Bost.Strict.Orbit
-import Bost.DL.Single
-import Bost.DL.Fixed
+module
 
-/-! # A weight at an orbit is a point fixed by its stabilizer -/
+public import Bost.Coeff.Stabilizer
+public import Bost.Strict.Orbit
+public import Bost.DL.Single
+public import Bost.DL.Fixed
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.Coeff
 open Strict

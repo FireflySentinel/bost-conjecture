@@ -1,14 +1,17 @@
-import Bost.An.Rows.Order
+module
 
-/-! # Bounded continuous functions on the disjoint union of time simplices -/
+public import Bost.An.Rows.Order
+
+@[expose] public section
+
 noncomputable section
 open Filter Topology MeasureTheory
 namespace Bost.An.Rows
 
-abbrev Points (H : Type) := Σ x : Chart H, ↥(simplex x.m)
-abbrev Sections (H : Type) (A : Type*) [NormedAddCommGroup A] := BoundedContinuousFunction (Points H) A
+abbrev Points (H : Type*) := Σ x : Chart H, ↥(simplex x.m)
+abbrev Sections (H : Type*) (A : Type*) [NormedAddCommGroup A] := BoundedContinuousFunction (Points H) A
 
-variable {H : Type} {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+variable {H : Type*} {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
   {m : ℕ}
 
 open Classical in

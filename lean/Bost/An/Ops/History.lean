@@ -1,13 +1,15 @@
-import Bost.An.Ops.Paths
+module
 
-/-! # Absolute coordinates on histories -/
+public import Bost.An.Ops.Paths
+
+@[expose] public section
 
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
-structure History (H : Type) where
+structure History (H : Type*) where
   b : ℤ → H
   tame : Tame b
   tail : ∀ i, 0 ≤ i → b i = b 0

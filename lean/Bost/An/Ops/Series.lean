@@ -1,14 +1,9 @@
-import Bost.An.Univ.Bounds
-import Bost.An.Grass
+module
 
-/-!
-# The cutoff identity for the integral operators
+public import Bost.An.Univ.Bounds
+public import Bost.An.Grass
 
-The one-segment Stokes formula and the square of the covariant derivative
-are used before cutting off. The map `cut` multiplies a string kernel by
-χ of the total duration. It is additive but need not preserve products.
-The difference between the two products is the second term of (3.7).
--/
+@[expose] public section
 
 noncomputable section
 open PowerSeries
@@ -17,8 +12,6 @@ namespace Bost.An.Ops
 open Univ
 variable {A B : Type*} [Ring A] [Ring B]
 
-/-- The one-segment data, with the cutoff and its differential.
-The units in both operator rings are the corresponding p-corners. -/
 structure Calculus (A B : Type*) [Ring A] [Ring B] where
   d : A
   e : A
@@ -40,7 +33,6 @@ def w (n : ℕ) := c.cut (coeff n (W c.e c.y c.h))
 def κ (n : ℕ) := c.cut (k c.e c.y c.h n)
 def sq (n : ℕ) := ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, c.w ij.1 * c.w ij.2
 
-/-- The two terms of the long-time kernel. -/
 def r (n : ℕ) :=
   c.cut (coeff n (W c.e c.y c.h * W c.e c.y c.h)) - c.sq n -
   c.grad (coeff n (W c.e c.y c.h))

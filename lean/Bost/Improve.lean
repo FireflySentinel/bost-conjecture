@@ -1,12 +1,8 @@
-import Bost.Regular
+module
 
-/-!
-# Improving the order of almost idempotency
+public import Bost.Regular
 
-The cubic polynomial fixes idempotents after evaluation. To preserve
-the initial kernel coefficient by coefficient we add a multiple of
-the initial error of the polynomial. Its evaluation vanishes identically.
--/
+@[expose] public section
 
 noncomputable section
 open scoped ENNReal unitInterval Matrix.Norms.Operator

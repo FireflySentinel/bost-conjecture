@@ -1,6 +1,9 @@
-import Bost.An.Conn.SmoothBounds
+module
 
-/-! # Abel summation for the jumps of the raw path -/
+public import Bost.An.Conn.SmoothBounds
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 open scoped ContDiff
 noncomputable section
@@ -11,6 +14,7 @@ variable {H : Type} [Group H] {b : ℤ → H} {v : Path} {T : Finset ℤ}
 def jumps (T : Finset ℤ) (b : ℤ → H) (φ : H → ℝ) (g : ℝ → ℝ) (v : Path) :=
   ∑ m ∈ T, g (v m) * (φ (b m) - φ (b (m+1)))
 
+omit [Group H] in
 theorem jumps_bound (hb : Tame b) (hv : Monotone v) (hT : ∀ i, b i ≠ b (i+1) → i ∈ T)
     (hp : ∀ x, |φ x| ≤ B) (hc : ContDiff ℝ 1 g) (hs : HasCompactSupport g) :
     |jumps T b φ g v| ≤ (∫ w, |deriv g w|) * (2*B) := by
@@ -47,6 +51,7 @@ theorem jumps_sign_eq (T : Finset ℤ) (b : ℤ → H) (v : Path) (φ : H → �
       max_eq_left (by omega : i+1 ≤ m+1),min_eq_right h.le,min_eq_right (by omega : i ≤ m+1)]
     push_cast; ring
 
+omit [Group H] in
 theorem jumps_sign_bound (hb : Tame b) (hv : Monotone v) (hT : ∀ i, b i ≠ b (i+1) → i ∈ T)
     (hp : ∀ x, |φ x| ≤ B) (hc : ContDiff ℝ 1 g) (hs : HasCompactSupport g) (i : ℤ) :
     |∑ m ∈ T, (m-i).sign * g (v m) * (φ (b m)-φ (b (m+1)))| ≤

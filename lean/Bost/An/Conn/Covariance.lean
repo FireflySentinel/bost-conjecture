@@ -1,6 +1,9 @@
-import Bost.An.Conn.Mollified
+module
 
-/-! # From pointwise gain under averaging to the lag work estimate -/
+public import Bost.An.Conn.Mollified
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn

@@ -1,7 +1,10 @@
-import Bost.Coeff.Stable
-import Bost.Strict.Eval
+module
 
-/-! # The homotopy on the quotient space is continuous and fixes the reference point -/
+public import Bost.Coeff.Stable
+public import Bost.Strict.Eval
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff

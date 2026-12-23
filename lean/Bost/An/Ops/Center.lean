@@ -1,10 +1,13 @@
-import Bost.An.Ops.InteriorK
+module
 
-/-! # Reading an extended column at a moved origin -/
+public import Bost.An.Ops.InteriorK
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Node
 open Gr Kernel space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A}
 
 def center (x : Node H) (u : relative C p) : Gr A := (x.move (-x.v x.l)).read u.val

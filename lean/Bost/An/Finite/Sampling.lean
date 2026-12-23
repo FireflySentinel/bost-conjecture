@@ -1,6 +1,9 @@
-import Bost.An.Finite.Wide
+module
 
-/-! # Sampling a section and interpolating its rows -/
+public import Bost.An.Finite.Wide
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

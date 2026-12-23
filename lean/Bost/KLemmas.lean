@@ -1,24 +1,13 @@
-import Bost.IdemFix
+module
 
-/-!
-# Basic lemmas on the groups `KC`
+public import Bost.IdemFix
 
-* `Fam 𝕜 G X V ι`: cycles whose coordinates are numbered by an arbitrary finite type `ι`;
-  `Fam.cls` is the class in `KC`.
-* `Fam.SEq`: stable homotopy. `Fam.cls_eq_iff`: two classes agree iff the cycles are stably homotopic.
-  `Fam.exists_htpy_of_cls_eq_zero`: the form used for vanishing classes.
-* `Fam.ofAlmost`: the cycle attached to a pair of families of almost idempotents.
-* `Fam.cls_eq_of_lab`, `Fam.cls_eq_of_near`, `Fam.cls_ret`: invariance under homotopies of labels,
-  small perturbations, and radial retractions of the parameter space.
-* `KC.bottIter`, `Fam.bottIter`: the iterated Bott multiplication, `bottTrans_add`.
--/
+@[expose] public section
 
 open scoped BigOperators Matrix unitInterval Topology
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace Bost
 
@@ -26,7 +15,6 @@ variable (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜]
 variable (G : Type*) [Group G] (X : Type*) [TopologicalSpace X] [MulAction G X]
 variable (V : Type*) [TopologicalSpace V]
 
-/-- A cycle whose coordinates are numbered by the finite type `ι`. -/
 @[ext] structure Fam (ι : Type*) [Fintype ι] where
   p : V → Matrix ι ι (Ell1 G 𝕜)
   q : V → Matrix ι ι (Ell1 G 𝕜)
@@ -44,7 +32,6 @@ variable {𝕜 G X V}
 variable {W : Type*} [TopologicalSpace W] {X' : Type*} [TopologicalSpace X'] [MulAction G X']
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- A cycle as a family numbered by `Fin n`. -/
 def Cyc.fam (c : Cyc 𝕜 G X V) : Fam 𝕜 G X V (Fin c.n) where
   p := c.p
   q := c.q
@@ -62,9 +49,6 @@ namespace Fam
 
 open Cyc
 
-/-! ### Elementary operations -/
-
-/-- Renumber the coordinates by `Fin n`. -/
 def toCyc {n : ℕ} (c : Fam 𝕜 G X V ι) (e : ι ≃ Fin n) : Cyc 𝕜 G X V where
   n := n
   p z := Matrix.reindex e e (c.p z)
@@ -81,25 +65,27 @@ def toCyc {n : ℕ} (c : Fam 𝕜 G X V ι) (e : ι ≃ Fin n) : Cyc 𝕜 G X V 
     obtain ⟨K, hK, h⟩ := c.agree
     exact ⟨K, hK, fun z hz => by rw [h z hz]⟩
 
-/-- The class of a family. -/
 def cls (c : Fam 𝕜 G X V ι) : KC 𝕜 G X V := KC.mk (c.toCyc (Fintype.equivFin ι))
 
+omit [BottData 𝕜] in
 theorem toCyc_p_apply {n : ℕ} (c : Fam 𝕜 G X V ι) (e : ι ≃ Fin n) (z i j) :
     (c.toCyc e).p z (e i) (e j) = c.p z i j := by
   change c.p z (e.symm (e i)) (e.symm (e j)) = _
   rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
 
+omit [BottData 𝕜] in
 theorem toCyc_q_apply {n : ℕ} (c : Fam 𝕜 G X V ι) (e : ι ≃ Fin n) (z i j) :
     (c.toCyc e).q z (e i) (e j) = c.q z i j := by
   change c.q z (e.symm (e i)) (e.symm (e j)) = _
   rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
 
+omit [BottData 𝕜] in
 theorem toCyc_lab_apply {n : ℕ} (c : Fam 𝕜 G X V ι) (e : ι ≃ Fin n) (z i) :
     (c.toCyc e).lab (e i) z = c.lab i z := by
   change c.lab (e.symm (e i)) z = _
   rw [Equiv.symm_apply_apply]
 
-/-- The class is independent of the numbering. -/
+omit [BottData 𝕜] in
 theorem cls_congr (e : ι ≃ κ) {c : Fam 𝕜 G X V ι} {c' : Fam 𝕜 G X V κ}
     (hp : ∀ z i j, c.p z i j = c'.p z (e i) (e j)) (hq : ∀ z i j, c.q z i j = c'.q z (e i) (e j))
     (hl : ∀ z i, c.lab i z = c'.lab (e i) z) : c.cls = c'.cls := by
@@ -109,6 +95,7 @@ theorem cls_congr (e : ι ≃ κ) {c : Fam 𝕜 G X V ι} {c' : Fam 𝕜 G X V �
   · exact (toCyc_q_apply c _ z i j).trans ((hq z i j).trans (toCyc_q_apply c' _ z _ _).symm)
   · exact (toCyc_lab_apply c _ z i).trans ((hl z i).trans (toCyc_lab_apply c' _ z _).symm)
 
+omit [BottData 𝕜] in
 theorem mk_toCyc {n : ℕ} (c : Fam 𝕜 G X V ι) (e : ι ≃ Fin n) : KC.mk (c.toCyc e) = c.cls := by
   refine KC.mk_iso (Cyc.Iso.of_equiv (c := c.toCyc _) (c' := c.toCyc _) e
     (Fintype.equivFin ι) (fun z i j => ?_) (fun z i j => ?_) fun z i => ?_)
@@ -116,10 +103,10 @@ theorem mk_toCyc {n : ℕ} (c : Fam 𝕜 G X V ι) (e : ι ≃ Fin n) : KC.mk (c
   · exact (toCyc_q_apply c _ z i j).trans (toCyc_q_apply c _ z _ _).symm
   · exact (toCyc_lab_apply c _ z i).trans (toCyc_lab_apply c _ z _).symm
 
+omit [BottData 𝕜] in
 @[simp] theorem cls_fam (c : Cyc 𝕜 G X V) : c.fam.cls = KC.mk c :=
   (mk_toCyc c.fam (Equiv.refl _)).symm
 
-/-- Renumbering. -/
 def reindex (e : ι ≃ κ) (c : Fam 𝕜 G X V κ) : Fam 𝕜 G X V ι where
   p z := (c.p z).submatrix e e
   q z := (c.q z).submatrix e e
@@ -135,10 +122,10 @@ def reindex (e : ι ≃ κ) (c : Fam 𝕜 G X V κ) : Fam 𝕜 G X V ι where
     obtain ⟨K, hK, h⟩ := c.agree
     exact ⟨K, hK, fun z hz => by rw [h z hz]⟩
 
+omit [BottData 𝕜] in
 @[simp] theorem cls_reindex (e : ι ≃ κ) (c : Fam 𝕜 G X V κ) : (c.reindex e).cls = c.cls :=
   cls_congr e (fun _ _ _ => rfl) (fun _ _ _ => rfl) fun _ _ => rfl
 
-/-- Block sum. -/
 def add (c : Fam 𝕜 G X V ι) (c' : Fam 𝕜 G X V κ) : Fam 𝕜 G X V (ι ⊕ κ) where
   p z := Matrix.fromBlocks (c.p z) 0 0 (c'.p z)
   q z := Matrix.fromBlocks (c.q z) 0 0 (c'.q z)
@@ -160,6 +147,7 @@ def add (c : Fam 𝕜 G X V ι) (c' : Fam 𝕜 G X V κ) : Fam 𝕜 G X V (ι �
     refine ⟨K ∪ K', hK.union hK', fun z hz => ?_⟩
     rw [h z fun hh => hz (Or.inl hh), h' z fun hh => hz (Or.inr hh)]
 
+omit [BottData 𝕜] in
 theorem cls_add (c : Fam 𝕜 G X V ι) (c' : Fam 𝕜 G X V κ) : (c.add c').cls = c.cls + c'.cls := by
   refine Eq.trans ?_ (KC.mk_add (c.toCyc (Fintype.equivFin ι)) (c'.toCyc (Fintype.equivFin κ)))
   refine KC.mk_iso (Cyc.Iso.of_equiv (c := (c.add c').toCyc _) (c' := Cyc.add _ _)
@@ -183,7 +171,6 @@ theorem cls_add (c : Fam 𝕜 G X V ι) (c' : Fam 𝕜 G X V κ) : (c.add c').cl
     · exact (toCyc_lab_apply c _ z i).symm
     · exact (toCyc_lab_apply c' _ z i).symm
 
-/-- Pull back along a proper map. -/
 def comap (f : W → V) (hf : IsProperMap f) (c : Fam 𝕜 G X V ι) : Fam 𝕜 G X W ι where
   p z := c.p (f z)
   q z := c.q (f z)
@@ -199,10 +186,10 @@ def comap (f : W → V) (hf : IsProperMap f) (c : Fam 𝕜 G X V ι) : Fam 𝕜 
     obtain ⟨K, hK, h⟩ := c.agree
     exact ⟨f ⁻¹' K, hf.isCompact_preimage hK, fun z hz => h _ hz⟩
 
+omit [BottData 𝕜] in
 theorem cls_comap (f : W → V) (hf : IsProperMap f) (c : Fam 𝕜 G X V ι) :
     (c.comap f hf).cls = KC.comap f hf c.cls := (KC.comap_mk f hf (c.toCyc (Fintype.equivFin ι))).symm
 
-/-- Push labels forward. -/
 def map (f : X → X') (hf : Continuous f) (he : ∀ (g : G) x, f (g • x) = g • f x)
     (c : Fam 𝕜 G X V ι) : Fam 𝕜 G X' V ι where
   p := c.p
@@ -217,24 +204,26 @@ def map (f : X → X') (hf : Continuous f) (he : ∀ (g : G) x, f (g • x) = g 
   ctrl_q z i j g h := (congrArg f (c.ctrl_q z i j g h)).trans (he _ _)
   agree := c.agree
 
+omit [BottData 𝕜] in
 theorem cls_map (f : X → X') (hf : Continuous f) (he : ∀ (g : G) x, f (g • x) = g • f x)
     (c : Fam 𝕜 G X V ι) : (c.map f hf he).cls = KC.map f hf he c.cls := (KC.map_mk f hf he (c.toCyc (Fintype.equivFin ι))).symm
 
+omit [BottData 𝕜] in
 theorem cls_degen {c : Fam 𝕜 G X V ι} (h : c.p = c.q) : c.cls = 0 :=
   KC.mk_degen (funext fun z => by simp only [toCyc, h])
 
-/-- The family at time `s` of a homotopy. -/
 def at' (H : Fam 𝕜 G X (V × I) ι) (s : I) : Fam 𝕜 G X V ι :=
   H.comap (fun z => (z, s)) (Cyc.isProperMap_prodMk_right s)
 
+omit [BottData 𝕜] in
 theorem cls_htpy (H : Fam 𝕜 G X (V × I) ι) : (H.at' 0).cls = (H.at' 1).cls :=
   KC.mk_htpy (H.toCyc (Fintype.equivFin ι))
 
+omit [BottData 𝕜] in
 theorem cls_eq_of_htpy {c c' : Fam 𝕜 G X V ι} (H : Fam 𝕜 G X (V × I) ι) (h0 : H.at' 0 = c)
     (h1 : H.at' 1 = c') : c.cls = c'.cls := by
   rw [← h0, ← h1, cls_htpy]
 
-/-- The Bott product. -/
 def bott [DecidableEq ι] (c : Fam 𝕜 G X V ι) : Fam 𝕜 G X (V × BR 𝕜) (ι × BI 𝕜) where
   p z := bottMat (c.p z.1) z.2
   q z := bottMat (c.q z.1) z.2
@@ -271,7 +260,6 @@ theorem cls_bott [DecidableEq ι] (c : Fam 𝕜 G X V ι) : c.bott.cls = KC.bott
   · exact (toCyc_lab_apply c.bott _ z i).trans ((toCyc_lab_apply c e z.1 i.1).symm.trans
       (Cyc.bott_lab_apply (c.toCyc e) z (e i.1, i.2)).symm)
 
-/-- The zero family. -/
 def zero (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G] (X : Type*) [TopologicalSpace X]
     [MulAction G X] (V : Type*) [TopologicalSpace V] : Fam 𝕜 G X V (Fin 0) where
   p _ := 0
@@ -286,9 +274,9 @@ def zero (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G] (X : Type*) [Topologi
   ctrl_q _ i := i.elim0
   agree := ⟨∅, isCompact_empty, fun _ _ => rfl⟩
 
+omit [BottData 𝕜] in
 @[simp] theorem cls_zero : (zero 𝕜 G X V).cls = 0 := cls_degen rfl
 
-/-- Exchange the two families. -/
 def swap (c : Fam 𝕜 G X V ι) : Fam 𝕜 G X V ι where
   p := c.q
   q := c.p
@@ -304,9 +292,6 @@ def swap (c : Fam 𝕜 G X V ι) : Fam 𝕜 G X V ι where
     obtain ⟨K, hK, h⟩ := c.agree
     exact ⟨K, hK, fun z hz => (h z hz).symm⟩
 
-/-! ### The rotation -/
-
-/-- The projection onto the line with angle `π s / 2`. -/
 def rotE (𝕜 : Type) [RCLike 𝕜] (s : ℝ) : Matrix (Fin 2) (Fin 2) 𝕜 :=
   ((!![Real.cos (Real.pi / 2 * s) * Real.cos (Real.pi / 2 * s),
       Real.cos (Real.pi / 2 * s) * Real.sin (Real.pi / 2 * s);
@@ -314,6 +299,7 @@ def rotE (𝕜 : Type) [RCLike 𝕜] (s : ℝ) : Matrix (Fin 2) (Fin 2) 𝕜 :=
       Real.sin (Real.pi / 2 * s) * Real.sin (Real.pi / 2 * s)] : Matrix (Fin 2) (Fin 2) ℝ)).map
     (algebraMap ℝ 𝕜)
 
+omit [BottData 𝕜] in
 theorem rotE_idem (s : ℝ) : rotE 𝕜 s * rotE 𝕜 s = rotE 𝕜 s := by
   rw [rotE, ← Matrix.map_mul, Matrix.mul_fin_two]
   have h := Real.cos_sq_add_sin_sq (Real.pi / 2 * s)
@@ -328,12 +314,15 @@ theorem rotE_idem (s : ℝ) : rotE 𝕜 s * rotE 𝕜 s = rotE 𝕜 s := by
   · linear_combination a * b * h
   · linear_combination b * b * h
 
+omit [BottData 𝕜] in
 theorem rotE_zero : rotE 𝕜 0 = !![1, 0; 0, 0] := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [rotE]
 
+omit [BottData 𝕜] in
 theorem rotE_one : rotE 𝕜 1 = !![0, 0; 0, 1] := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [rotE]
 
+omit [BottData 𝕜] in
 theorem continuous_rotE : Continuous (rotE 𝕜) := by
   refine Continuous.matrix_map (continuous_matrix fun i j => ?_) (algebraMap_isometry ℝ 𝕜).continuous
   fin_cases i <;> fin_cases j <;> simp <;> fun_prop
@@ -341,10 +330,10 @@ theorem continuous_rotE : Continuous (rotE 𝕜) := by
 section Mix
 variable {A : Type*} [Ring A] [Algebra 𝕜 A]
 
-/-- `p ⊗ e + q ⊗ (1 - e)`. -/
 def mix {κ : Type*} [DecidableEq κ] (p q : Matrix ι ι A) (e : Matrix κ κ 𝕜) :
     Matrix (ι × κ) (ι × κ) A := skron p e + skron q (1 - e)
 
+omit [BottData 𝕜] in
 theorem mix_idem [DecidableEq κ] {p q : Matrix ι ι A} {e : Matrix κ κ 𝕜}
     (hp : p * p = p) (hq : q * q = q) (he : e * e = e) : mix p q e * mix p q e = mix p q e := by
   have h1 : e * (1 - e) = 0 := by rw [mul_sub, mul_one, he, sub_self]
@@ -354,6 +343,7 @@ theorem mix_idem [DecidableEq κ] {p q : Matrix ι ι A} {e : Matrix κ κ 𝕜}
     ext x y; simp [skron_apply]
   simp only [mix, mul_add, add_mul, skron_mul, hp, hq, he, h1, h2, h3, h0, add_zero, zero_add]
 
+omit [BottData 𝕜] [Fintype ι] [Fintype κ] in
 theorem mix_self [DecidableEq κ] (p : Matrix ι ι A) (e : Matrix κ κ 𝕜) :
     mix p p e = skron p (1 : Matrix κ κ 𝕜) := by
   ext x y
@@ -361,6 +351,7 @@ theorem mix_self [DecidableEq κ] (p : Matrix ι ι A) (e : Matrix κ κ 𝕜) :
 
 end Mix
 
+omit [BottData 𝕜] [Fintype ι] [Fintype κ] in
 theorem continuous_mix {Z : Type*} [TopologicalSpace Z] [DecidableEq κ]
     {p q : Z → Matrix ι ι (Ell1 G 𝕜)} {e : Z → Matrix κ κ 𝕜} (hp : Continuous p) (hq : Continuous q)
     (he : Continuous e) : Continuous fun z => mix (p z) (q z) (e z) := by
@@ -369,11 +360,11 @@ theorem continuous_mix {Z : Type*} [TopologicalSpace Z] [DecidableEq κ]
   exact ((he.matrix_elem x.2 y.2).smul (hp.matrix_elem x.1 y.1)).add
     (h1.smul (hq.matrix_elem x.1 y.1))
 
+omit [BottData 𝕜] [TopologicalSpace X] [Fintype ι] [Fintype κ] in
 theorem ctrl_mix [DecidableEq κ] {l : ι → X} {p q : Matrix ι ι (Ell1 G 𝕜)} (hp : Ctrl l p)
     (hq : Ctrl l q) (e : Matrix κ κ 𝕜) : Ctrl (fun x : ι × κ => l x.1) (mix p q e) :=
   (hp.skron e).add (hq.skron (1 - e))
 
-/-- The homotopy from `(p ⊕ q, q ⊕ p)` to `(p ⊕ q, p ⊕ q)`. -/
 def rotH (c : Fam 𝕜 G X V ι) : Fam 𝕜 G X (V × I) (ι × Fin 2) where
   p x := mix (c.p x.1) (c.q x.1) (rotE 𝕜 0)
   q x := mix (c.q x.1) (c.p x.1) (rotE 𝕜 x.2)
@@ -392,13 +383,13 @@ def rotH (c : Fam 𝕜 G X V ι) : Fam 𝕜 G X (V × I) (ι × Fin 2) where
     refine ⟨K ×ˢ Set.univ, hK.prod isCompact_univ, fun z hz => ?_⟩
     rw [h z.1 fun hh => hz ⟨hh, Set.mem_univ _⟩, mix_self, mix_self]
 
-/-- `ι ⊕ ι ≃ ι × Fin 2`. -/
 def sumEquivProd (ι : Type*) : ι ⊕ ι ≃ ι × Fin 2 where
   toFun := Sum.elim (fun i => (i, 0)) fun i => (i, 1)
   invFun x := if x.2 = 0 then Sum.inl x.1 else Sum.inr x.1
   left_inv := by rintro (i | i) <;> simp
   right_inv := by rintro ⟨i, k⟩; fin_cases k <;> simp
 
+omit [BottData 𝕜] in
 theorem rotH_one (c : Fam 𝕜 G X V ι) : (c.rotH.at' 1).p = (c.rotH.at' 1).q := by
   funext z
   change mix (c.p z) (c.q z) (rotE 𝕜 0) = mix (c.q z) (c.p z) (rotE 𝕜 1)
@@ -408,6 +399,7 @@ theorem rotH_one (c : Fam 𝕜 G X V ι) : (c.rotH.at' 1).p = (c.rotH.at' 1).q :
     ext i j; fin_cases i <;> fin_cases j <;> simp
   rw [rotE_zero, rotE_one, mix, mix, h1, h2, add_comm]
 
+omit [BottData 𝕜] in
 theorem rotH_zero (c : Fam 𝕜 G X V ι) :
     (c.rotH.at' 0).reindex (sumEquivProd ι) = c.add c.swap := by
   apply Fam.ext
@@ -423,13 +415,14 @@ theorem rotH_zero (c : Fam 𝕜 G X V ι) :
     rcases i with i | i <;> rcases j with j | j <;> simp [sumEquivProd, mix, skron_apply]
   · funext i; rcases i with i | i <;> rfl
 
+omit [BottData 𝕜] in
 theorem cls_swap (c : Fam 𝕜 G X V ι) : c.swap.cls = -c.cls := by
   rw [eq_neg_iff_add_eq_zero, add_comm, ← cls_add, ← rotH_zero, cls_reindex, cls_htpy,
     cls_degen c.rotH_one]
 
 end Fam
 
-/-- Every element of `KC` is the class of a cycle. -/
+omit [BottData 𝕜] in
 theorem KC.exists_cyc (x : KC 𝕜 G X V) : ∃ c : Cyc 𝕜 G X V, KC.mk c = x := by
   induction x using QuotientAddGroup.induction_on with
   | H x =>

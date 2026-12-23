@@ -1,12 +1,15 @@
-import Bost.An.Rows.Field
+module
 
-/-! # Choosing the scales in the transfer estimates -/
+public import Bost.An.Rows.Field
+
+@[expose] public section
+
 noncomputable section
 open Filter
 open scoped unitInterval
 namespace Bost.An.Rows
 
-variable {H : Type} [Group H] {L : WordLen H} {a M ε : ℝ} {N : ℕ}
+variable {H : Type*} [Group H] {L : WordLen H} {a M ε : ℝ} {N : ℕ}
 
 structure Scale (L : WordLen H) (a M : ℝ) (N : ℕ) (ε : ℝ) where
   γ : ℝ

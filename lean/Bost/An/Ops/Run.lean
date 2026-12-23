@@ -1,6 +1,9 @@
-import Bost.An.Ops.Pack
+module
 
-/-! # Recording the letters and times of a continuation -/
+public import Bost.An.Ops.Pack
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Fiber
 open Node

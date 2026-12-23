@@ -1,8 +1,11 @@
-import Bost.An.Finite.Propagate
-import Bost.Projection.Pair
-import Bost.Projection.Compression
+module
 
-/-! # Passing the two operator identities to the compressed matrices -/
+public import Bost.An.Finite.Propagate
+public import Bost.Projection.Pair
+public import Bost.Projection.Compression
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

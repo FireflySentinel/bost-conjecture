@@ -1,4 +1,8 @@
-import Bost.An.Conn.TraceKernel
+module
+
+public import Bost.An.Conn.TraceKernel
+
+@[expose] public section
 
 open MeasureTheory Set
 noncomputable section

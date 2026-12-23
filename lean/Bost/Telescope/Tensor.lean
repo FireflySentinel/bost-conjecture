@@ -1,6 +1,11 @@
-import Bost.Telescope.Reindex
+module
 
-/-! # Bott multiplication and block decompositions -/
+public import Definitions.Telescope.Tensor
+
+public import Bost.Telescope.Reindex
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -15,15 +20,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
     [DecidableEq α] [DecidableEq τ] [DecidableEq ρ]
 
 open Matrix Cyc
-
-def pair (e : ι ≃ κ) := Equiv.sumCongr e e
-
-def nextEquiv (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (e : ι ≃ κ) : Next 𝕜 ι ≃ Next 𝕜 κ :=
-  (pair e).prodCongr (Equiv.refl _)
-
-def distribute (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (ι κ : Type) :
-    Next 𝕜 (ι ⊕ κ) ≃ Next 𝕜 ι ⊕ Next 𝕜 κ :=
-  ((interleave ι κ).prodCongr (Equiv.refl _)).trans (Equiv.sumProdDistrib _ _ _)
 
 def product (p q : Mat 𝕜 G ι) (v : Euclid (B 𝕜)) :=
   double (bottMat p (coord 𝕜 v)) (bottMat q (coord 𝕜 v))
@@ -66,6 +62,7 @@ theorem product_blocks (p q : Mat 𝕜 G ι) (p' q' : Mat 𝕜 G κ) (v : Euclid
   rw [bott_blocks,bott_blocks,double_reindex,double_blocks]
   rfl
 
+omit [TopologicalSpace X] in
 omit [Nonempty X] in
 theorem spin_change (v : Euclid (B 𝕜)) (e : ι ≃ κ) (p : Idems 𝕜 G X ι) :
     spin v (change e p) = change (nextEquiv 𝕜 e) (spin v p) := by
@@ -80,6 +77,7 @@ theorem spin_change (v : Euclid (B 𝕜)) (e : ι ≃ κ) (p : Idems 𝕜 G X ι
     rw [tensor_product,tensor_product,hb]
     exact product_change (pair e.symm) p.val.2 (base ι _) v
 
+omit [TopologicalSpace X] in
 omit [Nonempty X] in
 theorem spin_sum (v : Euclid (B 𝕜)) (p : Idems 𝕜 G X ι) (q : Idems 𝕜 G X κ) :
     spin v (block p q) = change (distribute 𝕜 ι κ).symm (block (spin v p) (spin v q)) := by
@@ -100,6 +98,7 @@ theorem spin_sum (v : Euclid (B 𝕜)) (p : Idems 𝕜 G X ι) (q : Idems 𝕜 G
     apply Matrix.ext
     rintro (i|i) (k|k) <;> rfl
 
+omit [TopologicalSpace X] in
 omit [Nonempty X] in
 theorem spin_idle (v : Euclid (B 𝕜)) (x : X) :
     spin v (idle 𝕜 G ι x) = idle 𝕜 G (Next 𝕜 ι) x :=

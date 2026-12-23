@@ -1,7 +1,10 @@
-import Bost.An.Rows.LocalIntegral
-import Bost.An.Ops.Relative
+module
 
-/-! # A common smooth domain for all finite compositions -/
+public import Bost.An.Rows.LocalIntegral
+public import Bost.An.Ops.Relative
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]

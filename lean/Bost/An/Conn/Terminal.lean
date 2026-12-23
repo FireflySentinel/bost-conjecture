@@ -1,10 +1,13 @@
-import Bost.An.Conn.Scales
+module
 
-/-! # The terminal average and its centre field -/
+public import Bost.An.Conn.Scales
+
+@[expose] public section
+
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {L : WordLen H} {f : Fix}
+variable {H : Type*} [Group H] {L : WordLen H} {f : Fix}
   {b : ℤ → H} {v : ℤ → ℝ}
 
 theorem tame_mul_iff (g : H) : Tame (fun i => g * b i) ↔ Tame b := by
@@ -15,7 +18,7 @@ theorem tame_shift_iff (m : ℤ) : Tame (fun i => b (i + m)) ↔ Tame b :=
   ⟨fun h => by simpa using h.shift (-m), fun h => h.shift m⟩
 
 omit [Group H] in
-theorem avg_smooth {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+theorem avg_smooth {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (hb : Tame b) {E : ℝ → ℝ} (hE : ContDiff ℝ ∞ E)
     {w : X → ℤ → ℝ} (hw : ∀ i, ContDiff ℝ ∞ fun x => w x i)
     {u : X → ℝ} (hu : ContDiff ℝ ∞ u) (y : H) :
@@ -30,7 +33,7 @@ theorem avg_smooth {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   simp_rw [he]
   exact contDiff_const.sub (ContDiff.sum fun i _ => (hE.comp (hu.sub (hw _))).mul contDiff_const)
 
-theorem qmax_continuous {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {r : ℝ}
+theorem qmax_continuous {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {r : ℝ}
     (hr : 0 < r) (S : Finset H) (m : X → H →₀ ℝ) (hm : ∀ x, (m x).support ⊆ S)
     (hs : ∀ h, ContDiff ℝ ∞ fun x => m x h) : Continuous fun x => qmax L r (m x) := by
   classical

@@ -1,6 +1,9 @@
-import Bost.OrHom.Point
+module
 
-/-! # The homology of a point is the topological K-group of the ℓ¹ group algebra -/
+public import Bost.OrHom.Point
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

@@ -1,16 +1,17 @@
-import Bost.DL.OrbitMap
-import Bost.DL.Endpoints
-import Bost.Main1
-import Bost.BottInst
+module
 
-/-! # Assembly for the additive coend of marked orbit diagrams -/
+public import Bost.DL.OrbitMap
+public import Bost.DL.Endpoints
+public import Bost.Main1
+public import Bost.BottInst
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.DL
 
 variable (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (G : Type*) [Group G] (j : ℤ)
 
-/-- The homomorphism induced by the collapse of the proper classifying space. -/
 def assembly : Periodic 𝕜 G (EFin G) j →+ Periodic 𝕜 G Pt j :=
   map (fun _ => default) continuous_const (fun _ _ => rfl) j
 
@@ -19,8 +20,6 @@ theorem assembly_mk (a : ℕ) (c : Cycle 𝕜 G (EFin G) (LV 𝕜 j a)) :
       mk a (c.map (fun _ => (default : Pt)) continuous_const (fun _ _ => rfl)) :=
   map_mk _ _ _ _ _
 
-/-- The action of assembly on arbitrary families in the product of single-orbit
-fixed-point weights with the coefficients of their transport groupoids. -/
 theorem assembly_orbit (a : ℕ) (c : OrbitCycle 𝕜 G (EFin G) (LV 𝕜 j a)) :
     assembly 𝕜 G j (mk a (orbitCycles c)) =
       mk a ((orbitCycles c).map (fun _ => (default : Pt)) continuous_const (fun _ _ => rfl)) :=
@@ -45,7 +44,6 @@ theorem assembly_bijective_of_transfer
   comparison.symm.bijective.comp
     ((Bost.assembly_bijective_of_transfer 𝕜 G hT j).comp comparison.bijective)
 
-/-- Point collapse on flags, keeping both the coefficient and the heights unchanged. -/
 def barAssembly : BarCycle.GroupK 𝕜 G (EFin G) j →+ BarCycle.GroupK 𝕜 G Pt j :=
   BarCycle.map (fun _ => default) continuous_const (fun _ _ => rfl) j
 
@@ -65,7 +63,6 @@ theorem barAssembly_bijective_of_transfer
     obtain ⟨x,hx⟩ := hh.2 (v y)
     exact ⟨x,v.injective hx⟩⟩
 
-/-- Assembly from the simplicial flag model into the topological K-group of the group algebra. -/
 def assemblyToPoint : BarCycle.GroupK 𝕜 G (EFin G) j →+ KGeom 𝕜 G Pt j :=
   BarCycle.toGeom.comp (barAssembly 𝕜 G j)
 

@@ -1,20 +1,15 @@
-import Bost.DL.Orbit
-import Bost.KRadial
+module
 
-/-!
-# The flag resolution of the balanced product
+public import Bost.DL.Orbit
+public import Bost.KRadial
 
-A decreasing flag of transporter diagrams with barycentric parameters is
-encoded by the heights of its arrows. At a positive height the arrows at or
-above that height form a diagram. In a fibre over an idempotent pair the
-support lies in every diagram of the flag.
--/
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 abbrev Arrow (G : Type*) (ι : Type) := ι × G × ι
 abbrev Heights (G : Type*) (ι : Type) := Arrow G ι → ℝ

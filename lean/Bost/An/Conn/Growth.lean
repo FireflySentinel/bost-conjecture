@@ -1,10 +1,13 @@
-import Bost.An.Conn.Sharp
+module
 
-/-! # Summing polynomial losses over the smoothing scales -/
+public import Bost.An.Conn.Sharp
+
+@[expose] public section
+
 open MeasureTheory Filter
 noncomputable section
 namespace Bost.An.Cn.Par
-variable {H : Type} [Group H] {L : WordLen H} {f : Fix} (p : Par L f) {n : ℕ}
+variable {H : Type*} [Group H] {L : WordLen H} {f : Fix} (p : Par L f) {n : ℕ}
 open Var
 
 theorem lev_tendsto : Tendsto p.lev atTop atTop := by

@@ -1,6 +1,9 @@
-import Bost.Proper.Trim
+module
 
-/-! # The weak and norm topologies give equivariantly homotopy equivalent models -/
+public import Bost.Proper.Trim
+
+@[expose] public section
+
 noncomputable section
 open scoped unitInterval Topology Classical
 open Topology Filter

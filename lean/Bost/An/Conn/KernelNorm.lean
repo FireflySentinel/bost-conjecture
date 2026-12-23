@@ -1,6 +1,9 @@
-import Bost.An.Conn.Columns
+module
 
-/-! # Hilbert-Schmidt norm of a lag kernel -/
+public import Bost.An.Conn.Columns
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 open scoped ContDiff
 noncomputable section
@@ -29,7 +32,7 @@ theorem kernel_sq {d : ℝ} (hd : 0 < d) :
     exact hz ⟨by linarith [he.2],by linarith [he.1]⟩
   simp [kernel,U_supp hd h]
 
-variable {H : Type} [Group H] {L : WordLen H} {r r' ε a B : ℝ}
+variable {H : Type*} [Group H] {L : WordLen H} {r r' ε a B : ℝ}
   (A : SpatialChannel L r r' ε a B) (T : Finset A.Lab) {b : ℤ → H} {v : ℤ → ℝ}
   {E : ℝ → ℝ} {d : ℝ}
 

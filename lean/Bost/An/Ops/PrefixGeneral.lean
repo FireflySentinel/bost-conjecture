@@ -1,6 +1,9 @@
-import Bost.An.Ops.Reconstruct
+module
 
-/-! # Prefix factors for a word of arbitrary length -/
+public import Bost.An.Ops.Reconstruct
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open Gr Node
@@ -54,7 +57,7 @@ theorem Within.extra_mul {l : ℤ} {a : Gr ℝ} (ha : Within l a) (b : Gr A)
   rw [show n*I.card + inv J (I \ J) + n*J.card = inv J (I \ J) + n*(I \ J).card +
     (n*J.card+n*J.card) by omega,pow_add,Even.neg_one_pow ⟨_,rfl⟩,mul_one]
 
-variable {H : Type} [Group H] {p : H → A} {n : ℕ} {x : Node H}
+variable {H : Type*} [Group H] {p : H → A} {n : ℕ} {x : Node H}
 
 theorem Node.Integrates.left {F : Node H → Gr A} {f : Gr A} (h : Integrates p n x F f)
     (a : Gr ℝ) (ha : Within x.l a) :

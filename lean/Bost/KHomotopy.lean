@@ -1,8 +1,8 @@
-import Bost.KLemmas
+module
 
-/-!
-# Homotopies and changes of coordinates for labelled cycles
--/
+public import Bost.KLemmas
+
+@[expose] public section
 
 noncomputable section
 open scoped unitInterval
@@ -15,15 +15,15 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
 section Concatenate
 variable {Y : Type*}
 
-private def leftTime (t : I) : I := Set.projIcc 0 1 zero_le_one (2 * (t : ℝ))
-private def rightTime (t : I) : I := Set.projIcc 0 1 zero_le_one (2 * (t : ℝ) - 1)
+def leftTime (t : I) : I := Set.projIcc 0 1 zero_le_one (2 * (t : ℝ))
+def rightTime (t : I) : I := Set.projIcc 0 1 zero_le_one (2 * (t : ℝ) - 1)
 
 private theorem leftTime_end {t : I} (h : (t : ℝ) = 1 / 2) : leftTime t = 1 :=
   Set.projIcc_of_right_le _ (by linarith : 1 ≤ 2 * (t : ℝ))
 private theorem rightTime_start {t : I} (h : (t : ℝ) = 1 / 2) : rightTime t = 0 :=
   Set.projIcc_of_le_left _ (by linarith : 2 * (t : ℝ) - 1 ≤ 0)
 
-private def join (f g : V × I → Y) (z : V × I) : Y :=
+def join (f g : V × I → Y) (z : V × I) : Y :=
   if (z.2 : ℝ) ≤ 1 / 2 then f (z.1, leftTime z.2) else g (z.1, rightTime z.2)
 
 omit [TopologicalSpace V] in
@@ -37,7 +37,7 @@ private theorem join_end (f g : V × I → Y) (v : V) : join f g (v, 1) = g (v, 
     Set.projIcc_of_right_le _ (by norm_num : 1 ≤ 2 * ((1 : I) : ℝ) - 1)
   norm_num [join,h]
 
-private theorem continuous_join [TopologicalSpace Y] {f g : V × I → Y}
+theorem continuous_join [TopologicalSpace Y] {f g : V × I → Y}
     (hf : Continuous f) (hg : Continuous g) (h : ∀ v, f (v, 1) = g (v, 0)) :
     Continuous (join f g) := by
   have hL : Continuous leftTime := by unfold leftTime; fun_prop
@@ -48,7 +48,6 @@ private theorem continuous_join [TopologicalSpace Y] {f g : V × I → Y}
   intro z hz
   simp only [Function.comp_apply, leftTime_end hz, rightTime_start hz, h]
 
-/-- Concatenation preserves compact support of the difference of the two idempotents. -/
 def concat (A B : Fam 𝕜 G X (V × I) ι) (e : A.at' 1 = B.at' 0) :
     Fam 𝕜 G X (V × I) ι where
   p := join A.p B.p
@@ -89,7 +88,6 @@ def concat (A B : Fam 𝕜 G X (V × I) ι) (e : A.at' 1 = B.at' 0) :
 
 end Concatenate
 
-/-- A homotopy up to renumbering at the right endpoint. -/
 def Ht (c : Fam 𝕜 G X V ι) (d : Fam 𝕜 G X V κ) : Prop :=
   ∃ (e : ι ≃ κ) (A : Fam 𝕜 G X (V × I) ι), A.at' 0 = c ∧ A.at' 1 = d.reindex e
 

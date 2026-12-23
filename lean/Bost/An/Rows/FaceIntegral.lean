@@ -1,11 +1,15 @@
-import Bost.An.Rows.Cutoff
-import Bost.An.Rows.FaceDiff
+module
+
+public import Bost.An.Rows.Cutoff
+public import Bost.An.Rows.FaceDiff
+
+@[expose] public section
 
 noncomputable section
 open Function MeasureTheory
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   [CompleteSpace A] {F : State H A} {k : ℤ} {x y : History H} {C : Conn H}
   {p : H → A} {v : ℤ → ℝ} {I : Finset ℤ} {L : ℝ}
 

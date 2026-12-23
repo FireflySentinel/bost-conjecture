@@ -1,6 +1,9 @@
-import Bost.An.Finite.Charts
+module
 
-/-! # A uniform finite set of columns -/
+public import Bost.An.Finite.Charts
+
+@[expose] public section
+
 noncomputable section
 open Filter Topology MeasureTheory
 open scoped unitInterval ENNReal

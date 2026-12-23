@@ -1,13 +1,17 @@
-import Bost.An.Conn.JetBound
+module
 
-/-! # Transfer of scalar estimates to the sum of the absolute coordinate derivatives -/
+public import Bost.An.Conn.JetBound
+
+@[expose] public section
+
 open MeasureTheory
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn.Var
-variable {H Λ : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
+variable {H Λ : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
   {B d t : ℝ} {F : (H →₀ ℝ) → ℝ} {Y : (H →₀ ℝ) → Λ → ℝ} {v : Path}
 
+omit [Group H] in
 theorem has_jet (hF : Sm F) (hb : Tame b) (hc : ContDiff ℝ ∞ E)
     (l : List Axis) (a : Axis) (v : Path) (u : ℝ) :
     Has a (jet l (fun v u => F (avg E v b u))) v u
@@ -23,9 +27,11 @@ theorem has_jet (hF : Sm F) (hb : Tame b) (hc : ContDiff ℝ ∞ E)
 def test (S : Finset Λ) (c : Λ → ℝ) (Y : (H →₀ ℝ) → Λ → ℝ) (P : H →₀ ℝ) :=
   ∑ o ∈ S, c o * Y P o
 
+omit [Group H] in
 theorem test_sm (hY : ∀ o, Sm fun P => Y P o) (S : Finset Λ) (c : Λ → ℝ) :
     Sm (test S c Y) := Sm.sum (f := fun o P => c o * Y P o) fun o _ => (Sm.const _).mul (hY o)
 
+omit [Group H] in
 theorem test_Dd (hY : ∀ o, Sm fun P => Y P o) (S : Finset Λ) (c : Λ → ℝ) (J : H →₀ ℝ) :
     Dd J (test S c Y) = test S c (fun P o => Dd J (fun P => Y P o) P) := by
   funext P
@@ -37,6 +43,7 @@ def Control (n : ℕ) (B : ℝ) (Y : (H →₀ ℝ) → Λ → ℝ) :=
   ∀ P, IsProb P → ∀ js : List (H × H), js.length ≤ n →
     ∑ᶠ o, |dirD Y (js.map fun j => jump j.1 j.2) P o| ≤ B
 
+omit [Group H] in
 theorem test_db {n : ℕ} (hY : ∀ o, Sm fun P => Y P o) (hl : LF fun o P => Y P o)
     (hy : Control n B Y) (S : Finset Λ) {c : Λ → ℝ} (hc : ∀ i, |c i| ≤ 1) :
     Db n B (fun _ => 1) (test S c Y) := by
@@ -66,7 +73,7 @@ theorem test_db {n : ℕ} (hY : ∀ o, Sm fun P => Y P o) (hl : LF fun o P => Y 
       have hh := hy P hp (js ++ [(x,y)]) (by simp; omega)
       simpa only [List.map_append,List.map_cons,List.map_nil,dirD_append] using hh
 
-
+omit [Group H] in
 theorem test_jet (hY : ∀ o, Sm fun P => Y P o) (hb : Tame b) (hc : ContDiff ℝ ∞ E)
     (l : List Axis) (S : Finset Λ) (c : Λ → ℝ) :
     jet l (fun v u => test S c Y (avg E v b u)) =

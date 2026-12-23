@@ -1,14 +1,10 @@
-import Bost.Approx
-import Bost.Subsimplex
-import Bost.WordCont
+module
 
-/-!
-# From transfer data to controlled matrices
+public import Bost.Approx
+public import Bost.Subsimplex
+public import Bost.WordCont
 
-We evaluate in matrices over the scalars and extend the evaluated
-coefficients by zero. Exchanging the two finite matrix indices with
-the group variable is contractive in the direction used below.
--/
+@[expose] public section
 
 noncomputable section
 open scoped Matrix.Norms.Operator ENNReal unitInterval
@@ -137,26 +133,27 @@ end TransferData
 
 namespace WordKer
 
-def leftBlock (𝕜 ι κ : Type) [RCLike 𝕜] [Fintype ι] [Fintype κ] :
+def leftBlock (𝕜 ι κ : Type) [NormedRing 𝕜] [Fintype ι] [Fintype κ] :
     Matrix ι ι 𝕜 →ₙ+* Matrix (ι ⊕ κ) (ι ⊕ κ) 𝕜 where
   toFun p := Matrix.fromBlocks p 0 0 0
   map_mul' x y := by simp [Matrix.fromBlocks_multiply]
   map_zero' := Matrix.fromBlocks_zero
   map_add' x y := by simp [Matrix.fromBlocks_add]
 
-def rightBlock (𝕜 ι κ : Type) [RCLike 𝕜] [Fintype ι] [Fintype κ] :
+def rightBlock (𝕜 ι κ : Type) [NormedRing 𝕜] [Fintype ι] [Fintype κ] :
     Matrix κ κ 𝕜 →ₙ+* Matrix (ι ⊕ κ) (ι ⊕ κ) 𝕜 where
   toFun q := Matrix.fromBlocks 0 0 0 q
   map_mul' x y := by simp [Matrix.fromBlocks_multiply]
   map_zero' := Matrix.fromBlocks_zero
   map_add' x y := by simp [Matrix.fromBlocks_add]
 
-omit [DecidableEq ι] [DecidableEq κ] in
-@[simp] theorem leftBlock_apply (p : Matrix ι ι 𝕜) : leftBlock 𝕜 ι κ p = Matrix.fromBlocks p 0 0 0 := rfl
-omit [DecidableEq ι] [DecidableEq κ] in
-@[simp] theorem rightBlock_apply (q : Matrix κ κ 𝕜) : rightBlock 𝕜 ι κ q = Matrix.fromBlocks 0 0 0 q := rfl
+@[simp] theorem leftBlock_apply {R ι₁ ι₂ : Type} [NormedRing R] [Fintype ι₁] [Fintype ι₂]
+    (p : Matrix ι₁ ι₁ R) : leftBlock R ι₁ ι₂ p = Matrix.fromBlocks p 0 0 0 := rfl
 
-theorem leftBlock_bound (𝕜 ι κ : Type) [RCLike 𝕜] [Fintype ι] [Fintype κ] :
+@[simp] theorem rightBlock_apply {R ι₁ ι₂ : Type} [NormedRing R] [Fintype ι₁] [Fintype ι₂]
+    (q : Matrix ι₂ ι₂ R) : rightBlock R ι₁ ι₂ q = Matrix.fromBlocks 0 0 0 q := rfl
+
+theorem leftBlock_bound (𝕜 ι κ : Type) [NormedRing 𝕜] [Fintype ι] [Fintype κ] :
     ∃ C : ℝ, ∀ r, ‖leftBlock 𝕜 ι κ r‖ ≤ C * ‖r‖ := by
   refine ⟨1,fun r => ?_⟩
   rw [one_mul]
@@ -165,7 +162,7 @@ theorem leftBlock_bound (𝕜 ι κ : Type) [RCLike 𝕜] [Fintype ι] [Fintype 
   · simpa [Fintype.sum_sum_type] using Ell1.matrix_row_sum_le r i
   · simp [Fintype.sum_sum_type]
 
-theorem rightBlock_bound (𝕜 ι κ : Type) [RCLike 𝕜] [Fintype ι] [Fintype κ] :
+theorem rightBlock_bound (𝕜 ι κ : Type) [NormedRing 𝕜] [Fintype ι] [Fintype κ] :
     ∃ C : ℝ, ∀ r, ‖rightBlock 𝕜 ι κ r‖ ≤ C * ‖r‖ := by
   refine ⟨1,fun r => ?_⟩
   rw [one_mul]
@@ -220,7 +217,6 @@ theorem lift_blocks (hA : ∑' g, A g * ENNReal.ofReal (L.weight a g) ≤ ENNRea
     · rfl
     · exact (T.lift_out s q (i,u) (j,v) hg).symm
 
-/-- The matrix transfer associated with a word kernel on a subgroup. -/
 def toMatTrans (𝕜 : Type) [RCLike 𝕜] (A : H → ℝ≥0∞)
     (hA : ∑' g, A g * ENNReal.ofReal (L.weight a g) ≤ ENNReal.ofReal M) :
     MatTrans 𝕜 G N K ε where

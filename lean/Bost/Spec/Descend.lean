@@ -1,4 +1,9 @@
-import Bost.Spec.Homology
+module
+
+public import Bost.Spec.Homology
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

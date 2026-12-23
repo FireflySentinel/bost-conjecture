@@ -1,18 +1,13 @@
-import Bost.An.Scalar.Bounds
+module
 
-/-!
-# Products on a string of cuts
+public import Bost.An.Scalar.Bounds
 
-Order the factors as integrated one-forms, endpoint terms and then
-curvatures. The last two families have even degree, so no signs are
-introduced. A differentiated term has one exceptional factor between
-two such products.
--/
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Scalar.Frame
 open Gr
-variable {H : Type} [Group H] (F : Frame H)
+variable {H : Type*} [Group H] (F : Frame H)
 
 def width (i : ℤ) := F.v (i+1) - F.v i
 def Y (i j : ℤ) := ∫ s in F.v i..F.v (i+1), F.C.beta F.v F.b s j
@@ -39,13 +34,13 @@ theorem bound_wedge (ys : List ℤ) (h : (ys.map F.width).sum ≤ 9) :
   · rw [hy] at hi ⊢
     have hh : I = ∅ := Finset.card_eq_zero.mp hi
     rw [hh]
-    simpa [wedge,one_apply,w,wgt,Wt] using F.hE
+    simpa [wedge,one_apply,w,F.cut_empty] using F.hE
   have hl : 0 < ys.length := List.length_pos_iff.mpr hy
   refine (abs_short_le F.Y ys I F.width F.width_nn h F.hB F.Y_le hn hl).trans
     ((F.short _ hl).trans ?_)
-  rw [w,wgt,one_mul,hi,← mul_assoc]
+  rw [w,one_mul,hi,← mul_assoc]
   exact le_mul_of_one_le_right (mul_nonneg F.Epos.le
-    (pow_nonneg (mul_nonneg F.hζ.le (Lk_nonneg F.hn.le _)) _)) (Kernel.wt_one _ _ F.hR)
+    (pow_nonneg (F.degree_nonneg _) _)) (F.cut_one _)
 
 theorem bound_pairs (ps : List ℤ) : F.Bound 1 1 (pairs F.U ps) := by
   refine ⟨le_rfl,zero_le_one,fun I => ?_⟩
@@ -59,9 +54,8 @@ theorem bound_pairs (ps : List ℤ) : F.Bound 1 1 (pairs F.U ps) := by
   have hl : 0 < ps.length := List.length_pos_iff.mpr hp
   apply hu.trans
   apply (F.pulse _ hl).trans
-  rw [w,wgt,one_mul,hi]
-  exact le_mul_of_one_le_right (pow_nonneg (mul_nonneg F.hζ.le (Lk_nonneg F.hn.le _)) _)
-    (Kernel.wt_one _ _ F.hR)
+  rw [w,one_mul,hi]
+  exact le_mul_of_one_le_right (pow_nonneg (F.degree_nonneg _) _) (F.cut_one _)
 
 def Range (ss : List ℝ) := ∀ s ∈ ss, s ∈ Set.Icc F.start (F.start + 9)
 

@@ -1,6 +1,9 @@
-import Bost.An.Channel.ProbabilityDb
+module
 
-/-! # The string length and exponential parameter -/
+public import Bost.An.Channel.ProbabilityDb
+
+@[expose] public section
+
 open Real
 noncomputable section
 namespace Bost.An.Ch

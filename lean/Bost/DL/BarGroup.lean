@@ -1,6 +1,9 @@
-import Bost.DL.BarBott
+module
 
-/-! # Bott-periodised flag families -/
+public import Bost.DL.BarBott
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL

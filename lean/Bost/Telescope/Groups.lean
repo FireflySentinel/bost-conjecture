@@ -1,6 +1,11 @@
-import Bost.Telescope.Compatible
+module
 
-/-! # A sequence of ordinary homotopy groups -/
+public import Definitions.Telescope.Groups
+
+public import Bost.Telescope.Compatible
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -16,12 +21,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
 open GenLoop
 variable {A : Type*} [AddCommGroup A]
 
-instance nontrivialAxis (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] [NeZero (BottData.d 𝕜)]
-    (j : ℤ) (a : ℕ) : Nontrivial (axis 𝕜 j (a+1)) := by
-  change Nontrivial (axis 𝕜 j a ⊕ (Fin (BottData.d 𝕜) ⊕ Unit))
-  exact ⟨⟨.inr (.inl 0),.inr (.inr ()),by simp⟩⟩
-
-/-- The homotopy group of the balanced product at level `a`. -/
 abbrev GroupAt (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (G : Type*) [Group G]
     (X : Type*) [TopologicalSpace X] [MulAction G X] [Nonempty X] (j : ℤ) (a : ℕ) :=
   Additive (HomotopyGroup (axis 𝕜 j (a+1)) (Coend 𝕜 G X (Width 𝕜 a)) (unitAt 𝕜 G X (Width 𝕜 a)))
@@ -69,7 +68,6 @@ theorem advance_trans (a : ℕ) (i : axis 𝕜 j (a+1)) (p q : CubeAt 𝕜 G X j
   rw [suspend_concat]
   exact right_trans (N:=axis 𝕜 j (a+2)) (.inl i) (susp p) (susp q)
 
-/-- The homomorphism of homotopy groups given by the structure map. -/
 def step (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] [NeZero (BottData.d 𝕜)] (G : Type*) [Group G]
     (X : Type*) [TopologicalSpace X] [MulAction G X] [Nonempty X] (j : ℤ) (a : ℕ) :
     GroupAt 𝕜 G X j a →+ GroupAt 𝕜 G X j (a+1) :=

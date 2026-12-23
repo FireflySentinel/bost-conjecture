@@ -1,7 +1,10 @@
-import Bost.Coeff.Homotopy
-import Bost.Coeff.Bott
+module
 
-/-! # Orbit coefficients and stabilization by a constant summand -/
+public import Bost.Coeff.Homotopy
+public import Bost.Coeff.Bott
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff
@@ -16,7 +19,6 @@ variable [BottData 𝕜]
 
 namespace Transport
 variable (s : Transport G o)
-
 
 variable [TopologicalSpace T]
 

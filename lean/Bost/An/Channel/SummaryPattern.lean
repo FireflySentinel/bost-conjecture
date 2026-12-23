@@ -1,5 +1,9 @@
-import Bost.An.Channel.Pattern
-import Bost.An.Channel.Summary
+module
+
+public import Bost.An.Channel.Pattern
+public import Bost.An.Channel.Summary
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An

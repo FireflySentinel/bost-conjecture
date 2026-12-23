@@ -1,8 +1,8 @@
-import Bost.Loc.Simplex
+module
 
-/-!
-# Extension of simplex coordinates along a subgroup
--/
+public import Bost.Loc.Simplex
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.EFin

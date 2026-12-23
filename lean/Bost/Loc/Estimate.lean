@@ -1,6 +1,8 @@
-import Bost.Loc.Bounds
+module
 
-/-! # Uniform estimates for the iterated clutching construction -/
+public import Bost.Loc.Bounds
+
+@[expose] public section
 
 open scoped Matrix.Norms.Operator
 noncomputable section
@@ -54,7 +56,6 @@ theorem Close.step {l : ι → EFin G} {q q' : Matrix ι ι (Ell1 G 𝕜)}
   refine (norm_le_norm_sub_add _ _).trans (add_le_add h6 h5 |>.trans ?_)
   rw [pow_succ B 29]
   nlinarith [mul_nonneg (show 0 ≤ B^29 by positivity) (show 0 ≤ B-2 by linarith)]
-
 
 omit [BottData 𝕜] in
 theorem Close.segment {q q' : Matrix ι ι (Ell1 G 𝕜)} (hc : Close B δ q q')

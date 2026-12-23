@@ -1,10 +1,13 @@
-import Bost.An.Conn.Step
+module
 
-/-! # Integration by parts for the raw lag pairing -/
+public import Bost.An.Conn.Step
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {v : ℤ → ℝ} {d r : ℝ} {T : Finset ℤ}
+variable {H : Type*} [Group H] {b : ℤ → H} {v : ℤ → ℝ} {d r : ℝ} {T : Finset ℤ}
   (L : WordLen H)
 
 def jumpRead (r d : ℝ) (v : ℤ → ℝ) (b : ℤ → H) (s : ℝ) (i : ℤ) (w : ℝ) :=

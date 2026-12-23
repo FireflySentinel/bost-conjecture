@@ -1,12 +1,14 @@
-import Bost.An.Ops.Transport
+module
 
-/-! # Multi-segment scalar kernels in the chart fixing the initial cut -/
+public import Bost.An.Ops.Transport
+
+@[expose] public section
+
 noncomputable section
 open Function
 open scoped ContDiff
 namespace Bost.An.Gr
 
-/-- Degree at most n and parity n. -/
 def Degree (n : ℕ) (f : Gr ℝ) : Prop := ∀ I : Finset ℤ,
   n < I.card ∨ I.card % 2 ≠ n % 2 → f I = 0
 
@@ -54,7 +56,6 @@ theorem mul (hf : Degree n f) (hg : Degree m g) : Degree (n+m) (f*g) := by
   rw [hg _ (by omega), mul_zero,smul_zero]
 end Degree
 
-/-- Exterior differentiation in the old coordinates with the seam held fixed. -/
 def oldD (l : ℤ) (f : (ℤ → ℝ) → Gr ℝ) (v : ℤ → ℝ) : Gr ℝ :=
   ⟨fun I => ∑ i ∈ I.filter (· < l),
     (-1 : ℤ) ^ (I.filter (· < i)).card • pd i (fun x => f x (I.erase i)) v⟩
@@ -72,15 +73,13 @@ end Bost.An.Gr
 
 namespace Bost.An.Kernel
 open Gr
-variable {H : Type} [Group H] (C : Conn H) (b : ℤ → H)
+variable {H : Type*} [Group H] (C : Conn H) (b : ℤ → H)
 
 def cut (t : ℝ) := Real.smoothTransition (3 - t)
 def len (v : ℤ → ℝ) (l : ℤ) (n : ℕ) := v (l+n) - v l
 def dcut (v : ℤ → ℝ) (l : ℤ) (n : ℕ) :=
   deriv cut (len v l n) • (dv (l+n) - dv l : Gr ℝ)
 
-/-- Signed K coefficients. A pair of adjacent empty segments contributes
-a minus sign at every total length. -/
 def K (v : ℤ → ℝ) : ℕ → ℤ → Gr ℝ
   | 0,l => C.omega b l v - 1
   | 1,l => C.y b l (l+1) v * (C.omega b (l+1) v - 1)
@@ -161,7 +160,7 @@ end Bost.An.Kernel
 
 namespace Bost.An.Kernel
 open Gr Filter Topology
-variable {H : Type} [Group H] (C : Conn H) (b : ℤ → H)
+variable {H : Type*} [Group H] (C : Conn H) (b : ℤ → H)
 
 theorem cut_one {t : ℝ} (ht : t ≤ 2) : cut t = 1 :=
   Real.smoothTransition.one_of_one_le (by linarith)
@@ -180,8 +179,8 @@ theorem split_len (v : ℤ → ℝ) (l : ℤ) {n i : ℕ} (hi : i ≤ n) :
   rw [show l + (i:ℤ) + ((n-i:ℕ):ℤ) = l + n by omega]
   ring
 
-theorem R_off {v : ℤ → ℝ} {n : ℕ} {l : ℤ}
-    (hv : ∀ i j : ℤ, l ≤ i → i ≤ j → v i ≤ v j)
+theorem R_off_of_locally_ordered {v : ℤ → ℝ} {n : ℕ} {l : ℤ}
+    (hv : ∀ i j : ℤ, l ≤ i → i ≤ j → j ≤ l+n → v i ≤ v j)
     (h : len v l n < 2 ∨ 6 < len v l n) : R C b v n l = 0 := by
   have hd : dcut v l n = 0 := by
     unfold dcut
@@ -193,8 +192,8 @@ theorem R_off {v : ℤ → ℝ} {n : ℕ} {l : ℤ}
   have hs := split_len v l hi'
   have hc : cut (len v l i) * cut (len v (l+i) (n-i)) = cut (len v l n) := by
     rcases h with h|h
-    · have h₁ : 0 ≤ len v l i := sub_nonneg.mpr (hv _ _ le_rfl (by omega))
-      have h₂ : 0 ≤ len v (l+i) (n-i) := sub_nonneg.mpr (hv _ _ (by omega) (by omega))
+    · have h₁ : 0 ≤ len v l i := sub_nonneg.mpr (hv _ _ le_rfl (by omega) (by omega))
+      have h₂ : 0 ≤ len v (l+i) (n-i) := sub_nonneg.mpr (hv _ _ (by omega) (by omega) (by omega))
       rw [cut_one h.le,cut_one (show len v l i ≤ 2 by linarith),
         cut_one (show len v (l+i) (n-i) ≤ 2 by linarith),one_mul]
     · rw [cut_zero (show 3 ≤ len v l n by linarith)]
@@ -203,7 +202,13 @@ theorem R_off {v : ℤ → ℝ} {n : ℕ} {l : ℤ}
       rw [cut_zero (show 3 ≤ len v (l+i) (n-i) by linarith),mul_zero]
   rw [hc,sub_self,zero_smul,smul_zero]
 
-theorem S_off {v : ℤ → ℝ} {n : ℕ} {l : ℤ} (hv : Monotone v)
+theorem R_off {v : ℤ → ℝ} {n : ℕ} {l : ℤ}
+    (hv : ∀ i j : ℤ, l ≤ i → i ≤ j → v i ≤ v j)
+    (h : len v l n < 2 ∨ 6 < len v l n) : R C b v n l = 0 :=
+  R_off_of_locally_ordered C b (fun i j hi hij _ => hv i j hi hij) h
+
+theorem S_off_of_locally_ordered {v : ℤ → ℝ} {n : ℕ} {l : ℤ}
+    (hv : ∀ i j : ℤ, l ≤ i → i ≤ j → j ≤ l+n → v i ≤ v j)
     (h : len v l n < 2 ∨ 9 < len v l n) : S C b v n l = 0 := by
   have hr : len v l n < 2 ∨ 6 < len v l n := h.imp_right (by intro; linarith)
   have hd : oldD l (fun x => R C b x n l) v = 0 := by
@@ -211,24 +216,30 @@ theorem S_off {v : ℤ → ℝ} {n : ℕ} {l : ℤ} (hv : Monotone v)
     refine Finset.sum_eq_zero fun i hi => ?_
     have hil := (Finset.mem_filter.mp hi).2
     have he (x : ℝ) : R C b (update v i x) n l = 0 := by
-      apply R_off
-      · intro j k hj hk
+      apply R_off_of_locally_ordered
+      · intro j k hj hk hl
         rw [update_of_ne (show j ≠ i by omega),update_of_ne (show k ≠ i by omega)]
-        exact hv hk
+        exact hv j k hj hk hl
       · unfold len
         rw [update_of_ne (show l + (n:ℤ) ≠ i by omega),update_of_ne hil.ne']
         exact hr
     simp only [pd,he,Gr.zero_apply,deriv_const,smul_zero]
-  rw [S,hd,R_off C b (fun _ _ _ h => hv h) hr,mul_zero,add_zero,smul_zero,zero_add]
+  rw [S,hd,R_off_of_locally_ordered C b hv hr,mul_zero,add_zero,smul_zero,zero_add]
   refine Finset.sum_eq_zero fun i hi => ?_
   have hs := split_len v l (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
   rcases le_or_gt 3 (len v l i) with h'|h'
   · rw [cut_zero h',zero_smul,smul_zero]
-  have h₁ : 0 ≤ len v l i := sub_nonneg.mpr (hv (by omega))
+  have hm := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
+  have h₁ : 0 ≤ len v l i := sub_nonneg.mpr (hv _ _ le_rfl (by omega) (by omega))
   have h₂ : len v (l+i) (n-i) < 2 ∨ 6 < len v (l+i) (n-i) := by
     rcases h with h|h
     · left; linarith
     right; linarith
-  rw [R_off C b (fun _ _ _ h => hv h) h₂,mul_zero,smul_zero,smul_zero]
+  rw [R_off_of_locally_ordered C b (fun j k hj hk hl => hv j k (by omega) hk (by omega)) h₂,
+    mul_zero,smul_zero,smul_zero]
+
+theorem S_off {v : ℤ → ℝ} {n : ℕ} {l : ℤ} (hv : Monotone v)
+    (h : len v l n < 2 ∨ 9 < len v l n) : S C b v n l = 0 :=
+  S_off_of_locally_ordered C b (fun _ _ _ hij _ => hv hij) h
 
 end Bost.An.Kernel

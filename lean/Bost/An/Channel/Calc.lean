@@ -1,28 +1,22 @@
-import Bost.An.Channel.Defs
+module
 
-/-!
-# Directional calculus for functions of finitely supported vectors
+public import Bost.An.Channel.Defs
 
-`Sm F`: the restriction of `F` to every finite coordinate space is smooth.  `Dd J F` is the derivative
-in the direction `J`.  `Db n B g F` says that all iterated derivatives of `F` of order `≤ n` in jump
-directions are bounded by `B * g` at probability vectors.
--/
+@[expose] public section
 
 open scoped BigOperators ContDiff
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 noncomputable section
 
 namespace Bost.An
 
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
-/-- The inclusion of a finite coordinate space. -/
 def emb (S : Finset H) (x : S → ℝ) : H →₀ ℝ := ∑ h : S, Finsupp.single h.1 (x h)
 
 open Classical in
+omit [Group H] in
 theorem emb_apply (S : Finset H) (x : S → ℝ) (h : H) :
     emb S x h = if hh : h ∈ S then x ⟨h, hh⟩ else 0 := by
   unfold emb
@@ -39,6 +33,7 @@ theorem emb_apply (S : Finset H) (x : S → ℝ) (h : H) :
     rw [Finsupp.single_apply, ite_eq_right]
     intro h1; exact hh (h1 ▸ b.2)
 
+omit [Group H] in
 theorem emb_restrict {S : Finset H} {P : H →₀ ℝ} (hP : P.support ⊆ S) :
     emb S (fun h => P h) = P := by
   classical
@@ -48,6 +43,7 @@ theorem emb_restrict {S : Finset H} {P : H →₀ ℝ} (hP : P.support ⊆ S) :
   · rfl
   · exact (Finsupp.notMem_support_iff.1 fun h1 => hh (hP h1)).symm
 
+omit [Group H] in
 theorem emb_support (S : Finset H) (x : S → ℝ) : (emb S x).support ⊆ S := by
   classical
   intro h hh
@@ -55,19 +51,18 @@ theorem emb_support (S : Finset H) (x : S → ℝ) : (emb S x).support ⊆ S := 
   rw [Finsupp.mem_support_iff, emb_apply, dite_eq_right h1] at hh
   exact hh rfl
 
+omit [Group H] in
 theorem contDiff_emb (S : Finset H) (h : H) : ContDiff ℝ ∞ fun x : S → ℝ => emb S x h := by
   classical
   by_cases hh : h ∈ S
   · simp only [emb_apply, dite_eq_left hh]; fun_prop
   · simp only [emb_apply, dite_eq_right hh]; fun_prop
 
-/-- Smooth on every finite coordinate space. -/
 def Sm (F : (H →₀ ℝ) → ℝ) : Prop := ∀ S : Finset H, ContDiff ℝ ∞ fun x : S → ℝ => F (emb S x)
 
-/-- The directional derivative. -/
 def Dd (J : H →₀ ℝ) (F : (H →₀ ℝ) → ℝ) (P : H →₀ ℝ) : ℝ := deriv (fun t : ℝ => F (P + t • J)) 0
 
-/-- Smoothness after a map all of whose coordinates are smooth. -/
+omit [Group H] in
 theorem Sm.comp_map {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : (H →₀ ℝ) → ℝ}
     (hF : Sm F) (S : Finset H) (m : E → H →₀ ℝ) (hm : ∀ e, (m e).support ⊆ S)
     (hs : ∀ h, ContDiff ℝ ∞ fun e => m e h) : ContDiff ℝ ∞ fun e => F (m e) := by
@@ -78,6 +73,7 @@ theorem Sm.comp_map {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : 
   rw [this]
   exact (hF S).comp (contDiff_pi.2 fun h => hs h)
 
+omit [Group H] in
 theorem Sm.line {F : (H →₀ ℝ) → ℝ} (hF : Sm F) (P J : H →₀ ℝ) :
     ContDiff ℝ ∞ fun t : ℝ => F (P + t • J) := by
   classical
@@ -85,10 +81,12 @@ theorem Sm.line {F : (H →₀ ℝ) → ℝ} (hF : Sm F) (P J : H →₀ ℝ) :
   · exact Finsupp.support_add.trans (Finset.union_subset_union le_rfl Finsupp.support_smul)
   · simp only [Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]; fun_prop
 
+omit [Group H] in
 theorem Sm.hasDerivAt {F : (H →₀ ℝ) → ℝ} (hF : Sm F) (P J : H →₀ ℝ) :
     HasDerivAt (fun t : ℝ => F (P + t • J)) (Dd J F P) 0 :=
   ((hF.line P J).differentiable (by simp)).differentiableAt.hasDerivAt
 
+omit [Group H] in
 theorem Sm.Dd {F : (H →₀ ℝ) → ℝ} (hF : Sm F) (J : H →₀ ℝ) : Sm (Dd J F) := by
   classical
   intro S
@@ -109,44 +107,56 @@ theorem Sm.Dd {F : (H →₀ ℝ) → ℝ} (hF : Sm F) (J : H →₀ ℝ) : Sm (
   exact ((h2.fderiv_right (m := ∞) (by simp)).comp (contDiff_id.prodMk contDiff_const)).clm_apply
     contDiff_const
 
+omit [Group H] in
 theorem Sm.const (c : ℝ) : Sm (fun _ : H →₀ ℝ => c) := fun _ => contDiff_const
 
+omit [Group H] in
 theorem Sm.add {F G : (H →₀ ℝ) → ℝ} (hF : Sm F) (hG : Sm G) : Sm fun P => F P + G P :=
   fun S => (hF S).add (hG S)
 
+omit [Group H] in
 theorem Sm.mul {F G : (H →₀ ℝ) → ℝ} (hF : Sm F) (hG : Sm G) : Sm fun P => F P * G P :=
   fun S => (hF S).mul (hG S)
 
+omit [Group H] in
 theorem Sm.comp {F : (H →₀ ℝ) → ℝ} {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (hF : Sm F) :
     Sm fun P => φ (F P) := fun S => hφ.comp (hF S)
 
+omit [Group H] in
 theorem Sm.inv {F : (H →₀ ℝ) → ℝ} (hF : Sm F) (h0 : ∀ P, F P ≠ 0) : Sm fun P => (F P)⁻¹ :=
   fun S => (hF S).inv fun _ => h0 _
 
+omit [Group H] in
 theorem Sm.pow {F : (H →₀ ℝ) → ℝ} (hF : Sm F) (m : ℕ) : Sm fun P => F P ^ m :=
   fun S => (hF S).pow m
 
+omit [Group H] in
 theorem Sm.sum {ι : Type*} {s : Finset ι} {f : ι → (H →₀ ℝ) → ℝ} (h : ∀ i ∈ s, Sm (f i)) :
     Sm fun P => ∑ i ∈ s, f i P := fun S => ContDiff.sum fun i hi => h i hi S
 
+omit [Group H] in
 theorem Dd_const (J : H →₀ ℝ) (c : ℝ) (P : H →₀ ℝ) : Dd J (fun _ => c) P = 0 := by simp [Dd]
 
+omit [Group H] in
 theorem Dd_add {F G : (H →₀ ℝ) → ℝ} (hF : Sm F) (hG : Sm G) (J P : H →₀ ℝ) :
     Dd J (fun P => F P + G P) P = Dd J F P + Dd J G P :=
   ((hF.hasDerivAt P J).add (hG.hasDerivAt P J)).deriv
 
+omit [Group H] in
 theorem Dd_mul {F G : (H →₀ ℝ) → ℝ} (hF : Sm F) (hG : Sm G) (J P : H →₀ ℝ) :
     Dd J (fun P => F P * G P) P = Dd J F P * G P + F P * Dd J G P := by
   have h := ((hF.hasDerivAt P J).mul (hG.hasDerivAt P J)).deriv
   simp only [zero_smul, add_zero] at h
   exact h
 
+omit [Group H] in
 theorem Dd_comp {F : (H →₀ ℝ) → ℝ} {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) (hF : Sm F) (J P : H →₀ ℝ) :
     Dd J (fun P => φ (F P)) P = deriv φ (F P) * Dd J F P := by
   have h1 : HasDerivAt φ (deriv φ (F P)) (F (P + (0 : ℝ) • J)) := by
     simpa using ((hφ.differentiable (by simp)) (F P)).hasDerivAt
   exact (h1.comp (0 : ℝ) (hF.hasDerivAt P J)).deriv
 
+omit [Group H] in
 theorem Dd_inv {F : (H →₀ ℝ) → ℝ} (hF : Sm F) (h0 : ∀ P, F P ≠ 0) (J P : H →₀ ℝ) :
     Dd J (fun P => (F P)⁻¹) P = -(Dd J F P * ((F P)⁻¹ * (F P)⁻¹)) := by
   have := ((hF.hasDerivAt P J).inv (h0 _)).deriv
@@ -154,17 +164,19 @@ theorem Dd_inv {F : (H →₀ ℝ) → ℝ} (hF : Sm F) (h0 : ∀ P, F P ≠ 0) 
   erw [this]
   simp [pow_two, div_eq_mul_inv]
 
+omit [Group H] in
 theorem Dd_pow {F : (H →₀ ℝ) → ℝ} (hF : Sm F) (m : ℕ) (J P : H →₀ ℝ) :
     Dd J (fun P => F P ^ m) P = m * F P ^ (m - 1) * Dd J F P := by
   have h := ((hF.hasDerivAt P J).pow m).deriv
   simp only [zero_smul, add_zero] at h
   exact h
 
+omit [Group H] in
 theorem Dd_sum {ι : Type*} {s : Finset ι} {f : ι → (H →₀ ℝ) → ℝ} (h : ∀ i ∈ s, Sm (f i))
     (J P : H →₀ ℝ) : Dd J (fun P => ∑ i ∈ s, f i P) P = ∑ i ∈ s, Dd J (f i) P :=
   (HasDerivAt.fun_sum fun i hi => (h i hi).hasDerivAt P J).deriv
 
-/-- A nonnegative function has zero derivatives at its zeros. -/
+omit [Group H] in
 theorem Dd_eq_zero {F : (H →₀ ℝ) → ℝ} (h0 : ∀ P, 0 ≤ F P) (J : H →₀ ℝ) {P : H →₀ ℝ} (h : F P = 0) :
     Dd J F P = 0 := by
   apply IsLocalMin.deriv_eq_zero
@@ -172,12 +184,10 @@ theorem Dd_eq_zero {F : (H →₀ ℝ) → ℝ} (h0 : ∀ P, 0 ≤ F P) (J : H �
   intro t
   simpa [h] using h0 _
 
-/-! ### Locally finite families -/
-
-/-- On each finite coordinate space only finitely many members are nonzero. -/
 def LF {ι : Type*} (f : ι → (H →₀ ℝ) → ℝ) : Prop :=
   ∀ S : Finset H, ∃ T : Finset ι, ∀ P : H →₀ ℝ, P.support ⊆ S → ∀ i, i ∉ T → f i P = 0
 
+omit [Group H] in
 theorem LF.Dd {ι : Type*} {f : ι → (H →₀ ℝ) → ℝ} (hf : LF f) (J : H →₀ ℝ) :
     LF fun i => Dd J (f i) := by
   classical
@@ -190,6 +200,7 @@ theorem LF.Dd {ι : Type*} {f : ι → (H →₀ ℝ) → ℝ} (hf : LF f) (J : 
     exact Finsupp.support_add.trans (Finset.union_subset_union hP Finsupp.support_smul)
   simp [Bost.An.Dd, this]
 
+omit [Group H] in
 theorem LF.finite {ι : Type*} {f : ι → (H →₀ ℝ) → ℝ} (hf : LF f) (P : H →₀ ℝ) :
     (Function.support fun i => f i P).Finite := by
   obtain ⟨T, hT⟩ := hf P.support
@@ -197,6 +208,7 @@ theorem LF.finite {ι : Type*} {f : ι → (H →₀ ℝ) → ℝ} (hf : LF f) (
   by_contra h
   exact hi (hT P subset_rfl i h)
 
+omit [Group H] in
 theorem Sm.finsum {ι : Type*} {f : ι → (H →₀ ℝ) → ℝ} (hf : LF f) (h : ∀ i, Sm (f i)) :
     Sm fun P => ∑ᶠ i, f i P := by
   intro S
@@ -210,6 +222,7 @@ theorem Sm.finsum {ι : Type*} {f : ι → (H →₀ ℝ) → ℝ} (hf : LF f) (
   rw [this]
   exact ContDiff.sum fun i _ => h i S
 
+omit [Group H] in
 theorem Dd_finsum {ι : Type*} {f : ι → (H →₀ ℝ) → ℝ} (hf : LF f) (h : ∀ i, Sm (f i))
     (J P : H →₀ ℝ) : Dd J (fun P => ∑ᶠ i, f i P) P = ∑ᶠ i, Dd J (f i) P := by
   classical
@@ -231,8 +244,6 @@ theorem Dd_finsum {ι : Type*} {f : ι → (H →₀ ℝ) → ℝ} (hf : LF f) (
     simp [Dd, this]
   rw [h2, ← Dd_sum (fun i _ => h i)]
   simp only [Dd, h1]
-
-/-! ### Translations -/
 
 theorem tr_apply (g : H) (P : H →₀ ℝ) (h : H) : tr g P h = P (g⁻¹ * h) := by
   have := Finsupp.mapDomain_apply_of_injective (mul_right_injective g) P (g⁻¹ * h)
@@ -266,50 +277,54 @@ theorem Dd_tr (F : (H →₀ ℝ) → ℝ) (g : H) (J P : H →₀ ℝ) :
     Dd J (fun P => F (tr g P)) P = Dd (tr g J) F (tr g P) := by
   simp only [Dd, tr_add_smul]
 
-/-! ### Bounds for iterated derivatives -/
-
-/-- All iterated derivatives of order `≤ n` in jump directions are bounded by `B * g` at probability
-vectors. -/
 def Db : ℕ → ℝ → ((H →₀ ℝ) → ℝ) → ((H →₀ ℝ) → ℝ) → Prop
   | 0, B, g, F => ∀ P, IsProb P → |F P| ≤ B * g P
   | n + 1, B, g, F => (∀ P, IsProb P → |F P| ≤ B * g P) ∧ ∀ h h', Db n B g (Dd (jump h h') F)
 
+omit [Group H] in
 theorem Db.zero {n : ℕ} {B : ℝ} {g F : (H →₀ ℝ) → ℝ} (h : Db n B g F) :
     ∀ P, IsProb P → |F P| ≤ B * g P := by
   cases n with
   | zero => exact h
   | succ n => exact h.1
 
+omit [Group H] in
 theorem Db.weaken {B B' : ℝ} {g g' : (H →₀ ℝ) → ℝ} (hg : ∀ P, IsProb P → B * g P ≤ B' * g' P) :
     ∀ {n : ℕ} {F : (H →₀ ℝ) → ℝ}, Db n B g F → Db n B' g' F
   | 0, _, h => fun P hP => (h P hP).trans (hg P hP)
   | _ + 1, _, h => ⟨fun P hP => (h.1 P hP).trans (hg P hP), fun a b => (h.2 a b).weaken hg⟩
 
+omit [Group H] in
 theorem Db.mono_const {B B' : ℝ} {g : (H →₀ ℝ) → ℝ} (hg : ∀ P, IsProb P → 0 ≤ g P) (hB : B ≤ B')
     {n : ℕ} {F : (H →₀ ℝ) → ℝ} (h : Db n B g F) : Db n B' g F :=
   h.weaken fun P hP => mul_le_mul_of_nonneg_right hB (hg P hP)
 
+omit [Group H] in
 theorem Db.pred {B : ℝ} {g : (H →₀ ℝ) → ℝ} :
     ∀ {n : ℕ} {F : (H →₀ ℝ) → ℝ}, Db (n + 1) B g F → Db n B g F
   | 0, _, h => h.1
   | _ + 1, _, h => ⟨h.1, fun a b => (h.2 a b).pred⟩
 
+omit [Group H] in
 theorem Db.congr {B : ℝ} {g F G : (H →₀ ℝ) → ℝ} {n : ℕ} (h : Db n B g F) (e : ∀ P, G P = F P) :
     Db n B g G := by
   rwa [show G = F from funext e]
 
+omit [Group H] in
 theorem Db.zeroFun {B : ℝ} {g : (H →₀ ℝ) → ℝ} (hB : ∀ P, IsProb P → 0 ≤ B * g P) :
     ∀ n : ℕ, Db n B g (fun _ => 0)
   | 0 => fun P hP => by simpa using hB P hP
   | n + 1 => ⟨fun P hP => by simpa using hB P hP, fun a b =>
       (Db.zeroFun hB n).congr fun P => Dd_const _ _ _⟩
 
+omit [Group H] in
 theorem Db.constFun {B c : ℝ} {g : (H →₀ ℝ) → ℝ} (hB : ∀ P, IsProb P → |c| ≤ B * g P) :
     ∀ n : ℕ, Db n B g (fun _ => c)
   | 0 => fun P hP => hB P hP
-  | n + 1 => ⟨fun P hP => hB P hP, fun a b =>
-      (Db.zeroFun (fun P hP => (abs_nonneg c).trans (hB P hP)) n).congr fun P => Dd_const _ _ _⟩
+  | n + 1 => ⟨fun P hP => hB P hP, fun _ _ =>
+      (Db.zeroFun (fun P hP => (abs_nonneg c).trans (hB P hP)) n).congr fun _ => Dd_const _ _ _⟩
 
+omit [Group H] in
 theorem Db.add {B B' : ℝ} {g : (H →₀ ℝ) → ℝ} :
     ∀ {n : ℕ} {F G : (H →₀ ℝ) → ℝ}, Sm F → Sm G → Db n B g F → Db n B' g G →
       Db n (B + B') g fun P => F P + G P
@@ -319,6 +334,7 @@ theorem Db.add {B B' : ℝ} {g : (H →₀ ℝ) → ℝ} :
       rw [add_mul]; exact (abs_add_le _ _).trans (add_le_add (h.1 P hP) (h'.1 P hP)), fun a b =>
       (Db.add (hF.Dd _) (hG.Dd _) (h.2 a b) (h'.2 a b)).congr fun P => Dd_add hF hG _ _⟩
 
+omit [Group H] in
 theorem Db.mul {B B' : ℝ} (hB : 0 ≤ B) (hB' : 0 ≤ B') {g g' : (H →₀ ℝ) → ℝ}
     (hg : ∀ P, IsProb P → 0 ≤ g P) (hg' : ∀ P, IsProb P → 0 ≤ g' P) :
     ∀ {n : ℕ} {F G : (H →₀ ℝ) → ℝ}, Sm F → Sm G → Db n B g F → Db n B' g' G →
@@ -345,6 +361,7 @@ theorem Db.mul {B B' : ℝ} (hB : 0 ≤ B) (hB' : 0 ≤ B') {g g' : (H →₀ �
         (fun P => Dd_mul hF hG (jump a b) P)
       rwa [← two_mul, ← mul_assoc, ← pow_succ'] at h3
 
+omit [Group H] in
 theorem Db.finsum {ι : Type*} {B : ℝ} {g : ι → (H →₀ ℝ) → ℝ}
     (hg : ∀ P, IsProb P → (Function.support fun i => g i P).Finite) :
     ∀ {n : ℕ} {f : ι → (H →₀ ℝ) → ℝ}, LF f → (∀ i, Sm (f i)) → (∀ i, Db n B (g i) (f i)) →
@@ -367,6 +384,7 @@ theorem Db.finsum {ι : Type*} {B : ℝ} {g : ι → (H →₀ ℝ) → ℝ}
     exact (ih (hf.Dd _) (fun i => (hs i).Dd _) fun i => (h i).2 a b).congr
       fun P => Dd_finsum hf hs _ _
 
+omit [Group H] in
 theorem Db.sum {ι : Type*} [Fintype ι] {B : ℝ} {g : ι → (H →₀ ℝ) → ℝ} {n : ℕ}
     {f : ι → (H →₀ ℝ) → ℝ} (hs : ∀ i, Sm (f i)) (h : ∀ i, Db n B (g i) (f i)) :
     Db n B (fun P => ∑ i, g i P) fun P => ∑ i, f i P := by
@@ -374,8 +392,7 @@ theorem Db.sum {ι : Type*} [Fintype ι] {B : ℝ} {g : ι → (H →₀ ℝ) �
     (fun _ => ⟨Finset.univ, fun _ _ i hi => absurd (Finset.mem_univ i) hi⟩) hs h
   simpa only [finsum_eq_sum_of_fintype] using this
 
-/-- Composition with a functional whose derivatives in jump directions are constants of absolute value
-at most one. -/
+omit [Group H] in
 theorem Db.comp_lin {E : (H →₀ ℝ) → ℝ} (hE : Sm E) (c : H → H → ℝ) (hc : ∀ h h', |c h h'| ≤ 1)
     (hD : ∀ h h' P, Dd (jump h h') E P = c h h') {B : ℝ} {g : (H →₀ ℝ) → ℝ} :
     ∀ {n : ℕ} {φ : ℝ → ℝ}, ContDiff ℝ ∞ φ →
@@ -401,7 +418,7 @@ theorem Db.comp_lin {E : (H →₀ ℝ) → ℝ} (hE : Sm E) (c : H → H → �
         _ ≤ _ := by rw [one_mul]; exact h1
     · rw [Dd_comp hφ hE, hD, mul_comm]
 
-/-- Inverses. -/
+omit [Group H] in
 theorem Db.inv (n : ℕ) : ∃ (K : ℝ) (k : ℕ), 1 ≤ K ∧ ∀ (B : ℝ) (Z : (H →₀ ℝ) → ℝ), 1 ≤ B → Sm Z →
     (∀ P, 0 < Z P) → Db n B Z Z → Db n (K * B ^ k) (fun P => (Z P)⁻¹) fun P => (Z P)⁻¹ := by
   induction n with
@@ -444,7 +461,7 @@ theorem Db.inv (n : ℕ) : ∃ (K : ℝ) (k : ℕ), 1 ≤ K ∧ ∀ (B : ℝ) (Z
       field_simp
       ring
 
-/-- Functions with controlled logarithmic derivatives. -/
+omit [Group H] in
 theorem Db.logDeriv (n : ℕ) : ∃ (K : ℝ) (k : ℕ), 1 ≤ K ∧ ∀ (B : ℝ) (G : (H →₀ ℝ) → ℝ)
     (F : H → H → (H →₀ ℝ) → ℝ), 1 ≤ B → Sm G → (∀ P, 0 < G P) → (∀ h h', Sm (F h h')) →
     (∀ h h' P, Dd (jump h h') G P = F h h' P * G P) →
@@ -478,15 +495,15 @@ theorem Db.tr {B : ℝ} {g : (H →₀ ℝ) → ℝ} (a : H) :
   | _ + 1, _, h => ⟨fun P hP => h.1 _ (isProb_tr hP a), fun b c =>
       ((h.2 (a * b) (a * c)).tr a).congr fun P => by rw [Dd_tr, tr_jump]⟩
 
-/-! ### The iterated derivatives of fields -/
-
-theorem dirD_append {Λ : Type} (Y : (H →₀ ℝ) → Λ → ℝ) (Js : List (H →₀ ℝ)) (J P : H →₀ ℝ) (o : Λ) :
+omit [Group H] in
+theorem dirD_append {Λ : Type*} (Y : (H →₀ ℝ) → Λ → ℝ) (Js : List (H →₀ ℝ)) (J P : H →₀ ℝ) (o : Λ) :
     dirD Y (Js ++ [J]) P o = dirD (fun P o => Dd J (fun P => Y P o) P) Js P o := by
   induction Js generalizing P with
   | nil => rfl
   | cons J' Js ih => simp only [List.cons_append, dirD, ih]
 
-theorem dirD_le {Λ : Type} {B : ℝ} {g : (H →₀ ℝ) → ℝ} (o : Λ) :
+omit [Group H] in
+theorem dirD_le {Λ : Type*} {B : ℝ} {g : (H →₀ ℝ) → ℝ} (o : Λ) :
     ∀ {n : ℕ} {Y : (H →₀ ℝ) → Λ → ℝ}, Db n B g (fun P => Y P o) → ∀ js : List (H × H),
       js.length ≤ n → ∀ P, IsProb P → |dirD Y (js.map fun j => jump j.1 j.2) P o| ≤ B * g P := by
   intro n

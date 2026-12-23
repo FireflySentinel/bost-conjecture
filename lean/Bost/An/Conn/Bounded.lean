@@ -1,6 +1,9 @@
-import Bost.An.Conn.Point
+module
 
-/-! # Bounds on directional derivatives of the final evaluation -/
+public import Bost.An.Conn.Point
+
+@[expose] public section
+
 open MeasureTheory Filter
 noncomputable section
 namespace Bost.An.Cn.Var

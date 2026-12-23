@@ -1,19 +1,15 @@
-import Bost.DL.Proper
-import Bost.DL.Topology
+module
 
-/-!
-# Simplices of the two-sided bar construction
+public import Bost.DL.Proper
+public import Bost.DL.Topology
 
-Use cumulative coordinates on a chain of diagrams. A point of its simplex
-is an antitone function to the unit interval with maximum one. For each
-arrow we take the largest coordinate of a vertex containing it.
--/
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 open Classical
 

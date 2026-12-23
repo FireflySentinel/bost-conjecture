@@ -1,11 +1,14 @@
-import Bost.An.Ops.NodeD
+module
 
-/-! # Choosing coordinates for the diagonal derivative -/
+public import Bost.An.Ops.NodeD
+
+@[expose] public section
+
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops.Node
 open Gr space Kernel
-variable {H : Type} {x : Node H} {S : Finset ℤ} {k : ℤ}
+variable {H : Type*} {x : Node H} {S : Finset ℤ} {k : ℤ}
 
 structure Neighborhood (x : Node H) (S : Finset ℤ) (k : ℤ) : Prop where
   old : ∀ i ∈ S, i ≤ x.l

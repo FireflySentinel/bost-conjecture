@@ -1,4 +1,9 @@
-import Bost.Strict.Equiv
+module
+
+public import Bost.Strict.Equiv
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,9 +15,7 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
-
 
 def Model.bright (p : Model 𝕜 G ι) :=
   clip (2*(∑ i, p.weight i)/p.δ - 3/2)

@@ -1,4 +1,9 @@
-import Bost.Strict.Smash
+module
+
+public import Bost.Strict.Smash
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

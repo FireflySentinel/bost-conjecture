@@ -1,6 +1,9 @@
-import Bost.An.Grass
+module
 
-/-! # Interior product on exterior series -/
+public import Bost.An.Grass
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Gr
 variable {A : Type*} [Ring A]

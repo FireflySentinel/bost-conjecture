@@ -1,10 +1,14 @@
-import Bost.An.Rows.FaceIntegral
+module
+
+public import Bost.An.Rows.FaceIntegral
+
+@[expose] public section
 
 noncomputable section
 open Function
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   {F : State H A} {I J : Finset ℤ}
 
 theorem degen_lifts (hi : ∀ i ∈ I, i ≤ 0) :

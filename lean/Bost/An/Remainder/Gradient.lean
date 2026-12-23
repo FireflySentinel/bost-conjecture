@@ -1,11 +1,14 @@
-import Bost.An.Ops.WordR
+module
 
-/-! # The derivative of the cutoff on the curvature series -/
+public import Bost.An.Ops.WordR
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A} {x y : Node H} {S : Finset ℤ} {n : ℕ}
 
 def gradKField (C : Conn H) (n : ℕ) : Field H := fun l y =>
@@ -40,7 +43,7 @@ theorem gradK_move (u : relative C p) (hx : x.Tail) (hy : (tree p).Reach n x y)
   have hnot : x.l ∉ I ∪ extra x.l n := by simp [hl,extra]
   have hd : (Word.K C n x.l y * dv (x.l+n)) =
       (-1:ℤ)^(n+2) • (dv (x.l+n) * Word.K C n x.l y) := by
-    rw [← bar_bar (Word.K C n x.l y)] -- move the right generator across K
+    rw [← bar_bar (Word.K C n x.l y)]
     rw [bar_mul_dv,bar_bar,show bar (Word.K C n x.l y) = _ from
       (degree_K C y.tame y.v n x.l).parity,mul_smul_comm]
   rw [Gr.mul_congr (fun _ _ => rfl) (fun J hj => slope ht u J

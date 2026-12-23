@@ -1,15 +1,14 @@
-import Bost.An.Scalar.Differential
+module
 
-/-!
-# Exponential bounds on the terms in the universal recursion
--/
+public import Bost.An.Scalar.Differential
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Scalar
 open Gr Kernel
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
-/-- A common bound for the number of terms and the number after differentiating. -/
 def terms (m : ℕ) := 2^(m+1) * Univ.count m
 
 theorem terms_zero : terms 0 = 4 := by norm_num [terms,Univ.count]
@@ -39,7 +38,6 @@ theorem terms_le (m : ℕ) : (terms m : ℝ) ≤ 16 ^ (m+1) := by
 namespace Frame
 variable (F : Frame H)
 
-/-- Bounds for one differentiation or one connection coefficient. -/
 structure Auxiliary : Prop where
   pdM : ∀ k s i j, |Conn.pd (fun w => F.C.M w F.b s i j) k F.v| ≤ F.P / 9
   pdB : ∀ k s i, |Conn.pd (fun w => F.C.beta w F.b s i) k F.v| ≤ F.P / 9

@@ -1,6 +1,9 @@
-import Bost.DL.BarComparison
+module
 
-/-! # Assembly on the flag resolution -/
+public import Bost.DL.BarComparison
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL

@@ -1,4 +1,9 @@
-import Bost.Strict.Surject
+module
+
+public import Bost.Strict.Surject
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

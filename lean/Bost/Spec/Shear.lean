@@ -1,5 +1,11 @@
-import Bost.KRadial
-/-! # Replacing the second idempotent by a fixed base point -/
+module
+
+public import Definitions.Spec.Shear
+
+public import Bost.KRadial
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -9,19 +15,11 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
 
 open Matrix
 
-/-- Matrices over `ℓ¹(G; 𝕜)`. -/
 abbrev Mat (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G] (ι : Type) :=
   Matrix ι ι (Ell1 G 𝕜)
 
 section Algebra
 variable {A : Type*} [Ring A]
-
-/-- The block matrix `[[1, x], [0, 1]]`. -/
-def upper (x : Matrix ι ι A) : Matrix (ι ⊕ ι) (ι ⊕ ι) A := fromBlocks 1 x 0 1
-/-- The block matrix `[[1, 0], [x, 1]]`. -/
-def lower (x : Matrix ι ι A) : Matrix (ι ⊕ ι) (ι ⊕ ι) A := fromBlocks 1 0 x 1
-/-- The product of three shears. It is `[[0, -1], [1, 0]]` at `x = 1`. -/
-def turn (x : Matrix ι ι A) := upper (-x) * lower x * upper (-x)
 
 @[simp] theorem upper_cancel (x : Matrix ι ι A) : upper x * upper (-x) = 1 := by
   simp [upper,fromBlocks_multiply,fromBlocks_one]
@@ -47,14 +45,8 @@ theorem turn_idem {x : Matrix ι ι A} (h : x*x=x) :
     turn x = fromBlocks (1-x) (-x) x (1-x) := by
   simp [turn,upper,lower,fromBlocks_multiply,h,sub_eq_add_neg,add_mul,add_comm]
 
-/-- The projection `diag(1, 0)`, the reference idempotent. -/
-def base (ι : Type) [DecidableEq ι] (A : Type*) [Ring A] : Matrix (ι ⊕ ι) (ι ⊕ ι) A :=
-  fromBlocks (1 : Matrix ι ι A) 0 0 0
-
 end Algebra
 
-/-- The conjugate of `diag(p, 1 - q)` by `turn (s • (1 - q))`. At `s = 1` it represents the difference
-`[p] - [q]`, and it is the reference idempotent when `p = q`. -/
 def conjugate (s : ℝ) (p q : Mat 𝕜 G ι) :=
   turn (s • (1-q)) * fromBlocks p 0 0 (1-q) * turn (-(s • (1-q)))
 

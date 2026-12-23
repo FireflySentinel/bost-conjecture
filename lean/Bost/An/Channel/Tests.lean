@@ -1,6 +1,9 @@
-import Bost.An.Channel.Sampling
+module
 
-/-! # The two families of tests and their common finite alphabet -/
+public import Bost.An.Channel.Sampling
+
+@[expose] public section
+
 open Set
 noncomputable section
 namespace Bost.An.Ch

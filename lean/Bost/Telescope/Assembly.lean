@@ -1,8 +1,11 @@
-import Bost.Telescope.Natural
-import Bost.OrHom.Assembly
-import Bost.BottInst
+module
 
-/-! # Assembly as a direct limit of ordinary homotopy group maps -/
+public import Bost.Telescope.Natural
+public import Bost.OrHom.Assembly
+public import Bost.BottInst
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -19,13 +22,7 @@ open GenLoop
 variable {A : Type*} [AddCommGroup A]
 variable [NeZero (BottData.d 𝕜)]
 
-instance : NeZero (BottData.d ℂ) := ⟨by change (1 : ℕ) ≠ 0; decide⟩
-instance : NeZero (BottData.d ℝ) := ⟨by change (7 : ℕ) ≠ 0; decide⟩
-instance : NeZero (BottData.c ℂ) := ⟨by change (1 : ℕ) ≠ 0; decide⟩
-instance : NeZero (BottData.c ℝ) := ⟨by change (8 : ℕ) ≠ 0; decide⟩
-
 variable (𝕜 G j) in
-/-- Collapse of the proper simplex, applied at each matrix size. -/
 def assembly : Limit 𝕜 G (Proper.Simplex G) j →+ Limit 𝕜 G Pt j :=
   induced 𝕜 j (OrHom.collapse G (Proper.Simplex G))
 

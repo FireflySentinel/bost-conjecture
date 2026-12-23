@@ -1,5 +1,10 @@
-import Bost.Loc.Finish
-import Bost.Loc.Control
+module
+
+public import Bost.Loc.Finish
+public import Bost.Loc.Control
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -8,7 +13,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι :
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type} [TopologicalSpace V] [TopologicalSpace W]
-
 
 theorem Stage.lift {r a b : ℕ} (h : Control 𝕜 m r C B δ e)
     (d : Stage 𝕜 G Pt (V × (Fin b → BR 𝕜)) ι m n B δ e) (hn : n + r = m+1)
@@ -29,4 +33,3 @@ theorem Stage.lift {r a b : ℕ} (h : Control 𝕜 m r C B δ e)
     exact d.cls_step _ _ _ _ _ _ _ _
 
 end Bost.Loc
-

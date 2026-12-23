@@ -1,12 +1,15 @@
-import Bost.An.Conn.Raw
-import Bost.An.Conn.Layer
+module
 
-/-! # Smoothness and curvature of the full connection -/
+public import Bost.An.Conn.Raw
+public import Bost.An.Conn.Layer
+
+@[expose] public section
+
 open scoped ContDiff
 open MeasureTheory Set
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H}
+variable {H : Type*} [Group H] {b : ℤ → H}
   {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [ProperSpace X]
 
 theorem Hs_smooth (d σ : ℝ) {x y : X → ℝ} (hx : ContDiff ℝ ∞ x) (hy : ContDiff ℝ ∞ y) :

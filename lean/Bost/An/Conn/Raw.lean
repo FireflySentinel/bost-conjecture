@@ -1,10 +1,13 @@
-import Bost.An.Conn.Path
-import Bost.An.Pf
+module
 
-/-! # The banded part of the curvature -/
+public import Bost.An.Conn.Path
+public import Bost.An.Pf
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] (L : WordLen H)
+variable {H : Type*} [Group H] (L : WordLen H)
 
 theorem K0_symm (r : ℝ) (x y : H) : K0 L r x y = K0 L r y x := by
   unfold K0
@@ -73,7 +76,7 @@ end Bost.An.Cn
 
 open MeasureTheory
 namespace Bost.An.Cn
-variable {H : Type} [Group H] (L : WordLen H)
+variable {H : Type*} [Group H] (L : WordLen H)
 
 theorem Hs_deriv (d σ x y : ℝ) :
     HasDerivAt (Hs d σ x) (psi y * Us d σ (y-x)) y := by
@@ -134,9 +137,8 @@ theorem raw_curvature {b : ℤ → H} (hb : Tame b) (r d : ℝ) (v : ℤ → ℝ
 end Bost.An.Cn
 
 namespace Bost.An.Cn
-variable {H : Type} [Group H] (L : WordLen H)
+variable {H : Type*} [Group H] (L : WordLen H)
 
-/-- The estimate (4.16) for arbitrary lists of observation times. -/
 theorem raw_product {r n : ℝ} (hr : 1 ≤ r) (hn : 0 < n)
     {v : ℤ → ℝ} (hv : Monotone v) (b : ℤ → H) (ss : List ℝ) (I : Finset ℤ)
     (hI : I.card = 2 * ss.length) :

@@ -1,7 +1,10 @@
-import Bost.Coeff.Point
-import Bost.Strict.Coefficients
+module
 
-/-! # Compatibility of transport with the Bott maps -/
+public import Bost.Coeff.Point
+public import Bost.Strict.Coefficients
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff
@@ -68,14 +71,17 @@ theorem upM_tensor (l : Slots ι → T) (p : Idems 𝕜 (Stab G o) Pt ι) (v : E
   rfl
 
 variable [TopologicalSpace T]
+omit [TopologicalSpace T] in
 theorem upY_spin (l : Slots ι → T) (p : Idems 𝕜 (Stab G o) Pt ι) (v : Euclid (B 𝕜)) :
     s.upY (fun i => l (rootIdx i)) (spin v p) = spin v (s.upY l p) :=
   Subtype.ext (Prod.ext rfl (s.upM_tensor l p v))
 
+omit [TopologicalSpace T] in
 theorem section_spin (p : Idems 𝕜 (Stab G o) Pt ι) (v : Euclid (B 𝕜)) :
     s.sectionAt (spin v p) = spinR v (s.sectionAt p) :=
   congrArg reduce (s.upY_spin (fun _ => o) p v)
 
+omit [TopologicalSpace T] in
 theorem project_spin (p : Reduced 𝕜 G T ι) (v : Euclid (B 𝕜)) :
     s.project (spinR v p) = spin v (s.project p) := by
   induction p using Quotient.inductionOn with

@@ -1,4 +1,9 @@
-import Bost.Spec.Interchange
+module
+
+public import Bost.Spec.Interchange
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -13,8 +18,6 @@ variable {N : Type} [Fintype N]
 variable [Center X] [DecidableEq N] [Nonempty N]
 open GenLoop
 
-/-- A cocone on the homotopy groups under stabilization by a fixed summand
-on the right or on the left. -/
 structure Cocone (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G]
     (X : Type*) [TopologicalSpace X] [MulAction G X] [Center X]
     (N : Type) [DecidableEq N] [Nonempty N] (A : Type*) [AddCommGroup A] where
@@ -73,6 +76,7 @@ omit [Fintype N] in
   (QuotientAddGroup.lift_mk _ _ _).trans
     (FreeAbelianGroup.lift_apply_of (fun a : Stage 𝕜 G X N => c.value a.val) ⟨ι,p⟩)
 
+omit [Fintype N] in
 theorem unique (f : Stage.Stable 𝕜 G X N →+ A)
     (h : ∀ {ι : Type} [Fintype ι] [DecidableEq ι] (p : PiN 𝕜 G X ι N),
       f (includePi p) = c.value p) : f = c.lift := by

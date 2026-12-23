@@ -1,7 +1,10 @@
-import Bost.Telescope.Comparison
-import Bost.OrHom.Functor
+module
 
-/-! # Naturality of the comparison with the sequential direct limit -/
+public import Bost.Telescope.Comparison
+public import Bost.OrHom.Functor
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -54,7 +57,6 @@ theorem mapAt_transition (a b : ℕ) (h : a ≤ b) (x : GroupAt 𝕜 G X j a) :
       AddMonoidHom.comp_apply,mapAt_step,ih]
 
 variable (𝕜 j) in
-/-- Map of direct limits induced by the maps of the individual homotopy groups. -/
 def induced (v : OrHom.Arrow G X Y) : Limit 𝕜 G X j →+ Limit 𝕜 G Y j :=
   AddCommGroup.DirectLimit.map (mapAt 𝕜 j v)
     (fun a b h => AddMonoidHom.ext (mapAt_transition v a b h))

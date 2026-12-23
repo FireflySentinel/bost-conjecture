@@ -1,10 +1,13 @@
-import Bost.An.Ops.CutWord
+module
 
-/-! # Full coefficient formula including the endpoint differential -/
+public import Bost.An.Ops.CutWord
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A} {x : Node H} {S : Finset ℤ} {n : ℕ}
 variable {F : Field H} {T : AddMonoid.End (space C p)}
 

@@ -1,4 +1,9 @@
-import Bost.Strict.Atlas
+module
+
+public import Bost.Strict.Atlas
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

@@ -1,10 +1,13 @@
-import Bost.An.Ops.Support
+module
 
-/-! # Prefix invariance for the elementary factors -/
+public import Bost.An.Ops.Support
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {x y : Node H} (C : Conn H)
+variable {H : Type*} [Group H] {x y : Node H} (C : Conn H)
 
 theorem Node.Prefix.coeff (h : x.Prefix y) {s : ℝ} (hs : s ∈ Set.Icc (x.v 0) (x.v x.l))
     (i : ℤ) : C.a y.v y.b s i = C.a x.v x.b s i := by

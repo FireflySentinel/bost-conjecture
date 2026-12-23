@@ -1,14 +1,15 @@
-import Bost.DL.Blocks
+module
 
-/-! # Fixed-point weights of the individual orbits -/
+public import Bost.DL.Blocks
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
 
-
-/-- The fixed points of the subgroup `H`. -/
 abbrev Fixed (X : Type*) [MulAction G X] (H : Subgroup G) :=
   {x : X // ∀ g ∈ H, g • x = x}
 

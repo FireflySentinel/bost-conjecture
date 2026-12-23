@@ -1,9 +1,14 @@
-import Bost.TopK.Swing
-import Bost.TopK.BottBlocks
-import Bost.TopK.Limit
-import Bost.Telescope.Smash
+module
 
-/-! # Loops of idempotent matrices of an arbitrary finite size -/
+public import Definitions.TopK.Cubes
+
+public import Bost.TopK.Swing
+public import Bost.TopK.BottBlocks
+public import Bost.TopK.Limit
+public import Bost.Telescope.Smash
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -14,25 +19,11 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜]
     [DecidableEq ι] [DecidableEq κ] [DecidableEq α] [DecidableEq τ] [DecidableEq ρ]
     {N : Type} {A : Type*} [NormedRing A]
 
-/-- Based cubes in the space of idempotents with index set ι ⊕ ι. -/
-abbrev Cubes (A : Type*) [NormedRing A] (ι : Type) [Fintype ι] [DecidableEq ι] (N : Type) :=
-  Ω^ N (Proj A ι) (reference A ι)
-
 namespace Cubes
-
-def inCoords (e : ι ≃ κ) (p : Cubes A ι N) : Cubes A κ N :=
-  post (relabel e) (continuous_relabel e) (relabel_ref e) p
-
-def right (κ : Type) [Fintype κ] [DecidableEq κ] (p : Cubes A ι N) : Cubes A (ι ⊕ κ) N :=
-  post (fun x => blockSum x (reference A κ)) (continuous_blockSum continuous_id continuous_const)
-    blockSum_ref p
 
 def left (κ : Type) [Fintype κ] [DecidableEq κ] (p : Cubes A ι N) : Cubes A (κ ⊕ ι) N :=
   post (fun x => blockSum (reference A κ) x) (continuous_blockSum continuous_const continuous_id)
     blockSum_ref p
-
-/-- Adjoin a reference block and choose coordinates on the sum. -/
-def place (e : ι ⊕ α ≃ κ) (p : Cubes A ι N) : Cubes A κ N := inCoords e (right α p)
 
 theorem inCoords_trans (e : ι ≃ κ) (f : κ ≃ α) (p : Cubes A ι N) :
     inCoords f (inCoords e p) = inCoords (e.trans f) p :=
@@ -63,7 +54,8 @@ theorem right_hom {p q : Cubes A ι N} (h : GenLoop.Homotopic p q) :
     GenLoop.Homotopic (right κ p) (right κ q) := post_congr _ _ _ h
 
 theorem inCoords_hom (e : ι ≃ κ) {p q : Cubes A ι N} (h : GenLoop.Homotopic p q) :
-    GenLoop.Homotopic (inCoords e p) (inCoords e q) := post_congr _ _ _ h
+    GenLoop.Homotopic (inCoords e p) (inCoords e q) :=
+  post_congr _ _ _ h
 
 theorem place_hom (e : ι ⊕ α ≃ κ) {p q : Cubes A ι N} (h : GenLoop.Homotopic p q) :
     GenLoop.Homotopic (place e p) (place e q) := inCoords_hom e (right_hom h)
@@ -81,7 +73,6 @@ variable (𝕜) [NormedAlgebra 𝕜 A]
 omit [BottData 𝕜]
 
 include 𝕜 in
-/-- The two positions of a block next to a reference block of the same size. -/
 theorem interchange (p : Cubes A ι N) : GenLoop.Homotopic (right ι p) (left ι p) := by
   refine post_hom (p:=right ι p) (q:=left ι p)
     (fun z => swing 𝕜 z.1 (p z.2) (reference A ι))
@@ -91,7 +82,6 @@ theorem interchange (p : Cubes A ι N) : GenLoop.Homotopic (right ι p) (left ι
   rw [show p x = reference A ι from p.property x hx,swing_self,blockSum_ref]
 
 include 𝕜 in
-/-- A permutation of the coordinates is homotopic to the identity after one reference block. -/
 theorem permuted (e : κ ≃ κ) (p : Cubes A κ N) :
     GenLoop.Homotopic (right κ (inCoords e p)) (right κ p) := by
   have h : inCoords (Equiv.sumCongr (Equiv.refl κ) e) (right κ p) = right κ p := by
@@ -106,7 +96,6 @@ theorem permuted (e : κ ≃ κ) (p : Cubes A κ N) :
 
 end
 
-/-- q is p with a reference block adjoined, in some coordinates. -/
 inductive Expands (p : Cubes A ι N) (q : Cubes A κ N) : Prop where
   | mk {α : Type} [Fintype α] [DecidableEq α] (e : ι ⊕ α ≃ κ) (he : place e p = q)
 
@@ -141,7 +130,8 @@ theorem permute {q' : Cubes A κ N} (h : Expands p q) (h' : Expands p q') :
   have he := Fintype.card_congr e
   have hf := Fintype.card_congr f
   rw [Fintype.card_sum] at he hf
-  let d := Fintype.equivOfCardEq (show Fintype.card α = Fintype.card τ by omega)
+  have hd : Fintype.card α = Fintype.card τ := Nat.add_left_cancel (he.trans hf.symm)
+  let d := Fintype.equivOfCardEq hd
   use (e.symm.trans (Equiv.sumCongr (Equiv.refl ι) d)).trans f
   unfold place
   rw [← inCoords_trans,← inCoords_trans,inCoords_trans e e.symm,Equiv.self_trans_symm,
@@ -156,12 +146,7 @@ theorem padded [NormedAlgebra 𝕜 A] {q' : Cubes A κ N} (h : Expands p q) (h' 
 
 end Expands
 
-/-! ## Multiplication by the Bott class -/
-
 variable [NormedAlgebra 𝕜 A]
-
-def susp (p : Cubes A ι N) : Cubes A (Next 𝕜 ι) (N ⊕ B 𝕜) :=
-  Strict.smash (𝕜:=𝕜) bott (continuous_bott continuous_snd continuous_fst) bott_ref bott_outer p
 
 theorem advance_eq {j : ℤ} {a : ℕ} (p : Family 𝕜 A j a) :
     advance p = right (Next 𝕜 (Width 𝕜 a)) (susp (𝕜:=𝕜) p) := rfl

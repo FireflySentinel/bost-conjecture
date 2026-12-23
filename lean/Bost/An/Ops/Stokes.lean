@@ -1,10 +1,9 @@
-import Bost.An.Grass
+module
 
-/-!
-# Integration over a segment in duration coordinates
-The new coordinate is its length, so both endpoint maps are constant
-in the old coordinates. We place the new differential first.
--/
+public import Bost.An.Grass
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology Function
 namespace Bost.An.Ops
@@ -85,7 +84,6 @@ theorem pd_integral {f : (ℤ → ℝ) → A} (hf : CD 1 f) (v : ℤ → ℝ)
       simp_rw [update_comm hij]
       exact hf.hasDerivAt_update le_rfl i (update v j t) x)).2
   simpa [F,G, intervalIntegral.integral_of_le hab] using hp
-
 
 def fiber (j : ℤ) (a b : ℝ) (f : (ℤ → ℝ) → Gr A) (v : ℤ → ℝ) : Gr A :=
   ⟨fun I => (-1 : ℤ)^I.card • ∫ t in a..b, f (update v j t) (insert j I)⟩
@@ -193,7 +191,6 @@ theorem fiber_sub {f g : (ℤ → ℝ) → Gr A} (hf : GCD 0 f) (hg : GCD 0 g)
   rw [intervalIntegral.integral_sub ((update_cont (hf _) j v).intervalIntegrable _ _)
     ((update_cont (hg _) j v).intervalIntegrable _ _), smul_sub]
 
-/-- The discrepancy between the two covariant differentials on a transported section. -/
 theorem parallel {z : (ℤ → ℝ) → ℝ} {f : (ℤ → ℝ) → Gr A}
     (hz : CD 1 z) (hf : GCD 1 f) (x : ℤ → ℝ)
     (a b y : (ℤ → ℝ) → Gr A)

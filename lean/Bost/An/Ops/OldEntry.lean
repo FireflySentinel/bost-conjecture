@@ -1,7 +1,10 @@
-import Bost.An.Ops.Smooth
-import Bost.An.Ops.Columns
+module
 
-/-! # Differentiating the row variables of an exterior kernel -/
+public import Bost.An.Ops.Smooth
+public import Bost.An.Ops.Columns
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Kernel
 open Gr

@@ -1,18 +1,8 @@
-import Mathlib
+module
 
-/-!
-# The Grassmann algebra on generators indexed by `ℤ`
+public import Mathlib
 
-`Gr A` is the algebra of formal sums `∑ f_I dv_I` over finite `I ⊂ ℤ`, with coefficients in a ring `A`
-placed on the generators in increasing order; no finiteness of the support is required.
-
-* `Gr.instRing`: the ring structure; `Gr.bar` the parity automorphism, `Gr.mapHom` change of coefficients;
-* `Gr.even_commute`, `Gr.odd_mul`: graded commutativity for forms with central coefficients;
-* `Gr.oneForm`, `Gr.twoForm`, `Gr.dv` and their products;
-* `Gr.Reidx`, `Gr.push`: the ring homomorphism `dv_j ↦ dv_{π j}` of a monotone map `π` with finite fibres;
-* `Gr.pd`, `Gr.CD`, `Gr.d`: partial derivatives, smoothness in finitely many variables, and the exterior
-  derivative of functions `(ℤ → ℝ) → Gr A`: `d_mul`, `d_d`, `d_pull`.
--/
+@[expose] public section
 
 open scoped BigOperators
 
@@ -20,7 +10,6 @@ noncomputable section
 
 namespace Bost.An
 
-/-- Formal Grassmann elements with coefficients in `A`: `f I` is the coefficient of `dv_I`. -/
 structure Gr (A : Type*) where
   coeff : Finset ℤ → A
 
@@ -50,7 +39,6 @@ instance : AddCommGroup (Gr A) :=
   coeff_injective.addCommGroup coeff rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
     (fun _ _ => rfl) (fun _ _ => rfl)
 
-/-- The coefficients as an additive homomorphism. -/
 def coeffHom : Gr A →+ (Finset ℤ → A) := ⟨⟨coeff, rfl⟩, fun _ _ => rfl⟩
 
 instance {𝕜 : Type*} [Semiring 𝕜] [Module 𝕜 A] : Module 𝕜 (Gr A) :=
@@ -64,7 +52,6 @@ omit [AddCommGroup A] in
 @[simp] theorem smul_apply {𝕜 : Type*} [SMul 𝕜 A] (c : 𝕜) (f : Gr A) (I : Finset ℤ) :
     (c • f) I = c • f I := rfl
 
-/-- The coefficient of `dv_I`. -/
 def coeffAt (I : Finset ℤ) : Gr A →+ A where
   toFun f := f I
   map_zero' := rfl
@@ -74,7 +61,6 @@ def coeffAt (I : Finset ℤ) : Gr A →+ A where
     (∑ i ∈ s, f i) I = ∑ i ∈ s, f i I := map_sum (coeffAt I) f s
 end AddCommGroup
 
-/-- The number of inversions between `J` and `K`. -/
 def inv (J K : Finset ℤ) : ℕ := ((J ×ˢ K).filter fun p => p.2 < p.1).card
 
 theorem inv_eq_sum (J K : Finset ℤ) : inv J K = ∑ j ∈ J, ∑ k ∈ K, if k < j then 1 else 0 := by
@@ -108,7 +94,6 @@ theorem inv_singleton_left (i : ℤ) (K : Finset ℤ) : inv {i} K = (K.filter (�
 theorem inv_singleton_right (i : ℤ) (K : Finset ℤ) : inv K {i} = (K.filter (i < ·)).card := by
   simp only [inv_eq_sum, Finset.sum_singleton, Finset.card_filter]
 
-/-- A monotone map that is injective on `J ∪ K` keeps the number of inversions. -/
 theorem inv_image {π : ℤ → ℤ} (hπ : Monotone π) {J K : Finset ℤ} (h : Disjoint J K)
     (hi : Set.InjOn π (J ∪ K : Finset ℤ)) : inv (J.image π) (K.image π) = inv J K := by
   have hJ : Set.InjOn π J := hi.mono (by simp)
@@ -143,7 +128,6 @@ instance : One (Gr A) where
 
 theorem one_apply (I : Finset ℤ) : (1 : Gr A) I = if I = ∅ then 1 else 0 := rfl
 
-/-- The scalar `a` as an element of degree zero. -/
 def scalar (a : A) : Gr A := ⟨fun I => if I = ∅ then a else 0⟩
 
 theorem scalar_apply (a : A) (I : Finset ℤ) : scalar a I = if I = ∅ then a else 0 := rfl
@@ -165,7 +149,6 @@ theorem mul_scalar_apply (a : A) (f : Gr A) (I : Finset ℤ) : (f * scalar a) I 
 
 theorem one_eq_scalar : (1 : Gr A) = scalar 1 := rfl
 
-/-- Multiplication at `I` only sees the coefficients at the subsets of `I`. -/
 theorem mul_congr {f f' g g' : Gr A} {I : Finset ℤ} (hf : ∀ J ⊆ I, f J = f' J)
     (hg : ∀ J ⊆ I, g J = g' J) : (f * g) I = (f' * g') I := by
   rw [mul_apply, mul_apply]
@@ -248,7 +231,6 @@ instance {𝕜 : Type*} [Semiring 𝕜] [Module 𝕜 A] [SMulCommClass 𝕜 A A]
 instance instAlgebra {𝕜 : Type*} [CommRing 𝕜] [Algebra 𝕜 A] : Algebra 𝕜 (Gr A) :=
   Algebra.ofModule (fun c f g => smul_mul_assoc c f g) (fun c f g => mul_smul_comm c f g)
 
-/-- Scalars as a ring homomorphism. -/
 def scalarHom : A →+* Gr A where
   toFun := scalar
   map_zero' := by ext I; simp [scalar_apply]
@@ -265,14 +247,10 @@ theorem smul_eq_scalar_mul {𝕜 : Type*} [CommRing 𝕜] [Algebra 𝕜 A] (c : 
     c • f = scalar (algebraMap 𝕜 A c) * f := by
   ext I; rw [scalar_mul_apply, smul_apply, Algebra.smul_def]
 
-/-! ### Parity -/
-
-/-- The underlying function of `bar`. -/
 def barFun (f : Gr A) : Gr A := ⟨fun I => (-1 : ℤ) ^ I.card • f I⟩
 
 theorem barFun_apply (f : Gr A) (I : Finset ℤ) : barFun f I = (-1 : ℤ) ^ I.card • f I := rfl
 
-/-- The parity automorphism `dv_I ↦ (-1)^|I| dv_I`. -/
 def bar : Gr A →+* Gr A where
   toFun := barFun
   map_zero' := by ext I; rw [barFun_apply]; simp
@@ -293,7 +271,6 @@ theorem bar_apply (f : Gr A) (I : Finset ℤ) : bar f I = (-1 : ℤ) ^ I.card �
 @[simp] theorem bar_bar (f : Gr A) : bar (bar f) = f := by
   ext I; rw [bar_apply, bar_apply, smul_smul, ← pow_add, Even.neg_one_pow ⟨_, rfl⟩, one_smul]
 
-/-- All coefficients are central. -/
 def Central (f : Gr A) : Prop := ∀ I a, Commute (f I) a
 
 theorem Central.of_comm {A : Type*} [CommRing A] (f : Gr A) : Central f := fun _ _ => Commute.all _ _
@@ -310,7 +287,6 @@ theorem mul_comm_aux {f : Gr A} (hf : Central f) (g : Gr A) (I : Finset ℤ) :
     have : I \ (I \ J) = J := by simpa using Finset.mem_powerset.1 hJ
     rw [this, (hf J _).eq]
 
-/-- Forms of even degree with central coefficients are central. -/
 theorem even_commute {f : Gr A} (hf : Central f) (he : bar f = f) (g : Gr A) : Commute f g := by
   ext I
   rw [mul_comm_aux hf, mul_apply]
@@ -333,9 +309,7 @@ theorem even_commute {f : Gr A} (hf : Central f) (he : bar f = f) (g : Gr A) : C
       rw [h.neg_one_pow, neg_smul, one_smul] at h2
       simp only [h3.neg_one_pow, h4.neg_one_pow, neg_smul, one_smul]
       try rw [← mul_neg, ← h2]
-      try rw [neg_neg]
 
-/-- Forms of odd degree with central coefficients anticommute with forms of odd degree. -/
 theorem odd_mul {f : Gr A} (hf : Central f) (ho : bar f = -f) (g : Gr A) : f * g = bar g * f := by
   ext I
   rw [mul_comm_aux hf, mul_apply]
@@ -372,15 +346,11 @@ theorem odd_sq [IsAddTorsionFree A] {f : Gr A} (hf : Central f) (ho : bar f = -f
   have h1 : (f * f) I = -(f * f) I := congrArg (fun f : Gr A => f I) h
   exact self_eq_neg.1 h1
 
-/-! ### Change of coefficients -/
-
-/-- The underlying function of `mapHom`. -/
 def mapFun {B : Type*} [Ring B] (φ : A →+* B) (f : Gr A) : Gr B := ⟨fun I => φ (f I)⟩
 
 theorem mapFun_apply {B : Type*} [Ring B] (φ : A →+* B) (f : Gr A) (I : Finset ℤ) :
     mapFun φ f I = φ (f I) := rfl
 
-/-- Change of coefficients. -/
 def mapHom {B : Type*} [Ring B] (φ : A →+* B) : Gr A →+* Gr B where
   toFun := mapFun φ
   map_zero' := by ext I; simp [mapFun_apply]
@@ -400,12 +370,9 @@ theorem central_mapHom {𝕜 : Type*} [CommRing 𝕜] [Algebra 𝕜 A] (f : Gr �
 
 end Ring
 
-/-! ### One-forms and two-forms -/
-
 section Forms
 variable [Ring A]
 
-/-- The generator `dv_i`. -/
 def dv (i : ℤ) : Gr A := ⟨fun I => if I = {i} then 1 else 0⟩
 
 theorem dv_apply (i : ℤ) (I : Finset ℤ) : (dv i : Gr A) I = if I = {i} then 1 else 0 := rfl
@@ -511,10 +478,8 @@ theorem dv_mul_dv_apply {i j : ℤ} (h : i < j) (I : Finset ℤ) :
       rw [dv_apply, ite_eq_right this, smul_zero]
     · rfl
 
-/-- `∑ c_i dv_i`. -/
 def oneForm (c : ℤ → A) : Gr A := ⟨fun I => ∑ i ∈ I, if I = {i} then c i else 0⟩
 
-/-- `∑_{i<j} M i j dv_i dv_j`. -/
 def twoForm (M : ℤ → ℤ → A) : Gr A :=
   ⟨fun I => ∑ i ∈ I, ∑ j ∈ I, if i < j ∧ I = {i, j} then M i j else 0⟩
 
@@ -524,7 +489,6 @@ theorem oneForm_apply (c : ℤ → A) (I : Finset ℤ) :
 theorem twoForm_apply (M : ℤ → ℤ → A) (I : Finset ℤ) :
     twoForm M I = ∑ i ∈ I, ∑ j ∈ I, if i < j ∧ I = {i, j} then M i j else 0 := rfl
 
-/-- `oneForm c` is the sum of the `c_i dv_i`; at `I` only the terms with `i ∈ I` contribute. -/
 theorem oneForm_eq_sum (c : ℤ → A) {I S : Finset ℤ} (h : I ⊆ S) :
     oneForm c I = (∑ i ∈ S, scalar (c i) * dv i : Gr A) I := by
   rw [sum_apply, oneForm, ← Finset.sum_subset h]
@@ -541,7 +505,6 @@ theorem oneForm_of_card_ne (c : ℤ → A) {I : Finset ℤ} (h : I.card ≠ 1) :
   refine Finset.sum_eq_zero fun i _ => ite_eq_right ?_
   rintro rfl; simp at h
 
-/-- `twoForm M` is the sum of the `M_ij dv_i dv_j`, `i < j`. -/
 theorem twoForm_eq_sum (M : ℤ → ℤ → A) {I S : Finset ℤ} (h : I ⊆ S) :
     twoForm M I =
       (∑ i ∈ S, ∑ j ∈ S, if i < j then scalar (M i j) * (dv i * dv j) else 0 : Gr A) I := by
@@ -644,7 +607,6 @@ theorem twoForm_smul {𝕜 : Type*} [Semiring 𝕜] [Module 𝕜 A] (a : 𝕜) (
     twoForm (fun i j => a • M i j) = a • twoForm M := by
   ext I; simp only [twoForm_apply, smul_apply, Finset.smul_sum, smul_ite, smul_zero]
 
-/-- A two-form only sees the entries above the diagonal. -/
 theorem twoForm_congr {M M' : ℤ → ℤ → A} {I : Finset ℤ}
     (h : ∀ i ∈ I, ∀ j ∈ I, i < j → M i j = M' i j) : twoForm M I = twoForm M' I := by
   refine Finset.sum_congr rfl fun i hi => Finset.sum_congr rfl fun j hj => ?_
@@ -652,7 +614,6 @@ theorem twoForm_congr {M M' : ℤ → ℤ → A} {I : Finset ℤ}
   · exact h i hi j hj hij.1
   · rfl
 
-/-- The full double sum over a finite set is the two-form of the antisymmetrisation. -/
 theorem sum_dv_dv (M : ℤ → ℤ → A) {I S : Finset ℤ} (h : I ⊆ S) :
     (∑ i ∈ S, ∑ j ∈ S, scalar (M i j) * (dv i * dv j) : Gr A) I =
       twoForm (fun i j => M i j - M j i) I := by
@@ -738,9 +699,6 @@ theorem mapHom_twoForm {B : Type*} [Ring B] (φ : A →+* B) (M : ℤ → ℤ �
 
 end Forms
 
-/-! ### Push-forward along monotone maps of the index set -/
-
-/-- A monotone map of `ℤ` with finite fibres. -/
 structure Reidx where
   toFun : ℤ → ℤ
   mono : Monotone toFun
@@ -750,7 +708,6 @@ structure Reidx where
 namespace Reidx
 instance : CoeFun Reidx fun _ => ℤ → ℤ := ⟨toFun⟩
 
-/-- The finite sets that `π` maps bijectively onto `K`. -/
 def lifts (π : Reidx) (K : Finset ℤ) : Finset (Finset ℤ) :=
   (K.biUnion π.fib).powerset.filter fun I => I.card = K.card ∧ I.image π = K
 
@@ -767,22 +724,18 @@ theorem subset_of_mem_lifts {π : Reidx} {I K : Finset ℤ} (h : I ∈ π.lifts 
 theorem injOn_of_mem_lifts {π : Reidx} {I K : Finset ℤ} (h : I ∈ π.lifts K) : Set.InjOn π I :=
   Finset.card_image_iff.1 (by rw [(mem_lifts.1 h).2, (mem_lifts.1 h).1])
 
-/-- The identity. -/
 def id : Reidx := ⟨fun i => i, monotone_id, fun j => {j}, fun i j => by simp⟩
 
-/-- Composition. -/
 def comp (π ρ : Reidx) : Reidx where
   toFun i := π (ρ i)
   mono := π.mono.comp ρ.mono
   fib j := (π.fib j).biUnion ρ.fib
   mem_fib i j := by simp [π.mem_fib, ρ.mem_fib]
 
-/-- The shift `j ↦ j + m`. -/
 def shift (m : ℤ) : Reidx :=
   ⟨fun i => i + m, fun _ _ h => by simpa using h, fun j => {j - m}, fun i j => by
     rw [Finset.mem_singleton]; omega⟩
 
-/-- The degeneracy `π_k`: `j ↦ j` for `j < k` and `j ↦ j - 1` for `j ≥ k`. -/
 def degen (k : ℤ) : Reidx where
   toFun i := if i < k then i else i - 1
   mono i j h := by dsimp only; split_ifs <;> omega
@@ -801,7 +754,6 @@ end Reidx
 section Push
 variable [Ring A]
 
-/-- The underlying function of `push`. -/
 def pushFun (π : Reidx) (f : Gr A) : Gr A := ⟨fun K => ∑ I ∈ π.lifts K, f I⟩
 
 theorem pushFun_apply (π : Reidx) (f : Gr A) (K : Finset ℤ) :
@@ -855,7 +807,6 @@ theorem pushFun_mul (π : Reidx) (f g : Gr A) : pushFun π (f * g) = pushFun π 
     rw [← hI.2, ← Finset.image_sdiff_of_injOn hinj hJ,
       inv_image π.mono Finset.disjoint_sdiff (by rwa [Finset.union_sdiff_of_subset hJ])]
 
-/-- The ring homomorphism `dv_j ↦ dv_{π j}`. -/
 def push (π : Reidx) : Gr A →+* Gr A where
   toFun := pushFun π
   map_zero' := by ext K; simp [pushFun_apply]
@@ -877,7 +828,6 @@ def push (π : Reidx) : Gr A →+* Gr A where
 
 theorem push_apply (π : Reidx) (f : Gr A) (K : Finset ℤ) : push π f K = ∑ I ∈ π.lifts K, f I := rfl
 
-/-- `push` at `K` only sees the coefficients at the subsets of the preimage of `K`. -/
 theorem push_congr (π : Reidx) {f f' : Gr A} {K : Finset ℤ}
     (h : ∀ I ⊆ K.biUnion π.fib, f I = f' I) : push π f K = push π f' K :=
   Finset.sum_congr rfl fun _ hI => h _ (Reidx.subset_of_mem_lifts hI)
@@ -1031,17 +981,13 @@ theorem push_twoForm (π : Reidx) (M : ℤ → ℤ → A) :
 
 end Push
 
-/-! ### Functions of infinitely many real variables -/
-
 section Calculus
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {n : WithTop ℕ∞}
 
-/-- The partial derivative in the variable `v_i`. -/
 def pd (i : ℤ) (f : (ℤ → ℝ) → E) (v : ℤ → ℝ) : E :=
   deriv (fun t => f (Function.update v i t)) (v i)
 
-/-- `f` is `C^n` in every finite set of variables, the other variables being fixed. -/
 def CD (n : WithTop ℕ∞) (f : (ℤ → ℝ) → E) : Prop :=
   ∀ (S : Finset ℤ) (v : ℤ → ℝ), ContDiff ℝ n fun x : S → ℝ => f (Function.updateFinset v S x)
 
@@ -1053,7 +999,6 @@ theorem contDiff_updateFinset_apply (S : Finset ℤ) (v : ℤ → ℝ) (j : ℤ)
   · simp only [Function.updateFinset, hj, dite_false]
     exact contDiff_const
 
-/-- Composition with a map into `ℤ → ℝ` that moves only finitely many coordinates. -/
 theorem CD.contDiff_comp {f : (ℤ → ℝ) → E} (hf : CD n f) {γ : F → ℤ → ℝ} (S : Finset ℤ)
     (v : ℤ → ℝ) (hS : ∀ x, ∀ j ∉ S, γ x j = v j) (hγ : ∀ j ∈ S, ContDiff ℝ n fun x => γ x j) :
     ContDiff ℝ n fun x => f (γ x) := by
@@ -1123,7 +1068,6 @@ theorem CD.hasDerivAt {f : (ℤ → ℝ) → E} (hf : CD n f) (hn : 1 ≤ n) (i 
     HasDerivAt (fun t => f (Function.update v i t)) (pd i f v) (v i) :=
   (hf.differentiable_update hn i v _).hasDerivAt
 
-/-- The derivative along the `i`-th coordinate line, at an arbitrary point of the line. -/
 theorem CD.hasDerivAt_update {f : (ℤ → ℝ) → E} (hf : CD n f) (hn : 1 ≤ n) (i : ℤ) (v : ℤ → ℝ)
     (t : ℝ) : HasDerivAt (fun t => f (Function.update v i t)) (pd i f (Function.update v i t)) t := by
   have h := hf.hasDerivAt hn i (Function.update v i t)
@@ -1255,7 +1199,6 @@ theorem pd_clm (L : E →L[ℝ] F) {f : (ℤ → ℝ) → E} (hf : CD 1 f) (i : 
     pd i (fun v => L (f v)) v = L (pd i f v) :=
   (L.hasFDerivAt.comp_hasDerivAt _ (hf.hasDerivAt le_rfl i v)).deriv
 
-/-- Chain rule for a real function composed with a smooth function of one variable. -/
 theorem pd_comp {g : ℝ → E} {c : (ℤ → ℝ) → ℝ} (hg : Differentiable ℝ g) (hc : CD 1 c) (i : ℤ)
     (v : ℤ → ℝ) : pd i (fun v => g (c v)) v = pd i c v • deriv g (c v) := by
   have h1 := hc.hasDerivAt le_rfl i v
@@ -1263,7 +1206,6 @@ theorem pd_comp {g : ℝ → E} {c : (ℤ → ℝ) → ℝ} (hg : Differentiable
     rw [Function.update_eq_self]; exact (hg _).hasDerivAt
   exact (h2.scomp (v i) h1).deriv
 
-/-- Chain rule for a reindexing of the variables. -/
 theorem pd_pull {f : (ℤ → ℝ) → E} (hf : CD 1 f) (π : Reidx) (k : ℤ) (v : ℤ → ℝ) :
     pd k (fun v => f (v ∘ π)) v = ∑ i ∈ π.fib k, pd i f (v ∘ π) := by
   set S := π.fib k with hS
@@ -1293,21 +1235,16 @@ theorem pd_pull {f : (ℤ → ℝ) → E} (hf : CD 1 f) (π : Reidx) (k : ℤ) (
 
 end Calculus
 
-/-! ### The exterior derivative -/
-
 section ExteriorDerivative
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] {n : WithTop ℕ∞}
 
-/-- Smoothness of a form: every coefficient is `C^n` in every finite set of variables. -/
 def GCD (n : WithTop ℕ∞) (f : (ℤ → ℝ) → Gr A) : Prop := ∀ I, CD n fun v => f v I
 
-/-- The coefficientwise partial derivative. -/
 def gpd (i : ℤ) (f : (ℤ → ℝ) → Gr A) (v : ℤ → ℝ) : Gr A := ⟨fun I => pd i (fun v => f v I) v⟩
 
 theorem gpd_apply (i : ℤ) (f : (ℤ → ℝ) → Gr A) (v : ℤ → ℝ) (I : Finset ℤ) :
     gpd i f v I = pd i (fun v => f v I) v := rfl
 
-/-- The exterior derivative. -/
 def d (f : (ℤ → ℝ) → Gr A) (v : ℤ → ℝ) : Gr A :=
   ⟨fun I => ∑ i ∈ I, (-1 : ℤ) ^ (I.filter (· < i)).card • pd i (fun v => f v (I.erase i)) v⟩
 
@@ -1372,7 +1309,6 @@ theorem GCD.twoForm {M : (ℤ → ℝ) → ℤ → ℤ → A} (hM : ∀ i j, CD 
   · exact hM i j
   · exact CD.const 0
 
-/-- Pull-back of a form along the reindexing `v ↦ v ∘ π` of the variables. -/
 def pull (π : Reidx) (f : (ℤ → ℝ) → Gr A) (v : ℤ → ℝ) : Gr A := push π (f (v ∘ π))
 
 theorem GCD.pull {f : (ℤ → ℝ) → Gr A} (hf : GCD n f) (π : Reidx) : GCD n (pull π f) := by
@@ -1429,7 +1365,6 @@ theorem bar_d (f : (ℤ → ℝ) → Gr A) (hf : GCD 1 f) (v : ℤ → ℝ) :
   congr 1
   ring
 
-/-- The graded Leibniz rule. -/
 theorem d_mul {f g : (ℤ → ℝ) → Gr A} (hf : GCD 1 f) (hg : GCD 1 g) (v : ℤ → ℝ) :
     d (fun v => f v * g v) v = d f v * g v + bar (f v) * d g v := by
   ext I
@@ -1473,7 +1408,6 @@ theorem d_d {f : (ℤ → ℝ) → Gr A} (hf : GCD 2 f) (v : ℤ → ℝ) : d (d
     rw [two_smul]; nth_rw 1 [h3]; exact neg_add_cancel _
   exact (smul_eq_zero.1 h4).resolve_left two_ne_zero
 
-/-- The exterior derivative commutes with the pull-back along a reindexing of the variables. -/
 theorem d_pull {f : (ℤ → ℝ) → Gr A} (hf : GCD 1 f) (π : Reidx) (v : ℤ → ℝ) :
     d (pull π f) v = pull π (d f) v := by
   ext K
@@ -1530,7 +1464,6 @@ theorem d_oneForm {c : (ℤ → ℝ) → ℤ → A} (hc : ∀ i, CD 1 fun v => c
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [← mul_assoc, ← (scalar_commute_dv _ i).eq, mul_assoc]
 
-/-- The Leibniz rule for a real function times a form. -/
 theorem d_smul {c : (ℤ → ℝ) → ℝ} {f : (ℤ → ℝ) → Gr A} (hc : CD 1 c) (hf : GCD 1 f) (v : ℤ → ℝ) :
     d (fun v => c v • f v) v =
       oneForm (fun i => algebraMap ℝ A (pd i c v)) * f v + c v • d f v := by

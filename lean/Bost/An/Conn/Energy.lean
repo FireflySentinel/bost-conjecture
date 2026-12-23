@@ -1,11 +1,14 @@
-import Bost.An.Conn.Naturality
+module
 
-/-! # The terminal contribution to parallel transport -/
+public import Bost.An.Conn.Naturality
+
+@[expose] public section
+
 open scoped ContDiff
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
   (F : SmoothField H) {v : ℤ → ℝ}
 
 theorem sum_dY (hb : Tame b) (hE : ContDiff ℝ ∞ E) (v : ℤ → ℝ) (u : ℝ) (o : F.Lab)
@@ -84,7 +87,7 @@ theorem endpoint_energy {a b : ℝ} (hab : a ≤ b) (h₉ : b ≤ a+9)
 end Bost.An.Cn
 
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
   (F : SmoothField H) {L : WordLen H} {f : Fix} {p : Par L f} {n : ℕ}
 
 def energy (E : ℝ → ℝ) (v : ℤ → ℝ) (b : ℤ → H) (s : ℝ) : ℝ :=

@@ -1,6 +1,9 @@
-import Bost.An.Rows.Budget
+module
 
-/-! # A measurable scalar majorant on the simplex -/
+public import Bost.An.Rows.Budget
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped ENNReal

@@ -1,6 +1,9 @@
-import Bost.An.Finite.Flat
+module
 
-/-! # The scalar integral and the degree-one column -/
+public import Bost.An.Finite.Flat
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

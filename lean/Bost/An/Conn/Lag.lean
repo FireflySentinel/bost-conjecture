@@ -1,8 +1,8 @@
-import Bost.An.Conn.Profile
+module
 
-/-!
-# The lag kernel
--/
+public import Bost.An.Conn.Profile
+
+@[expose] public section
 
 open scoped BigOperators ContDiff Convolution
 open MeasureTheory Set
@@ -61,8 +61,6 @@ theorem exists_rho_bound : ∃ C : ℝ, 1 ≤ C ∧ (∀ x, |rho x| ≤ C) ∧ (
     ((rho_smooth (n := 1)).continuous_deriv (by norm_num))
   exact ⟨max 1 (max C1 C2), le_max_left _ _, fun x => (h1 x).trans (by simp),
     fun x => (h2 x).trans (by simp)⟩
-
-/-! ### `lag` -/
 
 theorem lag_hasDerivAt (t : ℝ) : HasDerivAt lag (2 * rho t) t := by
   refine HasDerivAt.const_mul 2 ?_
@@ -130,8 +128,6 @@ theorem abs_lag_le (t : ℝ) : |lag t| ≤ 1 := abs_le.2 ⟨neg_one_le_lag t, la
 theorem lag_nonneg {t : ℝ} (ht : 0 ≤ t) : 0 ≤ lag t := by
   rw [← lag_zero]; exact lag_mono ht
 
-/-! ### One-sided kernels -/
-
 theorem Us_smooth (d σ : ℝ) {n : ℕ∞} : ContDiff ℝ n (Us d σ) :=
   contDiff_const.sub (lag_smooth.comp (contDiff_id.div_const d))
 
@@ -151,8 +147,6 @@ theorem Us_abs (d : ℝ) {σ : ℝ} (hσ : |σ| ≤ 1) (t : ℝ) : |Us d σ t| �
 
 theorem Us_neg (d σ t : ℝ) : Us d (-σ) (-t) = -Us d σ t := by
   unfold Us; rw [neg_div, lag_odd]; ring
-
-/-! ### The kernel `U` -/
 
 theorem U_pos (d : ℝ) {t : ℝ} (ht : 0 < t) : U d t = Us d 1 t := by rw [U, Real.sign_of_pos ht]
 theorem U_neg (d : ℝ) {t : ℝ} (ht : t < 0) : U d t = Us d (-1) t := by rw [U, Real.sign_of_neg ht]
@@ -195,7 +189,6 @@ theorem U_meas (d : ℝ) : Measurable (U d) := by
   rw [this]
   exact sign_meas.sub (lag_cont.measurable.comp (measurable_id.div_const d))
 
-/-- Integration by parts against the lag kernel: `U' = 2 (δ_0 - ρ_d)`. -/
 theorem U_ibp {d : ℝ} (hd : 0 < d) {g : ℝ → ℝ} (hg : ContDiff ℝ 1 g) (hg' : HasCompactSupport g)
     (w : ℝ) : ∫ u, U d (w - u) * deriv g u =
       2 * g w - 2 * ∫ u, d⁻¹ * rho ((w - u) / d) * g u := by
@@ -249,7 +242,6 @@ theorem U_ibp {d : ℝ} (hd : 0 < d) {g : ℝ → ℝ} (hg : ContDiff ℝ 1 g) (
     rcases Real.sign_apply_eq (w - u) with h | h | h <;> simp [h]
   · exact (hL.mul hcd).integrable_of_hasCompactSupport hg'.deriv.mul_left
 
-/-- `ρ_d(w - u) = ∫ μ_d(x - u) μ_d(x - w) dx`. -/
 theorem rho_scale {d : ℝ} (hd : 0 < d) (u w : ℝ) :
     d⁻¹ * rho ((w - u) / d) = ∫ x, mo d (x - u) * mo d (x - w) := by
   have h1 : ∫ x, mo d (x - u) * mo d (x - w) = ∫ x, mo d x * mo d (x + u - w) := by

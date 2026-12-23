@@ -1,9 +1,8 @@
-import Bost.An.Univ
+module
 
-/-!
-Each occurrence of H splits into the two terms Ω and -1.
-We count with multiplicities, before collection or cancellation.
--/
+public import Bost.An.Univ
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Univ
@@ -52,8 +51,6 @@ theorem count_le (n : ℕ) : count n ≤ 2 * 8 ^ n := by
 
 variable {A : Type*} [Ring A]
 
-/-- Any submultiplicative weight on the ring of words is majorised
-by the same count, provided the letters have the indicated weights. -/
 theorem weight_k (e y h : A) (v : A → ℕ) (hz : v 0 = 0)
     (ha : ∀ a b, v (a+b) ≤ v a + v b) (hm : ∀ a b, v (a*b) ≤ v a * v b)
     (he : v e ≤ 1) (hy : v y ≤ 1) (hh : v h ≤ 2) (n : ℕ) :

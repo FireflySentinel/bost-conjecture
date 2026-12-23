@@ -1,4 +1,9 @@
-import Bost.Strict.Group
+module
+
+public import Bost.Strict.Group
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

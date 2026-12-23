@@ -1,6 +1,9 @@
-import Bost.An.Rows.Term
+module
 
-/-! # Realization of the row kernels by bounded operators -/
+public import Bost.An.Rows.Term
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped unitInterval ENNReal

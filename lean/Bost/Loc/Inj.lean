@@ -1,4 +1,9 @@
-import Bost.Loc.Prepare
+module
+
+public import Bost.Loc.Prepare
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -7,7 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι �
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type} [TopologicalSpace V] [TopologicalSpace W]
-
 
 theorem kill_prepared {j : ℕ}
     {a : Fam 𝕜 G (EFin G) (V × (Fin j → BR 𝕜)) ι} {b : Fam 𝕜 G Pt (V × (Fin j → BR 𝕜)) κ}
@@ -63,4 +67,3 @@ theorem stage_inj {U : Type} [NormedAddCommGroup U] [NormedSpace ℝ U] [ProperS
   exact kill_prepared h hT
 
 end Bost.Loc
-

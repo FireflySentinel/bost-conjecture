@@ -1,6 +1,9 @@
-import Bost.Projection.Grading
+module
 
-/-! # Norm and defect of the polynomial -/
+public import Bost.Projection.Grading
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.Proj
 

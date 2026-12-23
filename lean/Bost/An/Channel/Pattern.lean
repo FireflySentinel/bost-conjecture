@@ -1,6 +1,9 @@
-import Bost.An.Channel.Score
+module
 
-/-! # Finite families of coefficient functions -/
+public import Bost.An.Channel.Score
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An
 

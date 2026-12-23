@@ -1,6 +1,9 @@
-import Bost.OrHom.Group
+module
 
-/-! # The universal property of stable homotopy groups -/
+public import Bost.OrHom.Group
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

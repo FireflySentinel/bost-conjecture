@@ -1,10 +1,13 @@
-import Bost.An.Rows.Deform
+module
 
-/-! # Continuity up to the closed faces of each simplex -/
+public import Bost.An.Rows.Deform
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Rows
 open Kernel
-variable {H : Type} [Group H] {m : ℕ} {T : Type*} [TopologicalSpace T]
+variable {H : Type*} [Group H] {m : ℕ} {T : Type*} [TopologicalSpace T]
 
 structure Patch (V : T → ℤ → ℝ) : Prop where
   cont : ∀ i, Continuous fun z => V z i

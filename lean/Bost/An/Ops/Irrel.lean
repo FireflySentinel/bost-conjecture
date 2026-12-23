@@ -1,11 +1,14 @@
-import Bost.An.Ops.Past
+module
 
-/-! # Independence of the unused coordinates beyond the next cut -/
+public import Bost.An.Ops.Past
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
   {C : Conn H} {p : H → A} {v w : ℤ → ℝ}
 
 def Until (v w : ℤ → ℝ) := ∀ i ≤ 1, v i = w i

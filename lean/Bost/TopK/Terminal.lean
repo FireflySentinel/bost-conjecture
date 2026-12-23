@@ -1,7 +1,10 @@
-import Bost.TopK.Evaluation
-import Bost.Telescope.Later
+module
 
-/-! # Identification at the terminal orbit before passing to the colimit -/
+public import Bost.TopK.Evaluation
+public import Bost.Telescope.Later
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap

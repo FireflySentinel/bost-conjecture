@@ -1,6 +1,9 @@
-import Bost.An.Conn.Abel
+module
 
-/-! # Bounds for the total variations of the raw profiles -/
+public import Bost.An.Conn.Abel
+
+@[expose] public section
+
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 noncomputable section

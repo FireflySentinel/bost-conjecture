@@ -1,6 +1,9 @@
-import Bost.An.Channel.Tests
+module
 
-/-! # A smooth distribution on the candidate strings -/
+public import Bost.An.Channel.Tests
+
+@[expose] public section
+
 open Real
 noncomputable section
 namespace Bost.An.Ch.Tests

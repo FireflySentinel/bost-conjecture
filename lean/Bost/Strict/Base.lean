@@ -1,4 +1,9 @@
-import Bost.Strict.Deform
+module
+
+public import Bost.Strict.Deform
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,9 +15,7 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
-
 
 def unitS : SingleSpace 𝕜 G ι :=
   ⟨origin _ _ _ _,fun i _ hi => (origin_not_live i hi).elim⟩

@@ -1,4 +1,9 @@
-import Bost.DL.BarInverse
+module
+
+public import Bost.DL.BarInverse
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL

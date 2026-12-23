@@ -1,7 +1,10 @@
-import Bost.An.Ops.Run
-import Bost.An.Ops.Cover
+module
 
-/-! # Identification of the coordinates recorded along a run -/
+public import Bost.An.Ops.Run
+public import Bost.An.Ops.Cover
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Fiber
 open Node

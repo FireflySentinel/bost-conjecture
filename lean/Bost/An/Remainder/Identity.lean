@@ -1,6 +1,9 @@
-import Bost.An.Ops.Products
+module
 
-/-! # The two boundary terms without a free derivative -/
+public import Bost.An.Ops.Products
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops

@@ -1,7 +1,10 @@
-import Bost.OrHom.Rotation
-import Bost.Spec.Permute
+module
 
-/-! # Stabilized invariance under a change of coordinates -/
+public import Bost.OrHom.Rotation
+public import Bost.Spec.Permute
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -59,8 +62,6 @@ theorem extend_padL (x : Coend 𝕜 G X κ) :
 end Rotation
 
 omit [Fintype N] in
-/-- After adjoining one reference block, the two representatives are based
-homotopic on the coend itself. The rotation is natural in the orbit. -/
 theorem rename_homotopy (r : Rename 𝕜 G ι κ) (p : OrbitLoop 𝕜 G X κ N) :
     cls (left κ (rename r p)) = cls (right ι p) := by
   have h : cls (rename (Rotation.extend r) (right κ p)) =

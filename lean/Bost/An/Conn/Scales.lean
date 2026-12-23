@@ -1,11 +1,14 @@
-import Bost.An.Conn.Path
+module
 
-/-! # Time scales and terminal averaging window -/
+public import Bost.An.Conn.Path
+
+@[expose] public section
+
 open scoped ContDiff
 open Filter
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {L : WordLen H} {f : Fix}
+variable {H : Type*} [Group H] {L : WordLen H} {f : Fix}
 namespace Par
 variable (p : Par L f) {n : ℕ}
 

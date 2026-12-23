@@ -1,10 +1,13 @@
-import Bost.An.Remainder.Envelope
-import Bost.An.Remainder.Series
-import Bost.An.Remainder.Tree
-import Bost.An.Remainder.Rate
-import Bost.An.Rows.Term
+module
 
-/-! # Summable estimates on the relative test space -/
+public import Bost.An.Remainder.Envelope
+public import Bost.An.Remainder.Series
+public import Bost.An.Remainder.Tree
+public import Bost.An.Remainder.Rate
+public import Bost.An.Rows.Term
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped unitInterval ENNReal

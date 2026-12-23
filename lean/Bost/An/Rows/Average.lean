@@ -1,4 +1,8 @@
-import Bost.An.Rows.Param
+module
+
+public import Bost.An.Rows.Param
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff
@@ -96,7 +100,6 @@ theorem KernelSmooth.masked (hs : KernelSmooth φ) (hK : IsCompact K)
     have h : Summable fun q => mask (s q) (a q u) :=
       .of_norm_bounded hw fun q => he q u hu
     exact (h.hasSum.mapL (atLabel i)).const_smul _
-
 
 theorem smooth_average {f : ι × κ → (ℤ → ℝ) → P → ℝ}
     (hf : Pattern f) (hs : ∀ i, KernelSmooth (f i)) (hK : IsCompact K)

@@ -1,4 +1,9 @@
-import Bost.Spec.Evaluate
+module
+
+public import Bost.Spec.Evaluate
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

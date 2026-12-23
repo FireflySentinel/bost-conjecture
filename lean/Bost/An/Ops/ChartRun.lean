@@ -1,7 +1,10 @@
-import Bost.An.Ops.LastLetter
-import Bost.An.Ops.Matrix
+module
 
-/-! # Relating the end of a run to the target chart -/
+public import Bost.An.Ops.LastLetter
+public import Bost.An.Ops.Matrix
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Rows.Chart
 open Ops Ops.Node Ops.Fiber Gr Kernel

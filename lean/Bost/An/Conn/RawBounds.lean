@@ -1,6 +1,9 @@
-import Bost.An.Conn.RowDerivative
+module
 
-/-! # Bounds for the raw curvature and its contraction -/
+public import Bost.An.Conn.RowDerivative
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn.Var

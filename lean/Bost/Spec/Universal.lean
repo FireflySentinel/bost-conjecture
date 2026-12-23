@@ -1,5 +1,12 @@
-import Bost.Spec.Assembly
-import Bost.Spec.Cocone
+module
+
+public import Definitions.Spec.Universal
+
+public import Bost.Spec.Assembly
+public import Bost.Spec.Cocone
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -16,11 +23,6 @@ variable [Center X] [BottData 𝕜]
 
 open scoped Classical
 
-instance (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (j : ℤ) (a : ℕ) :
-    Nonempty (axis 𝕜 j (a+1)) := ⟨(Sum.inr (Sum.inr ()) : axis 𝕜 j a ⊕ B 𝕜)⟩
-
-/-- Compatible maps out of the positive-dimensional homotopy groups.
-The maps in the diagram are the two block inclusions and Bott suspension. -/
 structure SpectrumCocone (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (G : Type*) [Group G]
     (X : Type*) [TopologicalSpace X] [MulAction G X] [Center X]
     (j : ℤ) (A : Type*) [AddCommGroup A] where

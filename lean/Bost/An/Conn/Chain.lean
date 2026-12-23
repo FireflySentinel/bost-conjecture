@@ -1,20 +1,25 @@
-import Bost.An.Conn.Variation
+module
 
-/-! # Repeated directional chain rule on the space of averaged paths -/
+public import Bost.An.Conn.Variation
+
+@[expose] public section
+
 open MeasureTheory
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn.Var
-variable {H : Type} [Group H] {b : ℤ → H} {T : Finset ℤ} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {T : Finset ℤ} {E : ℝ → ℝ}
   {F : (H →₀ ℝ) → ℝ}
 
+omit [Group H] in
 theorem eval_smooth (hF : Sm F) (hb : Tame b) (hE : ContDiff ℝ ∞ E)
-    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {w : X → ℤ → ℝ} (hw : ∀ i, ContDiff ℝ ∞ fun x => w x i)
     {u : X → ℝ} (hu : ContDiff ℝ ∞ u) : ContDiff ℝ ∞ fun x => F (avg E (w x) b (u x)) := by
   obtain ⟨S,hS⟩ := exists_letters hb
   exact hF.comp_map S _ (fun x => avg_support hb hS _ _ _) (avg_smooth hb hE hw hu)
 
+omit [Group H] in
 theorem eval_cut (hF : Sm F) (hb : Tame b) (hE : ContDiff ℝ ∞ E) (v : ℤ → ℝ) (i : ℤ) (u : ℝ) :
     HasDerivAt (fun t => F (avg E (Function.update v i t) b u)) (deriv E (u-v i) * Dd (jmp b i) F (avg E v b u)) (v i) := by
   have h : HasDerivAt (fun t => E (u-v i) - E (u-t)) (deriv E (u-v i)) (v i) := by
@@ -28,6 +33,7 @@ theorem eval_cut (hF : Sm F) (hb : Tame b) (hE : ContDiff ℝ ∞ E) (v : ℤ �
   rw [mul_comm]
   exact h'.comp (v i) h
 
+omit [Group H] in
 theorem eval_time (hF : Sm F) (hb : Tame b) (hE : ContDiff ℝ ∞ E) (v : ℤ → ℝ) (u : ℝ)
     (T : Finset ℤ) (hT : ∀ i, b i ≠ b (i+1) → i ∈ T) :
     ∑ i ∈ T, deriv E (u-v i) * Dd (jmp b i) F (avg E v b u) = -deriv (fun t => F (avg E v b t)) u := by
@@ -66,6 +72,7 @@ theorem eval_time (hF : Sm F) (hb : Tame b) (hE : ContDiff ℝ ∞ E) (v : ℤ �
   have h := ((hy.differentiable (by simp)) (u-0)).hasDerivAt
   simpa [Function.comp_def] using (h.comp (0:ℝ) ((hasDerivAt_id' (0:ℝ)).const_sub u)).deriv
 
+omit [Group H] in
 theorem eval_deriv (hF : Sm F) (hb : Tame b) (hE : ContDiff ℝ ∞ E)
     (hT : ∀ i, b i ≠ b (i+1) → i ∈ T) (a : Axis) (v : Path) (u : ℝ) :
     Has a (fun v u => F (avg E v b u)) v u

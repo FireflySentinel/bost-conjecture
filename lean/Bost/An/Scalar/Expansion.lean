@@ -1,18 +1,14 @@
-import Bost.An.Scalar.Core
+module
 
-/-!
-# Signed expansions of the segment kernels
+public import Bost.An.Scalar.Core
 
-A product is expanded before taking its coefficient, so the choice
-of a subset of variables is charged only at the end.
--/
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Scalar
 open Gr
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
-/-- A sum of at most k signed terms satisfying P. -/
 inductive Expansion (P : Gr ℝ → Prop) : ℕ → Gr ℝ → Prop
   | zero : Expansion P 0 0
   | atom {u} (h : P u) : Expansion P 1 u
@@ -77,7 +73,6 @@ end Expansion
 namespace Frame
 
 variable (F : Frame H)
-/-- A simultaneous expansion for the value and one partial derivative. -/
 structure First (i : ℤ) (t : ℝ) (n : ℕ) (f : (ℤ → ℝ) → Gr ℝ) : Prop where
   cd : GCD 1 f
   value : Expansion (F.Core t) n (f F.v)

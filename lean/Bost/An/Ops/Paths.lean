@@ -1,21 +1,19 @@
-import Bost.An.Ops.Columns
-import Bost.An.Ops.Strings
-import Bost.An.Ops.Absolute
-import Bost.An.Ops.Segment
+module
 
-/-! # Operators on step paths
-`Step` records one summand of the integral for a segment. The domain
-is the interval of possible positions of the new cut. Its upper endpoint
-is chosen beyond the support of the input in the clock coordinate.
--/
+public import Bost.An.Ops.Columns
+public import Bost.An.Ops.Strings
+public import Bost.An.Ops.Absolute
+public import Bost.An.Ops.Segment
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 variable {U V : Type*} [AddCommGroup U] [AddCommGroup V]
 
-structure Step (H : Type) [Group H] (A : Type*) [NormedRing A] [NormedAlgebra ℝ A] where
+structure Step (H : Type*) [Group H] (A : Type*) [NormedRing A] [NormedAlgebra ℝ A] where
   b : ℤ → H
   tame : Tame b
   last : b 1 = b 2
@@ -58,8 +56,7 @@ theorem stokes [CompleteSpace A] : p.de C + p.ed C = p.y C - p.face := by
 
 end Step
 
-/-- Application to a separated family of evaluations on the state space. -/
-structure Paths (H : Type) [Group H] (A : Type*) [NormedRing A] [NormedAlgebra ℝ A]
+structure Paths (H : Type*) [Group H] (A : Type*) [NormedRing A] [NormedAlgebra ℝ A]
     (U : Type*) [AddCommGroup U] (J : Type*) (C : Conn H) (d : AddMonoid.End U) where
   e : AddMonoid.End U
   y : AddMonoid.End U

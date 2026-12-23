@@ -1,5 +1,12 @@
-import Bost.Spec.Comparison
-import Bost.DL.Fixed
+module
+
+public import Definitions.Spec.Cube
+
+public import Bost.Spec.Comparison
+public import Bost.DL.Fixed
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -10,14 +17,8 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
 open Matrix
 open scoped Topology.Homotopy
 variable {N : Type} [Fintype N]
-/-- The space `ℝ^N`. -/
-abbrev Euclid (N : Type) := N → ℝ
-
 def clip (x : ℝ) : I := ⟨ramp x,ramp_nonneg _,ramp_le_one _⟩
 @[fun_prop] theorem continuous_clip : Continuous clip := continuous_ramp.subtype_mk _
-
-/-- The affine map from the cube `I^N` onto `[-r, r]^N`. -/
-def expand (r : ℝ) (x : I^N) (i : N) := (2 * (x i : ℝ) - 1) * r
 
 def encode (v : Euclid N) (i : N) := clip (v i / 2)
 

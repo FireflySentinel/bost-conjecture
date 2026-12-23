@@ -1,7 +1,10 @@
-import Bost.An.Ops.ChartIntegral
-import Bost.An.Rows.Term
+module
 
-/-! # Absolute convergence of the sum over complete paths -/
+public import Bost.An.Ops.ChartIntegral
+public import Bost.An.Rows.Term
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped unitInterval ENNReal

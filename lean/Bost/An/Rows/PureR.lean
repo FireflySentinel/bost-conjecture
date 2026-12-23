@@ -1,4 +1,8 @@
-import Bost.An.Rows.SupportR
+module
+
+public import Bost.An.Rows.SupportR
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff

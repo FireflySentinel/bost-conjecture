@@ -1,4 +1,9 @@
-import Bost.Strict.Orbit
+module
+
+public import Bost.Strict.Orbit
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -9,7 +14,6 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
 open EFin
 
 open Spec Matrix Cyc
-
 
 omit [Fintype ι] in
 theorem used_base (i : Slots ι) : ¬Used (base ι (Ell1 G 𝕜)) i :=
@@ -30,7 +34,6 @@ theorem base_eq {y z : Reduced 𝕜 G X ι} (hy : matrix y = base ι _) (hz : ma
 
 def evalRaw (a : Raw 𝕜 G X ι) := map a.2.1.val a.2.1.property a.2.2
 
-/-- The map from the balanced product to the idempotents over the transport groupoid of `X`. -/
 def eval : Coend 𝕜 G X ι → Reduced 𝕜 G X ι :=
   Quot.lift evalRaw (by
     intro a b h

@@ -1,11 +1,14 @@
-import Bost.An.Rows.Projection
+module
 
-/-! # Upper time cutoffs -/
+public import Bost.An.Rows.Projection
+
+@[expose] public section
+
 noncomputable section
 open Function Filter Topology MeasureTheory
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   [CompleteSpace A] {F : State H A} {L : ℝ} {p : H → A}
 
 def TopCut (F : State H A) (L : ℝ) := ∀ x c v, L ≤ v 0 → F x c v = 0

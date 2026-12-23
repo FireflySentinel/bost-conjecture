@@ -1,7 +1,10 @@
-import Bost.Telescope.Limit
-import Bost.Telescope.Universal
+module
 
-/-! # Identification of the coend group with the sequential direct limit -/
+public import Bost.Telescope.Limit
+public import Bost.Telescope.Universal
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

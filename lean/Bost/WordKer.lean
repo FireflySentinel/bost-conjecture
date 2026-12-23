@@ -1,30 +1,19 @@
-import Bost.Transfer
+module
 
-/-!
-# Word kernels
+public import Bost.Transfer
 
-* the algebra of word kernels: `WordKer.mul`, `WordKer.const`, `WordKer.letter`, bounds for `rowSum`;
-* `WordKer.eval` is additive and multiplicative and is bounded by the row sums;
-* naturality of `eval` for ring homomorphisms, sums of two corners and injective group homomorphisms;
-* zero propagation, joint continuity;
-* `transfer_of_weak`: the order of almost idempotency can be made arbitrary;
-* `exists_wordLen`: the word length of a finitely generated group.
--/
+@[expose] public section
 
 open scoped BigOperators ENNReal unitInterval Topology
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 namespace Bost
 
 variable {H : Type*} [Group H] {S : Type*} [Fintype S]
 
-/-! ### Word length -/
-
 open scoped Pointwise in
-/-- A finitely generated group has a proper length function with at most exponential growth. -/
 theorem exists_wordLen (H : Type*) [Group H] [Group.FG H] : Nonempty (WordLen H) := by
   classical
   obtain ⟨_, S, _, hS⟩ := Group.fg_iff'.mp ‹Group.FG H›
@@ -96,7 +85,6 @@ theorem WordLen.isWeight (L : WordLen H) {a : ℝ} (ha : 0 ≤ a) : Ell1.IsWeigh
 theorem WordLen.weight_pos (L : WordLen H) (a : ℝ) (g : H) : 0 < L.weight a g := by
   unfold WordLen.weight; positivity
 
-/-- The extended weighted norm used in `TransferData` is the weighted norm of `Ell1`. -/
 theorem tsum_enorm_mul_ofReal {G : Type*} {R : Type*} [NormedRing R] {w : G → ℝ} (hw : 0 ≤ w)
     {a : Ell1 G R} (ha : Ell1.WSummable w a) :
     ∑' g, ‖a g‖ₑ * ENNReal.ofReal (w g) = ENNReal.ofReal (Ell1.wnorm w a) := by
@@ -104,16 +92,12 @@ theorem tsum_enorm_mul_ofReal {G : Type*} {R : Type*} [NormedRing R] {w : G → 
   refine tsum_congr fun g => ?_
   rw [ENNReal.ofReal_mul (hw g), ofReal_norm, mul_comm]
 
-/-- Finiteness of the extended weighted norm. -/
 theorem wsummable_of_tsum_ne_top {G : Type*} {R : Type*} [NormedRing R] {w : G → ℝ} (hw : 0 ≤ w)
     {a : Ell1 G R} (ha : ∑' g, ‖a g‖ₑ * ENNReal.ofReal (w g) ≠ ⊤) : Ell1.WSummable w a := by
   have h := ENNReal.summable_toReal ha
   refine h.congr fun g => ?_
   rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (hw g), toReal_enorm, mul_comm]
 
-/-! ### Splitting words -/
-
-/-- A word with a cutting position is a pair of words. -/
 def splitEquiv (H : Type*) : (Σ l : List H, Fin (l.length + 1)) ≃ List H × List H where
   toFun x := (x.1.take x.2, x.1.drop x.2)
   invFun y := ⟨y.1 ++ y.2, ⟨y.1.length, by rw [List.length_append]; omega⟩⟩
@@ -126,6 +110,7 @@ def splitEquiv (H : Type*) : (Σ l : List H, Fin (l.length + 1)) ≃ List H × L
     exact aux _ _ _ _ (List.take_append_drop _ _) (by simp; omega)
   right_inv := by rintro ⟨l, l'⟩; simp
 
+omit [Group H] in
 theorem tsum_split_ennreal (F : List H → List H → ℝ≥0∞) :
     ∑' l : List H, ∑ n : Fin (l.length + 1), F (l.take n) (l.drop n) = ∑' l₁, ∑' l₂, F l₁ l₂ := by
   rw [← ENNReal.tsum_prod, ← (splitEquiv H).tsum_eq, ENNReal.tsum_sigma']
@@ -133,6 +118,7 @@ theorem tsum_split_ennreal (F : List H → List H → ℝ≥0∞) :
   rw [tsum_fintype]
   rfl
 
+omit [Group H] in
 theorem tsum_split {E : Type*} [NormedAddCommGroup E] [CompleteSpace E] (F : List H → List H → E)
     (hF : Summable fun x : List H × List H => F x.1 x.2) :
     ∑' l : List H, ∑ n : Fin (l.length + 1), F (l.take n) (l.drop n) =
@@ -143,8 +129,6 @@ theorem tsum_split {E : Type*} [NormedAddCommGroup E] [CompleteSpace E] (F : Lis
   refine tsum_congr fun l => ?_
   rw [tsum_fintype]
   rfl
-
-/-! ### Values of words -/
 
 section WordVal
 
@@ -172,6 +156,7 @@ theorem enorm_mul_le' (a b : R) : ‖a * b‖ₑ ≤ ‖a‖ₑ * ‖b‖ₑ := 
   simp only [enorm_eq_nnnorm]
   exact_mod_cast nnnorm_mul_le a b
 
+omit [Group H] in
 theorem enorm_list_prod_le (p : H → R) (l : List H) :
     ‖(l.map p).prod‖ₑ ≤ max 1 ‖(1 : R)‖ₑ * (l.map fun g => ‖p g‖ₑ).prod := by
   have key : ∀ (g : H) (l : List H),
@@ -205,60 +190,66 @@ end WordVal
 
 namespace WordKer
 
-/-! ### The algebra of word kernels -/
-
-/-- The product of word kernels: `(κ * κ') l = ∑_{l = l₁ ++ l₂} κ l₁ * κ' l₂`. -/
 def mul (κ κ' : WordKer H S) : WordKer H S := fun l =>
   ∑ n : Fin (l.length + 1), κ (l.take n) * κ' (l.drop n)
 
+omit [Group H] in
 theorem mul_apply (κ κ' : WordKer H S) (l : List H) (i j : S) :
     κ.mul κ' l i j = ∑ n : Fin (l.length + 1), ∑ k, κ (l.take n) i k * κ' (l.drop n) k j := by
   simp only [mul, Matrix.sum_apply, Matrix.mul_apply]
 
-/-- The kernel supported on the empty word. -/
 def const (H : Type*) (M : Matrix S S ℝ) : WordKer H S
   | [] => M
   | _ :: _ => 0
 
-/-- The kernel supported on the words of length one, with the constant value `M`. -/
 def letter (H : Type*) (M : Matrix S S ℝ) : WordKer H S
   | [_] => M
   | _ => 0
 
+omit [Group H] [Fintype S] in
 @[simp] theorem const_nil (M : Matrix S S ℝ) : const H M [] = M := rfl
+omit [Group H] [Fintype S] in
 @[simp] theorem const_cons (M : Matrix S S ℝ) (g : H) (l : List H) : const H M (g :: l) = 0 := rfl
+omit [Group H] [Fintype S] in
 @[simp] theorem letter_nil (M : Matrix S S ℝ) : letter H M [] = 0 := rfl
+omit [Group H] [Fintype S] in
 @[simp] theorem letter_singleton (M : Matrix S S ℝ) (g : H) : letter H M [g] = M := rfl
+omit [Group H] [Fintype S] in
 @[simp] theorem letter_cons_cons (M : Matrix S S ℝ) (g h : H) (l : List H) :
     letter H M (g :: h :: l) = 0 := rfl
-
-/-! ### Row sums -/
 
 section RowSum
 
 variable (κ κ' : WordKer H S) (A : H → ℝ≥0∞) (i : S)
 
+omit [Group H] in
 theorem rowSum_def : κ.rowSum A i = ∑' l : List H, ∑ j, ‖κ l i j‖ₑ * (l.map A).prod := rfl
 
+omit [Group H] in
 theorem entrySum_le_rowSum (j : S) :
     ∑' l : List H, ‖κ l i j‖ₑ * (l.map A).prod ≤ κ.rowSum A i :=
   ENNReal.tsum_le_tsum fun l => Finset.single_le_sum
     (f := fun j => ‖κ l i j‖ₑ * (l.map A).prod) (fun _ _ => zero_le) (Finset.mem_univ j)
 
+omit [Group H] in
 theorem rowSum_eq_sum : κ.rowSum A i = ∑ j, ∑' l : List H, ‖κ l i j‖ₑ * (l.map A).prod :=
   Summable.tsum_finsetSum fun _ _ => ENNReal.summable
 
+omit [Group H] in
 theorem list_prod_mono {A B : H → ℝ≥0∞} (h : ∀ g, A g ≤ B g) (l : List H) :
     (l.map A).prod ≤ (l.map B).prod := by
   induction l with
   | nil => simp
   | cons g l ih => simpa using mul_le_mul' (h g) ih
 
+omit [Group H] in
 theorem rowSum_mono {A B : H → ℝ≥0∞} (h : ∀ g, A g ≤ B g) : κ.rowSum A i ≤ κ.rowSum B i :=
   ENNReal.tsum_le_tsum fun l => Finset.sum_le_sum fun _ _ => mul_le_mul_right (list_prod_mono h l) _
 
+omit [Group H] in
 theorem rowSum_zero : (0 : WordKer H S).rowSum A i = 0 := by simp [rowSum_def]
 
+omit [Group H] in
 theorem rowSum_add_le : (κ + κ').rowSum A i ≤ κ.rowSum A i + κ'.rowSum A i := by
   rw [rowSum_def, rowSum_def, rowSum_def, ← ENNReal.tsum_add]
   refine ENNReal.tsum_le_tsum fun l => ?_
@@ -267,6 +258,7 @@ theorem rowSum_add_le : (κ + κ').rowSum A i ≤ κ.rowSum A i + κ'.rowSum A i
   rw [← add_mul]
   exact mul_le_mul_left (enorm_add_le _ _) _
 
+omit [Group H] in
 theorem rowSum_smul (c : ℝ) : (c • κ).rowSum A i = ‖c‖ₑ * κ.rowSum A i := by
   rw [rowSum_def, rowSum_def, ← ENNReal.tsum_mul_left]
   refine tsum_congr fun l => ?_
@@ -274,14 +266,17 @@ theorem rowSum_smul (c : ℝ) : (c • κ).rowSum A i = ‖c‖ₑ * κ.rowSum A
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [← mul_assoc, ← enorm_mul]; rfl
 
+omit [Group H] in
 theorem rowSum_neg : (-κ).rowSum A i = κ.rowSum A i := by
   have h := rowSum_smul κ A i (-1)
   simpa using h
 
+omit [Group H] in
 theorem rowSum_sub_le : (κ - κ').rowSum A i ≤ κ.rowSum A i + κ'.rowSum A i := by
   rw [sub_eq_add_neg, ← rowSum_neg κ']
   exact rowSum_add_le _ _ _ _
 
+omit [Group H] in
 theorem rowSum_const (M : Matrix S S ℝ) : (const H M).rowSum A i = ∑ j, ‖M i j‖ₑ := by
   rw [rowSum_def, tsum_eq_single []]
   · simp
@@ -289,6 +284,7 @@ theorem rowSum_const (M : Matrix S S ℝ) : (const H M).rowSum A i = ∑ j, ‖M
     · exact absurd rfl h
     · simp
 
+omit [Group H] in
 theorem rowSum_letter (M : Matrix S S ℝ) :
     (letter H M).rowSum A i = (∑ j, ‖M i j‖ₑ) * ∑' g, A g := by
   have hinj : Function.Injective fun g : H => [g] := fun _ _ h => List.singleton_injective h
@@ -299,7 +295,7 @@ theorem rowSum_letter (M : Matrix S S ℝ) :
     · exact ⟨g, rfl⟩
     · simp at hl
 
-/-- Row sums are submultiplicative. -/
+omit [Group H] in
 theorem rowSum_mul_le {C : ℝ≥0∞} (hC : ∀ k, κ'.rowSum A k ≤ C) :
     (κ.mul κ').rowSum A i ≤ κ.rowSum A i * C := by
   calc (κ.mul κ').rowSum A i
@@ -339,15 +335,15 @@ theorem rowSum_mul_le {C : ℝ≥0∞} (hC : ∀ k, κ'.rowSum A k ≤ C) :
 
 end RowSum
 
-/-! ### Evaluation -/
-
 section Eval
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] {κ κ' : WordKer H S} {p : H → R}
 
+omit [Fintype S] in
 theorem eval_apply (κ : WordKer H S) (p : H → R) (i j : S) :
     κ.eval p i j = ∑' l, κ l i j • wordVal p l := rfl
 
+omit [Fintype S] in
 theorem tsum_enorm_eval_le (κ : WordKer H S) (p : H → R) (i j : S) :
     ∑' l, ‖κ l i j • wordVal p l‖ₑ ≤
       max 1 ‖(1 : R)‖ₑ * ∑' l : List H, ‖κ l i j‖ₑ * (l.map fun g => ‖p g‖ₑ).prod := by
@@ -369,7 +365,6 @@ variable [CompleteSpace R]
 theorem summable_eval {i : S} (h : κ.rowSum (fun g => ‖p g‖ₑ) i ≠ ⊤) (j : S) :
     Summable fun l => κ l i j • wordVal p l := (summable_norm_eval h j).of_norm
 
-/-- The rows of `eval κ p` are bounded by the row sums of `κ`. -/
 theorem sum_enorm_eval_le (κ : WordKer H S) (p : H → R) (i : S) :
     ∑ j, ‖κ.eval p i j‖ₑ ≤ max 1 ‖(1 : R)‖ₑ * κ.rowSum (fun g => ‖p g‖ₑ) i := by
   rw [rowSum_eq_sum, Finset.mul_sum]
@@ -397,7 +392,6 @@ theorem eval_sub (h : ∀ i, κ.rowSum (fun g => ‖p g‖ₑ) i ≠ ⊤)
     ← (summable_eval (h i) j).tsum_sub (summable_eval (h' i) j)]
   exact tsum_congr fun l => sub_smul _ _ _
 
-/-- Evaluation is multiplicative. -/
 theorem eval_mul (h : ∀ i, κ.rowSum (fun g => ‖p g‖ₑ) i ≠ ⊤)
     (h' : ∀ i, κ'.rowSum (fun g => ‖p g‖ₑ) i ≠ ⊤) :
     (κ.mul κ').eval p = κ.eval p * κ'.eval p := by
@@ -426,6 +420,7 @@ theorem eval_mul (h : ∀ i, κ.rowSum (fun g => ‖p g‖ₑ) i ≠ ⊤)
           (g := fun l => κ' l k j • wordVal p l) (summable_norm_eval (h i) k)
           (summable_norm_eval (h' k) j)).symm
 
+omit [Fintype S] in
 theorem eval_const (M : Matrix S S ℝ) (p : H → R) (i j : S) :
     (const H M).eval p i j = M i j • (1 : Ell1 H R) := by
   rw [eval_apply, tsum_eq_single []]
@@ -434,6 +429,7 @@ theorem eval_const (M : Matrix S S ℝ) (p : H → R) (i j : S) :
     · exact absurd rfl h
     · simp
 
+omit [Fintype S] in
 theorem eval_letter (M : Matrix S S ℝ) (p : Ell1 H R) (i j : S) :
     (letter H M).eval p i j = M i j • p := by
   classical
@@ -448,8 +444,6 @@ theorem eval_letter (M : Matrix S S ℝ) (p : Ell1 H R) (i j : S) :
     · simp at hl
 
 end Eval
-
-/-! ### Bounds for the norm of `eval` -/
 
 section Norm
 
@@ -474,7 +468,6 @@ theorem enorm_eval_le {C : ℝ≥0∞} (h : ∀ i, κ.rowSum (fun g => ‖p g‖
     ‖κ.eval p‖ₑ ≤ max 1 ‖(1 : R)‖ₑ * C :=
   matrix_enorm_le fun i => (sum_enorm_eval_le κ p i).trans (mul_le_mul_right (h i) _)
 
-/-- If `‖1‖ ≤ 1`, the norm of `eval κ p` is at most the supremum of the row sums. -/
 theorem enorm_eval_le_of_norm_one (h1 : ‖(1 : R)‖ ≤ 1) {C : ℝ≥0∞}
     (h : ∀ i, κ.rowSum (fun g => ‖p g‖ₑ) i ≤ C) : ‖κ.eval p‖ₑ ≤ C := by
   simpa only [max_one_enorm_eq h1, one_mul] using enorm_eval_le h
@@ -486,15 +479,12 @@ theorem norm_eval_le (h1 : ‖(1 : R)‖ ≤ 1) {C : ℝ} (hC : 0 ≤ C)
 
 end Norm
 
-/-! ### Naturality -/
-
 section Natural
 
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
   {R' : Type*} [NormedRing R'] [NormedAlgebra ℝ R'] [CompleteSpace R']
   {κ : WordKer H S} {p : H → R}
 
-/-- A continuous additive map can be applied termwise to `eval`. -/
 theorem map_eval {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousSMul ℝ E]
     [T2Space E] {i : S} (h : κ.rowSum (fun g => ‖p g‖ₑ) i ≠ ⊤) (j : S)
     (φ : Ell1 H R →+ E) (hφ : Continuous φ) :
@@ -509,7 +499,6 @@ theorem map_wordVal (f : R →+* R') (hf : ∃ C : ℝ, ∀ r, ‖f r‖ ≤ C *
   rw [wordVal_eq, wordVal_eq, Ell1.map_single, map_list_prod, List.map_map]
   rfl
 
-/-- `eval` is natural for bounded ring homomorphisms. -/
 theorem eval_map (f : R →+* R') (hf : ∃ C : ℝ, ∀ r, ‖f r‖ ≤ C * ‖r‖)
     (h : ∀ i, κ.rowSum (fun g => ‖p g‖ₑ) i ≠ ⊤) :
     κ.eval (fun g => f (p g)) = (κ.eval p).map (Ell1.map H f hf) := by
@@ -519,13 +508,12 @@ theorem eval_map (f : R →+* R') (hf : ∃ C : ℝ, ∀ r, ‖f r‖ ≤ C * �
     (map_eval (h i) j (Ell1.map H f hf : Ell1 H R →+ Ell1 H R') (Ell1.continuous_map f hf)).symm
   rw [← map_wordVal f hf]; rfl
 
-/-! #### Sums of two corners -/
-
 variable {R₁ : Type*} [NormedRing R₁] [NormedAlgebra ℝ R₁] [CompleteSpace R₁]
   {R₂ : Type*} [NormedRing R₂] [NormedAlgebra ℝ R₂] [CompleteSpace R₂]
 
 omit [NormedAlgebra ℝ R] [CompleteSpace R] [NormedAlgebra ℝ R₁] [CompleteSpace R₁]
   [NormedAlgebra ℝ R₂] [CompleteSpace R₂] in
+omit [Group H] in
 theorem list_prod_corner (θ₁ : R₁ →ₙ+* R) (θ₂ : R₂ →ₙ+* R) (h12 : ∀ a b, θ₁ a * θ₂ b = 0)
     (h21 : ∀ a b, θ₂ b * θ₁ a = 0) (h1 : θ₁ 1 + θ₂ 1 = 1) (p₁ : H → R₁) (p₂ : H → R₂) (l : List H) :
     (l.map fun g => θ₁ (p₁ g) + θ₂ (p₂ g)).prod = θ₁ (l.map p₁).prod + θ₂ (l.map p₂).prod := by
@@ -535,7 +523,6 @@ theorem list_prod_corner (θ₁ : R₁ →ₙ+* R) (θ₂ : R₂ →ₙ+* R) (h1
     rw [List.map_cons, List.prod_cons, ih, List.map_cons, List.prod_cons, List.map_cons,
       List.prod_cons, map_mul, map_mul, add_mul, mul_add, mul_add, h12, h21, add_zero, zero_add]
 
-/-- `eval` at a sum of two complementary corners. -/
 theorem eval_corner (θ₁ : R₁ →ₙ+* R) (θ₂ : R₂ →ₙ+* R) (h12 : ∀ a b, θ₁ a * θ₂ b = 0)
     (h21 : ∀ a b, θ₂ b * θ₁ a = 0) (h1 : θ₁ 1 + θ₂ 1 = 1)
     (hθ₁ : ∃ C : ℝ, ∀ r, ‖θ₁ r‖ ≤ C * ‖r‖) (hθ₂ : ∃ C : ℝ, ∀ r, ‖θ₂ r‖ ≤ C * ‖r‖)
@@ -561,11 +548,8 @@ theorem eval_corner (θ₁ : R₁ →ₙ+* R) (θ₂ : R₂ →ₙ+* R) (h12 : �
   rw [wordVal_eq, wordVal_eq, wordVal_eq, Ell1.mapNonUnital_single, Ell1.mapNonUnital_single,
     ← Ell1.single_add, list_prod_corner θ₁ θ₂ h12 h21 h1]
 
-/-! #### Change of groups -/
-
 variable {G : Type*} [Group G]
 
-/-- The kernel on `G` with the values of `κ` on the words with letters in the image of `f`. -/
 def push (f : H →* G) (κ : WordKer H S) : WordKer G S := Function.extend (List.map f) κ 0
 
 omit [Fintype S] in
@@ -584,13 +568,13 @@ theorem rowSum_push (f : H →* G) (hf : Function.Injective f) (κ : WordKer H S
     have h0 : push f κ l = 0 := Function.extend_apply' _ _ _ h
     simp [h0]
 
+omit [NormedAlgebra ℝ R] in
 theorem mapDomain_wordVal (f : H →* G) (hf : Function.Injective f) (p : G → R) (l : List H) :
     Ell1.mapDomain R f hf (wordVal (fun h => p (f h)) l) = wordVal p (l.map f) := by
   classical
   rw [wordVal_eq, wordVal_eq, Ell1.mapDomain_single, map_list_prod, List.map_map]
   rfl
 
-/-- `eval` is natural for injective group homomorphisms. -/
 theorem eval_push (f : H →* G) (hf : Function.Injective f) (κ : WordKer H S) (p : G → R)
     (h : ∀ i, κ.rowSum (fun g => ‖p (f g)‖ₑ) i ≠ ⊤) :
     (push f κ).eval p = (κ.eval fun h => p (f h)).map (Ell1.mapDomain R f hf) := by
@@ -607,7 +591,6 @@ theorem eval_push (f : H →* G) (hf : Function.Injective f) (κ : WordKer H S) 
     have h0 : push f κ l = 0 := Function.extend_apply' _ _ _ h'
     simp [h0]
 
-/-- `eval` at an element coming from the subgroup. -/
 theorem eval_push_mapDomain (f : H →* G) (hf : Function.Injective f) (κ : WordKer H S)
     (p : Ell1 H R) (h : ∀ i, κ.rowSum (fun g => ‖p g‖ₑ) i ≠ ⊤) :
     (push f κ).eval (Ell1.mapDomain R f hf p) = (κ.eval p).map (Ell1.mapDomain R f hf) := by
@@ -617,15 +600,14 @@ theorem eval_push_mapDomain (f : H →* G) (hf : Function.Injective f) (κ : Wor
 
 end Natural
 
-/-! ### Zero propagation -/
-
 section Control
 
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
-variable {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι] [DecidableEq ι] {X : Type*} [MulAction H X]
-  {y : ι → X} {p : H → Matrix ι ι 𝕜}
+variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] {ι : Type*} [Fintype ι] [DecidableEq ι] {X : Type*} [MulAction H X]
+  {y : ι → X} {p : H → Matrix ι ι R}
 
+omit [NormedAlgebra ℝ R] in
 theorem ctrl_list_prod (hp : ∀ g i j, p g i j ≠ 0 → y i = g • y j) (l : List H) (i j : ι)
     (h : (l.map p).prod i j ≠ 0) : y i = l.prod • y j := by
   induction l generalizing i with
@@ -638,6 +620,7 @@ theorem ctrl_list_prod (hp : ∀ g i j, p g i j ≠ 0 → y i = g • y j) (l : 
     obtain ⟨k, -, hk⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
     rw [hp g i k (left_ne_zero_of_mul hk), ih k (right_ne_zero_of_mul hk), List.prod_cons, mul_smul]
 
+omit [NormedAlgebra ℝ R] in
 theorem ctrl_wordVal (hp : ∀ g i j, p g i j ≠ 0 → y i = g • y j) (l : List H) (h : H) (i j : ι)
     (hne : wordVal p l h i j ≠ 0) : y i = h • y j := by
   classical
@@ -646,7 +629,9 @@ theorem ctrl_wordVal (hp : ∀ g i j, p g i j ≠ 0 → y i = g • y j) (l : Li
   · rw [hh]; exact ctrl_list_prod hp l i j hne
   · exact absurd rfl hne
 
-/-- Zero propagation of `p` is inherited by `eval κ p`. -/
+variable [CompleteSpace R]
+
+omit [Fintype S] in
 theorem ctrl_eval (hp : ∀ g i j, p g i j ≠ 0 → y i = g • y j)
     (κ : WordKer H S) (s t : S) (h : H) (i j : ι) (hne : κ.eval p s t h i j ≠ 0) :
     y i = h • y j := by
@@ -654,11 +639,11 @@ theorem ctrl_eval (hp : ∀ g i j, p g i j ≠ 0 → y i = g • y j)
   refine hne ?_
   rw [eval_apply]
   by_cases hs : Summable fun l => κ l s t • wordVal p l
-  · let φ : Ell1 H (Matrix ι ι 𝕜) →+ 𝕜 :=
-      (Matrix.entryAddMonoidHom 𝕜 i j).comp (Ell1.evalHom H (Matrix ι ι 𝕜) h)
+  · let φ : Ell1 H (Matrix ι ι R) →+ R :=
+      (Matrix.entryAddMonoidHom R i j).comp (Ell1.evalHom H (Matrix ι ι R) h)
     have hφ : Continuous φ := by
-      refine Continuous.comp (g := Matrix.entryAddMonoidHom 𝕜 i j) ?_ (Ell1.continuous_evalHom h)
-      exact AddMonoidHomClass.continuous_of_bound (Matrix.entryAddMonoidHom 𝕜 i j) 1 fun M => by
+      refine Continuous.comp (g := Matrix.entryAddMonoidHom R i j) ?_ (Ell1.continuous_evalHom h)
+      exact AddMonoidHomClass.continuous_of_bound (Matrix.entryAddMonoidHom R i j) 1 fun M => by
         simpa using Ell1.matrix_norm_entry_le M i j
     change φ (∑' l, κ l s t • wordVal p l) = 0
     rw [hs.map_tsum φ hφ]

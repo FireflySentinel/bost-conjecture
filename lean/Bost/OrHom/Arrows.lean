@@ -1,6 +1,9 @@
-import Bost.OrHom.Stabilizer
+module
 
-/-! # The homomorphism of stabilizer algebras induced by an orbit map -/
+public import Bost.OrHom.Stabilizer
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -18,8 +21,6 @@ variable {O P : Orbit G} {b : O.T} {c : P.T}
 namespace OrbitMap
 variable (b : O.T) (t : Transport G c) (u : OrHom.Arrow G O.T P.T)
 
-/-- The transporter from the basepoint of the target to the image of the
-source basepoint gives the conjugated subgroup inclusion. -/
 def embedding : Stab G b →* Stab G c where
   toFun h := ⟨(t.r (u.f b))⁻¹ * (h : G) * t.r (u.f b),by
     change _ • c = c

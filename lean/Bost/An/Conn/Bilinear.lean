@@ -1,11 +1,14 @@
-import Bost.An.Conn.Jet
+module
 
-/-! # Bilinear combinations of path derivatives -/
+public import Bost.An.Conn.Jet
+
+@[expose] public section
+
 open MeasureTheory
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn.Var
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ} {v : Path}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ} {v : Path}
   {B d t : ℝ} {L : WordLen H} {f : Fix} {p : Par L f} {n : ℕ}
   (F : SmoothField H) (K : F.Lab → F.Lab → ℝ)
 

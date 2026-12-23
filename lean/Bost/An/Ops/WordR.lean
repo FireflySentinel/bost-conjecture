@@ -1,12 +1,15 @@
-import Bost.An.Ops.GradWord
-import Bost.An.Ops.CutSquare
+module
 
-/-! # The R coefficients as iterated integrals -/
+public import Bost.An.Ops.GradWord
+public import Bost.An.Ops.CutSquare
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable (C : Conn H) (p : H → A)
 
 def deltaOp (m n : ℕ) := (space.ops C p).w m * (space.ops C p).w n -

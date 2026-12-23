@@ -1,6 +1,9 @@
-import Bost.Proper.Cover
+module
 
-/-! # The final topology of the simplices in the barycentric subdivision -/
+public import Bost.Proper.Cover
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Proper
@@ -11,7 +14,6 @@ open Topology
 namespace Flag
 variable [Group G]
 
-/-- The disjoint union of the simplices. -/
 abbrev Pieces (G : Type*) := Σ S : Flag G, S.Points
 
 def barycenter (u : Pieces G) : Simplex G := u.1.point u.2

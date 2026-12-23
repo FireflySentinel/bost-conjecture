@@ -1,8 +1,11 @@
-import Bost.An.Ops.PartCoeff
-import Bost.An.Ops.ActsR
-import Bost.An.Ops.Vary
+module
 
-/-! # Unweighted rows against bounded continuous columns -/
+public import Bost.An.Ops.PartCoeff
+public import Bost.An.Ops.ActsR
+public import Bost.An.Ops.Vary
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped unitInterval ENNReal ContDiff

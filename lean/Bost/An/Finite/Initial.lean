@@ -1,6 +1,9 @@
-import Bost.An.Finite.Corner
+module
 
-/-! # At the initial point the compressed row splits the input idempotent -/
+public import Bost.An.Finite.Corner
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

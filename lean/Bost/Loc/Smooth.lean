@@ -1,4 +1,8 @@
-import Bost.Loc.Activity
+module
+
+public import Bost.Loc.Activity
+
+@[expose] public section
 
 open scoped Matrix.Norms.Operator
 noncomputable section
@@ -15,8 +19,6 @@ def refMat (ι G 𝕜 : Type*) [Group G] [RCLike 𝕜] [DecidableEq ι] (c : ℕ
 def outside (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (n : ℕ) (x : EFin G) : ℝ :=
   ramp (|L * gap m n x - t n| - 3/2)
 
-/-- Cut the rows of the clutching idempotent off continuously, retaining the reference
-idempotent outside the strip. -/
 def localized (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (n : ℕ) (l : ι → EFin G)
     (q : Matrix ι ι (Ell1 G 𝕜)) (y y' : Matrix (Fin c) (Fin c) 𝕜) :=
   let A := clB (dmul (fun i => χ m L t n (l i)) q) y y'

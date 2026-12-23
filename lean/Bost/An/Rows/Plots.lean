@@ -1,12 +1,16 @@
-import Bost.An.Rows.UniformOp
-import Bost.An.Ops.Transport
+module
 
-/-! # Smooth dependence of transport along a history -/
+public import Bost.An.Rows.UniformOp
+public import Bost.An.Ops.Transport
+
+@[expose] public section
+
 noncomputable section
 open scoped ContDiff
 namespace Bost.An
 open Gr Rows.SmoothFamily
-variable {H : Type} [Group H] {ι : Type}
+universe uState
+variable {H : Type uState} [Group H] {ι : Type uState}
 
 theorem Pattern.factors {α β γ : Type*} {f : α → β} {g : α → γ}
     (hf : Pattern f) (he : ∀ i j, f i = f j → g i = g j) : Pattern g := by

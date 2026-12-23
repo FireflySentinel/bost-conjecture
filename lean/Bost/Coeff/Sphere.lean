@@ -1,7 +1,12 @@
-import Bost.Coeff.Blocks
-import Bost.Strict.Natural
+module
 
-/-! # The structure maps on the coefficient spaces -/
+public import Definitions.Coeff.Sphere
+
+public import Bost.Coeff.Blocks
+public import Bost.Strict.Natural
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff
@@ -12,12 +17,10 @@ open Spec Matrix Strict
 open scoped unitInterval
 variable {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-
-open ContinuousMap 
+open ContinuousMap
 open scoped Topology.Homotopy
 variable [TopologicalSpace T] [BottData 𝕜] {N : Type} [Fintype N] {j : ℤ}
 
-/-- The base point of the space of reduced idempotents. -/
 def baseR (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G] {T : Type*} [MulAction G T] [TopologicalSpace T] (o : T)
     (ι : Type) [Fintype ι] [DecidableEq ι] : Reduced 𝕜 G T ι := reduce (idle 𝕜 G ι o)
 
@@ -62,8 +65,6 @@ section
 open GenLoop
 variable {U U' : Type*} [TopologicalSpace U] [TopologicalSpace U'] {u : U} {v : U'}
   [DecidableEq N] [Nonempty N]
-
-def mkPi (p : Ω^ N U u) : HomotopyGroup N U u := Quotient.mk _ p
 
 omit [Fintype N] in
 theorem onPi_mul (f : U → U') (hf : Continuous f) (e : f u = v)

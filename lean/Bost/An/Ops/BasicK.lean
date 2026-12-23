@@ -1,11 +1,14 @@
-import Bost.An.Ops.Basic
+module
 
-/-! # The horizontal forms in the recursion -/
+public import Bost.An.Ops.Basic
+
+@[expose] public section
+
 noncomputable section
 open Filter
 namespace Bost.An
 open Gr
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H} (hb : Tame b)
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H} (hb : Tame b)
 
 namespace Conn
 include hb

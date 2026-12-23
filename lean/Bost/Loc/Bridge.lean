@@ -1,4 +1,9 @@
-import Bost.Loc.Blocks
+module
+
+public import Bost.Loc.Blocks
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -7,8 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι �
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type} [TopologicalSpace V] [TopologicalSpace W]
-
-
 
 structure Bridge (f : ι ⊕ κ ≃ ρ)
     (a : Stage 𝕜 G (EFin G) V ι m n B δ e)
@@ -95,7 +98,6 @@ theorem finish
   rw [Fam.cls_add, hb, add_zero, Fam.cls_htpy, hm, Fam.cls_htpy, hd] at hs
   exact (a.cls_finish u.large u.nonneg u.small' u.smallProp).symm.trans hs
 
-
 theorem kill {i j : ℕ}
     {a : Stage 𝕜 G (EFin G) (V × (Fin j → BR 𝕜)) ι m n B δ e}
     {b : Stage 𝕜 G Pt (V × (Fin j → BR 𝕜)) κ m n B δ e}
@@ -117,4 +119,3 @@ theorem kill {i j : ℕ}
 
 end Bridge
 end Bost.Loc
-

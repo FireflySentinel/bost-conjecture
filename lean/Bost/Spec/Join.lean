@@ -1,4 +1,11 @@
-import Bost.Spec.Product
+module
+
+public import Definitions.Spec.Join
+
+public import Bost.Spec.Product
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -12,10 +19,6 @@ variable {N : Type} [Fintype N]
 
 variable [Center X]
 
-/-- The bijection `(ι ⊕ κ) ⊕ (ι ⊕ κ) ≃ (ι ⊕ ι) ⊕ (κ ⊕ κ)`. -/
-def interleave (ι κ : Type) := Equiv.sumSumSumComm ι κ ι κ
-
-/-- The block sum of two labelled idempotents. -/
 def block (y : Idems 𝕜 G X ι) (z : Idems 𝕜 G X κ) : Idems 𝕜 G X (ι ⊕ κ) :=
   ⟨(fun i => Sum.elim y.val.1 z.val.1 (interleave ι κ i),
     (fromBlocks y.val.2 0 0 z.val.2).submatrix (interleave ι κ) (interleave ι κ)),by

@@ -1,8 +1,11 @@
-import Bost.Coeff.Colimit
-import Bost.Strict
-import Bost.Proper.Homotopy
+module
 
-/-! # The basepoint of the balanced orbit quotient -/
+public import Bost.Coeff.Colimit
+public import Bost.Strict
+public import Bost.Proper.Homotopy
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -15,7 +18,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
     {N : Type} [Fintype N] {j : ℤ}
 
 instance : Nonempty (EFin G) := ⟨Center.pt⟩
-/-- The vertex 1 of the simplex on G. -/
 instance : Nonempty (Proper.Simplex G) :=
   ⟨⟨fun g => if g = 1 then 1 else 0,fun g => by
       change (0 : ℝ) ≤ if g = 1 then 1 else 0
@@ -25,17 +27,14 @@ instance : Nonempty (Proper.Simplex G) :=
       exact hg (ite_eq_right h),
     (finsum_eq_single _ 1 fun _ h => ite_eq_right h).trans (ite_eq_left rfl)⟩⟩
 
-/-- The free orbit `G`. -/
 def regular (G : Type*) [Group G] : Orbit G where
   T := G
   trans x y := ⟨x*y⁻¹,by change x = x*y⁻¹*y; rw [inv_mul_cancel_right]⟩
 
-/-- An equivariant map from the free orbit to `X`. -/
 def zeroWeight (G : Type*) [Group G] (X : Type*) [MulAction G X] [Nonempty X] :
     Weight (regular G) X :=
   ⟨fun t => (show G from t) • (Classical.arbitrary X),fun g t => mul_smul g (show G from t) _⟩
 
-/-- The base point of the balanced product. -/
 def unitAt (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (G : Type*) [Group G] (X : Type*)
     [MulAction G X] [Nonempty X] (ι : Type) [Fintype ι] [DecidableEq ι] :
     Coend 𝕜 G X ι :=

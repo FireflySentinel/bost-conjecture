@@ -1,8 +1,13 @@
-import Bost.TopK.Product
-import Bost.Strict.Smash
-import Bost.Telescope.Groups
+module
 
-/-! # The structure maps for topological K-theory of a normed algebra -/
+public import Definitions.TopK.Structure
+
+public import Bost.TopK.Product
+public import Bost.Strict.Smash
+public import Bost.Telescope.Groups
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -15,12 +20,13 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜]
 open Telescope GenLoop
 variable {A : Type*} [NormedRing A]
 
-/-- Block sum with a reference projection of the same size. -/
-def pad (p : Proj A ι) : Proj A (ι ⊕ ι) :=
-  ⟨(fromBlocks p.val 0 0 (base ι A)).submatrix (interleave ι ι) (interleave ι ι),by
-    rw [submatrix_mul_equiv]
-    have h : base ι A * base ι A = base ι A := (reference A ι).property
-    simp [fromBlocks_multiply,p.property,h]⟩
+theorem pad_idem (p : Proj A ι) :
+    (fromBlocks p.val 0 0 (base ι A)).submatrix (interleave ι ι) (interleave ι ι) *
+      (fromBlocks p.val 0 0 (base ι A)).submatrix (interleave ι ι) (interleave ι ι) =
+      (fromBlocks p.val 0 0 (base ι A)).submatrix (interleave ι ι) (interleave ι ι) := by
+  rw [submatrix_mul_equiv]
+  have h : base ι A * base ι A = base ι A := (reference A ι).property
+  simp [fromBlocks_multiply,p.property,h]
 
 theorem pad_ref : pad (reference A ι) = reference A (ι ⊕ ι) := by
   apply Subtype.ext
@@ -36,10 +42,6 @@ theorem continuous_pad : Continuous (pad (ι:=ι) (A:=A)) :=
 
 variable [NormedAlgebra 𝕜 A]
 
-/-- The product with the Bott class, followed by a reference block of the same size. -/
-def structureMap (v : Euclid (B 𝕜)) (p : Proj A ι) : Proj A (Next 𝕜 ι ⊕ Next 𝕜 ι) :=
-  pad (bott v p)
-
 theorem structure_base (v : Euclid (B 𝕜)) :
     structureMap v (reference A ι) = reference A _ := by
   rw [structureMap,bott_ref,pad_ref]
@@ -50,14 +52,6 @@ theorem structure_outer {v : Euclid (B 𝕜)} (h : 1 ≤ ‖v‖) (p : Proj A ι
 theorem continuous_structure :
     Continuous fun z : Euclid (B 𝕜) × Proj A ι => structureMap z.1 z.2 :=
   continuous_pad.comp (continuous_bott continuous_snd continuous_fst)
-
-/-- The loops of idempotents at level `a`. -/
-abbrev Family (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (A : Type*) [NormedRing A] (j : ℤ) (a : ℕ) :=
-  Ω^ (axis 𝕜 j (a+1)) (Proj A (Width 𝕜 a)) (reference A (Width 𝕜 a))
-
-/-- The structure map from level `a` to level `a + 1`. -/
-def advance {a : ℕ} (p : Family 𝕜 A j a) : Family 𝕜 A j (a+1) :=
-  Strict.smash (𝕜:=𝕜) structureMap continuous_structure structure_base structure_outer p
 
 theorem advance_hom {a : ℕ} {p q : Family 𝕜 A j a} (h : GenLoop.Homotopic p q) :
     GenLoop.Homotopic (advance p) (advance q) :=

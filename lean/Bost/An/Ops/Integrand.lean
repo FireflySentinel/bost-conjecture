@@ -1,10 +1,13 @@
-import Bost.An.Ops.IntHorizontal
+module
 
-/-! # Integrands for relative operators -/
+public import Bost.An.Ops.IntHorizontal
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Node
 open Gr Kernel space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A} {x : Node H} {S : Finset ℤ} {n : ℕ}
 
 omit [CompleteSpace A] in

@@ -1,12 +1,15 @@
-import Bost.An.Ops.Minors
-import Bost.An.RowsNum
+module
 
-/-! # The row weights in the fixed-seam chart -/
+public import Bost.An.Ops.Minors
+public import Bost.An.RowsNum
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Kernel
 open Gr
 
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
 def Z (L : WordLen H) (n R ζ : ℝ) (v : ℤ → ℝ) (b : ℤ → H) (I : Finset ℤ) :=
   (ζ * Lk n I.card)^I.card * Wt L n R v b I
@@ -108,7 +111,7 @@ end Bost.An.Kernel
 
 namespace Bost.An.Kernel
 open Gr
-variable {H : Type} [Group H] (L : WordLen H) (b : ℤ → H)
+variable {H : Type*} [Group H] (L : WordLen H) (b : ℤ → H)
 
 theorem length_pair {I J K : Finset ℤ} {m : ℕ}
     (hi : ∀ i ∈ I, i < 0) (hj : J ⊆ future m) :
@@ -182,9 +185,8 @@ end Bost.An.Kernel
 
 namespace Bost.An.Kernel
 open Gr
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
-/-- Equation (5.3), with the sum over every nonzero terminal minor included. -/
 theorem weighted_entry : ∃ C : ℝ, 1 ≤ C ∧ ∀ (L : WordLen H) (b : ℤ → H)
     (n R ζ : ℝ) (v : ℤ → ℝ) (m : ℕ) (I J : Finset ℤ) (a : Gr ℝ) (B : ℝ),
     1 ≤ n → 1 ≤ R → 0 < ζ → 0 < m → (∀ i ∈ I, i < 0) →

@@ -1,12 +1,14 @@
-import Bost.An.Conn.Differential
+module
 
-/-! # Terminal connection and curvature -/
+public import Bost.An.Conn.Differential
+
+@[expose] public section
+
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ} (F : SmoothField H)
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ} (F : SmoothField H)
 
-/-- The same finite set of labels works for all times, all cuts and their derivatives. -/
 theorem Y_labels (hb : Tame b) : ∃ T : Finset F.Lab, ∀ o ∉ T,
     ∀ (E : ℝ → ℝ) (v : ℤ → ℝ) (u : ℝ) (i : ℤ),
     F.Y (avg E v b u) o = 0 ∧ tY F E v b u o = 0 ∧
@@ -23,7 +25,7 @@ theorem Y_labels (hb : Tame b) : ∃ T : Finset F.Lab, ∀ o ∉ T,
     simp [dY_eq, Dd, he]
   exact ⟨hy u, by simp [tY, hy], hd u, by simp [tdY, hd]⟩
 
-theorem cen_smooth {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+theorem cen_smooth {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (hb : Tame b) (hE : ContDiff ℝ ∞ E) {w : X → ℤ → ℝ}
     (hw : ∀ i, ContDiff ℝ ∞ fun x => w x i) {s : X → ℝ} (hs : ContDiff ℝ ∞ s)
     (i : ℤ) : ContDiff ℝ ∞ fun x => cen F E (w x) b (s x) i := by

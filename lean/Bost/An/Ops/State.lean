@@ -1,15 +1,17 @@
-import Bost.An.Ops.Deriv
+module
 
-/-! # Projected states on the space of histories -/
+public import Bost.An.Ops.Deriv
+
+@[expose] public section
 
 noncomputable section
 open Function
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 variable {U : Type*} [AddCommGroup U]
 
-structure Row (H : Type) where
+structure Row (H : Type*) where
   x : History H
   c : H
   v : ℤ → ℝ
@@ -17,7 +19,7 @@ structure Row (H : Type) where
   I : Finset ℤ
   old : ∀ i ∈ I, i ≤ 0
 
-abbrev State (H : Type) (A : Type*) := History H → H → (ℤ → ℝ) → Gr A
+abbrev State (H : Type*) (A : Type*) := History H → H → (ℤ → ℝ) → Gr A
 
 namespace State
 variable (F : State H A) (C : Conn H)

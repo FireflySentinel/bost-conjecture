@@ -1,6 +1,9 @@
-import Bost.Proper.Action
+module
 
-/-! # The stabilizer of a simplex fixes it pointwise -/
+public import Bost.Proper.Action
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Proper

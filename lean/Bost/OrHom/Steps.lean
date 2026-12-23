@@ -1,6 +1,9 @@
-import Bost.OrHom.Transform
+module
 
-/-! # Block inclusions, permutations and Bott suspension -/
+public import Bost.OrHom.Transform
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -12,7 +15,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
     {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     {N : Type} [Fintype N] {j : ℤ}
 
-/-- Block sum with the reference idempotent of index set `κ`. -/
 def padR (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (G : Type*) [Group G]
     (ι κ : Type) [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] :
     Transform 𝕜 G ι (ι ⊕ κ) where
@@ -44,7 +46,6 @@ def changeIndex (r : Rename 𝕜 G ι κ) : Transform 𝕜 G κ ι where
       rw [hp]
       exact Matrix.ext fun i j => (r.base_eq i j).symm
 
-/-- The product with the Bott class at the point `v`. -/
 def beta (G : Type*) [Group G] (ι : Type) [Fintype ι] [DecidableEq ι] (v : Euclid (B 𝕜)) :
     Transform 𝕜 G ι (Next 𝕜 ι) where
   run _ := spinR v

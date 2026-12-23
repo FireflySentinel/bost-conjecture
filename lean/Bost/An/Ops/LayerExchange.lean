@@ -1,7 +1,10 @@
-import Bost.An.Ops.LayerTotal
-import Bost.An.Ops.LayerDiff
+module
 
-/-! # Differentiation of the full sum on an interior chart -/
+public import Bost.An.Ops.LayerTotal
+public import Bost.An.Ops.LayerDiff
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped unitInterval ENNReal ContDiff

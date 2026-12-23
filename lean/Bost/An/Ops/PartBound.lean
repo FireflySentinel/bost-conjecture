@@ -1,7 +1,10 @@
-import Bost.An.Ops.OldEntry
-import Bost.An.Scalar.Uniform
+module
 
-/-! # Coefficient estimates for the partial derivatives of the transported kernel -/
+public import Bost.An.Ops.OldEntry
+public import Bost.An.Scalar.Uniform
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Scalar.Frame
 open Gr Kernel

@@ -1,14 +1,14 @@
-import Bost.An.Scalar.Jet
+module
 
-/-!
-# The coefficients of R and S
--/
+public import Bost.An.Scalar.Jet
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Scalar.Frame
 open Gr Kernel
 open scoped ContDiff
-variable {H : Type} [Group H] {F : Frame H} {m j : ℕ} {l : ℤ}
+variable {H : Type*} [Group H] {F : Frame H} {m j : ℕ} {l : ℤ}
 
 theorem card_exp (m : ℕ) : (m:ℝ)+1 ≤ 2^m := by
   exact_mod_cast Nat.lt_two_pow_self (n := m)

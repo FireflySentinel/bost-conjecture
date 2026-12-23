@@ -1,11 +1,14 @@
-import Bost.An.Ops.Prepend
+module
 
-/-! # The K and W coefficients as iterated integrals -/
+public import Bost.An.Ops.Prepend
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops.Word
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable (C : Conn H) (p : H → A)
 
 abbrev k (n : ℕ) := Univ.k (space.ops C p).e (space.ops C p).y (space.ops C p).h n

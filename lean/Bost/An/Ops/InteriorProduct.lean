@@ -1,6 +1,9 @@
-import Bost.An.Ops.Contract
+module
 
-/-! # Contraction by the simultaneous time translation -/
+public import Bost.An.Ops.Contract
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Gr
 variable {A : Type*} [Ring A]

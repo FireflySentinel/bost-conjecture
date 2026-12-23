@@ -1,11 +1,15 @@
-import Bost.An.Conn.Local
+module
 
-/-! # Equivariance and compatibility with insertion of a zero-length interval -/
+public import Bost.An.Conn.Local
+
+@[expose] public section
+
 open scoped ContDiff
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b b' : ℤ → H} {v v' : ℤ → ℝ}
+universe uGrp
+variable {H : Type uGrp} [Group H] {b b' : ℤ → H} {v v' : ℤ → ℝ}
   {L : WordLen H} {f : Fix} (p : Par L f) (n : ℕ)
 
 theorem Par.co_congr {s : ℝ} {i j : ℤ} (hb : Tame b) (hb' : Tame b')
@@ -13,14 +17,20 @@ theorem Par.co_congr {s : ℝ} {i j : ℤ} (hb : Tame b) (hb' : Tame b')
     (ha : ∀ E u, avg E v b u = avg E v' b' u)
     (hr : ∀ r d, raw L r d v b s i = raw L r d v' b' s j) :
     p.co n v b s i = p.co n v' b' s j := by
-  have hd (F : SmoothField H) (E : ℝ → ℝ) (u : ℝ) : dY F E v b i u = dY F E v' b' j u := by
+  have hd (F : SmoothField.{uGrp,uGrp} H) (E : ℝ → ℝ) (u : ℝ) : dY F E v b i u = dY F E v' b' j u := by
     funext o
     simp only [dY, he, hj, ha]
-  simp only [co, hb, hb', ite_true, hr, lay, cen, tY, hd, ha]
+  have hd0 (F : SmoothField.{0,uGrp} H) (E : ℝ → ℝ) (u : ℝ) : dY F E v b i u = dY F E v' b' j u := by
+    funext o
+    simp only [dY, he, hj, ha]
+  simp only [co, hb, hb', ite_true, hr, lay, cen, tY, hd, hd0, ha]
 
 theorem Par.co_jump (v : ℤ → ℝ) (b : ℤ → H) (s : ℝ) (i : ℤ) (hi : b i = b (i+1)) :
     p.co n v b s i = 0 := by
-  have hd (F : SmoothField H) (E : ℝ → ℝ) (u : ℝ) : dY F E v b i u = 0 := by
+  have hd (F : SmoothField.{uGrp,uGrp} H) (E : ℝ → ℝ) (u : ℝ) : dY F E v b i u = 0 := by
+    funext o
+    simp [dY_eq, jmp_eq_zero hi, Dd]
+  have hd0 (F : SmoothField.{0,uGrp} H) (E : ℝ → ℝ) (u : ℝ) : dY F E v b i u = 0 := by
     funext o
     simp [dY_eq, jmp_eq_zero hi, Dd]
   have hr (r d : ℝ) : raw L r d v b s i = 0 := by
@@ -29,7 +39,7 @@ theorem Par.co_jump (v : ℤ → ℝ) (b : ℤ → H) (s : ℝ) (i : ℤ) (hi : 
     intro m
     unfold K0J
     rw [hi, sub_self, zero_mul]
-  simp [co, hr, lay, hd, pair_zero_left, cen]
+  simp [co, hr, lay, hd, hd0, pair_zero_left, cen]
 
 theorem Par.co_irrel (v v' : ℤ → ℝ) (b : ℤ → H) (s : ℝ) (i : ℤ)
     (h : ∀ j, b j ≠ b (j+1) → v j = v' j) : p.co n v b s i = p.co n v' b s i := by
@@ -73,16 +83,20 @@ theorem Par.co_away (hb : Tame b) (v : ℤ → ℝ) (s : ℝ) (k : ℤ) (c : H) 
 
 theorem Par.co_time (v : ℤ → ℝ) (b : ℤ → H) (s : ℝ) (i : ℤ) (c : ℝ) :
     p.co n (fun j => v j + c) b (s+c) i = p.co n v b s i := by
-  have ht (F : SmoothField H) (E : ℝ → ℝ) (u : ℝ) (o : F.Lab) :
+  have ht (F : SmoothField.{uGrp,uGrp} H) (E : ℝ → ℝ) (u : ℝ) (o : F.Lab) :
       tY F E (fun j => v j+c) b (u+c) o = tY F E v b u o := by
     unfold tY
     rw [← deriv_comp_add_const]
     simp only [avg_time]
-  have hd (F : SmoothField H) (E : ℝ → ℝ) (u : ℝ) :
+  have hd (F : SmoothField.{uGrp,uGrp} H) (E : ℝ → ℝ) (u : ℝ) :
       dY F E (fun j => v j+c) b i (u+c) = dY F E v b i u := by
     funext o
     simp only [dY, add_sub_add_right_eq_sub, avg_time]
-  simp only [co, raw, lay, cen, hd, add_right_comm s c, show s+c-1/2 = s-1/2+c by ring,
+  have hd0 (F : SmoothField.{0,uGrp} H) (E : ℝ → ℝ) (u : ℝ) :
+      dY F E (fun j => v j+c) b i (u+c) = dY F E v b i u := by
+    funext o
+    simp only [dY, add_sub_add_right_eq_sub, avg_time]
+  simp only [co, raw, lay, cen, hd, hd0, add_right_comm s c, show s+c-1/2 = s-1/2+c by ring,
     add_sub_add_right_eq_sub, ht, avg_time]
 
 theorem lay_left (F : SmoothField H) (K : F.Lab → F.Lab → ℝ)
@@ -121,7 +135,7 @@ theorem Par.co_left (v : ℤ → ℝ) (b : ℤ → H) (s : ℝ) (i : ℤ) (g : H
 end Bost.An.Cn
 
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
   {L : WordLen H} {f : Fix} {p : Par L f} {n : ℕ}
 
 theorem lay_face (F : SmoothField H) (K : F.Lab → F.Lab → ℝ) (hb : Tame b)
@@ -162,7 +176,6 @@ theorem Par.Adm.co_face (hn : p.Adm n) (hb : Tame b) (v : ℤ → ℝ) (s : ℝ)
     raw_face L hb, cen_face p.cF hb, ← Finset.sum_add_distrib]
   simp_rw [fun j => lay_face (p.chan j).toSmoothField (p.chan j).K hb (hn.E_smooth j)]
 
-/-- The path connection defined by the full coefficient (4.4). -/
 def Par.Adm.conn (hn : p.Adm n) : Conn H where
   a := p.co n
   jump := p.co_jump n

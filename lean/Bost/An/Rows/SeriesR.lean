@@ -1,7 +1,11 @@
-import Bost.An.Rows.TailR
-import Bost.An.Rows.FaceR
-import Bost.An.Rows.Strong
-import Bost.An.Ops.Interior
+module
+
+public import Bost.An.Rows.TailR
+public import Bost.An.Rows.FaceR
+public import Bost.An.Rows.Strong
+public import Bost.An.Ops.Interior
+
+@[expose] public section
 
 noncomputable section
 open scoped ENNReal ContDiff
@@ -37,16 +41,29 @@ def integralR (x : History H) (k : H) (I : Finset ℤ) (J : ↥(choices m))
     (v : ℤ → ℝ) (q : Fin m → H) : A :=
   ∫ u in simplex m, atomR (d.conn τ) x k q I J.val v u • d.tailValue p F J q u
 
-set_option maxHeartbeats 2000000 in
+private theorem atomR_continuous (C : Conn H) (x : History H) (k : H) (q : Fin m → H)
+    (I J : Finset ℤ) (v : ℤ → ℝ) : Continuous (atomR C x k q I J v) := by
+  have hclock (i : ℤ) : ContDiff ℝ ∞ (fun u : Fin m → ℝ => extendT v u i) := by
+    unfold extendT time
+    split_ifs
+    all_goals fun_prop
+  have hplot : SmoothFamily.Plot (pureR C m I J (extendB x k q)) :=
+    pureR_plot C m I J (extendB_tame x k q)
+  have hc : ContDiff ℝ ∞ (fun u : Fin m → ℝ => pureR C m I J (extendB x k q) (extendT v u)) :=
+    hplot (extendT v) hclock
+  exact hc.continuous
+
 omit [CompleteSpace A] in
 theorem integrableR (x : History H) (k : H) (I : Finset ℤ) (J : ↥(choices m))
     (v : ℤ → ℝ) (q : Fin m → H) :
     IntegrableOn (fun u => atomR (d.conn τ) x k q I J.val v u • d.tailValue p F J q u)
       (simplex m) := by
-  have hs := smooth_atom (d.conn τ) x k q I J.val (fun _ : ℝ => v) (fun _ => contDiff_const)
-  have hc : Continuous (atomR (d.conn τ) x k q I J.val v) :=
-    hs.continuous.comp ((continuous_const (y:=(0:ℝ))).prodMk continuous_id)
-  exact (hc.continuousOn.smul (d.tailValue_cont p F J q)).integrableOn_compact (compact_simplex m)
+  have hc : ContinuousOn (atomR (d.conn τ) x k q I J.val v) (simplex m) :=
+    (atomR_continuous (d.conn τ) x k q I J.val v).continuousOn
+  have ht : ContinuousOn (d.tailValue p F J q) (simplex m) := d.tailValue_cont p F J q
+  have h : ContinuousOn (fun u => atomR (d.conn τ) x k q I J.val v u • d.tailValue p F J q u)
+      (simplex m) := hc.smul ht
+  exact h.integrableOn_compact (compact_simplex m)
 
 def blockR (m : ℕ) (x : History H) (k : H) (v : ℤ → ℝ) (I : Finset ℤ) :=
   ∑ J : ↥(choices m), ∑' q, d.integralR τ p F x k I J v q

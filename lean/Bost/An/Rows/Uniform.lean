@@ -1,8 +1,11 @@
-import Bost.An.Grass
-import Bost.An.Channel.Pattern
-import OAI.Analysis.Conductivity.Variational.CompactParametricIntegral
+module
 
-/-! # Smooth dependence uniformly over an arbitrary family of labels -/
+public import Bost.An.Grass
+public import Bost.An.Channel.Pattern
+public import OAI.Analysis.Conductivity.Variational.CompactParametricIntegral
+
+@[expose] public section
+
 noncomputable section
 open scoped ContDiff
 open BoundedContinuousFunction Function Filter Topology MeasureTheory
@@ -11,7 +14,7 @@ namespace Bost.An.Rows
 abbrev BFamily (ι : Type*) (A : Type*) [NormedAddCommGroup A] :=
   WithDiscreteTopology ι →ᵇ A
 
-variable {ι κ E : Type} {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+variable {ι κ : Type*} {E : Type} {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
 def bf (g : ι → A) (C : ℝ) (h : ∀ i, ‖g i‖ ≤ C) : BFamily ι A :=
   mkOfDiscrete (fun i => g i.ofTopology) (C+C) fun _ _ =>

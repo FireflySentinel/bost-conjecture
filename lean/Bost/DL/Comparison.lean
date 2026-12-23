@@ -1,4 +1,9 @@
-import Bost.DL.Periodic
+module
+
+public import Bost.DL.Periodic
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
@@ -73,4 +78,3 @@ def comparison : Periodic 𝕜 G X j ≃+ KGeom 𝕜 G X j where
       simp
 
 end Bost.DL
-

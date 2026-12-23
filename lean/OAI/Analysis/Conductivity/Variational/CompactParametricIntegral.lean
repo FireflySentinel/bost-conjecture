@@ -1,7 +1,10 @@
-import Mathlib
-import OAI.Analysis.Conductivity.Model
+module
 
--- Modified for Bost by allowing the codomain G to lie in any universe.
+public import Mathlib
+public import OAI.Analysis.Conductivity.Model
+
+@[expose] public section
+
 namespace OAI
 
 noncomputable section

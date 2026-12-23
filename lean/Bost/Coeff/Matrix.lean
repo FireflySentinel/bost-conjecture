@@ -1,7 +1,10 @@
-import Bost.Coeff.Stabilizer
-import Bost.Spec.Loop
+module
 
-/-! # The matrix algebra on a labelled finite free object -/
+public import Bost.Coeff.Stabilizer
+public import Bost.Spec.Loop
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff

@@ -1,8 +1,8 @@
-import Bost.WordKer
+module
 
-/-!
-# Continuity and support of word-kernel evaluations
--/
+public import Bost.WordKer
+
+@[expose] public section
 
 noncomputable section
 open Filter Topology
@@ -24,7 +24,7 @@ theorem continuous_wordVal {p : X → H → R} (hp : ∀ g, Continuous fun x => 
 namespace WordKer
 variable {k : WordKer H S} {A : H → ℝ≥0∞} {p : H → R}
 
-omit [NormedAlgebra ℝ R] [CompleteSpace R] in
+omit [NormedAlgebra ℝ R] [CompleteSpace R] [Group H] in
 theorem row_finite (h : ∀ i, k.rowSum A i ≠ ⊤) (hp : ∀ g, ‖p g‖ₑ ≤ A g) :
     ∀ i, k.rowSum (fun g => ‖p g‖ₑ) i ≠ ⊤ :=
   fun i => ne_top_of_le_ne_top (h i) (k.rowSum_mono i hp)
@@ -50,6 +50,7 @@ theorem continuous_eval_const (h1 : ‖(1 : R)‖ ≤ 1) (h : ∀ i, k.rowSum A 
     exact list_prod_mono (hd x) l
   simpa using ENNReal.toReal_mono (ENNReal.ne_top_of_tsum_ne_top hu l) he
 
+omit [Fintype S] in
 theorem exists_word_of_eval_ne_zero {i j : S} {g : H} (h : k.eval p i j g ≠ 0) :
     ∃ l : List H, k l i j ≠ 0 ∧ l.prod = g := by
   classical

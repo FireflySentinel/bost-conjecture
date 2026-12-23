@@ -1,4 +1,9 @@
-import Bost.Strict.Cylinder
+module
+
+public import Bost.Strict.Cylinder
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

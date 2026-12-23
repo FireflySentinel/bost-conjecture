@@ -1,7 +1,10 @@
-import Bost.Projection.Family
-import Bost.Projection.Diagonal
+module
 
-/-! # Constant matrices and the input on a single coordinate -/
+public import Bost.Projection.Family
+public import Bost.Projection.Diagonal
+
+@[expose] public section
+
 noncomputable section
 open Filter Topology
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal

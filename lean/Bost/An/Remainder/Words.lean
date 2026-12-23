@@ -1,13 +1,16 @@
-import Bost.An.Remainder.Identity
-import Bost.An.Remainder.Gradient
-import Bost.An.Remainder.Mixed
+module
 
-/-! # Integral kernels for both terms in the error identities -/
+public import Bost.An.Remainder.Identity
+public import Bost.An.Remainder.Gradient
+public import Bost.An.Remainder.Mixed
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 
 variable (C : Conn H) (p : H → A)
 

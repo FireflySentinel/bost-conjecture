@@ -1,8 +1,9 @@
-import Bost.An.Rows.Joint
+module
 
-/-!
-# Absolute estimates including the transport factor
--/
+public import Bost.An.Rows.Joint
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 open scoped unitInterval ENNReal

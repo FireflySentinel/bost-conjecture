@@ -1,6 +1,9 @@
-import Bost.An.Rows.Formula
+module
 
-/-! # Joint dependence on deformation and cut coordinates -/
+public import Bost.An.Rows.Formula
+
+@[expose] public section
+
 noncomputable section
 open scoped ContDiff
 namespace Bost.An.Rows

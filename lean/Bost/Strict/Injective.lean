@@ -1,4 +1,9 @@
-import Bost.Strict.Eval
+module
+
+public import Bost.Strict.Eval
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -9,7 +14,6 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
 open EFin
 
 open Spec Matrix Cyc
-
 
 theorem factor_eq {x y : EFin G} {p : Idems 𝕜 G (Orbit.atPoint x).T ι}
     {q : Idems 𝕜 G (Orbit.atPoint y).T ι} (hxy : x=y)

@@ -1,6 +1,9 @@
-import Bost.Regular
+module
 
-/-! # Kernels with a single word in each column -/
+public import Bost.Regular
+
+@[expose] public section
+
 noncomputable section
 open Filter Topology
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
@@ -25,6 +28,7 @@ theorem column_eval {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] (p : H → 
     (column w c).eval p i j = c i j • wordVal p (w j) := by
   simp [eval_apply,column,ite_smul]
 
+omit [Group H] in
 theorem column_sum (A : H → ℝ≥0∞) (i : S) :
     (column w c).rowSum A i = ∑ j, ‖c i j‖ₑ * ((w j).map A).prod := by
   rw [rowSum_eq_sum]

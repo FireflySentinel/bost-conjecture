@@ -1,7 +1,10 @@
-import Bost.Telescope.Width
-import Bost.Telescope.Loop
+module
 
-/-! # Restriction of a compatible family to matrices of bounded size -/
+public import Bost.Telescope.Width
+public import Bost.Telescope.Loop
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -17,8 +20,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
 open GenLoop
 variable {A : Type*} [AddCommGroup A]
 
-/-- A cocone on the sequence whose step is a Bott suspension and a doubling
-of the matrix size by addition of a reference block. -/
 structure SeqCone (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (G : Type*) [Group G]
     (X : Type*) [TopologicalSpace X] [MulAction G X] [Nonempty X]
     (j : ℤ) (A : Type*) [AddCommGroup A] where

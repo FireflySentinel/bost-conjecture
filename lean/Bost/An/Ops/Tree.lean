@@ -1,11 +1,14 @@
-import Bost.An.Ops.Branch
+module
 
-/-! # The one-letter formula on the tree -/
+public import Bost.An.Ops.Branch
+
+@[expose] public section
+
 noncomputable section
 open Function MeasureTheory
 namespace Bost.An.Ops.Node
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A}
 
 omit [Group H] in

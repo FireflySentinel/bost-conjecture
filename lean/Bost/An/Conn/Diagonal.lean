@@ -1,6 +1,9 @@
-import Bost.An.Conn.Mix
+module
 
-/-! # Diagonal time averaging with an even mollifier -/
+public import Bost.An.Conn.Mix
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn

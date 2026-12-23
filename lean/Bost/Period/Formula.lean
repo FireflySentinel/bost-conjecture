@@ -1,6 +1,9 @@
-import Bost.Period.Cone
+module
 
-/-! # Evaluation in arbitrary matrix size and the inverse shift -/
+public import Bost.Period.Cone
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 namespace Bost.Period
@@ -14,7 +17,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
 variable (e : axis 𝕜 j r ≃ axis 𝕜 k s)
     [NeZero (BottData.d 𝕜)] [NeZero (BottData.c 𝕜)]
 
-/-- Aligned representatives differ only by the indicated change of axes. -/
 theorem shift_level (a : ℕ) (p : OrbitLoop 𝕜 G X ι (axis 𝕜 j (r+a+1))) :
     shift e (level (r+a) (cls p)) = value e a p := by
   suffices ∀ (n : ℕ), Fintype.card ι ≤ (n+1) * Fintype.card (Width 𝕜 (r+a)) →

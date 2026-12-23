@@ -1,4 +1,8 @@
-import Bost.An.Rows.ItineraryR
+module
+
+public import Bost.An.Rows.ItineraryR
+
+@[expose] public section
 
 noncomputable section
 open scoped ENNReal unitInterval
@@ -79,7 +83,6 @@ theorem Z_tail (L : WordLen H) (n ρ ζ : ℝ) (x : History H) (k : H) (q : Fin 
     refine Finset.sum_congr rfl fun j hj' => ?_
     rw [he i hi,he j hj']
   rw [h]
-
 
 omit [NormedAlgebra ℝ A] in
 theorem tailSummable (p : H → A) (hp : Moment L a M (fun g => ‖p g‖ₑ)) (ha : 0 < a)

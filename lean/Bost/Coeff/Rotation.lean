@@ -1,7 +1,10 @@
-import Bost.Strict.Orbit
-import Bost.Spec.Pad
+module
 
-/-! # Stabilization by a reference block and the unused coordinates -/
+public import Bost.Strict.Orbit
+public import Bost.Spec.Pad
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff
@@ -11,7 +14,6 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
 open Spec Matrix Strict
 open scoped unitInterval
 variable {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
-
 
 def first : ι ⊕ ι → ι := Sum.elim id id
 

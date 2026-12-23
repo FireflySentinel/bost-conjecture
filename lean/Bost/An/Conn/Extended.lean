@@ -1,6 +1,9 @@
-import Bost.An.Conn.RawContraction
+module
 
-/-! # Components of the curvature with a cut or time as first argument -/
+public import Bost.An.Conn.RawContraction
+
+@[expose] public section
+
 open MeasureTheory Filter
 noncomputable section
 namespace Bost.An.Cn

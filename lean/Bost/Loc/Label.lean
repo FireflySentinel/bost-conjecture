@@ -1,19 +1,13 @@
-import Bost.Loc.Simplex
+module
 
-/-!
-# Thresholds on the simplex and locally constant labels
+public import Bost.Loc.Simplex
 
-For points of the simplex with at most `m` vertices we use `m + 1` disjoint windows
-`(c_k - w, c_k + w)`, `k ≤ m`. The function `gap k` measures the distance of the coordinates of `x`
-to the centre `c_k`, cut at `w`; for each `x` one of the windows contains no coordinate of `x`.
--/
+@[expose] public section
 
 open scoped BigOperators unitInterval Topology
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace Bost
 
@@ -21,10 +15,8 @@ universe u
 
 variable {G : Type u} [Group G]
 
-/-- Half the width of the windows. -/
 def winW (m : ℕ) : ℝ := 1 / (2 * (m + 1) ^ 2)
 
-/-- The centres of the windows. -/
 def winC (m : ℕ) (k : ℕ) : ℝ := (2 * k + 1) * winW m
 
 theorem winW_pos (m : ℕ) : 0 < winW m := by unfold winW; positivity
@@ -40,17 +32,19 @@ theorem winC_add_lt (m k : ℕ) (hk : k ≤ m) : winC m k + winW m / 2 < 1 / (m 
   rw [h3, winC]
   nlinarith [winW_pos m, mul_nonneg (sub_nonneg.2 h1) (winW_pos m).le]
 
-/-- The distance of the coordinates of `x` to the centre of the `k`-th window, cut at `winW m`. -/
 def gap (m k : ℕ) (x : EFin G) : ℝ := min (winW m) (⨅ h : G, |x.1 h - winC m k|)
 
+omit [Group G] in
 theorem gap_le (m k : ℕ) (x : EFin G) : gap m k x ≤ winW m := min_le_left _ _
 
+omit [Group G] in
 theorem gap_bdd (m k : ℕ) (x : EFin G) : BddBelow (Set.range fun h : G => |x.1 h - winC m k|) :=
   ⟨0, by rintro _ ⟨h, rfl⟩; exact abs_nonneg _⟩
 
 theorem gap_nonneg (m k : ℕ) (x : EFin G) : 0 ≤ gap m k x :=
   le_min (winW_pos m).le (le_ciInf fun _ => abs_nonneg _)
 
+omit [Group G] in
 theorem gap_le_abs (m k : ℕ) (x : EFin G) (h : G) : gap m k x ≤ |x.1 h - winC m k| :=
   (min_le_right _ _).trans (ciInf_le (gap_bdd m k x) h)
 
@@ -82,6 +76,7 @@ theorem abs_gap_sub_le (m k : ℕ) (x y : EFin G) : |gap m k x - gap m k y| ≤ 
   rw [dist1_comm y x] at h2
   constructor <;> linarith
 
+omit [Group G] in
 theorem continuous_of_dist1_le {Z : Type*} [TopologicalSpace Z] {f : Z → EFin G} (hf : Continuous f)
     (φ : EFin G → ℝ) (C : ℝ) (hφ : ∀ x y, |φ x - φ y| ≤ C * dist1 x y) :
     Continuous fun z => φ (f z) := by
@@ -98,7 +93,6 @@ theorem continuous_gap {Z : Type*} [TopologicalSpace Z] {f : Z → EFin G} (hf :
     (m k : ℕ) : Continuous fun z => gap m k (f z) :=
   continuous_of_dist1_le hf _ 1 fun x y => by rw [one_mul]; exact abs_gap_sub_le m k x y
 
-/-- Some window contains no coordinate of `x`. -/
 theorem exists_gap_eq (m : ℕ) (x : EFin G) (hx : x.1.support.ncard ≤ m) :
     ∃ k ≤ m, gap m k x = winW m := by
   classical
@@ -144,9 +138,6 @@ theorem exists_gap_eq (m : ℕ) (x : EFin G) (hx : x.1.support.ncard ≤ m) :
   rw [Finset.card_univ, Fintype.card_fin, ← Set.ncard_eq_toFinset_card _ x.finite_supp] at hcard
   omega
 
-/-! ### The label map -/
-
-/-- The smoothed indicator function of `{h | x h > c_k}`. -/
 def bump (m k : ℕ) (x : EFin G) (h : G) : ℝ := ramp ((x.1 h - winC m k) * (2 / winW m))
 
 theorem ramp_lip (a b : ℝ) : |ramp a - ramp b| ≤ |a - b| := by
@@ -156,8 +147,10 @@ theorem ramp_lip (a b : ℝ) : |ramp a - ramp b| ≤ |a - b| := by
   have h := abs_min_sub_min_le_max (1 / 2 + a) 1 (1 / 2 + b) 1
   simpa using h
 
+omit [Group G] in
 theorem bump_nonneg (m k : ℕ) (x : EFin G) (h : G) : 0 ≤ bump m k x h := ramp_nonneg _
 
+omit [Group G] in
 theorem bump_eq_zero {m k : ℕ} {x : EFin G} {h : G} (hh : x.1 h - winC m k ≤ -(winW m / 4)) :
     bump m k x h = 0 := by
   refine ramp_of_le ?_
@@ -165,6 +158,7 @@ theorem bump_eq_zero {m k : ℕ} {x : EFin G} {h : G} (hh : x.1 h - winC m k ≤
   rw [mul_div_assoc', div_le_iff₀ this]
   linarith
 
+omit [Group G] in
 theorem bump_eq_one {m k : ℕ} {x : EFin G} {h : G} (hh : winW m / 4 ≤ x.1 h - winC m k) :
     bump m k x h = 1 := by
   refine ramp_of_ge ?_
@@ -172,18 +166,20 @@ theorem bump_eq_one {m k : ℕ} {x : EFin G} {h : G} (hh : winW m / 4 ≤ x.1 h 
   rw [mul_div_assoc', le_div_iff₀ this]
   linarith
 
+omit [Group G] in
 theorem support_bump (m k : ℕ) (x : EFin G) : (bump m k x).support ⊆ x.1.support := by
   intro h hh h0
   refine hh (bump_eq_zero ?_)
   rw [h0]
   linarith [winW_le_winC m k, winW_pos m]
 
+omit [Group G] in
 theorem finite_support_bump (m k : ℕ) (x : EFin G) : (bump m k x).support.Finite :=
   x.finite_supp.subset (support_bump m k x)
 
-/-- The total mass of `bump`. -/
 def bumpSum (m k : ℕ) (x : EFin G) : ℝ := ∑ᶠ h, bump m k x h
 
+omit [Group G] in
 theorem one_le_bumpSum {m k : ℕ} (hk : k ≤ m) {x : EFin G} (hx : x.1.support.ncard ≤ m) :
     1 ≤ bumpSum m k x := by
   classical
@@ -204,6 +200,7 @@ theorem one_le_bumpSum {m k : ℕ} (hk : k ≤ m) {x : EFin G} (hx : x.1.support
   rw [← h2]
   exact single_le_finsum h (finite_support_bump m k x) (bump_nonneg m k x)
 
+omit [Group G] in
 theorem bumpSum_lip (m k : ℕ) (x y : EFin G) :
     |bumpSum m k x - bumpSum m k y| ≤ 2 / winW m * dist1 x y := by
   classical
@@ -222,27 +219,25 @@ theorem bumpSum_lip (m k : ℕ) (x y : EFin G) :
 theorem bump_smul (m k : ℕ) (g : G) (x : EFin G) (h : G) :
     bump m k (g • x) h = bump m k x (g⁻¹ * h) := rfl
 
-/-- The weight of the `k`-th window at the parameter `t`. -/
 def winR (m : ℕ) (L t : ℝ) : ℝ := max 0 (t / L - winW m / 2)
 
-/-- The weight of the original label. -/
 def winK (m : ℕ) (L : ℝ) (t : ℕ → ℝ) : ℝ :=
   max 0 (winW m / 4 - ∑ k ∈ Finset.range (m + 1), winR m L (t k))
 
 theorem winR_nonneg (m : ℕ) (L t : ℝ) : 0 ≤ winR m L t := le_max_left _ _
 theorem winK_nonneg (m : ℕ) (L : ℝ) (t : ℕ → ℝ) : 0 ≤ winK m L t := le_max_left _ _
 
-/-- The unnormalised label. -/
 def preLab (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) (h : G) : ℝ :=
   winK m L t * x.1 h + ∑ k ∈ Finset.range (m + 1), winR m L (t k) * bump m k x h
 
-/-- The new label. -/
 def newLab (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) : EFin G := EFin.ofFun (preLab m L t x) x
 
+omit [Group G] in
 theorem preLab_nonneg (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) (h : G) : 0 ≤ preLab m L t x h :=
   add_nonneg (mul_nonneg (winK_nonneg _ _ _) (x.nonneg h))
-    (Finset.sum_nonneg fun k _ => mul_nonneg (winR_nonneg _ _ _) (bump_nonneg _ _ _ _))
+    (Finset.sum_nonneg fun _ _ => mul_nonneg (winR_nonneg _ _ _) (bump_nonneg _ _ _ _))
 
+omit [Group G] in
 theorem support_preLab (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) :
     (preLab m L t x).support ⊆ x.1.support := by
   intro h hh h0
@@ -251,9 +246,11 @@ theorem support_preLab (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) :
     by_contra h1; exact support_bump m k x h1 h0
   simp [preLab, h0, this]
 
+omit [Group G] in
 theorem finite_support_preLab (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) :
     (preLab m L t x).support.Finite := x.finite_supp.subset (support_preLab m L t x)
 
+omit [Group G] in
 theorem sum_preLab (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) :
     ∑ᶠ h, preLab m L t x h =
       winK m L t + ∑ k ∈ Finset.range (m + 1), winR m L (t k) * bumpSum m k x := by
@@ -266,6 +263,7 @@ theorem sum_preLab (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) :
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [← Finset.mul_sum, bumpSum, finsum_eq_sum_of_support_subset _ ((support_bump m k x).trans hx)]
 
+omit [Group G] in
 theorem sum_preLab_pos (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) (hx : x.1.support.ncard ≤ m) :
     0 < ∑ᶠ h, preLab m L t x h := by
   rw [sum_preLab]
@@ -276,6 +274,7 @@ theorem sum_preLab_pos (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) (hx : 
   have h2 : winW m / 4 - ∑ k ∈ Finset.range (m + 1), winR m L (t k) ≤ winK m L t := le_max_right _ _
   linarith [winW_pos m]
 
+omit [Group G] in
 theorem newLab_apply (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) (hx : x.1.support.ncard ≤ m) (h : G) :
     (newLab m L t x).1 h = preLab m L t x h / ∑ᶠ h, preLab m L t x h :=
   EFin.ofFun_apply (preLab_nonneg m L t x) (finite_support_preLab m L t x)
@@ -284,6 +283,7 @@ theorem newLab_apply (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (x : EFin G) (hx : x.
 theorem smul_newLab (m : ℕ) (L : ℝ) (t : ℕ → ℝ) (g : G) (x : EFin G) :
     g • newLab m L t x = newLab m L t (g • x) := EFin.smul_ofFun g _ x
 
+omit [Group G] in
 theorem continuous_newLab {Z : Type*} [TopologicalSpace Z] (m : ℕ) (L : ℝ) {t : Z → ℕ → ℝ}
     {f : Z → EFin G} (ht : ∀ k, Continuous fun z => t z k) (hf : Continuous f)
     (hm : ∀ z, (f z).1.support.ncard ≤ m) : Continuous fun z => newLab m L (t z) (f z) := by
@@ -302,7 +302,6 @@ theorem continuous_newLab {Z : Type*} [TopologicalSpace Z] (m : ℕ) (L : ℝ) {
     exact hK.add (continuous_finsetSum _ fun k _ =>
       (hR k).mul (continuous_of_dist1_le hf _ _ (bumpSum_lip m k)))
 
-/-- Local constancy of the new label in the active region. -/
 theorem newLab_congr {m : ℕ} {L : ℝ} (hL : 32 / winW m ≤ L) {t : ℕ → ℝ} {x y : EFin G}
     (hx : x.1.support.ncard ≤ m) (hxy : dist1 x y ≤ winW m / 8)
     (hact : ∀ k ≤ m, |L * gap m k x - t k| ≤ 2) : newLab m L t x = newLab m L t y := by

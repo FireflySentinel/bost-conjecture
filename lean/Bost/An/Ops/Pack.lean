@@ -1,7 +1,10 @@
-import Bost.An.Ops.Fubini
-import Bost.An.Ops.Node
+module
 
-/-! # From nested integrals to sums over complete paths -/
+public import Bost.An.Ops.Fubini
+public import Bost.An.Ops.Node
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory
 namespace Bost.An.Ops.Fiber

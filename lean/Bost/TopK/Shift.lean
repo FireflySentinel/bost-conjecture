@@ -1,12 +1,10 @@
-import Bost.TopK.Sized
-import Bost.Period.Shift
+module
 
-/-! # Change of degree on the K-groups by a bijection of coordinate axes
+public import Bost.TopK.Sized
+public import Bost.Period.Shift
 
-A bijection between the coordinates of a cube in degree j and those of a cube in
-degree k is continued by the identity on every later Bott coordinate. Renaming the
-coordinates of a loop of idempotents defines a homomorphism between the K-groups.
--/
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -49,7 +47,6 @@ theorem changeAxes_susp {N M : Type} (e : N ≃ M) (p : Cubes A ι N) :
 variable [NeZero (BottData.d 𝕜)] [NeZero (BottData.c 𝕜)]
 variable (e : axis 𝕜 j r ≃ axis 𝕜 k s)
 
-/-- The class in degree k of a loop whose coordinates have been renamed. -/
 def renamed (a : ℕ) (p : Cubes A ι (axis 𝕜 j (r+a+1))) : K 𝕜 A k :=
   classAt (s+a) (changeAxes (extend e (a+1)) p)
 
@@ -76,7 +73,6 @@ theorem renamed_advance (a : ℕ) (p : Family 𝕜 A j (r+a)) :
   (classAt_expand (s+a+1) (Expands.right_block (κ:=Next 𝕜 (Width 𝕜 (r+a)))
     (susp (changeAxes (extend e (a+1)) p)))).symm.trans (renamed_susp e a p)
 
-/-- Renaming on the homotopy group at a late stage. -/
 def late (a : ℕ) : Stage 𝕜 A j (r+a) →+ K 𝕜 A k :=
   AddMonoidHom.mk' (fun x => Quotient.lift (renamed e a) (fun _ _ h => renamed_hom e a h) x.toMul) (by
     intro x y
@@ -113,7 +109,6 @@ theorem stageShift_transition (a b : ℕ) (h : a ≤ b) (x : Stage 𝕜 A j a) :
   rw [← late_transition e h]
   exact congrArg (late e b) (h₁.trans h₂.symm)
 
-/-- The homomorphism of K-groups which renames the coordinates of a loop by e. -/
 def shift : K 𝕜 A j →+ K 𝕜 A k :=
   AddCommGroup.DirectLimit.lift _ _ _ (stageShift e) (stageShift_transition e)
 
@@ -137,13 +132,12 @@ theorem shift_late (a : ℕ) (p : Cubes A ι (axis 𝕜 j (r+a+1))) :
     rw [← classAt_susp (r+a) p]
     exact (ih (a+1) (susp p) (bound_step h)).trans (renamed_susp e a p)
 
-/-- The shift of the class of a loop is the class of the same loop in the renamed coordinates. -/
 theorem shift_loop (e : axis 𝕜 j (a+1) ≃ axis 𝕜 k (b+1)) (p : Cubes A ι (axis 𝕜 j (a+1))) :
     shift e (classAt a p) = classAt b (changeAxes e p) := by
   rw [← classAt_susp a p]
   exact (shift_late e 0 (susp p)).trans (classAt_susp b (changeAxes e p))
 
-/-- Every class is represented at an arbitrarily late stage. -/
+omit [NeZero (BottData.c 𝕜)] in
 theorem exists_late (r : ℕ) (x : K 𝕜 A j) : ∃ a, ∃ p : Family 𝕜 A j (r+a), x = classOf p := by
   obtain ⟨a,p,rfl⟩ := exists_family x
   obtain ⟨q,hq⟩ := represents (transition 𝕜 A j a (r+a) (Nat.le_add_left a r) (element p))
@@ -167,7 +161,6 @@ theorem shift_refl : shift (Equiv.refl (axis 𝕜 j r)) = AddMonoidHom.id (K �
   rw [shift_family,renamed,extend_refl,changeAxes_refl,classAt_family]
   rfl
 
-/-- A bijection of the axes induces an isomorphism of K-groups. -/
 def shiftEquiv : K 𝕜 A j ≃+ K 𝕜 A k where
   toFun := shift e
   invFun := shift e.symm

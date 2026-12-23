@@ -1,6 +1,9 @@
-import Mathlib
+module
 
-/-! # Splitting off the first time variable and first letter -/
+public import Mathlib
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter
 open ENNReal

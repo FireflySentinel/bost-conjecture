@@ -1,6 +1,8 @@
-import Bost.Loc.Step
+module
 
-/-! # Propagation through a sequence of localised Bott operators -/
+public import Bost.Loc.Step
+
+@[expose] public section
 
 open scoped Matrix.Norms.Operator
 noncomputable section

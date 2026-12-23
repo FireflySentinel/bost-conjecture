@@ -1,4 +1,9 @@
-import Bost.Spec.Stable
+module
+
+public import Bost.Spec.Stable
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

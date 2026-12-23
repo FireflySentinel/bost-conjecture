@@ -1,6 +1,9 @@
-import Bost.Proper.Nerve
+module
 
-/-! # Left translation of the flags and of their simplices -/
+public import Bost.Proper.Nerve
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Proper
@@ -9,7 +12,6 @@ variable {G : Type*}
 namespace Flag
 variable [Group G] (g : G) (S : Flag G)
 
-/-- Left translation of finite subsets. -/
 def translate (g : G) := (Equiv.mulLeft g).finsetCongr
 
 theorem mem_translate (F : Finset G) (x : G) :
@@ -20,7 +22,6 @@ theorem card_translate (F : Finset G) : (translate g F).card = F.card := Finset.
 theorem monotone_translate {F A : Finset G} (h : F ⊆ A) : translate g F ⊆ translate g A :=
   Finset.map_subset_map.mpr h
 
-/-- Left translation of a chain. -/
 def shift : Flag G where
   sets := S.sets.map (translate g).toEmbedding
   inhabited := by
@@ -39,7 +40,6 @@ def perm : ↥S.sets ≃ ↥(S.shift g).sets where
   left_inv F := Subtype.ext ((translate g).symm_apply_apply F.val)
   right_inv F := Subtype.ext ((translate g).apply_symm_apply F.val)
 
-/-- Left translation of a simplex onto the simplex of the translated chain. -/
 def move (z : S.Points) : (S.shift g).Points :=
   ⟨z.val ∘ (S.perm g).symm,fun _ => z.property.1 _,((S.perm g).symm.sum_comp z.val).trans z.property.2⟩
 
@@ -67,7 +67,6 @@ theorem point_shift (z : S.Points) : (S.shift g).point (S.move g z) = g • S.po
   intro F _
   simp only [Equiv.toEmbedding_apply,mem_translate,coef_shift]
 
-/-- Left translation on the disjoint union of the simplices. -/
 def onPieces (u : Pieces G) : Pieces G := ⟨u.1.shift g,u.1.move g u.2⟩
 
 theorem coordinates_shift (u : Pieces G) (F : Finset G) :
@@ -83,6 +82,7 @@ theorem coordinates_shift (u : Pieces G) (F : Finset G) :
   rw [coordinates,coordinates,
     dite_eq_right (show translate g F ∉ (onPieces g u).1.sets from mt eh.mp h),dite_eq_right h]
 
+omit [Group G] in
 theorem glue_eq {u v : Pieces G} : glue u = glue v ↔ coordinates u = coordinates v := Quotient.eq
 
 theorem coordinates_move {u v : Pieces G} (h : coordinates u = coordinates v) :
@@ -99,7 +99,6 @@ theorem translate_mul (g h : G) (F : Finset G) : translate (g*h) F = translate g
   ext x
   rw [mem_translate,mem_translate,mem_translate,mul_inv_rev,mul_assoc]
 
-/-- Left translation of the vertices of every simplex. -/
 instance : MulAction G (Nerve G) where
   smul g := Quotient.map (onPieces g) fun _ _ h => coordinates_move g h
   one_smul x := by

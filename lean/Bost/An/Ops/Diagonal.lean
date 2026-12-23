@@ -1,7 +1,10 @@
-import Bost.An.Ops.Cartan
-import Bost.An.Ops.Transport
+module
 
-/-! # Exterior derivatives of basic forms -/
+public import Bost.An.Ops.Cartan
+public import Bost.An.Ops.Transport
+
+@[expose] public section
+
 noncomputable section
 open Function Filter
 namespace Bost.An.Gr

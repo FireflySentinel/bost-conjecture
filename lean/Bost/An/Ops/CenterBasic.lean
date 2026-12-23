@@ -1,10 +1,13 @@
-import Bost.An.Ops.Center
+module
 
-/-! # Horizontality of a centered column -/
+public import Bost.An.Ops.Center
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Node
 open Gr Kernel space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A}
 
 structure Covers (x : Node H) (S : Finset ℤ) : Prop where

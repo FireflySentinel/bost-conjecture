@@ -1,6 +1,9 @@
-import Bost.An.Ops.InteriorProduct
+module
 
-/-! # Cartan's formula for a finite diagonal direction -/
+public import Bost.An.Ops.InteriorProduct
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Gr
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]

@@ -1,6 +1,9 @@
-import Bost.Coeff.Transport
+module
 
-/-! # The coefficient algebra of an orbit at its base object -/
+public import Bost.Coeff.Transport
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff

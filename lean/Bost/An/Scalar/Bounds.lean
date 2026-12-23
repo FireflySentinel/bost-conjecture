@@ -1,68 +1,65 @@
-import Bost.An.Scalar.Product
+module
 
-/-!
-# Weighted coefficient estimates on a fixed interval
--/
+public import Bost.An.Scalar.Product
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Scalar
 open Gr
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
-/-- Estimates used on a fixed string of cuts. The bound E occurs
-once for a whole product of time integrals. -/
-structure Frame (H : Type) [Group H] where
-  L : WordLen H
+structure Frame (H : Type*) [Group H] where
   C : Conn H
   b : ℤ → H
   v : ℤ → ℝ
   tame : Tame b
   mono : Monotone v
-  n : ℝ
-  R : ℝ
-  ζ : ℝ
+  degreeWeight : ℕ → ℝ
+  cutWeight : Finset ℤ → ℝ
   B : ℝ
   P : ℝ
   E : ℝ
   start : ℝ
-  hn : 0 < n
-  hR : 1 ≤ R
-  hζ : 0 < ζ
+  degree_nonneg : ∀ k, 0 ≤ degreeWeight k
+  degree_mono : Monotone degreeWeight
+  degree_one : 1 ≤ degreeWeight 1
+  cut_one : ∀ I, 1 ≤ cutWeight I
+  cut_empty : cutWeight ∅ = 1
+  cut_mul : ∀ {I J}, J ⊆ I → cutWeight J * cutWeight (I \ J) ≤ cutWeight I
   hB : 0 ≤ B
   hP : 1 ≤ P
   hE : 1 ≤ E
-  scale : 1 ≤ ζ * Lk n 1
   short : ∀ k : ℕ, 1 ≤ k →
-    (9 * B / Real.sqrt k)^k ≤ E * (ζ * Lk n k)^k
+    (9 * B / Real.sqrt k)^k ≤ E * (degreeWeight k)^k
   pulse : ∀ k : ℕ, 1 ≤ k →
-    (B * Real.sqrt k)^k ≤ (ζ * Lk n (2*k))^(2*k)
+    (B * Real.sqrt k)^k ≤ (degreeWeight (2*k))^(2*k)
   beta : ∀ s i, |C.beta v b s i| ≤ B
   curv : ∀ (ss : List ℝ) (I : Finset ℤ), (∀ s ∈ ss, s ∈ Set.Icc start (start+9)) →
     I.card = 2*ss.length →
-    |(ss.map fun s => twoForm (C.M v b s)).prod I| ≤ wgt L n R v b ζ I
+    |(ss.map fun s => twoForm (C.M v b s)).prod I| ≤ (degreeWeight I.card)^I.card * cutWeight I
 
 namespace Frame
 variable (F : Frame H)
 
-def w (c : ℝ) (I : Finset ℤ) := wgt F.L F.n F.R F.v F.b (c * F.ζ) I
+def w (c : ℝ) (I : Finset ℤ) := (c * F.degreeWeight I.card)^I.card * F.cutWeight I
 
 theorem Ppos : 0 < F.P := zero_lt_one.trans_le F.hP
 theorem Epos : 0 < F.E := zero_lt_one.trans_le F.hE
 
 theorem w_scale (c : ℝ) (I : Finset ℤ) : F.w c I = c^I.card * F.w 1 I := by
-  simp only [w,wgt,one_mul,mul_assoc,mul_pow]
+  simp only [w,one_mul,mul_assoc,mul_pow]
 
 theorem w_two (c : ℝ) (I : Finset ℤ) : F.w (2*c) I = 2^I.card * F.w c I := by
   rw [F.w_scale (2*c),mul_pow,mul_assoc,← F.w_scale]
 
 theorem w_one (I : Finset ℤ) : 1 ≤ F.w 1 I := by
-  unfold w wgt
+  unfold w
   rw [one_mul]
-  apply one_le_mul_of_one_le_of_one_le _ (Kernel.wt_one _ _ F.hR)
+  apply one_le_mul_of_one_le_of_one_le _ (F.cut_one I)
   by_cases h : I.card = 0
   · simp [h]
-  exact one_le_pow₀ (F.scale.trans (mul_le_mul_of_nonneg_left (Lk_mono F.hn
-    (Nat.one_le_iff_ne_zero.mpr h)) F.hζ.le))
+  exact one_le_pow₀ (F.degree_one.trans (F.degree_mono (Nat.one_le_iff_ne_zero.mpr h)))
 
 theorem w_mono {c d : ℝ} (hc : 1 ≤ c) (hd : c ≤ d) (I : Finset ℤ) : F.w c I ≤ F.w d I := by
   rw [F.w_scale c,F.w_scale d]
@@ -75,13 +72,30 @@ theorem w_ge {c : ℝ} (hc : 1 ≤ c) (I : Finset ℤ) : 1 ≤ F.w c I :=
 theorem w_nonneg {c : ℝ} (hc : 1 ≤ c) (I : Finset ℤ) : 0 ≤ F.w c I :=
   zero_le_one.trans (F.w_ge hc I)
 
+theorem w_split {c : ℝ} (hc : 1 ≤ c) {I J : Finset ℤ} (h : J ⊆ I) :
+    F.w c J * F.w c (I \ J) ≤ F.w c I := by
+  have hcard : J.card+(I \ J).card = I.card := by rw [add_comm,Finset.card_sdiff_add_card_eq_card h]
+  have hc' := zero_le_one.trans hc
+  have key (S : Finset ℤ) (hS : S ⊆ I) :
+      (c*F.degreeWeight S.card)^S.card ≤ (c*F.degreeWeight I.card)^S.card :=
+    pow_le_pow_left₀ (mul_nonneg hc' (F.degree_nonneg _))
+      (mul_le_mul_of_nonneg_left (F.degree_mono (Finset.card_le_card hS)) hc') _
+  have hw (S : Finset ℤ) := zero_le_one.trans (F.cut_one S)
+  unfold w
+  calc
+    _ = ((c*F.degreeWeight J.card)^J.card * (c*F.degreeWeight (I \ J).card)^(I \ J).card) *
+        (F.cutWeight J*F.cutWeight (I \ J)) := by ring
+    _ ≤ ((c*F.degreeWeight I.card)^J.card * (c*F.degreeWeight I.card)^(I \ J).card) * F.cutWeight I := by
+      have hpow (r : ℕ) := pow_nonneg (mul_nonneg hc' (F.degree_nonneg I.card)) r
+      apply mul_le_mul _ (F.cut_mul h) (mul_nonneg (hw _) (hw _)) (mul_nonneg (hpow _) (hpow _))
+      exact mul_le_mul (key J h) (key _ Finset.sdiff_subset)
+        (pow_nonneg (mul_nonneg hc' (F.degree_nonneg _)) _) (pow_nonneg (mul_nonneg hc' (F.degree_nonneg _)) _)
+    _ = _ := by rw [← pow_add,hcard]
+
 theorem w_subset {c : ℝ} (hc : 1 ≤ c) {I J : Finset ℤ} (h : J ⊆ I) :
     F.w c J ≤ F.w c I :=
-  (le_mul_of_one_le_right (F.w_nonneg hc J) (F.w_ge hc (I \ J))).trans
-    (wgt_mul_le F.L F.hn (zero_le_one.trans F.hR) F.v F.b
-      (mul_nonneg (zero_le_one.trans hc) F.hζ.le) h)
+  (le_mul_of_one_le_right (F.w_nonneg hc J) (F.w_ge hc (I \ J))).trans (F.w_split hc h)
 
-/-- All coefficients are estimated with a single scale and prefactor. -/
 structure Bound (c D : ℝ) (u : Gr ℝ) : Prop where
   scale : 1 ≤ c
   nn : 0 ≤ D
@@ -118,10 +132,17 @@ theorem sub (h : F.Bound c D u) (k : F.Bound c D' u') : F.Bound c (D+D') (u-u') 
 
 theorem mul (h : F.Bound c D u) (k : F.Bound c D' u') : F.Bound (2*c) (D*D') (u*u') := by
   refine ⟨by linarith [h.scale],mul_nonneg h.nn k.nn,fun I => ?_⟩
-  rw [F.w_two,mul_left_comm]
-  exact abs_mul_le_wgt F.L F.hn (zero_le_one.trans F.hR) F.v F.b
-    (mul_nonneg (zero_le_one.trans h.scale) F.hζ.le) h.nn
-    (fun J _ => h.le J) (fun J _ => k.le J)
+  refine (abs_mul_apply_le u u' I).trans ((Finset.sum_le_sum (g := fun _ => (D*D')*F.w c I) ?_).trans_eq ?_)
+  · intro J hJ
+    have hj := Finset.mem_powerset.mp hJ
+    calc
+      |u J| * |u' (I \ J)| ≤ (D*F.w c J) * (D'*F.w c (I \ J)) :=
+        mul_le_mul (h.le J) (k.le _) (abs_nonneg _) (mul_nonneg h.nn (F.w_nonneg h.scale J))
+      _ = (D*D')*(F.w c J*F.w c (I \ J)) := by ring
+      _ ≤ (D*D')*F.w c I := mul_le_mul_of_nonneg_left (F.w_split h.scale hj) (mul_nonneg h.nn k.nn)
+  · rw [Finset.sum_const,Finset.card_powerset,nsmul_eq_mul,F.w_two]
+    push_cast
+    ring
 
 theorem smul (h : F.Bound c D u) {r B : ℝ} (hr : |r| ≤ B) : F.Bound c (B*D) (r • u) := by
   have hb := (abs_nonneg _).trans hr

@@ -1,11 +1,14 @@
-import Bost.An.Conn.Form
+module
 
-/-! # The contraction estimate at a single scale -/
+public import Bost.An.Conn.Form
+
+@[expose] public section
+
 open MeasureTheory Set Filter Topology
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ} {v : ℤ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ} {v : ℤ → ℝ}
   {B d t : ℝ} {L : WordLen H} {f : Fix} {p : Par L f} {n : ℕ}
 
 def Par.ratio (p : Par L f) : ℝ := 2 + ∑ j ∈ Finset.range f.J, bs p.R f.J (j+1)

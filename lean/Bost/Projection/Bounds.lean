@@ -1,6 +1,9 @@
-import Mathlib
+module
 
-/-! # Quantitative bounds for the polynomial idempotent -/
+public import Mathlib
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.Proj
 

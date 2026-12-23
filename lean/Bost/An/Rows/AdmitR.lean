@@ -1,4 +1,8 @@
-import Bost.An.Rows.LocalR
+module
+
+public import Bost.An.Rows.LocalR
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory Function

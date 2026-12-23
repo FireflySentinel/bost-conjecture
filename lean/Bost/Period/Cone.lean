@@ -1,6 +1,9 @@
-import Bost.Period.Shift
+module
 
-/-! # The map on stable classes defined by aligned tails -/
+public import Bost.Period.Shift
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 namespace Bost.Period

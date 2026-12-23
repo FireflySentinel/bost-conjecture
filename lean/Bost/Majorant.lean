@@ -1,12 +1,8 @@
-import Bost.MatTrans
+module
 
-/-!
-# Uniform majorants for corrected finite sums
+public import Bost.MatTrans
 
-We use scalar convolution to dominate the correction series. It is enough
-to dominate the defect on a neighborhood of each member of the family.
-A finite subcover gives a single majorant, still with exponential decay.
--/
+@[expose] public section
 
 noncomputable section
 open Filter Topology
@@ -25,7 +21,6 @@ theorem WordLen.expo_weight (L : WordLen H) {a : ℝ} (ha : 0 ≤ a) :
     rw [← Real.exp_add,Real.exp_le_exp,← mul_add]
     exact mul_le_mul_of_nonneg_left (by exact_mod_cast L.len_mul g h) ha
 
-/-- Pointwise domination, including a weight. -/
 def Dom (w : H → ℝ) (p : Ell1 H R) (b : Ell1 H ℝ) := ∀ g, w g * ‖p g‖ ≤ b g
 
 namespace Dom
@@ -102,7 +97,6 @@ theorem series (hw : Ell1.IsWeight w) (hp : Dom w p b) (hb : 4 * ‖b‖ < 1) :
     rw [mul_left_comm]
     exact mul_le_mul_of_nonneg_left (hp.pow_succ hw n g) (by positivity)
 
-/-- Domination of the corrected matrix by a nonnegative scalar series. -/
 theorem fix (hw : Ell1.IsWeight w) (hp : Dom w p b) (hd : Dom w (p - p * p) c)
     (hc : 4 * ‖c‖ < 1) :
     Dom w (idemFix p) (b + (b * hT c + b * hT c + hT c)) := by
@@ -162,7 +156,6 @@ private theorem box_dom (D : Finset H) {w : H → ℝ} (hw : ∀ g ∈ D, w g �
     intro i hi
     exact Ell1.single_apply_of_ne (show g ≠ i from fun he => hg (he.symm ▸ hi)) _
 
-/-- One scalar majorant for the corrections of a compact family with finite support. -/
 theorem compact (L : WordLen H) {P : Set (Ell1 H R)} (hP : IsCompact P)
     (D : Finset H) (hs : ∀ p ∈ P, ∀ g ∉ D, p g = 0 ∧ (p - p*p) g = 0)
     (hd : ∀ p ∈ P, ‖p - p*p‖ < 1 / 16) :

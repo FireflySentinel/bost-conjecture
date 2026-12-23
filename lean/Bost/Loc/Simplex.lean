@@ -1,15 +1,13 @@
-import Bost.Transfer
+module
 
-/-!
-# The infinite simplex: distance, convexity, thresholds and the locally constant labels
--/
+public import Bost.Transfer
+
+@[expose] public section
 
 open scoped BigOperators unitInterval Topology
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace Bost
 
@@ -18,23 +16,31 @@ universe u
 namespace EFin
 variable {G : Type u} [Group G]
 
+omit [Group G] in
 @[ext] theorem ext {x y : EFin G} (h : ∀ g, x.1 g = y.1 g) : x = y := Subtype.ext (funext h)
 
+omit [Group G] in
 theorem nonneg (x : EFin G) (g : G) : 0 ≤ x.1 g := x.2.1 g
+omit [Group G] in
 theorem finite_supp (x : EFin G) : x.1.support.Finite := x.2.2.1
+omit [Group G] in
 theorem sum_eq (x : EFin G) : ∑ᶠ g, x.1 g = 1 := x.2.2.2
 
+omit [Group G] in
 theorem finite_supp_sub (x y : EFin G) : (fun h => x.1 h - y.1 h).support.Finite :=
   (x.finite_supp.union y.finite_supp).subset (Function.support_sub _ _)
 
+omit [Group G] in
 theorem finite_supp_abs (x y : EFin G) : (fun h => |x.1 h - y.1 h|).support.Finite :=
   (x.finite_supp_sub y).subset fun h hh => by
     simpa [Function.mem_support, abs_eq_zero] using hh
 
+omit [Group G] in
 theorem continuous_apply' {Z : Type*} [TopologicalSpace Z] {f : Z → EFin G} (hf : Continuous f)
     (g : G) : Continuous fun z => (f z).1 g :=
   (continuous_apply g).comp (continuous_subtype_val.comp hf)
 
+omit [Group G] in
 theorem continuous_mk' {Z : Type*} [TopologicalSpace Z] {f : Z → EFin G}
     (hf : ∀ g, Continuous fun z => (f z).1 g) : Continuous f :=
   Continuous.subtype_mk (continuous_pi hf) _
@@ -50,13 +56,17 @@ end EFin
 section Dist
 variable {G : Type u} [Group G]
 
+omit [Group G] in
 theorem dist1_nonneg (x y : EFin G) : 0 ≤ dist1 x y := finsum_nonneg fun _ => abs_nonneg _
 
+omit [Group G] in
 theorem dist1_comm (x y : EFin G) : dist1 x y = dist1 y x :=
-  finsum_congr fun h => abs_sub_comm _ _
+  finsum_congr fun _ => abs_sub_comm _ _
 
+omit [Group G] in
 @[simp] theorem dist1_self (x : EFin G) : dist1 x x = 0 := by simp [dist1]
 
+omit [Group G] in
 theorem dist1_eq_sum (x y : EFin G) (s : Finset G) (hx : x.1.support ⊆ s) (hy : y.1.support ⊆ s) :
     dist1 x y = ∑ h ∈ s, |x.1 h - y.1 h| := by
   refine finsum_eq_sum_of_support_subset _ fun h hh => ?_
@@ -65,12 +75,14 @@ theorem dist1_eq_sum (x y : EFin G) (s : Finset G) (hx : x.1.support ⊆ s) (hy 
   have h2 : y.1 h = 0 := by by_contra h2; exact hs (hy h2)
   simp [h1, h2] at hh
 
+omit [Group G] in
 theorem abs_sub_le_dist1 (x y : EFin G) (h : G) : |x.1 h - y.1 h| ≤ dist1 x y := by
   classical
   set s := x.finite_supp.toFinset ∪ y.finite_supp.toFinset ∪ {h}
   rw [dist1_eq_sum x y s (fun g hg => by simp [s, hg]) (fun g hg => by simp [s, hg])]
   exact Finset.single_le_sum (f := fun h => |x.1 h - y.1 h|) (fun _ _ => abs_nonneg _) (by simp [s])
 
+omit [Group G] in
 theorem dist1_triangle (x y z : EFin G) : dist1 x z ≤ dist1 x y + dist1 y z := by
   classical
   set s := x.finite_supp.toFinset ∪ y.finite_supp.toFinset ∪ z.finite_supp.toFinset
@@ -86,10 +98,12 @@ theorem dist1_smul (g : G) (x y : EFin G) : dist1 (g • x) (g • y) = dist1 x 
   simp only [EFin.smul_apply]
   exact finsum_comp_equiv (Equiv.mulLeft g⁻¹) (f := fun h => |x.1 h - y.1 h|)
 
+omit [Group G] in
 theorem EFin.sum_eq_finset (x : EFin G) (s : Finset G) (hx : x.1.support ⊆ s) :
     ∑ h ∈ s, x.1 h = 1 :=
   (finsum_eq_sum_of_support_subset _ hx).symm.trans x.sum_eq
 
+omit [Group G] in
 theorem dist1_le_two (x y : EFin G) : dist1 x y ≤ 2 := by
   classical
   set s := x.finite_supp.toFinset ∪ y.finite_supp.toFinset
@@ -100,7 +114,7 @@ theorem dist1_le_two (x y : EFin G) : dist1 x y ≤ 2 := by
         rw [abs_le]; constructor <;> linarith [x.nonneg h, y.nonneg h]
     _ = 2 := by rw [Finset.sum_add_distrib, x.sum_eq_finset s hx, y.sum_eq_finset s hy]; norm_num
 
-/-- Scheffé: pointwise convergence in the simplex implies convergence for the `ℓ¹` distance. -/
+omit [Group G] in
 theorem tendsto_dist1 {Z : Type*} {F : Filter Z} {f : Z → EFin G} {x : EFin G}
     (hf : ∀ g, Filter.Tendsto (fun z => (f z).1 g) F (𝓝 (x.1 g))) :
     Filter.Tendsto (fun z => dist1 (f z) x) F (𝓝 0) := by
@@ -132,6 +146,7 @@ theorem tendsto_dist1 {Z : Type*} {F : Filter Z} {f : Z → EFin G} {x : EFin G}
   simp only [sub_self, abs_zero, Finset.sum_const_zero, add_zero] at hlim
   exact squeeze_zero (fun z => dist1_nonneg _ _) (fun z => hbd _) hlim
 
+omit [Group G] in
 theorem abs_dist1_sub_le (x y x' y' : EFin G) :
     |dist1 x y - dist1 x' y'| ≤ dist1 x x' + dist1 y y' := by
   rw [abs_le]
@@ -145,6 +160,7 @@ theorem abs_dist1_sub_le (x y x' y' : EFin G) :
     rw [dist1_comm y' y] at h2
     linarith
 
+omit [Group G] in
 theorem continuous_dist1 {Z : Type*} [TopologicalSpace Z] {f f' : Z → EFin G} (hf : Continuous f)
     (hf' : Continuous f') : Continuous fun z => dist1 (f z) (f' z) := by
   rw [continuous_iff_continuousAt]
@@ -160,12 +176,9 @@ theorem continuous_dist1 {Z : Type*} [TopologicalSpace Z] {f f' : Z → EFin G} 
 
 end Dist
 
-/-! ### Convex combinations -/
-
 section Mix
 variable {G : Type u} [Group G]
 
-/-- The point `(1-s) x + s y`. -/
 def EFin.mix (s : I) (x y : EFin G) : EFin G :=
   ⟨fun h => (1 - (s : ℝ)) * x.1 h + s * y.1 h,
     fun h => add_nonneg (mul_nonneg (sub_nonneg.2 s.2.2) (x.nonneg h)) (mul_nonneg s.2.1 (y.nonneg h)),
@@ -180,12 +193,15 @@ def EFin.mix (s : I) (x y : EFin G) : EFin G :=
     rw [finsum_add_distrib h1 h2, ← mul_finsum _ _ , ← mul_finsum _ _, x.sum_eq, y.sum_eq]
     ring⟩
 
+omit [Group G] in
 theorem EFin.mix_apply (s : I) (x y : EFin G) (h : G) :
     (EFin.mix s x y).1 h = (1 - (s : ℝ)) * x.1 h + s * y.1 h := rfl
 
+omit [Group G] in
 @[simp] theorem EFin.mix_zero (x y : EFin G) : EFin.mix 0 x y = x := by
   ext h; simp [EFin.mix_apply]
 
+omit [Group G] in
 @[simp] theorem EFin.mix_one (x y : EFin G) : EFin.mix 1 x y = y := by
   ext h; simp [EFin.mix_apply]
 
@@ -193,6 +209,7 @@ theorem EFin.smul_mix (g : G) (s : I) (x y : EFin G) :
     g • EFin.mix s x y = EFin.mix s (g • x) (g • y) := by
   ext h; simp [EFin.mix_apply, EFin.smul_apply]
 
+omit [Group G] in
 theorem EFin.continuous_mix {Z : Type*} [TopologicalSpace Z] {s : Z → I} {f f' : Z → EFin G}
     (hs : Continuous s) (hf : Continuous f) (hf' : Continuous f') :
     Continuous fun z => EFin.mix (s z) (f z) (f' z) :=
@@ -202,17 +219,20 @@ theorem EFin.continuous_mix {Z : Type*} [TopologicalSpace Z] {s : Z → I} {f f'
     exact ((continuous_const.sub this).mul (EFin.continuous_apply' hf g)).add
       (this.mul (EFin.continuous_apply' hf' g))
 
+omit [Group G] in
 theorem EFin.support_mix_subset (s : I) (x y : EFin G) :
     (EFin.mix s x y).1.support ⊆ x.1.support ∪ y.1.support := fun h hh => by
   by_contra h0
   simp only [Set.mem_union, Function.mem_support, not_or, not_not] at h0
   simp [EFin.mix_apply, h0.1, h0.2] at hh
 
+omit [Group G] in
 theorem EFin.ncard_mix_le (s : I) (x y : EFin G) :
     (EFin.mix s x y).1.support.ncard ≤ x.1.support.ncard + y.1.support.ncard :=
   (Set.ncard_le_ncard (EFin.support_mix_subset s x y) (x.finite_supp.union y.finite_supp)).trans
     (Set.ncard_union_le _ _)
 
+omit [Group G] in
 theorem dist1_mix_le (s : I) (x y x' y' : EFin G) :
     dist1 (EFin.mix s x y) (EFin.mix s x' y') ≤ (1 - (s : ℝ)) * dist1 x x' + s * dist1 y y' := by
   classical
@@ -237,12 +257,9 @@ theorem dist1_mix_le (s : I) (x y x' y' : EFin G) :
 
 end Mix
 
-/-! ### Normalisation -/
-
 section Normalise
 variable {G : Type u} [Group G]
 
-/-- Normalise a nonnegative finitely supported function of positive sum. -/
 def EFin.nrm (F : G → ℝ) (h : (∀ g, 0 ≤ F g) ∧ F.support.Finite ∧ 0 < ∑ᶠ g, F g) : EFin G :=
   ⟨fun g => F g / ∑ᶠ g, F g, fun g => div_nonneg (h.1 g) h.2.2.le,
     h.2.1.subset fun g hg => by
@@ -252,11 +269,10 @@ def EFin.nrm (F : G → ℝ) (h : (∀ g, 0 ≤ F g) ∧ F.support.Finite ∧ 0 
     exact mul_inv_cancel₀ h.2.2.ne'⟩
 
 open Classical in
-/-- Normalise a nonnegative finitely supported function of positive sum; return `x` if this is not
-possible. -/
 def EFin.ofFun (F : G → ℝ) (x : EFin G) : EFin G :=
   if h : (∀ g, 0 ≤ F g) ∧ F.support.Finite ∧ 0 < ∑ᶠ g, F g then EFin.nrm F h else x
 
+omit [Group G] in
 theorem EFin.ofFun_apply {F : G → ℝ} (h0 : ∀ g, 0 ≤ F g) (hf : F.support.Finite)
     (hp : 0 < ∑ᶠ g, F g) (x : EFin G) (g : G) : (EFin.ofFun F x).1 g = F g / ∑ᶠ g, F g := by
   rw [EFin.ofFun, dite_eq_left ⟨h0, hf, hp⟩]

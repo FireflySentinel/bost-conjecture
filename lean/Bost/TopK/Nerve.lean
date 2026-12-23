@@ -1,7 +1,10 @@
-import Bost.TopK.Assembly
-import Bost.OrHom.Subdivision
+module
 
-/-! # Evaluation on the geometric realization of the proper nerve -/
+public import Bost.TopK.Assembly
+public import Bost.OrHom.Subdivision
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap

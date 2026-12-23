@@ -1,7 +1,10 @@
-import Bost.An.Ops.ChartDiff
-import Bost.An.Ops.WordWR
+module
 
-/-! # Evaluation of the multiplication term at the end of a path -/
+public import Bost.An.Ops.ChartDiff
+public import Bost.An.Ops.WordWR
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter Topology
 open scoped unitInterval ENNReal ContDiff

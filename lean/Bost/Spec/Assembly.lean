@@ -1,5 +1,10 @@
-import Bost.Spec.Limit
-import Bost.DL
+module
+
+public import Bost.Spec.Limit
+public import Bost.DL
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -28,6 +33,7 @@ def collapse (p : Loops 𝕜 G X ι N) : Loops 𝕜 G Pt ι N :=
       rw [show p x = origin _ _ _ _ from p.property x hx]
       rfl⟩
 
+omit [BottData 𝕜] in
 theorem collapse_cls (p : Loops 𝕜 G X ι N) :
     (fromLoop (collapse p)).f.cls =
       KC.map (fun _ => (default : Pt)) continuous_const (fun _ _ => rfl) (fromLoop p).f.cls :=

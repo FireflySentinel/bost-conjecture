@@ -1,4 +1,9 @@
-import Bost.Spec.Universal
+module
+
+public import Bost.Spec.Universal
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -9,7 +14,6 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
 open Matrix
 open scoped Topology.Homotopy
 variable {N : Type} [Fintype N]
-
 
 variable [Center X] [BottData 𝕜]
 

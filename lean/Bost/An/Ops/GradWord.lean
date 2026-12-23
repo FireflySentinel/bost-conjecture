@@ -1,11 +1,14 @@
-import Bost.An.Ops.Gradient
+module
 
-/-! # Integral formula for the normal derivative operator -/
+public import Bost.An.Ops.Gradient
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A} {x : Node H} {n : ℕ}
 
 abbrev plusGrad (C : Conn H) (p : H → A) (n : ℕ) :=

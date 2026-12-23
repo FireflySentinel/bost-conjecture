@@ -1,12 +1,14 @@
-import Bost.DL.Slide
+module
 
-/-! # The projection from the flag resolution is a homotopy equivalence of pairs -/
+public import Bost.DL.Slide
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 open ContinuousMap
 

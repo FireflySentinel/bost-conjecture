@@ -1,8 +1,8 @@
-import Bost.An.Interface
+module
 
-/-!
-# Numerical estimates for the row sums
--/
+public import Bost.An.Interface
+
+@[expose] public section
 
 open scoped BigOperators ENNReal
 open MeasureTheory
@@ -11,15 +11,12 @@ noncomputable section
 
 namespace Bost.An
 
-/-- `𝒩(I) = ∏_{i∈I} (1 + N_i(I)/R)^{1/4}`. -/
 def NN (n R : ℝ) (v : ℤ → ℝ) (I : Finset ℤ) : ℝ := ∏ i ∈ I, (1 + nbr n R v I i / R) ^ (1 / 4 : ℝ)
 
-theorem Wt_eq {H : Type} [Group H] (L : WordLen H) (n R : ℝ) (v : ℤ → ℝ) (b : ℤ → H) (I : Finset ℤ) :
+theorem Wt_eq {H : Type*} [Group H] (L : WordLen H) (n R : ℝ) (v : ℤ → ℝ) (b : ℤ → H) (I : Finset ℤ) :
     Wt L n R v b I = (∏ i ∈ I, ell L b i) * NN n R v I := by
   unfold Wt NN
   exact Finset.prod_mul_distrib
-
-/-! ### The cut-off and the neighbour counts -/
 
 private lemma vth_nonneg' (x : ℝ) : 0 ≤ vth x := le_max_left _ _
 
@@ -48,9 +45,6 @@ private lemma one_le_nbr_self (n R : ℝ) (v : ℤ → ℝ) (I : Finset ℤ) (i 
   rw [← h]
   exact Finset.single_le_sum (f := fun j => vth (n * |v i - v j| / R)) (fun _ _ => vth_nonneg' _) hi
 
-/-! ### Boxes of width `2R/n` -/
-
-/-- The index of the box of width `2R/n` containing `x`. -/
 private def box (n R x : ℝ) : ℤ := ⌊x * (n / (2 * R))⌋
 
 private lemma vth_of_box_eq {n R x y : ℝ} (hn : 0 < n) (hR : 0 < R) (h : box n R x = box n R y) :
@@ -83,7 +77,6 @@ private lemma box_near {n R x y : ℝ} (hn : 0 < n) (hR : 0 < R) (h : vth (n * |
   rw [Finset.mem_Icc]
   omega
 
-/-- The reciprocals of the box populations, summed over the points of five consecutive boxes. -/
 private lemma sum_inv_fiber_le {ι : Type*} (I : Finset ι) (β : ι → ℤ) (c : ℤ) :
     ∑ i ∈ I with β i ∈ Finset.Icc (c - 2) (c + 2),
       (((I.filter fun j => β j = β i).card : ℝ))⁻¹ ≤ 5 := by
@@ -155,8 +148,6 @@ private lemma card_box_le_nbr {n R : ℝ} (hn : 0 < n) (hR : 0 < R) (v : ℤ →
   · exact (vth_of_box_eq hn hR h.symm).ge
   · exact vth_nonneg' _
 
-/-! ### Weights of disjoint unions -/
-
 private lemma prod_union_le {n R : ℝ} (hn : 0 < n) (hR : 0 < R) (v : ℤ → ℝ) (I J : Finset ℤ)
     (hd : Disjoint I J) :
     ∏ i ∈ I, (1 + nbr n R v (I ∪ J) i / R) ≤
@@ -220,7 +211,6 @@ private lemma prod_rpow_union_le {n R : ℝ} (hn : 0 < n) (hR : 0 < R) (v : ℤ 
         have : (0 : ℝ) ≤ J.card := Nat.cast_nonneg _
         linarith
 
-/-- The neighbourhood weight of a disjoint union is submultiplicative up to an exponential factor. -/
 theorem NN_union : ∃ C : ℝ, 1 ≤ C ∧ ∀ (n R : ℝ) (v : ℤ → ℝ) (I J : Finset ℤ), 0 < n → 1 ≤ R →
     Disjoint I J → NN n R v (I ∪ J) ≤ C ^ (I.card + J.card) * NN n R v I * NN n R v J := by
   refine ⟨Real.exp 2, Real.one_le_exp (by norm_num), fun n R v I J hn hR hd => ?_⟩
@@ -236,7 +226,6 @@ theorem NN_union : ∃ C : ℝ, 1 ≤ C ∧ ∀ (n R : ℝ) (v : ℤ → ℝ) (I
   · exact mul_nonneg (pow_nonneg (Real.exp_nonneg _) _) (NN_nonneg' hR0 _ _)
   · rw [pow_add]; ring
 
-/-- Enlarging the set in which neighbours are counted. -/
 theorem NN_le_of_subset (n R : ℝ) (v : ℤ → ℝ) (I J : Finset ℤ) (_hn : 0 < n) (hR : 1 ≤ R) (h : I ⊆ J) :
     NN n R v I ≤ ∏ i ∈ I, (1 + nbr n R v J i / R) ^ (1 / 4 : ℝ) := by
   have hR0 : 0 < R := by linarith
@@ -261,9 +250,6 @@ theorem NN_mono (n R : ℝ) (v : ℤ → ℝ) (I J : Finset ℤ) (hn : 0 < n) (h
   have : 0 ≤ nbr n R v J i / R := by positivity
   linarith
 
-/-! ### Boxes ranked one variable at a time -/
-
-/-- The number of indices `j ≤ k` whose time lies in the box of the `k`-th time. -/
 private def boxRank (n R : ℝ) {m : ℕ} (t : Fin m → ℝ) (k : Fin m) : ℝ :=
   ∑ j, if j ≤ k ∧ box n R (t j) = box n R (t k) then (1 : ℝ) else 0
 
@@ -490,7 +476,6 @@ private lemma volume_box_le {n R : ℝ} (hn : 0 < n) (hR : 0 < R) (z : ℤ) :
   field_simp
   ring
 
-/-- The integral in the last variable. -/
 private lemma lintegral_box_le {n R : ℝ} (hn : 0 < n) (hR : 1 ≤ R) (_hRn : R ≤ n) {m M : ℕ}
     (hmM : m ≤ M) (u : Fin m → ℝ) :
     ∫⁻ s in Set.Icc (0 : ℝ) 9, ENNReal.ofReal
@@ -625,8 +610,7 @@ private lemma lintegral_boxProd_le {n R : ℝ} (hn : 0 < n) (hR : 1 ≤ R) (hRn 
     · rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top, pow_succ]
       exact mul_le_mul_left ih _
 
-/-- The ordered region is one of `m!` essentially disjoint copies in the cube. -/
-private lemma lintegral_ordered_le {m : ℕ} (f : (Fin m → ℝ) → ℝ≥0∞) (hf : Measurable f)
+theorem lintegral_ordered_le {m : ℕ} (f : (Fin m → ℝ) → ℝ≥0∞) (hf : Measurable f)
     (hsymm : ∀ (σ : Equiv.Perm (Fin m)) t, f (t ∘ σ) = f t) (a b : ℝ) :
     (m.factorial : ℝ≥0∞) * ∫⁻ t in {t : Fin m → ℝ | Monotone t ∧ ∀ i, t i ∈ Set.Icc a b}, f t ≤
       ∫⁻ t in Set.univ.pi (fun _ : Fin m => Set.Icc a b), f t := by
@@ -695,7 +679,6 @@ private lemma lintegral_ordered_le {m : ℕ} (f : (Fin m → ℝ) → ℝ≥0∞
           hdisj, tsum_fintype]
     _ ≤ _ := lintegral_mono_set hsub
 
-/-- The integral of `𝒩` over the ordered simplex of times. -/
 theorem integral_NN : ∃ C : ℝ, 1 ≤ C ∧ ∀ (n R : ℝ) (m : ℕ), 1 ≤ R → R ≤ n →
     ∫ t in {t : Fin m → ℝ | Monotone t ∧ ∀ i, t i ∈ Set.Icc (0 : ℝ) 9},
         ∏ i, (1 + (∑ j, vth (n * |t i - t j| / R)) / R) ^ (1 / 4 : ℝ) ≤
@@ -764,8 +747,6 @@ theorem integral_NN : ∃ C : ℝ, 1 ≤ C ∧ ∀ (n R : ℝ) (m : ℕ), 1 ≤ 
       (Or.inl (ENNReal.natCast_ne_top _)), mul_comm]
   exact hord.trans hcube
 
-/-! ### The entropy bound and monotonicity of `L_k` -/
-
 private lemma pow_shift_le (R : ℝ) (hR : 0 ≤ R) (u w : ℕ) :
     (R + u + w) ^ u ≤ (R + u) ^ u * Real.exp w := by
   rcases Nat.eq_zero_or_pos u with h | h
@@ -805,7 +786,6 @@ private lemma Lk_pow (n : ℝ) (hn : 0 ≤ n) (k : ℕ) :
   rw [mul_pow, mul_pow, Real.mul_rpow (by positivity) (by positivity),
     rpow_pow_comm' (Nat.cast_nonneg k), rpow_pow_comm' h1, mul_assoc]
 
-/-- Entropy bound for the scale factors. -/
 theorem Lk_mul_le : ∃ C : ℝ, 1 ≤ C ∧ ∀ (n : ℝ) (k m q : ℕ), 1 ≤ n → q ≤ m →
     Lk n (k + m - q) ^ (k + m - q) * Lk n q ^ q ≤ C ^ (k + m) * (Lk n k ^ k * Lk n m ^ m) := by
   refine ⟨Real.exp 1, Real.one_le_exp zero_le_one, fun n k m q hn hq => ?_⟩
@@ -868,13 +848,9 @@ theorem Lk_mul_le : ∃ C : ℝ, 1 ≤ C ∧ ∀ (n : ℝ) (k m q : ℕ), 1 ≤ 
           (by positivity)) (by positivity)) (le_of_eq ?_)
         ring
 
-/-! ### Convergence and tail bounds -/
-
-/-- Majorant of the row sum at order `m`. -/
 def rowTerm (K ζ n : ℝ) (m : ℕ) : ℝ :=
   (K * ζ) ^ m * Lk n m ^ m / m.factorial * (1 + m / n) ^ ((m : ℝ) / 4)
 
-/-- Summability, exponential bound, and the tail beyond the square of the scale. -/
 theorem rowTerm_sum (K ε : ℝ) (hK : 1 ≤ K) (hε : 0 < ε) : ∃ ζ₀ : ℝ, 0 < ζ₀ ∧ ∀ (ζ : ℝ) (n : ℕ),
     0 < ζ → ζ ≤ ζ₀ → 1 ≤ n →
       Summable (rowTerm K ζ n) ∧ ∑' m, rowTerm K ζ n m ≤ 3 * Real.exp (ε * n) ∧
@@ -1024,9 +1000,6 @@ theorem rowTerm_sum (K ε : ℝ) (hK : 1 ≤ K) (hε : 0 < ε) : ∃ ζ₀ : ℝ
       · positivity
     · rw [tsum_mul_right, tsum_geometric_two]
 
-/-! ### The small factors -/
-
-/-- The factor coming from the one-forms `y_i`. -/
 theorem small_factor (C ε : ℝ) (hC : 0 < C) (hε : 0 < ε) : ∃ (c : ℝ), ∀ᶠ n : ℕ in Filter.atTop, ∀ a : ℕ, 1 ≤ a →
     (C * (n : ℝ) ^ (9 / 8 : ℝ) / Real.sqrt a) ^ a ≤
       Real.exp (c * (n : ℝ) ^ (1 / 2 : ℝ)) * (ε * Lk n a) ^ a := by
@@ -1074,7 +1047,6 @@ theorem small_factor (C ε : ℝ) (hC : 0 < C) (hε : 0 < ε) : ∃ (c : ℝ), �
     mul_le_mul_of_nonneg_left h6 hε.le
   exact mul_le_mul (pow_le_pow_left₀ h7 h8 a) h4 (by positivity) (pow_nonneg (h7.trans h8) a)
 
-/-- The factor coming from `dt_i ∧ β`. -/
 theorem small_factor' (C ε : ℝ) (hC : 0 < C) (hε : 0 < ε) : ∀ᶠ n : ℕ in Filter.atTop, ∀ a : ℕ, 1 ≤ a →
     (C * (n : ℝ) ^ (9 / 8 : ℝ) * Real.sqrt a) ^ a ≤ (ε * Lk n (2 * a)) ^ (2 * a) := by
   have h := (tendsto_rpow_atTop (by norm_num : (0 : ℝ) < 3 / 8)).comp

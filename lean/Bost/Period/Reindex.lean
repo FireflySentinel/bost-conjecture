@@ -1,6 +1,9 @@
-import Bost.Telescope.Later
+module
 
-/-! # Changes of coordinates of a based cube -/
+public import Bost.Telescope.Later
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 namespace Bost.Period
@@ -14,7 +17,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
 section
 variable {N M : Type} {D : Type*} [TopologicalSpace D] {d : D} (e : N ≃ M)
 
-/-- The cube with the same values, in different coordinates. -/
 abbrev changeAxes (p : Ω^ N D d) : Ω^ M D d := GenLoop.congr d e p
 
 theorem inverse (p : Ω^ N D d) : changeAxes e.symm (changeAxes e p) = p :=

@@ -1,4 +1,9 @@
-import Bost.DL.Coend
+module
+
+public import Bost.DL.Coend
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
@@ -88,4 +93,3 @@ theorem continuous_represent_pt :
   rw [← continuousOn_univ, ← he]; exact continuousOn_chart D
 
 end Bost.DL
-

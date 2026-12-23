@@ -1,10 +1,13 @@
-import Bost.An.Ops.Diagonal
+module
 
-/-! # Horizontality of the connection, curvature and segment kernels -/
+public import Bost.An.Ops.Diagonal
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Conn
 open Gr
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H} (hb : Tame b)
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H} (hb : Tame b)
 variable {S : Finset ℤ}
 
 theorem slide_a (hs : hb.toFinset ⊆ S) (v : ℤ → ℝ) (s t : ℝ) (i : ℤ) :

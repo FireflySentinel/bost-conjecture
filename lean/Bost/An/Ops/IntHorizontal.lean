@@ -1,10 +1,13 @@
-import Bost.An.Ops.HorizontalEq
+module
 
-/-! # Contraction commutes with fiber integration up to the degree sign -/
+public import Bost.An.Ops.HorizontalEq
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Node
 open Gr
-variable {H : Type} [Group H] {x : Node H} {S : Finset ℤ} {n : ℕ}
+variable {H : Type*} [Group H] {x : Node H} {S : Finset ℤ} {n : ℕ}
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] {p : H → A}
 
 omit [NormedAlgebra ℝ A] in

@@ -1,7 +1,10 @@
-import Bost.OrHom.Assembly
-import Bost.Proper.Classifying
+module
 
-/-! # Assembly for the realization of the poset of nonempty finite subsets -/
+public import Bost.OrHom.Assembly
+public import Bost.Proper.Classifying
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -15,7 +18,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
 
 open Proper Proper.Flag
 
-/-- The vertex {1} of the nerve. -/
 instance : Nonempty (Nerve G) :=
   ⟨glue ⟨⟨{{1}},fun F hF => by rw [Finset.mem_singleton.mp hF]; exact Finset.singleton_nonempty 1,
     fun A hA B hB => Or.inl (by rw [Finset.mem_singleton.mp hA,Finset.mem_singleton.mp hB])⟩,

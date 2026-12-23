@@ -1,10 +1,13 @@
-import Bost.An.Ops.RelativeWord
+module
 
-/-! # Composition of two relative integral formulas -/
+public import Bost.An.Ops.RelativeWord
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A} {m n : ℕ}
 variable {T U : AddMonoid.End (relative C p)} {F G : Field H}
 

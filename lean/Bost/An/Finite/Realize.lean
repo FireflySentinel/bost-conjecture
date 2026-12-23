@@ -1,6 +1,9 @@
-import Bost.An.Finite.Coeff
+module
 
-/-! # The compressed matrices act by lifting, applying an operator, and sampling -/
+public import Bost.An.Finite.Coeff
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

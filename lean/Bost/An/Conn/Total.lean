@@ -1,6 +1,9 @@
-import Bost.An.Conn.DirectSum
+module
 
-/-! # Summing the column and kernel energies -/
+public import Bost.An.Conn.DirectSum
+
+@[expose] public section
+
 open MeasureTheory Set Filter Topology
 noncomputable section
 namespace Bost.An.Cn

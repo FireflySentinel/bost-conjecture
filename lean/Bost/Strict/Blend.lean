@@ -1,4 +1,9 @@
-import Bost.Strict.Base
+module
+
+public import Bost.Strict.Base
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,10 +15,9 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
 
-
+omit [Group G] in
 theorem same (s : I) (x : EFin G) : EFin.mix s x x = x := by
   ext g; rw [EFin.mix_apply]; ring
 

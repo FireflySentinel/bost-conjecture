@@ -1,10 +1,13 @@
-import Bost.An.Conn.Growth
+module
 
-/-! # Decay of the energy of the rescaled columns -/
+public import Bost.An.Conn.Growth
+
+@[expose] public section
+
 open Filter
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {L : WordLen H} {f : Fix} (p : Par L f)
+variable {H : Type*} [Group H] {L : WordLen H} {f : Fix} (p : Par L f)
 
 theorem Par.bs_early {j : ℕ} (hj : j ≤ f.J) :
     bs p.R f.J j = (p.R:ℝ)^((3/2:ℝ)^j) := by

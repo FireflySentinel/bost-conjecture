@@ -1,13 +1,16 @@
-import Bost.An.Pf
-import Bost.An.Conn.Decay
+module
 
-/-! # Integration with finitely many labels -/
+public import Bost.An.Pf
+public import Bost.An.Conn.Decay
+
+@[expose] public section
+
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Cn.Sheet
 
 section
-variable {X Y T : Type} [MeasurableSpace X] [MeasurableSpace Y] [Fintype T]
+variable {X Y T : Type*} [MeasurableSpace X] [MeasurableSpace Y] [Fintype T]
   {μ : Measure X} {e : T → X → Y}
 
 theorem integral (he : ∀ o, MeasurableEmbedding (e o)) {g : Y → ℝ}
@@ -42,9 +45,9 @@ theorem norm (he : ∀ o, MeasurableEmbedding (e o)) {g : Y → ℝ}
 
 end
 
-variable {T : Type} [MeasurableSpace T] [MeasurableSingletonClass T] [Fintype T]
+variable {T : Type*} [MeasurableSpace T] [MeasurableSingletonClass T] [Fintype T]
 
-def vol (T : Type) [MeasurableSpace T] [Fintype T] : Measure (T × ℝ) :=
+def vol (T : Type*) [MeasurableSpace T] [Fintype T] : Measure (T × ℝ) :=
   Measure.sum fun o : T => (volume : Measure ℝ).map (Prod.mk o)
 
 instance : SFinite (vol T) := by unfold vol; infer_instance

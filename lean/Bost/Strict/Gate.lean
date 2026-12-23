@@ -1,4 +1,9 @@
-import Bost.Strict.Patch
+module
+
+public import Bost.Strict.Patch
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

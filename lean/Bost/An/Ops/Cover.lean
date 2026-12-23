@@ -1,10 +1,13 @@
-import Bost.An.Ops.CenterBasic
+module
 
-/-! # Finite intervals controlling contraction along continuations -/
+public import Bost.An.Ops.CenterBasic
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Node
 open Gr
-variable {H : Type} {x y : Node H} {S : Finset ℤ} {n : ℕ}
+variable {H : Type*} {x y : Node H} {S : Finset ℤ} {n : ℕ}
 
 def Tail (x : Node H) := ∀ i, x.l ≤ i → x.b i = x.b x.l
 

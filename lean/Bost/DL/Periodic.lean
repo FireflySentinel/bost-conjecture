@@ -1,4 +1,9 @@
-import Bost.DL.Cycles
+module
+
+public import Bost.DL.Cycles
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
@@ -89,4 +94,3 @@ def fromGeom : KGeom 𝕜 G X j →+ Periodic 𝕜 G X j :=
   AddCommGroup.DirectLimit.lift _ _ _ enter enter_trans
 
 end Bost.DL
-

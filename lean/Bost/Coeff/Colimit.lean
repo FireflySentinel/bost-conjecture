@@ -1,7 +1,10 @@
-import Bost.Coeff.Loops
-import Bost.Spec.Canonical
+module
 
-/-! # Stabilizer algebras compute the periodic orbit coefficients -/
+public import Bost.Coeff.Loops
+public import Bost.Spec.Canonical
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Coeff
@@ -12,8 +15,7 @@ open Spec Matrix Strict
 open scoped unitInterval
 variable {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-
-open ContinuousMap 
+open ContinuousMap
 open scoped Topology.Homotopy
 variable [TopologicalSpace T] [BottData 𝕜] {N : Type} [Fintype N] {j : ℤ}
 

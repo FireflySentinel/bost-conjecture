@@ -1,12 +1,16 @@
-import Bost.DL.Face
-import Bost.DL.Product
-import Bost.DL.BarMap
+module
+
+public import Bost.DL.Face
+public import Bost.DL.Product
+public import Bost.DL.BarMap
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 open ContinuousMap
 namespace Chain
@@ -23,8 +27,6 @@ theorem endpoints (u : J.times) :
   · exact (J.2.2 l hl D D.2).elim id (hl' D.2)
   · exact (J.2.2 D D.2 r hr).elim id (hr' D.2)
 
-/-- The coefficient comes from the initial vertex, and the fixed points from
-the terminal vertex. -/
 def endpointData (l r : J.Vertex) (h : ∀ D : J.Vertex, l.1 ≤ D.1 ∧ D.1 ≤ r.1) :
     (J.face (𝕜 := 𝕜)) ≃ₜ Weight (EFin G) r.1 × Coeff 𝕜 l.1 where
   toFun p := (⟨p.1.1.1,(Set.mem_iInter.mp p.2 r).1⟩,⟨p.1.1.2,(Set.mem_iInter.mp p.2 l).2⟩)

@@ -1,8 +1,11 @@
-import Bost.An.Channel.Higher
-import Bost.An.Channel.Gain
-import Bost.An.Channel.SummaryPattern
+module
 
-/-! # Spatial summary channels at the original and enlarged radius -/
+public import Bost.An.Channel.Higher
+public import Bost.An.Channel.Gain
+public import Bost.An.Channel.SummaryPattern
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ch
 variable {H : Type} [Group H] {r m : ℕ} {L : WordLen H} {r' N ε t γ a B : ℝ}

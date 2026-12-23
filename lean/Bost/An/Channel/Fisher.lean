@@ -1,6 +1,9 @@
-import Bost.An.Channel.Summary
+module
 
-/-! # Transfer estimates for the two families of labels -/
+public import Bost.An.Channel.Summary
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ch.Summary
 open Tests

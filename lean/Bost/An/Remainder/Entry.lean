@@ -1,7 +1,10 @@
-import Bost.An.Remainder.Size
-import Bost.An.Rows.Budget
+module
 
-/-! # Matrix bounds after dividing by the weight of the starting row -/
+public import Bost.An.Remainder.Size
+public import Bost.An.Rows.Budget
+
+@[expose] public section
+
 noncomputable section
 open scoped ENNReal
 namespace Bost.An.Rows

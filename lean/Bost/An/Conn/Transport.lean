@@ -1,11 +1,14 @@
-import Bost.An.Conn.Energy
+module
 
-/-! # Transport along an ordered path -/
+public import Bost.An.Conn.Energy
+
+@[expose] public section
+
 open scoped ContDiff
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
   (F : SmoothField H) (K : F.Lab → F.Lab → ℝ)
 
 def work (E : ℝ → ℝ) (d : ℝ) (v : ℤ → ℝ) (b : ℤ → H) (s : ℝ) : ℝ :=
@@ -39,7 +42,6 @@ theorem sum_lay (hb : Tame b) (hE : ContDiff ℝ ∞ E) (d : ℝ) (v : ℤ → �
 namespace Par
 variable {L : WordLen H} {f : Fix} {p : Par L f} {n : ℕ}
 
-/-- The velocity contribution before the centre energy is added. -/
 def lagWork (p : Par L f) (n : ℕ) (v : ℤ → ℝ) (b : ℤ → H) (s : ℝ) : ℝ :=
   (∑ᶠ i, raw L p.R (p.dl n 0) v b s i) +
     ∑ k ∈ Finset.range (p.lev n), work (p.chan k).toSmoothField (p.chan k).K (p.E n k)

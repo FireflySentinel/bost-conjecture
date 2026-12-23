@@ -1,7 +1,10 @@
-import Bost.An.Conn.Diagonal
-import Bost.An.Conn.Concentration
+module
 
-/-! # Probability averages and pairings for the lag estimate -/
+public import Bost.An.Conn.Diagonal
+public import Bost.An.Conn.Concentration
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn
@@ -26,7 +29,7 @@ theorem moll_integral (hd : 0 < d) (w : ℝ) (G : ℝ → ℝ) :
     (Eventually.of_forall fun _ => ENNReal.ofReal_lt_top),cv_eq]
   simp only [ENNReal.toReal_ofReal (mo_nonneg hd _),smul_eq_mul]
 
-theorem moll_avg {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ} {a : ℝ} (hd : 0 < d)
+theorem moll_avg {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ} {a : ℝ} (hd : 0 < d)
     (hb : Tame b) (hE : Dist E a) (v : ℤ → ℝ) (s w : ℝ) (h : H) :
     avg (cv d E) v b (s+w) h = ∫ u, avg E v b (s+u) h ∂moll d w := by
   classical
@@ -39,7 +42,7 @@ theorem moll_avg {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ} {a : ℝ
   unfold cv
   simp_rw [he,add_sub_assoc]
 
-variable {Λ : Type} (K : Λ → Λ → ℝ) (Y : ℝ → Λ → ℝ) {T : Finset Λ}
+variable {Λ : Type*} (K : Λ → Λ → ℝ) (Y : ℝ → Λ → ℝ) {T : Finset Λ}
 
 theorem moll_pair (hd : 0 < d) (w : ℝ) (hs : ∀ u o, o ∉ T → Y u o = 0)
     (hm : ∀ o, Measurable fun u => Y u o) (hb : ∀ u o, |Y u o| ≤ 2) :

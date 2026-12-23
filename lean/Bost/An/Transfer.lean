@@ -1,9 +1,12 @@
-import Bost.An.Finite.Start
-import Bost.An.Conn
-import Bost.Improve
-import Bost.TransferUniverse
+module
 
-/-! # Construction of the transfer homotopy -/
+public import Bost.An.Finite.Start
+public import Bost.An.Conn
+public import Bost.Improve
+public import Bost.TransferUniverse
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

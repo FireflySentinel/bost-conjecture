@@ -1,24 +1,28 @@
-import Bost.An.Ops.Paths
-import Bost.An.Ops.Smooth
-import Bost.An.Ops.Weights
-import Bost.An.Ops.State
-import Bost.An.Ops.Products
-import Bost.An.Ops.Action
-import Bost.An.Ops.Extension
-import Bost.An.Ops.Terminal
-import Bost.An.Ops.Window
-import Bost.An.Ops.Factors
-import Bost.An.Ops.Samples
-import Bost.An.Ops.WeightedAction
-import Bost.An.Ops.Chart
-import Bost.An.Ops.Transfer
-import Bost.An.Ops.Tree
-import Bost.An.Ops.WordK
-import Bost.An.Ops.BasicK
-import Bost.An.Ops.RelativeProduct
-import Bost.An.Ops.Slope
-import Bost.An.Ops.WordR
-import Bost.An.Ops.ActsR
-import Bost.An.Ops.OldEntry
-import Bost.An.Ops.ActsS
-import Bost.An.Ops.RightSquare
+module
+
+public import Bost.An.Ops.Paths
+public import Bost.An.Ops.Smooth
+public import Bost.An.Ops.Weights
+public import Bost.An.Ops.State
+public import Bost.An.Ops.Products
+public import Bost.An.Ops.Action
+public import Bost.An.Ops.Extension
+public import Bost.An.Ops.Terminal
+public import Bost.An.Ops.Window
+public import Bost.An.Ops.Factors
+public import Bost.An.Ops.Samples
+public import Bost.An.Ops.WeightedAction
+public import Bost.An.Ops.Chart
+public import Bost.An.Ops.Transfer
+public import Bost.An.Ops.Tree
+public import Bost.An.Ops.WordK
+public import Bost.An.Ops.BasicK
+public import Bost.An.Ops.RelativeProduct
+public import Bost.An.Ops.Slope
+public import Bost.An.Ops.WordR
+public import Bost.An.Ops.ActsR
+public import Bost.An.Ops.OldEntry
+public import Bost.An.Ops.ActsS
+public import Bost.An.Ops.RightSquare
+
+@[expose] public section

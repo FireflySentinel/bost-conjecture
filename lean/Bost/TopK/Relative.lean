@@ -1,6 +1,11 @@
-import Bost.Spec.Shear
+module
 
-/-! # Pointed spaces of idempotents and the difference of two projections -/
+public import Definitions.TopK.Relative
+
+public import Bost.Spec.Shear
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -13,17 +18,9 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜]
 section
 variable {A : Type*} [Ring A]
 
-/-- The space of idempotents of size twice the cardinality of ι. -/
-abbrev Proj (A : Type*) [Ring A] (ι : Type) [Fintype ι] :=
-  {p : Matrix (ι ⊕ ι) (ι ⊕ ι) A // p * p = p}
-
-/-- The projection onto the first summand. -/
-def reference (A : Type*) [Ring A] (ι : Type) [Fintype ι] [DecidableEq ι] : Proj A ι :=
-  ⟨base ι A,by simp [base,fromBlocks_multiply]⟩
-
-/-- A representative for the difference of two idempotents. -/
-def difference (p q : Matrix ι ι A) :=
-  turn (1-q) * fromBlocks p 0 0 (1-q) * turn (-(1-q))
+theorem base_idem (A : Type*) [Ring A] (ι : Type) [Fintype ι] [DecidableEq ι] :
+    base ι A * base ι A = base ι A := by
+  simp [base,fromBlocks_multiply]
 
 theorem difference_idem {p q : Matrix ι ι A} (hp : p*p=p) (hq : q*q=q) :
     difference p q * difference p q = difference p q := by
@@ -40,9 +37,10 @@ theorem difference_self {q : Matrix ι ι A} (hq : q*q=q) :
   rw [sub_sub_cancel] at ht
   have h₁ : q*(1-q) = 0 := by rw [mul_sub,mul_one,hq,sub_self]
   have h₂ : (1-q)*q = 0 := by rw [sub_mul,one_mul,hq,sub_self]
+  have hs : ∀ x y : Matrix ι ι A, x + -y = x - y := fun x y => (sub_eq_add_neg x y).symm
   have h' : turn (-(1-q)) = fromBlocks q (1-q) (-(1-q)) q := by
     simp only [turn,upper,lower,fromBlocks_multiply,neg_neg,mul_one,one_mul,mul_zero,
-      add_zero,zero_add,mul_neg,comp_idem hq,← sub_eq_add_neg,sub_sub_cancel,h₁]
+      add_zero,zero_add,mul_neg,comp_idem hq,hs,sub_sub_cancel,h₁]
     rw [zero_sub,neg_mul,comp_idem hq,add_comm (-(1-q)),← sub_eq_add_neg,sub_sub_cancel]
   rw [difference,ht,h',fromBlocks_multiply,fromBlocks_multiply]
   simp only [base,mul_zero,zero_mul,zero_add,add_zero,h₁,h₂,hq,neg_mul,mul_neg,comp_idem hq,

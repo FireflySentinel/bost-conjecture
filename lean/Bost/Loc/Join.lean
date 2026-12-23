@@ -1,4 +1,9 @@
-import Bost.Loc.Bridge
+module
+
+public import Bost.Loc.Bridge
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -7,7 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι �
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type} [TopologicalSpace V] [TopologicalSpace W]
-
 
 variable {N K R : ℕ} {T : MatTrans 𝕜 G N K e}
     {a : Fam 𝕜 G (EFin G) V ι} {b : Fam 𝕜 G Pt V κ}
@@ -134,4 +138,3 @@ theorem kill {j : ℕ}
 
 end Join
 end Bost.Loc
-

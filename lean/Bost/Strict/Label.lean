@@ -1,4 +1,9 @@
-import Bost.Strict.Read
+module
+
+public import Bost.Strict.Read
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,9 +15,7 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
-
 
 theorem label_open (i : Slots ι) {U : Set (EFin G)} (h : IsOpen U) :
     IsOpen {x : Coend 𝕜 G (EFin G) ι | Used (read x).val i ∧ label i x ∈ U} := by

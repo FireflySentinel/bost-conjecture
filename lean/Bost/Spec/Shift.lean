@@ -1,4 +1,9 @@
-import Bost.Spec.Chart
+module
+
+public import Bost.Spec.Chart
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -38,7 +43,7 @@ theorem shift_loop (p : Loops 𝕜 G X ι N) :
 
 end Stage
 
-omit [Center X] in
+omit [Center X] [BottData 𝕜] in
 theorem pull_comp {U : Type} [TopologicalSpace U] (f : U ≃ₜ V) (g : V ≃ₜ W)
     (x : KC 𝕜 G X W) : pullEquiv f (pullEquiv g x) = pullEquiv (f.trans g) x := by
   have e : (KC.comap f f.isProperMap).comp (KC.comap g g.isProperMap) =

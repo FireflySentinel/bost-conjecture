@@ -1,6 +1,9 @@
-import Bost.An.Ops.Series
+module
 
-/-! The product identities tested on individual rows, without an operator norm. -/
+public import Bost.An.Ops.Series
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops.Calculus

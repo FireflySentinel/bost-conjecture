@@ -1,7 +1,10 @@
-import Bost.An.Ops.Clock
-import Bost.An.Ops.Stokes
+module
 
-/-! # From integration in one duration to the operator identities -/
+public import Bost.An.Ops.Clock
+public import Bost.An.Ops.Stokes
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops
@@ -9,10 +12,6 @@ open Gr
 variable {A U V : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
   [AddCommGroup U] [AddCommGroup V]
 
-/-- One row of the one-segment formula. The duration variable j is
-larger than all old indices. F is the transported input and G the
-transport of its covariant derivative. The upper limit may depend
-on the input and row since the clock variable has compact support. -/
 structure SegmentRow (A : Type*) [NormedRing A] [NormedAlgebra ℝ A] where
   v : ℤ → ℝ
   I : Finset ℤ
@@ -51,7 +50,6 @@ theorem identity : r.de + r.ed = r.y - r.face := by
 
 end SegmentRow
 
-/-- The one-segment Stokes relation as an equality of endomorphisms. -/
 theorem segment_eq {J : Type*} (row : J → U →+ A) (sep : ∀ x y, (∀ i, row i x = row i y) → x = y)
     (d e y : AddMonoid.End U)
     (rep : ∀ i u, ∃ r : SegmentRow A, row i u = r.face ∧ row i (d (e u)) = r.de ∧

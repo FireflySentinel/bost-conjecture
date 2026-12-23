@@ -1,4 +1,11 @@
-import Bost.Spec.Meet
+module
+
+public import Definitions.Spec.Post
+
+public import Bost.Spec.Meet
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -13,10 +20,6 @@ variable {N : Type} [Fintype N]
 section
 variable {U U' : Type*} [TopologicalSpace U] [TopologicalSpace U'] {u : U} {v : U'}
 
-/-- The composition of a generalized loop with a based map. -/
-def post (f : U → U') (hf : Continuous f) (e : f u = v) (p : Ω^ N U u) : Ω^ N U' v :=
-  ⟨⟨fun x => f (p x),hf.comp p.val.continuous⟩,fun x hx => (congrArg f (p.property x hx)).trans e⟩
-
 omit [Fintype N] in
 theorem post_congr (f : U → U') (hf : Continuous f) (e : f u = v)
     {p q : Ω^ N U u} (h : GenLoop.Homotopic p q) :
@@ -25,11 +28,6 @@ theorem post_congr (f : U → U') (hf : Continuous f) (e : f u = v)
   exact ⟨⟨⟨⟨fun z => f (H z),hf.comp H.continuous⟩,
     fun x => congrArg f (H.apply_zero x),fun x => congrArg f (H.apply_one x)⟩,
     fun t x hx => congrArg f (H.prop' t x hx)⟩⟩
-
-/-- The map of homotopy groups induced by a based map. -/
-def onPi (N : Type) (f : U → U') (hf : Continuous f) (e : f u = v) :
-    HomotopyGroup N U u → HomotopyGroup N U' v :=
-  Quotient.map (post f hf e) (fun _ _ h => post_congr _ _ _ h)
 
 omit [Fintype N] in
 theorem post_hom {p q : Ω^ N U u} (F : I × (I^N) → U)

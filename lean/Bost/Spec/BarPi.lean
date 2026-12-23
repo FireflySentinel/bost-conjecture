@@ -1,4 +1,9 @@
-import Bost.Spec.FlagPi
+module
+
+public import Bost.Spec.FlagPi
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

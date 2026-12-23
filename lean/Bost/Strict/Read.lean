@@ -1,4 +1,9 @@
-import Bost.Strict.Shrink
+module
+
+public import Bost.Strict.Shrink
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,9 +15,7 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
-
 
 def rep (x : Coend 𝕜 G (EFin G) ι) : SingleSpace 𝕜 G ι := (pack_surj x).choose
 

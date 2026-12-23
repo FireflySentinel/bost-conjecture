@@ -1,7 +1,10 @@
-import Bost.An.Ops.ChartNode
-import Bost.An.Ops.ChartRun
+module
 
-/-! # Local variation of one old cut -/
+public import Bost.An.Ops.ChartNode
+public import Bost.An.Ops.ChartRun
+
+@[expose] public section
+
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Rows.Chart

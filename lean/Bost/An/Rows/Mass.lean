@@ -1,9 +1,9 @@
-import Bost.An.Rows.Time
-import Bost.An.Scalar.Uniform
+module
 
-/-!
-# A common majorant for all rows
--/
+public import Bost.An.Rows.Time
+public import Bost.An.Scalar.Uniform
+
+@[expose] public section
 
 noncomputable section
 open scoped ENNReal
@@ -11,7 +11,7 @@ open MeasureTheory Filter
 namespace Bost.An.Rows
 open Kernel
 
-variable (H : Type) [Group H]
+variable (H : Type*) [Group H]
 
 def geom : ℝ := (weighted_entry (H:=H)).choose
 
@@ -73,7 +73,7 @@ theorem mass_add (f f' : (Fin (m+1) → H) → Finset ℤ → (Fin m → ℝ) �
     mass (fun g J t => f g J t + f' g J t) = mass f + mass f' := by
   simp only [mass,lintegral_add_left (h _ _),Finset.sum_add_distrib,ENNReal.tsum_add]
 
-theorem rate_eq (H : Type) [Group H] (M n ζ : ℝ) (m : ℕ) :
+theorem rate_eq (H : Type*) [Group H] (M n ζ : ℝ) (m : ℕ) :
     (max 1 M)^(m+1) * (2:ℝ)^m * factor H n ζ m * timeFactor area n m =
       cap H M * rowTerm (ratio H M) ζ n m := by
   unfold rowTerm ratio cap factor timeFactor

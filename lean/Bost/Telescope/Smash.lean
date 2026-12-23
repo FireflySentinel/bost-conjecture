@@ -1,6 +1,9 @@
-import Bost.Strict.Smash
+module
 
-/-! # Concatenation in a suspension coordinate system -/
+public import Bost.Strict.Smash
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 namespace Bost.Strict

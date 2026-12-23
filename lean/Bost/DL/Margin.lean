@@ -1,6 +1,9 @@
-import Bost.DL.Bar
+module
 
-/-! # Continuous flags from distances to failure of transporter equations -/
+public import Bost.DL.Bar
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
@@ -10,7 +13,6 @@ variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
 open Classical Metric
 variable {V : Type*} [PseudoMetricSpace V] (D : V → Diagram G ι)
 
-/-- Distance to the first violation of an arrow, truncated at one. -/
 def margin (z : V) (a : Arrow G ι) : ℝ :=
   if  {y | a ∉ (D y).arrows}.Nonempty then
     min 1 (infDist z {y | a ∉ (D y).arrows}) else 1

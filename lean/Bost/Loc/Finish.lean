@@ -1,4 +1,9 @@
-import Bost.Loc.Stage
+module
+
+public import Bost.Loc.Stage
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -7,7 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι :
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type} [TopologicalSpace V] [TopologicalSpace W]
-
 
 namespace Stage
 variable (d : Stage 𝕜 G X V ι m n B δ e)
@@ -93,4 +97,3 @@ theorem cls_finish (u : Stage 𝕜 G (EFin G) V ι m (m+1) B δ e) :
 
 end Stage
 end Bost.Loc
-

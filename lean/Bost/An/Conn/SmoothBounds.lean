@@ -1,6 +1,9 @@
-import Bost.An.Conn.Bounded
+module
 
-/-! # Coefficients and first derivatives for the sum of smooth layers -/
+public import Bost.An.Conn.Bounded
+
+@[expose] public section
+
 open MeasureTheory Filter
 noncomputable section
 namespace Bost.An.Cn.Par

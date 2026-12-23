@@ -1,4 +1,9 @@
-import Bost.Spec
+module
+
+public import Bost.Spec
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -51,6 +56,7 @@ theorem continuous_od (y : EFin G) : Continuous (fun x => od x y) := by
   rw [dist1_comm x z] at e
   constructor <;> linarith [od_lip z x y]
 
+omit [Group G] in
 theorem dist1_sep {x y : EFin G} (e : x ≠ y) : 0 < dist1 x y := by
   by_contra! h
   exact e (EFin.ext fun g => sub_eq_zero.mp (abs_nonpos_iff.mp ((abs_sub_le_dist1 x y g).trans h)))

@@ -1,7 +1,10 @@
-import Bost.An.Ops.CausalKernel
-import Bost.An.Ops.OldEntry
+module
 
-/-! # The multiplication term in the S kernel -/
+public import Bost.An.Ops.CausalKernel
+public import Bost.An.Ops.OldEntry
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open Kernel Gr Node space
@@ -50,7 +53,7 @@ theorem AgreementD.wr_eq {C : Conn H} {m : ℕ} {b b' : ℤ → H} {v v' : ℤ �
     wr C b v m 0 = wr C b' v' m 0 := by
   refine Finset.sum_congr rfl fun i hi => ?_
   have := Finset.mem_range.mp hi
-  rw [h.duration (l:=0) (n:=i) (by omega),h.W_eq hb hb' i le_rfl (by omega),
+  rw [h.duration (l:=0) (n:=i) (by omega) (by omega),h.W_eq hb hb' i le_rfl (by omega),
     h.R_eq hb hb' (m-i) (by omega) (by omega)]
 
 end Bost.An.Ops

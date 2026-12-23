@@ -1,10 +1,13 @@
-import Bost.An.Ops.Cover
+module
 
-/-! # Reconstructing the coefficient involving the current cut -/
+public import Bost.An.Ops.Cover
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Node
 open Gr
-variable {H : Type} {x y : Node H} {S : Finset ℤ} {n : ℕ} {A : Type*} [Ring A]
+variable {H : Type*} {x y : Node H} {S : Finset ℤ} {n : ℕ} {A : Type*} [Ring A]
 
 theorem Covers.eq (hs : x.Covers S) {f g : Gr A}
     (hf : ∀ I, (∀ i ∈ I, i ≤ x.l) → interior S f I = 0)

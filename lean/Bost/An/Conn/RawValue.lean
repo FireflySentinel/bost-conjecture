@@ -1,10 +1,13 @@
-import Bost.An.Conn.RawLag
+module
 
-/-! # Evaluation of the raw coefficients by integration against the step path -/
+public import Bost.An.Conn.RawLag
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {T : Finset ℤ} {v : ℤ → ℝ} {d : ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {T : Finset ℤ} {v : ℤ → ℝ} {d : ℝ}
 
 def stepP (v : ℤ → ℝ) (b : ℤ → H) (s u : ℝ) := avg heav v b (s+u)
 
@@ -36,6 +39,7 @@ theorem midpoint_eval (hb : Tame b) (hT : ∀ i, b i ≠ b (i+1) → i ∈ T)
     before_eval hb hT φ,sub_add_cancel]
   linarith
 
+omit [Group H] in
 theorem step_lag_int (hd : 0 < d) (hb : Tame b) (hT : ∀ i, b i ≠ b (i+1) → i ∈ T)
     (φ : H → ℝ) (v : ℤ → ℝ) (s x : ℝ) :
     Integrable (fun w => jumpLag d x w * ev φ (stepP v b s w)) ∧

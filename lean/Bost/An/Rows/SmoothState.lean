@@ -1,18 +1,23 @@
-import Bost.An.Rows.UniformSum
-import Bost.An.Rows.Plots
-import Bost.An.Ops.Test
+module
+
+public import Bost.An.Rows.UniformSum
+public import Bost.An.Rows.Plots
+public import Bost.An.Ops.Test
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff
 open Function
 namespace Bost.An.Ops
 open Gr Rows
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
-  {F : State H A} {C : Conn H} {p : H → A} {ι : Type}
+universe uState
+variable {H : Type uState} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+  {F : State H A} {C : Conn H} {p : H → A} {ι : Type uState}
   {x : ι → History H} {s : Finset ℤ}
 
 structure SmoothState (F : State H A) : Prop where
-  family : ∀ {ι : Type} (x : ι → History H) (c : ι → H) (s : Finset ℤ),
+  family : ∀ {ι : Type uState} (x : ι → History H) (c : ι → H) (s : Finset ℤ),
     (∀ a i, (x a).b i ≠ (x a).b (i+1) → i ∈ s) →
     ∀ I, SmoothFamily fun a v => F (x a) (c a) v I
 

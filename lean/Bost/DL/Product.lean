@@ -1,19 +1,14 @@
-import Bost.DL.Single
+module
 
-/-!
-# The additive balanced product on individual orbits
+public import Bost.DL.Single
 
-Each factor of the weight is a fixed-point space. Each coefficient is an
-idempotent pair on a single transitive G-set. Under a map of marked spaces,
-several such orbits can coincide, in which case their matrices are summed
-by block diagonal inclusion.
--/
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 open Classical
 

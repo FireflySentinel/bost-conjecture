@@ -1,7 +1,12 @@
-import Bost.TopK.Relative
-import Bost.Spec.Structure
+module
 
-/-! # Exterior multiplication by the scalar Bott projection -/
+public import Definitions.TopK.Product
+
+public import Bost.TopK.Relative
+public import Bost.Spec.Structure
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -12,9 +17,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜]
     {Z : Type*} [TopologicalSpace Z] {j : ℤ}
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra 𝕜 A]
-
-def product (v : Euclid (B 𝕜)) (p : Proj A ι) : Matrix (Next 𝕜 ι) (Next 𝕜 ι) A :=
-  skron p.val (bottE 𝕜 (coord 𝕜 v)) + skron (1-p.val) (bottE0 𝕜)
 
 theorem product_idem (v : Euclid (B 𝕜)) (p : Proj A ι) :
     product v p * product v p = product v p := by
@@ -35,11 +37,6 @@ theorem continuous_product {p : Z → Proj A ι} {v : Z → Euclid (B 𝕜)}
   have h₃ : Continuous fun z => (1 - (p z).val) x.1 y.1 :=
     (continuous_const.sub hp.subtype_val).matrix_elem x.1 y.1
   exact (h₂.smul h₁).add (h₃.const_smul (bottE0 𝕜 x.2 y.2))
-
-/-- Exterior product of the virtual projection [p] − [reference] with the Bott class. -/
-def bott (v : Euclid (B 𝕜)) (p : Proj A ι) : Proj A (Next 𝕜 ι) :=
-  ⟨difference (product v p) (product v (reference A ι)),
-    difference_idem (product_idem _ _) (product_idem _ _)⟩
 
 theorem continuous_bott {p : Z → Proj A ι} {v : Z → Euclid (B 𝕜)}
     (hp : Continuous p) (hv : Continuous v) : Continuous fun z => bott (v z) (p z) :=

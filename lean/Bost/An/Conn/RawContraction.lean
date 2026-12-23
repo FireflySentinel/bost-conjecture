@@ -1,6 +1,9 @@
-import Bost.An.Conn.RawBounds
+module
 
-/-! # The raw curvature as a family indexed by time and cut directions -/
+public import Bost.An.Conn.RawBounds
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn.Var

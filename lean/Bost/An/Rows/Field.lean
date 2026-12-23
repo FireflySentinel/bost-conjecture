@@ -1,14 +1,16 @@
-import Bost.An.Rows.Entry
-/-!
-# Concentration at the endpoints of a long interval
--/
+module
+
+public import Bost.An.Rows.Entry
+
+@[expose] public section
+
 noncomputable section
 open Filter
 open scoped unitInterval
 namespace Bost.An.Rows
 open Kernel
 
-variable {H : Type} [Group H] {L : WordLen H} {γ ζ ρ C δ : ℝ} {N e n : ℕ}
+variable {H : Type*} [Group H] {L : WordLen H} {γ ζ ρ C δ : ℝ} {N e n : ℕ}
   {v : ℤ → ℝ} {b : ℤ → H} {s u : ℝ}
 
 theorem log_le (A : ConnEst L γ ζ ρ N C e n) (hγ : 0 < γ)
@@ -99,6 +101,7 @@ theorem centre_good (A : ConnEst L γ ζ ρ N C e n)
     (centre A v b s hb hv c).val = A.Yc v b s := by
   erw [centre,dite_eq_left h]
 
+omit [Group H] in
 theorem dist_support {x y : EFin H} (hx : x.val.support.ncard ≤ N)
     (hy : y.val.support.ncard ≤ N) (hd : 0 < δ) (h : ∀ i, |x.val i - y.val i| ≤ δ) :
     dist1 x y ≤ 2*N*δ := by

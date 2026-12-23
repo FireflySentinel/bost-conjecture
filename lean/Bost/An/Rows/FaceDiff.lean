@@ -1,10 +1,14 @@
-import Bost.An.Rows.Insertion
+module
+
+public import Bost.An.Rows.Insertion
+
+@[expose] public section
 
 noncomputable section
 open Function Filter
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   {F : State H A} {k : ℤ}
 
 theorem Faces.diff [CompleteSpace A] (h : Faces F) (hs : SmoothState F) (C : Conn H) : Faces (F.diff C) := by

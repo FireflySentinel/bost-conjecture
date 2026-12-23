@@ -1,6 +1,9 @@
-import Bost.An.Ops.Kernels
+module
 
-/-! # Matrix entries in terminal relative coordinates -/
+public import Bost.An.Ops.Kernels
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Kernel
@@ -69,7 +72,7 @@ theorem entry_zero (ha : AtMost n a) (m : ℕ) {I J : Finset ℤ}
   rw [entry,(ha.mul (of_deg (degree_terminal m J))) _ (by rw [union_card m hi]; omega),mul_zero]
 end AtMost
 
-variable {H : Type} [Group H] {C : Conn H} (b : ℤ → H)
+variable {H : Type*} [Group H] {C : Conn H} (b : ℤ → H)
 def Flat (C : Conn H) := ∀ v b s i, C.a v b s i = 0
 
 namespace Flat
@@ -110,7 +113,7 @@ end Bost.An.Kernel
 
 namespace Bost.An.Kernel
 open Gr
-variable {H : Type} [Group H] {C : Conn H} (b : ℤ → H)
+variable {H : Type*} [Group H] {C : Conn H} (b : ℤ → H)
 
 theorem R_zero (v : ℤ → ℝ) (l : ℤ) : R C b v 0 l = 0 := by simp [R,W]
 

@@ -1,8 +1,8 @@
-import Bost.An.Conn.Lag
+module
 
-/-!
-# Averages along tame paths
--/
+public import Bost.An.Conn.Lag
+
+@[expose] public section
 
 open scoped BigOperators ContDiff
 open MeasureTheory Set
@@ -12,7 +12,7 @@ noncomputable section
 namespace Bost.An
 
 namespace Tame
-variable {H : Type} [Group H] {b : ℤ → H}
+variable {H : Type*} [Group H] {b : ℤ → H}
 
 omit [Group H] in
 theorem exists_range (hb : Tame b) : ∃ (i0 : ℤ) (n : ℕ),
@@ -25,7 +25,6 @@ theorem exists_range (hb : Tame b) : ∃ (i0 : ℤ) (n : ℕ),
   omega
 
 omit [Group H] in
-/-- A range that starts below a given index. -/
 theorem exists_range_le (hb : Tame b) (j : ℤ) : ∃ (i0 : ℤ) (n : ℕ), i0 ≤ j ∧ j < i0 + n ∧
     ∀ i, b i ≠ b (i + 1) → i0 ≤ i ∧ i < i0 + n := by
   obtain ⟨i0, n, h⟩ := hb.exists_range
@@ -97,9 +96,7 @@ end Tame
 
 namespace Cn
 
-variable {H : Type} [Group H] {b : ℤ → H}
-
-/-! ### The letter at `-∞` -/
+variable {H : Type*} [Group H] {b : ℤ → H}
 
 omit [Group H] in
 theorem bL_spec (hb : Tame b) {i0 : ℤ} (h : ∀ i, b i ≠ b (i + 1) → i0 ≤ i) : bL b = b i0 := by
@@ -154,8 +151,6 @@ theorem bL_ins (hb : Tame b) (k : ℤ) (c : H) : bL (insB k c b) = bL b := by
   rw [insB, ite_eq_left (by omega)]
   exact h _ (by omega)
 
-/-! ### Finite sums over the jumps -/
-
 theorem finsum_eq_range {M : Type*} [AddCommMonoid M] (F : ℤ → M) (i0 : ℤ) (n : ℕ)
     (h : ∀ i, F i ≠ 0 → i0 ≤ i ∧ i < i0 + n) : ∑ᶠ i, F i = ∑ k ∈ Finset.range n, F (i0 + k) := by
   classical
@@ -174,7 +169,6 @@ theorem finsum_shift {M : Type*} [AddCommMonoid M] (F : ℤ → M) (m : ℤ) :
     ∑ᶠ i, F (i + m) = ∑ᶠ i, F i :=
   finsum_comp_equiv (Equiv.addRight m)
 
-/-- Summation after insertion of a letter of length zero. -/
 theorem finsum_ins {M : Type*} [AddCommMonoid M] {F F' : ℤ → M} (k : ℤ)
     (hF' : (Function.support F').Finite) (h1 : ∀ i, i < k - 1 → F' i = F i)
     (h2 : F' (k - 1) + F' k = F (k - 1)) (h3 : ∀ i, k < i → F' i = F (i - 1)) :
@@ -213,13 +207,11 @@ theorem jmp_fin (hb : Tame b) (c : ℤ → ℝ) : (Function.support fun i => c i
   Set.Finite.subset hb (jmp_supp b c)
 
 omit [Group H] in
-/-- A linear functional on a sum over the jumps. -/
 theorem map_jsum {M : Type*} [AddCommGroup M] [Module ℝ M] (hb : Tame b) (φ : (H →₀ ℝ) →ₗ[ℝ] M)
     (c : ℤ → ℝ) : φ (∑ᶠ i, c i • jmp b i) = ∑ᶠ i, c i • φ (jmp b i) := by
   have := (φ : (H →₀ ℝ) →+ M).map_finsum (jmp_fin hb c)
   simpa using this
 
-/-- Pairing of a vector with a function on `H`. -/
 def ev (φ : H → ℝ) : (H →₀ ℝ) →ₗ[ℝ] ℝ := Finsupp.linearCombination ℝ φ
 
 omit [Group H] in
@@ -247,8 +239,6 @@ theorem avg_apply (hb : Tame b) (E : ℝ → ℝ) (v : ℤ → ℝ) (u : ℝ) (h
   congr 1
   exact map_jsum hb (Finsupp.lapply h) fun i => E (u - v i)
 
-/-! ### Invariance -/
-
 omit [Group H] in
 theorem avg_time (E : ℝ → ℝ) (v : ℤ → ℝ) (b : ℤ → H) (u c : ℝ) :
     avg E (fun i => v i + c) b (u + c) = avg E v b u := by
@@ -257,7 +247,6 @@ theorem avg_time (E : ℝ → ℝ) (v : ℤ → ℝ) (b : ℤ → H) (u c : ℝ)
 theorem tr_single (g h : H) (c : ℝ) : tr g (Finsupp.single h c) = Finsupp.single (g * h) c :=
   Finsupp.mapDomain_single
 
-/-- Translation as a linear map. -/
 def trL (g : H) : (H →₀ ℝ) →ₗ[ℝ] (H →₀ ℝ) := Finsupp.lmapDomain ℝ ℝ (g * ·)
 
 theorem trL_apply (g : H) (P : H →₀ ℝ) : trL g P = tr g P := rfl
@@ -318,8 +307,6 @@ theorem avg_ins (hb : Tame b) (E : ℝ → ℝ) (v : ℤ → ℝ) (k : ℤ) (c :
   · rw [insV_lt v (by omega), insV_ge v le_rfl, ← smul_add, jmp_ins_eq]
   · rw [insV_ge v hi.le, jmp_ins_gt c b hi]
 
-/-! ### Telescoping -/
-
 omit [Group H] in
 theorem sum_jmp (b : ℤ → H) (i0 : ℤ) (n : ℕ) : ∑ k ∈ Finset.range n, jmp b (i0 + k) =
     Finsupp.single (b i0) 1 - Finsupp.single (b (i0 + n)) 1 := by
@@ -338,7 +325,6 @@ theorem jsum_eq_range (c : ℤ → ℝ) {i0 : ℤ} {n : ℕ}
   finsum_eq_range _ i0 n fun i hi => h i (jmp_supp b c hi)
 
 omit [Group H] in
-/-- The sum of the jumps up to the index `j`. -/
 theorem jsum_le (hb : Tame b) (j : ℤ) :
     ∑ᶠ i, (if i ≤ j then (1 : ℝ) else 0) • jmp b i =
       Finsupp.single (bL b) 1 - Finsupp.single (b (j + 1)) 1 := by
@@ -360,7 +346,6 @@ theorem jsum_le (hb : Tame b) (j : ℤ) :
     rw [ite_eq_right (by omega), zero_smul]
 
 omit [Group H] in
-/-- The average depends only on the part of the path in a window. -/
 theorem avg_window (hb : Tame b) {E : ℝ → ℝ} {v : ℤ → ℝ} {u : ℝ} {j₀ j₁ : ℤ} (_hj : j₀ < j₁)
     (h0 : ∀ i ≤ j₀, E (u - v i) = 1) (h1 : ∀ i, j₁ ≤ i → E (u - v i) = 0) :
     avg E v b u = Finsupp.single (b (j₀ + 1)) 1 -
@@ -383,8 +368,6 @@ theorem avg_window (hb : Tame b) {E : ℝ → ℝ} {v : ℤ → ℝ} {u : ℝ} {
       exact hi (by simp only; rw [ite_eq_right (by simpa using h), zero_smul])
   rw [this]
   abel
-
-/-! ### Probabilities -/
 
 omit [Group H] in
 theorem avg_prob_aux (b : ℤ → H) (c : ℤ → ℝ) (hc : Antitone c) (hc0 : ∀ i, 0 ≤ c i)
@@ -413,6 +396,7 @@ theorem avg_total (hb : Tame b) (E : ℝ → ℝ) (v : ℤ → ℝ) (u : ℝ) :
   rw [ev_apply] at this
   simpa using this
 
+omit [Group H] in
 theorem avg_prob (hb : Tame b) {E : ℝ → ℝ} {a : ℝ} (hE : Dist E a) {v : ℤ → ℝ} (hv : Monotone v)
     (u : ℝ) : IsProb (avg E v b u) := by
   refine ⟨fun h => ?_, avg_total hb E v u⟩
@@ -421,8 +405,6 @@ theorem avg_prob (hb : Tame b) {E : ℝ → ℝ} {a : ℝ} (hE : Dist E a) {v : 
   have := avg_prob_aux b (fun i => E (u - v i)) (fun i j hij => hE.mono (by linarith [hv hij]))
     (fun i => hE.nonneg _) (fun i => hE.le_one _) i0 n h 0 le_rfl zero_le_one fun k _ => hE.nonneg _
   simpa using this
-
-/-! ### Supports -/
 
 omit [Group H] in
 theorem exists_letters (hb : Tame b) : ∃ S : Finset H, ∀ i, b i ∈ S := by

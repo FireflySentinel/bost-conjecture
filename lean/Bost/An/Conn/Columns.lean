@@ -1,12 +1,15 @@
-import Bost.An.Conn.Sheets
+module
 
-/-! # The weighted columns and their Fisher information -/
+public import Bost.An.Conn.Sheets
+
+@[expose] public section
+
 open MeasureTheory Set
 noncomputable section
 namespace Bost.An.Cn
 namespace Sheet
 
-theorem interval {T : Type} [MeasurableSpace T] [MeasurableSingletonClass T] [Fintype T]
+theorem interval {T : Type*} [MeasurableSpace T] [MeasurableSingletonClass T] [Fintype T]
     {g : T × ℝ → ℝ} (hg : ∀ o, Measurable fun x => g (o,x))
     {a c B : ℝ} (hac : a ≤ c) (hs : ∀ u, u ∉ Icc a c → ∀ o, g (o,u) = 0)
     (hb : ∀ u, ∑ o, g (o,u)^2 ≤ B) :
@@ -24,7 +27,7 @@ theorem interval {T : Type} [MeasurableSpace T] [MeasurableSingletonClass T] [Fi
 end Sheet
 
 namespace Fisher
-variable {H : Type} [Group H] {L : WordLen H} {r r' ε a B : ℝ}
+variable {H : Type*} [Group H] {L : WordLen H} {r r' ε a B : ℝ}
   (A : SpatialChannel L r r' ε a B) (T : Finset A.Lab) {b : ℤ → H} {v : ℤ → ℝ}
   {E : ℝ → ℝ} {f : Fix} {p : Par L f} {n : ℕ}
 

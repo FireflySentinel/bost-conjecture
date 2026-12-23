@@ -1,4 +1,9 @@
-import Bost.Spec.Post
+module
+
+public import Bost.Spec.Post
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

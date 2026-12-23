@@ -1,6 +1,9 @@
-import Bost.OrHom.Base
+module
 
-/-! # The action of natural maps of coefficient spaces on the coend -/
+public import Bost.OrHom.Base
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -12,7 +15,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
     {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
     {N : Type} [Fintype N] {j : ℤ}
 
-/-- Based maps of the coefficient spaces, natural in the orbit. -/
 structure Transform (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G]
     (ι κ : Type) [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] where
   run : ∀ T : Orbit G, Reduced 𝕜 G T.T ι → Reduced 𝕜 G T.T κ
@@ -23,7 +25,6 @@ structure Transform (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G]
 namespace Transform
 variable (u : Transform 𝕜 G ι κ)
 
-/-- The induced map of balanced products. -/
 def act : Coend 𝕜 G X ι → Coend 𝕜 G X κ :=
   Quot.lift (fun y => cell y.2.1 (u.run y.1 y.2.2)) (by
     intro a b h

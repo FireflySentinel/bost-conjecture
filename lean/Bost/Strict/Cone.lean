@@ -1,4 +1,9 @@
-import Bost.Strict.Maps
+module
+
+public import Bost.Strict.Maps
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

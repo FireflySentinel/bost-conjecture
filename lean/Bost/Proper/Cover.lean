@@ -1,7 +1,10 @@
-import Bost.Proper.Flag
-import Bost.Proper.Decomposition
+module
 
-/-! # The closed simplices cover and meet along common faces -/
+public import Bost.Proper.Flag
+public import Bost.Proper.Decomposition
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical
 namespace Bost.Proper

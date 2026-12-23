@@ -1,4 +1,8 @@
-import Bost.An.Conn.Existence
+module
+
+public import Bost.An.Conn.Existence
+
+@[expose] public section
 
 namespace Bost.An
 

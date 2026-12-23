@@ -1,4 +1,9 @@
-import Bost.Strict.Cover
+module
+
+public import Bost.Strict.Cover
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

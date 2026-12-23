@@ -1,4 +1,9 @@
-import Bost.Strict.Blend
+module
+
+public import Bost.Strict.Blend
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,9 +15,7 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
-
 
 open ContinuousMap
 open scoped Topology.Homotopy

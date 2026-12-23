@@ -1,7 +1,10 @@
-import Bost.OrHom.Sphere
-import Bost.Coeff.Rotation
+module
 
-/-! # The block rotation on the balanced orbit quotient -/
+public import Bost.OrHom.Sphere
+public import Bost.Coeff.Rotation
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

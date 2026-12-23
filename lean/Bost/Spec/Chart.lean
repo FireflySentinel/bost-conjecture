@@ -1,4 +1,11 @@
-import Bost.Spec.Compatible
+module
+
+public import Definitions.Spec.Chart
+
+public import Bost.Spec.Compatible
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -36,12 +43,6 @@ def pullEquiv (f : V ≃ₜ W) : KC 𝕜 G X W ≃+ KC 𝕜 G X V where
       cases c
       simp [Cyc.comap]
     exact fun x => DFunLike.congr_fun e x
-
-/-- The coordinates of the cube at level `a`. Their number is `j + b|j| + ab`, where `b` is the
-period. -/
-def axis (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (j : ℤ) : ℕ → Type
-  | 0 => Fin (j + (bdim 𝕜 : ℤ) * |j|).toNat
-  | a+1 => axis 𝕜 j a ⊕ B 𝕜
 
 instance axisFinite (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (j : ℤ) (a : ℕ) :
     Fintype (axis 𝕜 j a) := by

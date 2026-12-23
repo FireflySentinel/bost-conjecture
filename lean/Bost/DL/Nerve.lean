@@ -1,10 +1,14 @@
-import Bost.DL.Flags
+module
+
+public import Bost.DL.Flags
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 namespace Chain
 open Classical

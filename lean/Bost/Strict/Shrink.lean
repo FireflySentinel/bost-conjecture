@@ -1,4 +1,9 @@
-import Bost.Strict.Select
+module
+
+public import Bost.Strict.Select
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -10,9 +15,7 @@ open EFin
 
 open Spec Matrix Cyc
 
-
 open scoped Matrix.Norms.Operator
-
 
 namespace Model
 def weight (p : Model 𝕜 G ι) (i : Slots ι) :=
@@ -83,7 +86,6 @@ theorem adjust_weight (p : Model 𝕜 G ι) {i : Slots ι} (h : Used (p.adjust 1
   apply Silent.fix
   simp [DL.Smoothing.segment]
   exact p.b_silent he
-
 
 theorem adjust_used (p : Model 𝕜 G ι) (s : I) {i : Slots ι} (h : Used (p.adjust s) i) :
     Used p.val i := by

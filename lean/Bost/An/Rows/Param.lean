@@ -1,4 +1,8 @@
-import Bost.An.Rows.Uniform
+module
+
+public import Bost.An.Rows.Uniform
+
+@[expose] public section
 
 noncomputable section
 open scoped ContDiff

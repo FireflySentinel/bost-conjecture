@@ -1,12 +1,9 @@
-import Bost.KHomotopy
+module
 
-/-!
-# Stable homotopy of compactly supported pairs
+public import Bost.KHomotopy
 
-The presentation of `KC` is equivalent to a single homotopy after adding
-degenerate summands. A null class is witnessed by two paths of projections
-with equal final values.
--/
+@[expose] public section
+
 noncomputable section
 open scoped unitInterval
 namespace Bost.Fam
@@ -15,7 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G]
   {X : Type*} [TopologicalSpace X] [MulAction G X] {V : Type*} [TopologicalSpace V]
   {ι κ ρ η : Type*} [Fintype ι] [Fintype κ] [Fintype ρ] [Fintype η]
 
-/-- The auxiliary summands may be different at the two ends. -/
 def SEq (c : Fam 𝕜 G X V ι) (d : Fam 𝕜 G X V κ) : Prop :=
   ∃ (n m : ℕ) (r : Fam 𝕜 G X V (Fin n)) (s : Fam 𝕜 G X V (Fin m)),
     r.p = r.q ∧ s.p = s.q ∧ Ht (c.add r) (d.add s)
@@ -80,7 +76,6 @@ def rel : Setoid (Cyc 𝕜 G X V) where
   r x y := SEq x.fam y.fam
   iseqv := ⟨fun x => SEq.refl x.fam, fun h => SEq.symm h, fun h k => SEq.trans h k⟩
 
-/-- Homotopy classes after stabilization. -/
 def Q := Quotient (rel 𝕜 G X V)
 
 variable {𝕜 G X V}
@@ -162,7 +157,6 @@ instance : AddCommGroup (Q 𝕜 G X V) where
   nsmul := nsmulRec
   zsmul := zsmulRec
 
-/-- The map from the presentation by generators and relations. -/
 def fromKC : KC 𝕜 G X V →+ Q 𝕜 G X V :=
   KC.lift ofC (KC.lift_rel _ ofC_add (by
     rintro c d ⟨e,hp,hq,hl⟩
@@ -182,7 +176,6 @@ theorem cls_eq_iff (c : Fam 𝕜 G X V ι) (d : Fam 𝕜 G X V κ) : c.cls = d.c
     Quotient.exact (s := Stable.rel 𝕜 G X V) he
   exact (SEq.of_ht (Ht.toCyc c _)).trans (hs.trans (SEq.of_ht (Ht.toCyc d _).symm))
 
-/-- A class vanishes iff one can stabilize and deform to a degenerate pair. -/
 theorem exists_htpy_of_cls_eq_zero (c : Fam 𝕜 G X V ι) (h : c.cls = 0) :
     ∃ (n : ℕ) (r : Fam 𝕜 G X V (Fin n)) (H : Fam 𝕜 G X (V × I) (ι ⊕ Fin n)),
       r.p = r.q ∧ H.at' 0 = c.add r ∧ (H.at' 1).p = (H.at' 1).q := by

@@ -1,7 +1,9 @@
-import Bost.DL.Orbit
-import Bost.DL.Topology
+module
 
-/-! # Families in the balanced product -/
+public import Bost.DL.Orbit
+public import Bost.DL.Topology
+
+@[expose] public section
 
 open scoped unitInterval Topology
 noncomputable section
@@ -79,4 +81,3 @@ def degen (c : Cycle 𝕜 G X V) := ∀ z, (eval (c.f z)).1.2.1.1 = (eval (c.f z
 
 end Cycle
 end Bost.DL
-

@@ -1,8 +1,11 @@
-import Bost.TopK.Map
-import Bost.TopK.Assembly
-import Bost.OrHom.Cosets
+module
 
-/-! # Group algebra inclusions and the coefficient group of a transitive set -/
+public import Bost.TopK.Map
+public import Bost.TopK.Assembly
+public import Bost.OrHom.Cosets
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -15,12 +18,10 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜]
 open Telescope Strict OrHom
 variable {G H : Type*} [Group G] [Group H] {a : ℕ}
 
-/-- Extension by zero along a group embedding as a continuous algebra map. -/
 def extendGroup (𝕜 : Type) [RCLike 𝕜] (u : H →* G) (hu : Function.Injective u) :
     Ell1 H 𝕜 →A[𝕜] Ell1 G 𝕜 :=
   ⟨AlgHom.mk' (Ell1.mapDomain 𝕜 u hu) (Ell1.mapDomain_smul u hu),Ell1.continuous_mapDomain u hu⟩
 
-/-- The inclusion of the ℓ¹ algebra of a subgroup. -/
 def inclusion (𝕜 : Type) [RCLike 𝕜] (U : Subgroup G) : Ell1 U 𝕜 →A[𝕜] Ell1 G 𝕜 :=
   extendGroup 𝕜 U.subtype U.subtype_injective
 
@@ -60,7 +61,6 @@ theorem toStable_evaluate (x : Limit 𝕜 G X j) :
   rw [toStable,AddEquiv.trans_apply,AddEquiv.symm_apply_apply]
   rw [Telescope.atPoint,AddEquiv.trans_apply,Telescope.natural]
 
-/-- On a homogeneous space the group is the K-theory of the subgroup algebra. -/
 def cosetEquiv (U : Subgroup G) :
     Limit 𝕜 G (cosets U).T j ≃+ K 𝕜 (Ell1 U 𝕜) j :=
   (Telescope.comparison.trans (OrHom.cosetEquiv U 𝕜 j)).trans toStable.symm

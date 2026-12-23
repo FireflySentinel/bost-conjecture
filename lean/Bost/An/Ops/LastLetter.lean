@@ -1,7 +1,10 @@
-import Bost.An.Ops.CausalKernel
-import Bost.An.Ops.ChartNode
+module
 
-/-! # Inserting the last factor of the idempotent -/
+public import Bost.An.Ops.CausalKernel
+public import Bost.An.Ops.ChartNode
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Node
 open Gr space Kernel

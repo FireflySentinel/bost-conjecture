@@ -1,4 +1,11 @@
-import Bost.Strict.Bend
+module
+
+public import Definitions.Strict.Cylinder
+
+public import Bost.Strict.Bend
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict
@@ -32,11 +39,6 @@ def monoRow {p : Cyl 𝕜 G ι N} {t : I} (h : p.Mono t) : SLoop 𝕜 G ι N :=
 
 def flat (p : Loops 𝕜 G (EFin G) ι N) : Cyl 𝕜 G ι N :=
   ⟨⟨fun z => p z.2,p.val.continuous.comp continuous_snd⟩,fun _ => p.property⟩
-
-def left (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (z : I × (I^(N ⊕ B 𝕜))) : I × (I^N) :=
-  (z.1,fun i => z.2 (.inl i))
-def right (𝕜 : Type) [RCLike 𝕜] [BottData 𝕜] (z : I × (I^(N ⊕ B 𝕜))) : Euclid (B 𝕜) :=
-  expand 1 (fun i => z.2 (.inr i))
 
 omit [Fintype N] in
 theorem cont_left : Continuous (left 𝕜 (N := N)) := by unfold left; fun_prop

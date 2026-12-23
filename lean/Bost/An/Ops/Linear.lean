@@ -1,10 +1,13 @@
-import Bost.An.Ops.Word
+module
 
-/-! # Linear combinations of kernels of the same length -/
+public import Bost.An.Ops.Word
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A}
 
 def Node.probe (x : Node H) (a : Gr ℝ) (I : Finset ℤ) (hi : ∀ i ∈ I, i ≤ x.l) :

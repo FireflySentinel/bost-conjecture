@@ -1,11 +1,13 @@
-import Bost.An.Ops.Itinerary
+module
 
-/-! # Terminal columns of a relative state in absolute cut coordinates -/
+public import Bost.An.Ops.Itinerary
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Ops
 open Gr Kernel Function
-variable {H : Type} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
 def Column.move (l : ℤ) (J : Column) := J.val.image (· + l)
 

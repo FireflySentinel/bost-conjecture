@@ -1,13 +1,13 @@
-import Bost.An.Scalar.Kernel
+module
 
-/-!
-# Deformation from the zero connection
--/
+public import Bost.An.Scalar.Kernel
+
+@[expose] public section
 
 open scoped ContDiff unitInterval
 noncomputable section
 namespace Bost.An
-variable {H : Type} [Group H]
+variable {H : Type*} [Group H]
 
 namespace Conn
 

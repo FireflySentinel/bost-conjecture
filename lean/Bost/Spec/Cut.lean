@@ -1,5 +1,10 @@
-import Bost.Spec.Loop
-import Bost.KRadial
+module
+
+public import Bost.Spec.Loop
+public import Bost.KRadial
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

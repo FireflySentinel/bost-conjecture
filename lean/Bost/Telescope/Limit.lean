@@ -1,6 +1,9 @@
-import Bost.Telescope.Groups
+module
 
-/-! # The direct limit of the homotopy groups -/
+public import Bost.Telescope.Groups
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap
@@ -20,7 +23,6 @@ variable [NeZero (BottData.d 𝕜)]
 section
 variable (𝕜 G X j)
 
-/-- The composite of the structure maps from level `a` to level `b`. -/
 def transition (a : ℕ) : ∀ b, a ≤ b → (GroupAt 𝕜 G X j a →+ GroupAt 𝕜 G X j b) :=
   fun _ h => Nat.leRec (motive:=fun b _ => GroupAt 𝕜 G X j a →+ GroupAt 𝕜 G X j b)
     (AddMonoidHom.id _) (fun b _ f => (step 𝕜 G X j b).comp f) h
@@ -46,9 +48,6 @@ instance directed :
       rw [successor _ _ _ _ b k h,successor _ _ _ _ a k (hab.trans h),
         AddMonoidHom.comp_apply,AddMonoidHom.comp_apply,ih]
 
-/-- The equivariant homology group of `X` in degree `j` with coefficients in the topological K-theory
-of the ℓ¹ transport groupoids of the orbits. It is the direct limit of the homotopy groups of the
-balanced products along the structure maps. -/
 abbrev Limit := AddCommGroup.DirectLimit (GroupAt 𝕜 G X j) (transition 𝕜 G X j)
 end
 

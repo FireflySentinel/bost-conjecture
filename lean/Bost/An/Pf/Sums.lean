@@ -1,11 +1,8 @@
-import Bost.An.Pf.HS
+module
 
-/-!
-# Direct sums of Hilbert–Schmidt forms
+public import Bost.An.Pf.HS
 
-Sums of two spaces (`pairVec`, `pairForm`), finite sums of `L²` spaces (`layerVec`, `layerForm`), and
-the space `ℝ^I` with the vectors `d_i e_i` (`rawVec`, `rawForm`) used for the banded matrices.
--/
+@[expose] public section
 
 open scoped BigOperators RealInnerProductSpace
 open MeasureTheory
@@ -14,16 +11,12 @@ noncomputable section
 
 namespace Bost.An
 
-/-! ## Two spaces -/
-
 section Pair
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup F]
   [InnerProductSpace ℝ F]
 
-/-- The vector `(x, y)` of `E ⊕ F`. -/
 def pairVec (x : E) (y : F) : WithLp 2 (E × F) := WithLp.toLp 2 (x, y)
 
-/-- The orthogonal sum of two forms. -/
 def pairForm (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (C : F →ₗ[ℝ] F →ₗ[ℝ] ℝ) :
     WithLp 2 (E × F) →ₗ[ℝ] WithLp 2 (E × F) →ₗ[ℝ] ℝ :=
   B.compl₁₂ (WithLp.fstₗ 2 ℝ E F) (WithLp.fstₗ 2 ℝ E F) +
@@ -43,13 +36,10 @@ theorem hsq_pairForm {B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ} {C : F →ₗ[ℝ] F 
 
 end Pair
 
-/-! ## Finite sums of `L²` spaces -/
-
 section Layers
 variable {Λ : Type*} [Fintype Λ] {α : Λ → Type*} [∀ a, MeasurableSpace (α a)]
   {μ : ∀ a, Measure (α a)}
 
-/-- The vector `(X_a)_a` of `⨁ L²(μ_a)`. -/
 def layerVec (X : ∀ a, α a → ℝ) (hX : ∀ a, MemLp (X a) 2 (μ a)) :
     PiLp 2 fun a => Lp ℝ 2 (μ a) := WithLp.toLp 2 fun a => (hX a).toLp (X a)
 
@@ -60,18 +50,19 @@ theorem norm_layerVec_sq (X : ∀ a, α a → ℝ) (hX : ∀ a, MemLp (X a) 2 (�
 
 variable [∀ a, SFinite (μ a)]
 
-/-- The form `∑_a ∫∫ K_a f_a ⊗ g_a`. -/
 def layerForm (K : ∀ a, α a × α a → ℝ) (hK : ∀ a, MemLp (K a) 2 ((μ a).prod (μ a))) :
     (PiLp 2 fun a => Lp ℝ 2 (μ a)) →ₗ[ℝ] (PiLp 2 fun a => Lp ℝ 2 (μ a)) →ₗ[ℝ] ℝ :=
   ∑ a, (kerForm (K a) (hK a)).compl₁₂ (PiLp.projₗ 2 (𝕜 := ℝ) (fun a => Lp ℝ 2 (μ a)) a)
     (PiLp.projₗ 2 (𝕜 := ℝ) (fun a => Lp ℝ 2 (μ a)) a)
 
+omit [∀ (a : Λ), SFinite (μ a)] in
 theorem layerForm_apply' (K : ∀ a, α a × α a → ℝ) (hK : ∀ a, MemLp (K a) 2 ((μ a).prod (μ a)))
     (x y : PiLp 2 fun a => Lp ℝ 2 (μ a)) :
     layerForm K hK x y = ∑ a, kerForm (K a) (hK a) (x a) (y a) := by
   simp only [layerForm, LinearMap.sum_apply]
   rfl
 
+omit [∀ (a : Λ), SFinite (μ a)] in
 theorem layerForm_layerVec (K : ∀ a, α a × α a → ℝ)
     (hK : ∀ a, MemLp (K a) 2 ((μ a).prod (μ a))) (X Y : ∀ a, α a → ℝ)
     (hX : ∀ a, MemLp (X a) 2 (μ a)) (hY : ∀ a, MemLp (Y a) 2 (μ a)) :
@@ -89,18 +80,14 @@ theorem hsq_layerForm (K : ∀ a, α a × α a → ℝ)
 
 end Layers
 
-/-! ## Banded matrices -/
-
 section Raw
 
-/-- The vectors `d_i e_i`. -/
 def rawVec (I : Finset ℤ) (d : ℤ → ℝ) (i : ℤ) : EuclideanSpace ℝ I :=
   if h : i ∈ I then EuclideanSpace.single ⟨i, h⟩ (d i) else 0
 
 theorem norm_rawVec (I : Finset ℤ) (d : ℤ → ℝ) {i : ℤ} (hi : i ∈ I) : ‖rawVec I d i‖ = |d i| := by
   simp [rawVec, hi]
 
-/-- The form with the matrix `N_ij / (2 d_i d_j)`. -/
 def rawForm (I : Finset ℤ) (d : ℤ → ℝ) (N : ℤ → ℤ → ℝ) :
     EuclideanSpace ℝ I →ₗ[ℝ] EuclideanSpace ℝ I →ₗ[ℝ] ℝ :=
   matForm fun i j : I => N i j / (2 * (d i * d j))
@@ -120,8 +107,6 @@ theorem rawForm_rawVec (I : Finset ℤ) (d : ℤ → ℝ) (N : ℤ → ℤ → �
   · intro b _ hb; simp [rawVec, hi, hb]
   · simp
 
-/-- If the row `i` of `N` has at most `m_i` entries, all of size `≤ min (c_i) (c_j)`, and
-`d_i = √c_i m_i^{1/4} r`, then `N_ij / (2 d_i d_j)` has Hilbert–Schmidt norm `≤ √|I| / (2 r²)`. -/
 theorem hsq_rawForm (I : Finset ℤ) (N : ℤ → ℤ → ℝ) (c m : ℤ → ℝ) {r : ℝ} (hr : 0 < r)
     (hN : ∀ i ∈ I, ∀ j ∈ I, N i j = -N j i) (hc : ∀ i ∈ I, ∀ j ∈ I, |N i j| ≤ c i)
     (hm0 : ∀ i ∈ I, 0 < m i) (hm : ∀ i ∈ I, ((I.filter fun j => N i j ≠ 0).card : ℝ) ≤ m i) :

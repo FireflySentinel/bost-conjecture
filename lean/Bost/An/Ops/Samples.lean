@@ -1,6 +1,9 @@
-import Bost.An.Ops.Extension
+module
 
-/-! # Testing the identities on the ranges of the long-time coefficients -/
+public import Bost.An.Ops.Extension
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops

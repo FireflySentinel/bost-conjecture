@@ -1,6 +1,10 @@
-import Bost.An.Rows.Admissible
-import Bost.An.Ops.InteriorK
-import Bost.An.Rows.Average
+module
+
+public import Bost.An.Rows.Admissible
+public import Bost.An.Ops.InteriorK
+public import Bost.An.Rows.Average
+
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Rows

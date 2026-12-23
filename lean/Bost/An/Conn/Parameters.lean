@@ -1,6 +1,9 @@
-import Bost.An.Conn.Scales
+module
 
-/-! # Uniform parameters for all levels -/
+public import Bost.An.Conn.Scales
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An
 variable {H : Type} [Group H] {L : WordLen H}
@@ -50,7 +53,6 @@ theorem rad_succ_ge {j : ℕ} (h : f.J ≤ j) (R : ℕ) :
     rad R f.J (j+1) = rad R f.J j := by
   simp only [rad, min_eq_right h, min_eq_right (h.trans (Nat.le_succ _))]
 
-/-- A single polynomial in the level suffices, as there are only finitely many radii. -/
 theorem exists_par (hch : ∀ r : ℕ, 1 ≤ r → ∃ (B₀ : ℝ) (e : ℕ),
     ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 1000 →
       Nonempty (SpatialChannel L r (6 * r) ε (f.C₀ * (ε⁻¹) ^ 10) (B₀ * (ε⁻¹) ^ e)) ∧

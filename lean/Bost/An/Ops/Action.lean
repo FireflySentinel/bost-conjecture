@@ -1,11 +1,14 @@
-import Bost.An.Ops.Products
+module
 
-/-! # Actions of the elementary operators on absolute and relative rows -/
+public import Bost.An.Ops.Products
+
+@[expose] public section
+
 noncomputable section
 open Function Filter
 namespace Bost.An.Ops.space
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A}
 
 theorem D_apply (u : space C p) (j : Row H) :

@@ -1,7 +1,10 @@
-import Bost.An.Finite.Mask
-import Bost.An.Finite.Realize
+module
 
-/-! # Norm of the entries beyond the propagation radius -/
+public import Bost.An.Finite.Mask
+public import Bost.An.Finite.Realize
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal
 open MeasureTheory

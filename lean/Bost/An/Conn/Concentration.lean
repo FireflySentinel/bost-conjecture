@@ -1,11 +1,14 @@
-import Bost.An.Conn.Transport
+module
 
-/-! # Uniform variation of the concentration in the last window -/
+public import Bost.An.Conn.Transport
+
+@[expose] public section
+
 open scoped ContDiff
 open MeasureTheory Set
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {E : ℝ → ℝ}
   {v : ℤ → ℝ} {a d : ℝ} {L : WordLen H} {f : Fix} {p : Par L f} {n : ℕ}
 
 omit [Group H] in

@@ -1,6 +1,9 @@
-import Bost.An.Channel.Prediction
+module
 
-/-! # Relative first derivative bounds for the smooth prediction -/
+public import Bost.An.Channel.Prediction
+
+@[expose] public section
+
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Ch
@@ -14,6 +17,7 @@ structure Rel (J : H →₀ ℝ) (B : ℝ) (F : (H →₀ ℝ) → ℝ) : Prop w
 namespace Rel
 variable {J : H →₀ ℝ} {F G : (H →₀ ℝ) → ℝ}
 
+omit [Group H] in
 theorem sum {I : Type} [Fintype I] {f : I → (H →₀ ℝ) → ℝ} (i₀ : I)
     (h : ∀ i, Rel J B (f i)) : Rel J B (fun P => ∑ i, f i P) := by
   have hs := fun i (_ : i ∈ Finset.univ) => (h i).sm
@@ -22,6 +26,7 @@ theorem sum {I : Type} [Fintype I] {f : I → (H →₀ ℝ) → ℝ} (i₀ : I)
   rw [Dd_sum hs,Finset.mul_sum]
   exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => (h i).bound P)
 
+omit [Group H] in
 theorem inv (h : Rel J B F) : Rel J B (fun P => (F P)⁻¹) := by
   have he := fun P => (h.pos P).ne'
   refine ⟨h.sm.inv he,fun P => inv_pos.mpr (h.pos P),fun P => ?_⟩
@@ -30,6 +35,7 @@ theorem inv (h : Rel J B F) : Rel J B (fun P => (F P)⁻¹) := by
   refine (mul_le_mul_of_nonneg_right (h.bound P) (by positivity)).trans (le_of_eq ?_)
   field_simp
 
+omit [Group H] in
 theorem mul (h : Rel J B F) (g : Rel J B G) : Rel J (2*B) (fun P => F P * G P) := by
   refine ⟨h.sm.mul g.sm,fun P => mul_pos (h.pos P) (g.pos P),fun P => ?_⟩
   rw [Dd_mul h.sm g.sm]

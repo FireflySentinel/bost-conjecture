@@ -1,10 +1,13 @@
-import Bost.An.Conn.RawGain
+module
 
-/-! # A common loss exponent for all curvature tolerances -/
+public import Bost.An.Conn.RawGain
+
+@[expose] public section
+
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {L : WordLen H} {f : Fix}
+variable {H : Type*} [Group H] {L : WordLen H} {f : Fix}
   {p : Par L f} {n : ℕ} {γ : ℝ}
 
 structure Fix.Good (f : Fix) (γ : ℝ) : Prop where

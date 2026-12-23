@@ -1,13 +1,15 @@
-import Bost.DL.Natural
-import Bost.DL.Product
+module
 
-/-! # Functoriality of the individual fixed-point factors -/
+public import Bost.DL.Natural
+public import Bost.DL.Product
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 variable [ContinuousConstSMul G X]
   {Y : Type*} [TopologicalSpace Y] [MulAction G Y] [ContinuousConstSMul G Y]

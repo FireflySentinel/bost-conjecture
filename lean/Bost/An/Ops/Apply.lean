@@ -1,6 +1,9 @@
-import Bost.An.Ops.Interior
+module
 
-/-! # Integrals of the interior chart values -/
+public import Bost.An.Ops.Interior
+
+@[expose] public section
+
 noncomputable section
 open MeasureTheory Filter PowerSeries
 open scoped unitInterval

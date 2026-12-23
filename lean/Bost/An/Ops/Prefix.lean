@@ -1,6 +1,9 @@
-import Bost.An.Ops.Tree
+module
 
-/-! # Left exterior factors under an iterated integral -/
+public import Bost.An.Ops.Tree
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops
 open Gr
@@ -62,7 +65,7 @@ theorem Within.at_insert {l : ℤ} {a : Gr ℝ} (ha : Within l a) (b : Gr A)
     (J.card+J.card) by omega,pow_add,Even.neg_one_pow ⟨_,rfl⟩,mul_one]
 
 namespace Node
-variable {H : Type} [Group H] [CompleteSpace A] {C : Conn H} {p : H → A}
+variable {H : Type*} [Group H] [CompleteSpace A] {C : Conn H} {p : H → A}
 
 theorem iter_left (x : Node H) (z : Bool) (u : space C p)
     (I : Finset ℤ) (hI : ∀ i ∈ I, i ≤ x.l) {a : Gr ℝ} (ha : Within x.l a) :

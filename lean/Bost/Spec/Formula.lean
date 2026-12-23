@@ -1,4 +1,9 @@
-import Bost.Spec.Normalize
+module
+
+public import Bost.Spec.Normalize
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec

@@ -1,4 +1,9 @@
-import Bost.DL.BarGroup
+module
+
+public import Bost.DL.BarGroup
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL

@@ -1,7 +1,10 @@
-import Bost.An.Ops.Chart
-import Bost.An.Ops.Samples
+module
 
-/-! # Interior evaluations of the conjugated kernels -/
+public import Bost.An.Ops.Chart
+public import Bost.An.Ops.Samples
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops

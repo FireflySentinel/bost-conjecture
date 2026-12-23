@@ -1,6 +1,9 @@
-import Bost.An.Conn.Growth
+module
 
-/-! # Point evaluations of the centre field -/
+public import Bost.An.Conn.Growth
+
+@[expose] public section
+
 open MeasureTheory Filter
 open scoped ContDiff
 noncomputable section

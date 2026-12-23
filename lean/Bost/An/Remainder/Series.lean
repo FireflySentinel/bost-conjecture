@@ -1,7 +1,10 @@
-import Bost.An.Ops.Samples
-import Bost.An.Remainder.Identity
+module
 
-/-! # Summability of products evaluated on a test vector -/
+public import Bost.An.Ops.Samples
+public import Bost.An.Remainder.Identity
+
+@[expose] public section
+
 noncomputable section
 open PowerSeries
 namespace Bost.An.Ops.Sampling
@@ -11,10 +14,8 @@ variable {V W A ι : Type*} [AddCommGroup V] [NormedAddCommGroup W] [NormedSpace
   {s : Sampling ι V W A} {a b : PowerSeries (AddMonoid.End V)}
   {v : V} {x : W} {r : ℕ → ℝ}
 
-/-- A common bound on the values of one test vector. -/
 def BoundedBy (s : Sampling ι V W A) (v : V) (c : ℝ) := ∀ i, ‖s.read i v‖ ≤ c
 
-/-- A summable operator estimate on test vectors with bounded values. -/
 structure Controls (s : Sampling ι V W A) (a : PowerSeries (AddMonoid.End V))
     (r : ℕ → ℝ) : Prop where
   nn : ∀ n, 0 ≤ r n

@@ -1,7 +1,10 @@
-import Bost.An.Ops.Horizontal
-import Bost.An.Ops.Kernels
+module
 
-/-! # Translation-invariant horizontal forms -/
+public import Bost.An.Ops.Horizontal
+public import Bost.An.Ops.Kernels
+
+@[expose] public section
+
 noncomputable section
 open Filter Function
 namespace Bost.An.Gr

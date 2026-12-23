@@ -1,4 +1,9 @@
-import Bost.Loc.Slot
+module
+
+public import Bost.Loc.Slot
+
+@[expose] public section
+
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
 namespace Bost.Loc
@@ -7,7 +12,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜] {G : Type*} [Group G] {ι :
     [Fintype ι] [DecidableEq ι] {m n : ℕ} {C B δ e : ℝ}
     {X : Type*} [TopologicalSpace X] [MulAction G X]
     {V W : Type*} [TopologicalSpace V] [TopologicalSpace W]
-
 
 variable {N K r : ℕ} (T : MatTrans 𝕜 G N K e)
     (b : Control 𝕜 m r C B ((T.Λ^K)⁻¹) e) (hB : 32*T.Λ ≤ B)
@@ -101,4 +105,3 @@ theorem pointInput (a : Fam 𝕜 G Pt V ι) (gp : ∀ z, T.good (a.p z)) (gq : �
     Input T a := ⟨gp,fun _ _ _ _ _ _ => Subsingleton.elim _ _,gq,fun _ _ _ _ _ _ => Subsingleton.elim _ _⟩
 
 end Bost.Loc
-

@@ -1,7 +1,10 @@
-import Bost.Telescope.Smash
-import Bost.Telescope.Suspend
+module
 
-/-! # Suspension and concatenation of based cubes -/
+public import Bost.Telescope.Smash
+public import Bost.Telescope.Suspend
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open Topology ContinuousMap

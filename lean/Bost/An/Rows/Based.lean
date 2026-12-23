@@ -1,11 +1,14 @@
-import Bost.An.Rows.SmoothState
+module
 
-/-! # Forms supported on a finite set of coordinates -/
+public import Bost.An.Rows.SmoothState
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
   {s : Finset ℤ} {f g : (ℤ → ℝ) → Gr A} {C : Conn H}
 
 structure Based (s : Finset ℤ) (f : (ℤ → ℝ) → Gr A) : Prop where
@@ -80,7 +83,6 @@ theorem form (C : Conn H) {b : ℤ → H} (hb : ∀ i, b i ≠ b (i+1) → i ∈
   intro v i hn
   simp [Conn.endpoint,show l ≠ i from fun e => hn (e ▸ hl),
     C.jump v b (v l) i (Classical.byContradiction fun e => hn (hb i e))]
-
 
 theorem map {a : (ℤ → ℝ) → Gr ℝ} (ha : Based s a) :
     Based s fun v => mapHom (algebraMap ℝ A) (a v) :=

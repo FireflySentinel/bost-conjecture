@@ -1,10 +1,13 @@
-import Bost.An.Ops.Slope
+module
 
-/-! # Reconstruction of the last coefficient under the integral -/
+public import Bost.An.Ops.Slope
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Node
 open Gr
-variable {H : Type} [Group H] {x : Node H} {S : Finset ℤ} {n : ℕ}
+variable {H : Type*} [Group H] {x : Node H} {S : Finset ℤ} {n : ℕ}
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] {p : H → A}
 
 theorem integrates_of_old {f : Gr A} {F : Node H → Gr A} (hs : x.Covers S)

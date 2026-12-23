@@ -1,19 +1,14 @@
-import Bost.Loc.Compact
+module
 
-/-!
-# The balanced product of orbit data with the spaces of idempotent pairs
+public import Bost.Loc.Compact
 
-A finite family of distinguished points in a union of orbits generates the
-whole union precisely when its translates exhaust it. Such a marked space
-is specified up to unique marked isomorphism by its transporters. A morphism
-preserving the marks exists exactly when all transporters are included.
--/
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 @[ext] structure Diagram (G : Type*) [Group G] (ι : Type) where
   arrows : Set (ι × G × ι)
@@ -46,7 +41,6 @@ abbrev Coeff (𝕜 : Type) [RCLike 𝕜] (D : Diagram G ι) :=
 abbrev Raw (𝕜 : Type) [RCLike 𝕜] (G : Type*) [Group G] (X : Type*) [MulAction G X]
     (ι : Type) [Fintype ι] := Σ D : Diagram G ι, Weight X D × Coeff 𝕜 D
 
-/-- Balancing along maps of marked unions of orbits. -/
 def balance (a b : Raw 𝕜 G X ι) : Prop :=
   a.1 ≤ b.1 ∧ a.2.1.1 = b.2.1.1 ∧ a.2.2.1 = b.2.2.1
 
@@ -102,4 +96,3 @@ theorem continuousOn_chart (D : Diagram G ι) :
   exact ⟨x.2.1,rfl,rfl⟩
 
 end Bost.DL
-

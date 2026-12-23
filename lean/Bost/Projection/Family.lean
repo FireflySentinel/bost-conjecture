@@ -1,7 +1,10 @@
-import Bost.Regular
-import Bost.Projection.Segments
+module
 
-/-! # Regular paths of word kernels -/
+public import Bost.Regular
+public import Bost.Projection.Segments
+
+@[expose] public section
+
 noncomputable section
 open Filter Topology
 open scoped Classical Matrix.Norms.Operator unitInterval ENNReal

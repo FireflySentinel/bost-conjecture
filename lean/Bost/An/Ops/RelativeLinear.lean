@@ -1,10 +1,13 @@
-import Bost.An.Ops.PrefixGeneral
+module
 
-/-! # Linear combinations of relative kernels -/
+public import Bost.An.Ops.PrefixGeneral
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.RelativeWord
 open Gr Kernel Node space
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
 variable {C : Conn H} {p : H → A} {n : ℕ}
 variable {F G : Field H} {T U : AddMonoid.End (relative C p)}
 

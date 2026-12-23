@@ -1,6 +1,9 @@
-import Bost.Loc.Compact
+module
 
-/-! # Fixed points of the infinite simplex -/
+public import Bost.Loc.Compact
+
+@[expose] public section
+
 open scoped unitInterval
 noncomputable section
 namespace Bost.EFin

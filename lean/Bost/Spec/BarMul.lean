@@ -1,4 +1,9 @@
-import Bost.Spec.BarPi
+module
+
+public import Bost.Spec.BarPi
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -13,6 +18,7 @@ variable {N : Type} [Fintype N]
 open GenLoop
 variable [DecidableEq N] [Nonempty N]
 
+omit [Fintype N] in
 theorem bar_mul (p q : BarPi 𝕜 G ι N) :
     barEquiv (p*q) = barEquiv p * barEquiv q := by
   induction p using Quotient.inductionOn with
@@ -31,6 +37,7 @@ theorem bar_mul (p q : BarPi 𝕜 G ι N) :
       simp only [transAt,GenLoop.coe_copy]
       split <;> rfl
 
+omit [Fintype N] in
 theorem bar_symm_mul (p q : PiN 𝕜 G (EFin G) ι N) :
     barEquiv.symm (p*q) = barEquiv.symm p * barEquiv.symm q := by
   apply barEquiv.injective

@@ -1,10 +1,13 @@
-import Bost.An.Conn.Curvature
+module
 
-/-! # Inserting a zero-length interval in the raw connection -/
+public import Bost.An.Conn.Curvature
+
+@[expose] public section
+
 open MeasureTheory
 noncomputable section
 namespace Bost.An.Cn
-variable {H : Type} [Group H] {b : ℤ → H} (L : WordLen H)
+variable {H : Type*} [Group H] {b : ℤ → H} (L : WordLen H)
 
 theorem Hs_average (d x y : ℝ) : Hs d 1 x y + Hs d (-1) x y = 2 * Hs d 0 x y := by
   let G := fun σ w => psi w * Us d σ (w-x)

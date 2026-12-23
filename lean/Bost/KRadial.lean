@@ -1,11 +1,8 @@
-import Bost.KLemmas
+module
 
-/-!
-# Compact representatives and perturbations of labelled pairs
+public import Bost.KLemmas
 
-Capping the parameter by a closed ball is usually not a proper map. We pull back
-the two idempotents together and check agreement outside the ball directly.
--/
+@[expose] public section
 
 open scoped Matrix.Norms.Operator unitInterval
 noncomputable section
@@ -20,7 +17,6 @@ section Pull
 
 variable {V W : Type*} [TopologicalSpace V] [TopologicalSpace W]
 
-/-- Pull back a pair along a continuous map that respects its compact support. -/
 def pull (c : Fam 𝕜 G X V ι) (f : W → V) (hf : Continuous f)
     (h : ∃ K : Set W, IsCompact K ∧ ∀ z, z ∉ K → c.p (f z) = c.q (f z)) :
     Fam 𝕜 G X W ι where
@@ -36,7 +32,7 @@ def pull (c : Fam 𝕜 G X V ι) (f : W → V) (hf : Continuous f)
   ctrl_q _ := c.ctrl_q _
   agree := h
 
-/-- Move the labels of a cycle without changing the matrices. -/
+omit [BottData 𝕜] in
 theorem cls_eq_of_lab {c d : Fam 𝕜 G X V ι} (hp : c.p = d.p) (hq : c.q = d.q)
     (l : ι → V × I → X) (hl : ∀ i, Continuous (l i))
     (h0 : ∀ i v, l i (v, 0) = c.lab i v) (h1 : ∀ i v, l i (v, 1) = d.lab i v)
@@ -48,7 +44,6 @@ theorem cls_eq_of_lab {c d : Fam 𝕜 G X V ι} (hp : c.p = d.p) (hq : c.q = d.q
   exact cls_eq_of_htpy H (Fam.ext rfl rfl (funext fun i => funext (h0 i)))
     (Fam.ext hp hq (funext fun i => funext (h1 i)))
 
-/-- Correct a pair of almost idempotents by the convergent power series. -/
 def ofAlmost [DecidableEq ι] (p q : V → Matrix ι ι (Ell1 G 𝕜)) (l : ι → V → X)
     (hp : Continuous p) (hq : Continuous q) (hl : ∀ i, Continuous (l i))
     (ip : ∀ z, 4 * ‖p z - p z * p z‖ < 1) (iq : ∀ z, 4 * ‖q z - q z * q z‖ < 1)
@@ -68,6 +63,7 @@ def ofAlmost [DecidableEq ι] (p q : V → Matrix ι ι (Ell1 G 𝕜)) (l : ι �
     obtain ⟨K, hK, he⟩ := h
     exact ⟨K, hK, fun z hz => congrArg idemFix (he z hz)⟩
 
+omit [BottData 𝕜] in
 theorem cls_eq_of_near [DecidableEq ι] {c d : Fam 𝕜 G X V ι} (hl : c.lab = d.lab)
     (hp : ∀ z, 4 * (‖d.p z - c.p z‖ * (1 + 2 * ‖c.p z‖ + ‖d.p z - c.p z‖)) < 1)
     (hq : ∀ z, 4 * (‖d.q z - c.q z‖ * (1 + 2 * ‖c.q z‖ + ‖d.q z - c.q z‖)) < 1) :
@@ -118,7 +114,6 @@ end Fam
 section Radial
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Radial capping at radius `R`. -/
 def ret (R : ℝ) (v : V) : V := (R / max R ‖v‖) • v
 
 theorem continuous_ret {R : ℝ} (hR : 0 < R) : Continuous (ret R : V → V) :=
@@ -165,7 +160,6 @@ variable [ProperSpace V]
 namespace Fam
 
 omit [BottData 𝕜] [NormedSpace ℝ V] [ProperSpace V] in
-/-- The two idempotents agree from a sufficiently large radius onwards. -/
 theorem exists_radius (c : Fam 𝕜 G X V ι) : ∃ R : ℝ, 0 < R ∧ ∀ v, R ≤ ‖v‖ → c.p v = c.q v := by
   obtain ⟨K,hK,e⟩ := c.agree
   obtain ⟨R,hR,h⟩ := hK.isBounded.subset_ball_lt 0 (0 : V)
@@ -186,6 +180,7 @@ def cap (c : Fam 𝕜 G X V ι) {R : ℝ} (hR : 0 < R) (h : ∀ v, R ≤ ‖v‖
   rw [Metric.mem_closedBall, dist_zero_right, not_le] at hz
   exact (norm_ret_eq hR hz.le).ge)
 
+omit [BottData 𝕜] in
 theorem cls_ret (c : Fam 𝕜 G X V ι) {R : ℝ} (hR : 0 < R) (h : ∀ v, R ≤ ‖v‖ → c.p v = c.q v) :
     (c.cap hR h).cls = c.cls := by
   let H := c.pull (retHtpy R) (continuous_retHtpy hR) (by

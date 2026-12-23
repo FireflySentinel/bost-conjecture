@@ -1,12 +1,15 @@
-import Bost.An.Rows.Projection
+module
 
-/-! # Preservation of the convolution corner under the two operators -/
+public import Bost.An.Rows.Projection
+
+@[expose] public section
+
 noncomputable section
 open scoped ContDiff
 open Function Filter Topology
 namespace Bost.An.Ops
 open Gr Rows
-variable {H : Type} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
+variable {H : Type*} [Group H] {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] [CompleteSpace A]
   {F : State H A} {C : Conn H} {p : H → A}
 
 def Corner (p : H → A) (F : State H A) :=

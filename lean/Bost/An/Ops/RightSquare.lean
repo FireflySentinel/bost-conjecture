@@ -1,6 +1,9 @@
-import Bost.An.Ops.Samples
+module
 
-/-! # The product identities on the twice-smoothed range -/
+public import Bost.An.Ops.Samples
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Ops.Sampling
 variable {V W A ι : Type*} [AddCommGroup V] [NormedAddCommGroup W] [NormedSpace ℝ W]

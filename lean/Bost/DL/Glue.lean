@@ -1,12 +1,14 @@
-import Bost.DL.Nerve
+module
 
-/-! # Topology of the realization on the proper classifying space -/
+public import Bost.DL.Nerve
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 namespace Chain
 

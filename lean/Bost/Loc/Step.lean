@@ -1,26 +1,18 @@
-import Bost.Loc.Label
+module
 
-/-!
-# The localised Bott element: algebra at one parameter
+public import Bost.Loc.Label
 
-For a matrix `B` over `ℓ¹(G;𝕜)` the matrix `clB B y y'` is the clutching idempotent of `1 + B ⊗ y` and
-`1 + B ⊗ y'`. It is a product of nine factors `1 ⊗ s + B ⊗ s'`. We record norm estimates, the
-propagation of such products and their locality.
--/
+@[expose] public section
 
 open scoped BigOperators Matrix Matrix.Norms.Operator
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 namespace Bost
 
 variable {𝕜 : Type*} [RCLike 𝕜] {G : Type*} [Group G]
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
-
-/-! ### Norms -/
 
 theorem norm_matrix_one_le : ‖(1 : Matrix ι ι (Ell1 G 𝕜))‖ ≤ 1 := by
   refine Ell1.matrix_norm_le zero_le_one fun i => ?_
@@ -39,28 +31,32 @@ theorem norm_skron_le (p : Matrix ι ι (Ell1 G 𝕜)) (e : Matrix κ κ 𝕜) :
     _ ≤ ‖p‖ * ‖e‖ := mul_le_mul (Ell1.matrix_row_sum_le p x.1) (Ell1.matrix_row_sum_le e x.2)
         (Finset.sum_nonneg fun _ _ => norm_nonneg _) (norm_nonneg _)
 
+omit [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
 theorem skron_add_right (p : Matrix ι ι (Ell1 G 𝕜)) (e e' : Matrix κ κ 𝕜) :
     skron p (e + e') = skron p e + skron p e' := by
   apply Matrix.ext; intro x y; simp [skron_apply, add_smul]
 
+omit [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
 theorem skron_smul_left (c : 𝕜) (p : Matrix ι ι (Ell1 G 𝕜)) (e : Matrix κ κ 𝕜) :
     skron (c • p) e = skron p (c • e) := by
   apply Matrix.ext; intro x y
   simp only [skron_apply, Matrix.smul_apply, smul_smul, smul_eq_mul, mul_comm c]
 
+omit [Fintype ι] [Fintype κ] in
 theorem skron_one_one : skron (1 : Matrix ι ι (Ell1 G 𝕜)) (1 : Matrix κ κ 𝕜) = 1 := by
   apply Matrix.ext; intro x y
   rw [skron_apply, Matrix.one_apply, Matrix.one_apply, Matrix.one_apply]
   by_cases h1 : x.1 = y.1 <;> by_cases h2 : x.2 = y.2 <;> simp [h1, h2, Prod.ext_iff]
 
-/-- Multiplication of the rows by a real function. -/
 def dmul (χ : ι → ℝ) (q : Matrix ι ι (Ell1 G 𝕜)) : Matrix ι ι (Ell1 G 𝕜) :=
   fun i j => ((χ i : ℝ) : 𝕜) • q i j
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem dmul_sub (χ : ι → ℝ) (q q' : Matrix ι ι (Ell1 G 𝕜)) :
     dmul χ q - dmul χ q' = dmul χ (q - q') := by
   apply Matrix.ext; intro i j; simp [dmul, smul_sub]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem dmul_const (h : ℝ) (q : Matrix ι ι (Ell1 G 𝕜)) :
     dmul (fun _ => h) q = ((h : ℝ) : 𝕜) • q := rfl
 
@@ -71,13 +67,9 @@ theorem norm_dmul_le {χ : ι → ℝ} (h0 : ∀ i, 0 ≤ χ i) (h1 : ∀ i, χ 
   rw [dmul, norm_smul, RCLike.norm_ofReal, abs_of_nonneg (h0 i)]
   exact mul_le_of_le_one_left (norm_nonneg _) (h1 i)
 
-/-! ### Products of factors -/
-
-/-- The factor `1 ⊗ s + B ⊗ s'`. -/
 def fac (B : Matrix ι ι (Ell1 G 𝕜)) (s : Matrix κ κ 𝕜 × Matrix κ κ 𝕜) :
     Matrix (ι × κ) (ι × κ) (Ell1 G 𝕜) := skron 1 s.1 + skron B s.2
 
-/-- The product of the factors of a list. -/
 def prodF (B : Matrix ι ι (Ell1 G 𝕜)) (l : List (Matrix κ κ 𝕜 × Matrix κ κ 𝕜)) :
     Matrix (ι × κ) (ι × κ) (Ell1 G 𝕜) := (l.map (fac B)).prod
 
@@ -106,6 +98,7 @@ theorem norm_prodF_le {B : Matrix ι ι (Ell1 G 𝕜)} {c Λ : ℝ} (hc : 1 ≤ 
     exact (norm_mul_le _ _).trans (mul_le_mul (norm_fac_le hc hΛ hB (hl s (by simp)))
       (ih fun s hs => hl s (by simp [hs])) (norm_nonneg _) (by positivity))
 
+omit [Fintype ι] [Fintype κ] [DecidableEq κ] in
 theorem fac_sub (B B' : Matrix ι ι (Ell1 G 𝕜)) (s : Matrix κ κ 𝕜 × Matrix κ κ 𝕜) :
     fac B s - fac B' s = skron (B - B') s.2 := by
   rw [fac, fac, skron_sub]; abel
@@ -137,7 +130,6 @@ theorem norm_prodF_sub_le {B B' : Matrix ι ι (Ell1 G 𝕜)} {c Λ : ℝ} (hc :
     push_cast
     linarith
 
-/-- On an idempotent `q`, a product of factors is a sum of two tensor products. -/
 theorem prodF_smul_idem {q : Matrix ι ι (Ell1 G 𝕜)} (hq : q * q = q) (h : 𝕜)
     (l : List (Matrix κ κ 𝕜 × Matrix κ κ 𝕜)) :
     prodF (h • q) l = skron q (l.map fun s => s.1 + h • s.2).prod +
@@ -155,12 +147,10 @@ theorem prodF_smul_idem {q : Matrix ι ι (Ell1 G 𝕜)} (hq : q * q = q) (h : �
     rw [prodF_cons, ih, h4, List.map_cons, List.prod_cons, List.map_cons, List.prod_cons]
     simp only [mul_add, add_mul, skron_mul, hq, h1, h2, h3, skron_zero, add_zero, zero_add]
 
-/-! ### Supports -/
-
-/-- The support of a matrix over `ℓ¹(G;𝕜)` is contained in a relation. -/
 def Supp (R : ι → G → ι → Prop) (A : Matrix ι ι (Ell1 G 𝕜)) : Prop :=
   ∀ i j g, A i j g ≠ 0 → R i g j
 
+omit [DecidableEq ι] in
 theorem matrix_mul_path {A B : Matrix ι ι (Ell1 G 𝕜)} {i k : ι} {g : G} (h : (A * B) i k g ≠ 0) :
     ∃ j h₁ h₂, A i j h₁ ≠ 0 ∧ B j k h₂ ≠ 0 ∧ h₁ * h₂ = g := by
   rw [Matrix.mul_apply, Ell1.coe_sum] at h
@@ -173,6 +163,7 @@ theorem matrix_mul_path {A B : Matrix ι ι (Ell1 G 𝕜)} {i k : ι} {g : G} (h
   obtain ⟨h₁, hh⟩ := this
   exact ⟨j, h₁, h₁⁻¹ * g, left_ne_zero_of_mul hh, right_ne_zero_of_mul hh, by group⟩
 
+omit [Fintype ι] in
 theorem one_path {i j : ι} {g : G} (h : (1 : Matrix ι ι (Ell1 G 𝕜)) i j g ≠ 0) : i = j ∧ g = 1 := by
   classical
   by_cases hij : i = j
@@ -182,27 +173,30 @@ theorem one_path {i j : ι} {g : G} (h : (1 : Matrix ι ι (Ell1 G 𝕜)) i j g 
   · rw [Matrix.one_apply_ne hij] at h
     exact absurd rfl h
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem add_path {A B : Matrix ι ι (Ell1 G 𝕜)} {i j : ι} {g : G} (h : (A + B) i j g ≠ 0) :
     A i j g ≠ 0 ∨ B i j g ≠ 0 := by
   by_contra hcon
   push Not at hcon
   exact h (by rw [Matrix.add_apply, Ell1.add_apply, hcon.1, hcon.2, add_zero])
 
+omit [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
 theorem skron_path {A : Matrix ι ι (Ell1 G 𝕜)} {e : Matrix κ κ 𝕜} {x y : ι × κ} {g : G}
     (h : skron A e x y g ≠ 0) : A x.1 y.1 g ≠ 0 := by
   intro h0
   exact h (by rw [skron_apply, Ell1.smul_apply, h0, smul_zero])
 
-/-- A family of relations indexed by a length. -/
 structure RelF (R : ℝ → ι → G → ι → Prop) : Prop where
   refl : ∀ e i, 0 ≤ e → R e i 1 i
   comp : ∀ e e' i j k g h, 0 ≤ e → 0 ≤ e' → R e i g j → R e' j h k → R (e + e') i (g * h) k
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem RelF.mono {R : ℝ → ι → G → ι → Prop} (hR : RelF R) {e e' : ℝ} (he : 0 ≤ e) (hee : e ≤ e')
     {i j : ι} {g : G} (h : R e i g j) : R e' i g j := by
   have := hR.comp e (e' - e) i j j g 1 he (by linarith) h (hR.refl _ _ (by linarith))
   rwa [mul_one, add_sub_cancel] at this
 
+omit [Fintype ι] [Fintype κ] [DecidableEq κ] in
 theorem fac_path {R : ℝ → ι → G → ι → Prop} (hR : RelF R) {e : ℝ} (he : 0 ≤ e)
     {B : Matrix ι ι (Ell1 G 𝕜)} (hB : Supp (R e) B) {s : Matrix κ κ 𝕜 × Matrix κ κ 𝕜} {x y : ι × κ}
     {g : G} (h : fac B s x y g ≠ 0) : R e x.1 g y.1 := by
@@ -225,15 +219,16 @@ theorem prodF_path {R : ℝ → ι → G → ι → Prop} (hR : RelF R) {e : ℝ
     rw [List.length_cons]; push_cast
     rwa [add_mul, one_mul, add_comm]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem Supp.dmul {R : ι → G → ι → Prop} {q : Matrix ι ι (Ell1 G 𝕜)} (hq : Supp R q) (χ : ι → ℝ) :
     Supp R (Bost.dmul χ q) := fun i j g h => hq i j g fun h0 => h (by
       rw [Bost.dmul, Ell1.smul_apply, h0, smul_zero])
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem Supp.smul {R : ι → G → ι → Prop} {q : Matrix ι ι (Ell1 G 𝕜)} (hq : Supp R q) (c : 𝕜) :
     Supp R (c • q) := fun i j g h => hq i j g fun h0 => h (by
       rw [Matrix.smul_apply, Ell1.smul_apply, h0, smul_zero])
 
-/-- Locality: a row of a product of factors depends on the cut-off only near the row. -/
 theorem prodF_row_congr {R : ℝ → ι → G → ι → Prop} (hR : RelF R) {e : ℝ} (he : 0 ≤ e)
     {q : Matrix ι ι (Ell1 G 𝕜)} (hq : Supp (R e) q) {χ : ι → ℝ} {c : ℝ} (x : ι × κ)
     (l : List (Matrix κ κ 𝕜 × Matrix κ κ 𝕜)) (a : ℝ) (ha : 0 ≤ a)
@@ -274,16 +269,12 @@ theorem prodF_row_congr {R : ℝ → ι → G → ι → Prop} (hR : RelF R) {e 
       convert hg using 1
       ring
 
-/-! ### The clutching matrix -/
-
 section Clutching
 variable {c : ℕ}
 
-/-- Flattening of a two by two matrix of scalar matrices. -/
 abbrev cp (M : Matrix (Fin 2) (Fin 2) (Matrix (Fin c) (Fin c) 𝕜)) :
     Matrix (Fin 2 × Fin c) (Fin 2 × Fin c) 𝕜 := Matrix.comp _ _ _ _ _ M
 
-/-- The nine factors of the clutching idempotent. -/
 def clList (y y' : Matrix (Fin c) (Fin c) 𝕜) :
     List (Matrix (Fin 2 × Fin c) (Fin 2 × Fin c) 𝕜 × Matrix (Fin 2 × Fin c) (Fin 2 × Fin c) 𝕜) :=
   [(cp !![1, 1; 0, 1], cp !![0, y; 0, 0]), (cp !![1, 0; -1, 1], cp !![0, 0; -y', 0]),
@@ -293,11 +284,9 @@ def clList (y y' : Matrix (Fin c) (Fin c) 𝕜) :
 
 theorem length_clList (y y' : Matrix (Fin c) (Fin c) 𝕜) : (clList y y').length = 9 := rfl
 
-/-- The clutching idempotent of `1 + B ⊗ y` and `1 + B ⊗ y'`. -/
 def clB (B : Matrix ι ι (Ell1 G 𝕜)) (y y' : Matrix (Fin c) (Fin c) 𝕜) :
     Matrix (ι × Fin 2 × Fin c) (ι × Fin 2 × Fin c) (Ell1 G 𝕜) := prodF B (clList y y')
 
-/-- Rearrangement of indices, as a monoid homomorphism. -/
 def psi : Matrix (Fin 2) (Fin 2) (Matrix (ι × Fin c) (ι × Fin c) (Ell1 G 𝕜)) →*
     Matrix (ι × Fin 2 × Fin c) (ι × Fin 2 × Fin c) (Ell1 G 𝕜) where
   toFun M := Matrix.of fun x y => M x.2.1 y.2.1 (x.1, x.2.2) (y.1, y.2.2)
@@ -316,36 +305,62 @@ def psi : Matrix (Fin 2) (Fin 2) (Matrix (ι × Fin c) (ι × Fin c) (Ell1 G �
 theorem psi_fac (B : Matrix ι ι (Ell1 G 𝕜)) (M M' : Matrix (Fin 2) (Fin 2) (Matrix (Fin c) (Fin c) 𝕜)) :
     fac B (cp M, cp M') = psi (Matrix.of fun i j => skron 1 (M i j) + skron B (M' i j)) := rfl
 
-set_option maxHeartbeats 0 in
+section
+
+variable {D E : Type*} [Ring D] [Monoid E]
+
+omit [Ring D] in
+private theorem pairTwo {R : Type*} (p : R → R → D) (a b f g i j k l : R) :
+    (Matrix.of fun x y => p (!![a,b;f,g] x y) (!![i,j;k,l] x y)) =
+      !![p a i,p b j;p f k,p g l] := by
+  apply Matrix.ext
+  intro x y
+  fin_cases x <;> fin_cases y <;> rfl
+
+omit [Ring D] in
+private theorem pairZero {R : Type*} [Zero R] (p : R → R → D) (a b f g : R) :
+    (Matrix.of fun x y => p (!![a,b;f,g] x y) 0) =
+      !![p a 0,p b 0;p f 0,p g 0] := by
+  apply Matrix.ext
+  intro x y
+  fin_cases x <;> fin_cases y <;> rfl
+
+theorem clList_product (σ τ : Matrix (Fin c) (Fin c) 𝕜 → D)
+    (hσ : σ 1 = 1) (hσ₀ : σ 0 = 0) (hσn : σ (-1) = -1)
+    (hτ₀ : τ 0 = 0) (hτn : ∀ b, τ (-b) = -τ b)
+    (ρ : Matrix (Fin 2) (Fin 2) D →* E)
+    (f : Matrix (Fin 2 × Fin c) (Fin 2 × Fin c) 𝕜 × Matrix (Fin 2 × Fin c) (Fin 2 × Fin c) 𝕜 → E)
+    (he : ∀ M M', f (cp M, cp M') = ρ (Matrix.of fun i j => σ (M i j) + τ (M' i j)))
+    (y y' : Matrix (Fin c) (Fin c) 𝕜) :
+    ((clList y y').map f).prod = ρ (clutch (1 + τ y) (1 + τ y')) := by
+  let p := fun a b => σ a + τ b
+  have H : ∀ M M', f (cp M, cp M') = ρ (Matrix.of fun i j => p (M i j) (M' i j)) := he
+  simp only [clList,List.map_cons,List.map_nil,List.prod_cons,List.prod_nil,mul_one,H,
+    ← map_mul ρ,Matrix.zero_apply,pairTwo,pairZero]
+  simp only [p,hσ,hσ₀,hσn,hτ₀,hτn,add_zero,clutch,wMat,wInv,neg_add_rev,
+    Matrix.mul_assoc,show -(τ y') + -1 = -1 + -(τ y') from add_comm _ _,
+    show -(τ y) + -1 = -1 + -(τ y) from add_comm _ _]
+
+end
+
 theorem clB_eq_psi (B : Matrix ι ι (Ell1 G 𝕜)) (y y' : Matrix (Fin c) (Fin c) 𝕜) :
     clB B y y' = psi (clutch (1 + skron B y) (1 + skron B y')) := by
-  have hz : skron B (0 : Matrix (Fin c) (Fin c) 𝕜) = 0 := by
-    apply Matrix.ext; intro x y; simp [skron_apply]
-  have hz1 : skron (1 : Matrix ι ι (Ell1 G 𝕜)) (0 : Matrix (Fin c) (Fin c) 𝕜) = 0 := by
-    apply Matrix.ext; intro x y; simp [skron_apply]
-  have hn : ∀ (A : Matrix ι ι (Ell1 G 𝕜)) (e : Matrix (Fin c) (Fin c) 𝕜),
-      skron A (-e) = -skron A e := fun A e => by
-    apply Matrix.ext; intro x y; simp [skron_apply]
-  simp only [clB, clList, prodF_cons, prodF_nil, mul_one, psi_fac, ← map_mul (psi (ι := ι) (G := G) (𝕜 := 𝕜) (c := c)), clutch, wMat, wInv]
-  congr 1
-  simp only [Matrix.mul_assoc]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [hz, hz1, skron_one_one]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [hz, hz1, hn, skron_one_one, add_comm]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [hz, hz1, skron_one_one]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [hz, hz1, hn, skron_one_one]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [hz, hz1, skron_one_one]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [hz, hz1, hn, skron_one_one]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [hz, hz1, hn, skron_one_one, add_comm]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [hz, hz1, skron_one_one]
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [hz, hz1, hn, skron_one_one, add_comm]
+  refine clList_product (skron (1 : Matrix ι ι (Ell1 G 𝕜))) (skron B)
+    skron_one_one ?_ ?_ ?_ ?_ psi (fac B) (psi_fac B) y y'
+  · apply Matrix.ext
+    intro x z
+    simp [skron_apply]
+  · rw [← skron_one_one (ι := ι) (G := G) (𝕜 := 𝕜) (κ := Fin c)]
+    apply Matrix.ext
+    intro x z
+    simp [skron_apply]
+  · apply Matrix.ext
+    intro x z
+    simp [skron_apply]
+  · intro a
+    apply Matrix.ext
+    intro x z
+    simp [skron_apply]
 
 theorem clB_idem (B : Matrix ι ι (Ell1 G 𝕜)) (y y' : Matrix (Fin c) (Fin c) 𝕜) :
     clB B y y' * clB B y y' = clB B y y' := by
@@ -353,44 +368,21 @@ theorem clB_idem (B : Matrix ι ι (Ell1 G 𝕜)) (y y' : Matrix (Fin c) (Fin c)
 
 theorem prod_clList (h : 𝕜) (y y' : Matrix (Fin c) (Fin c) 𝕜) :
     ((clList y y').map fun s => s.1 + h • s.2).prod = cp (clutch (1 + h • y) (1 + h • y')) := by
-  have key : ∀ M M' : Matrix (Fin 2) (Fin 2) (Matrix (Fin c) (Fin c) 𝕜),
-      cp M + h • cp M' = Matrix.compRingEquiv (Fin 2) (Fin c) 𝕜 (M + h • M') := fun _ _ => rfl
-  change _ = Matrix.compRingEquiv (Fin 2) (Fin c) 𝕜 _
-  simp only [clList, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, key,
-    ← map_mul, clutch, wMat, wInv]
-  congr 1
-  simp only [Matrix.mul_assoc]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [add_comm]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [add_comm]
-  congr 1
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp
-  · apply Matrix.ext; intro i j; fin_cases i <;> fin_cases j <;> simp [add_comm]
+  exact clList_product id (fun a => h • a) rfl rfl rfl (smul_zero _) (smul_neg h)
+    (Matrix.compRingEquiv (Fin 2) (Fin c) 𝕜).toMonoidHom (fun s => s.1 + h • s.2)
+    (fun _ _ => rfl) y y'
 
 theorem prod_clList_fst (y y' : Matrix (Fin c) (Fin c) 𝕜) :
     ((clList y y').map fun s => s.1).prod = cp !![1, 0; 0, 0] := by
   have h := prod_clList (0 : 𝕜) y y'
   simpa [clutch_one_one] using h
 
-/-- For a constant cut-off and an idempotent `q` the clutching matrix is the Bott product. -/
 theorem clB_smul {q : Matrix ι ι (Ell1 G 𝕜)} (hq : q * q = q) (h : 𝕜)
     (y y' : Matrix (Fin c) (Fin c) 𝕜) :
     clB (h • q) y y' = skron q (cp (clutch (1 + h • y) (1 + h • y'))) +
       skron (1 - q) (cp (𝕜 := 𝕜) (c := c) !![1, 0; 0, 0]) := by
   rw [clB, prodF_smul_idem hq, prod_clList, prod_clList_fst]
 
-/-- If the cut-off is constantly `0` or `1`, the clutching matrix is constant. -/
 theorem clB_const {q : Matrix ι ι (Ell1 G 𝕜)} (hq : q * q = q) {h : ℝ} (hh : h = 0 ∨ h = 1)
     {y y' : Matrix (Fin c) (Fin c) 𝕜} (h1 : (1 + y) * (1 + y') = 1) (h2 : (1 + y') * (1 + y) = 1) :
     clB ((h : 𝕜) • q) y y' = skron 1 (cp (𝕜 := 𝕜) (c := c) !![1, 0; 0, 0]) := by
@@ -420,9 +412,6 @@ theorem clB_zero (B : Matrix ι ι (Ell1 G 𝕜)) :
   rw [h2, clB_smul (by simp)]
   simp
 
-/-! ### One localisation step -/
-
-/-- The estimate of one localisation step at one parameter. -/
 theorem near_clB {R : ℝ → ι → G → ι → Prop} (hR : RelF R) (test : ι → Prop) {χ : ι → ℝ}
     (h0 : ∀ i, 0 ≤ χ i) (h1 : ∀ i, χ i ≤ 1) {e δ C Λ : ℝ} (he : 0 ≤ e) (hC : 1 ≤ C) (hΛ : 1 ≤ Λ)
     (hχ : ∀ i, ¬ test i → (χ i = 0 ∨ χ i = 1) ∧ ∀ g j, R (9 * e) i g j → χ j = χ i)

@@ -1,4 +1,9 @@
-import Bost.Spec.Cube
+module
+
+public import Bost.Spec.Cube
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Spec
@@ -13,11 +18,8 @@ variable {N : Type} [Fintype N]
 section
 variable (𝕜 G X ι)
 
-/-- Idempotent matrices over the ℓ¹ transport groupoid of the `G`-set `X`. Every index carries a label
-in `X`, and the coefficient at `g` of the entry from `j` to `i` vanishes unless `l i = g • l j`. -/
 abbrev Idems := { y : ((ι ⊕ ι → X) × Matrix (ι ⊕ ι) (ι ⊕ ι) (Ell1 G 𝕜)) //
     y.2 * y.2 = y.2 ∧ Ctrl y.1 y.2 }
-
 
 variable [Center X]
 def origin : Idems 𝕜 G X ι := ⟨(fun _ => Center.pt,base ι _),base_mul,ctrl_base _⟩

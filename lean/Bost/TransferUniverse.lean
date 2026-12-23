@@ -1,6 +1,9 @@
-import Bost.Transfer
+module
 
-/-! # Transport of the transfer theorem along a group isomorphism -/
+public import Bost.Transfer
+
+@[expose] public section
+
 open scoped ENNReal unitInterval
 noncomputable section
 namespace Bost

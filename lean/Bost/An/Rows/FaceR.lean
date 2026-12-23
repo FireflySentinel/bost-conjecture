@@ -1,4 +1,8 @@
-import Bost.An.Rows.ItineraryR
+module
+
+public import Bost.An.Rows.ItineraryR
+
+@[expose] public section
 
 noncomputable section
 open Function

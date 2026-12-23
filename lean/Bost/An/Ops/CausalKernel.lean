@@ -1,18 +1,21 @@
-import Bost.An.Ops.Causal
+module
 
-/-! # The kernels depend only on the visited cuts -/
+public import Bost.An.Ops.Causal
+
+@[expose] public section
+
 noncomputable section
 open Function Filter Topology
 namespace Bost.An.Ops
 open Gr Kernel
-variable {H : Type} [Group H] {C : Conn H}
+variable {H : Type*} [Group H] {C : Conn H}
 variable {b b' : ℤ → H} {v v' : ℤ → ℝ} {m : ℤ}
 namespace AgreementD
 variable (h : AgreementD C m b b' v v') (hb : Tame b) (hb' : Tame b')
 include h
 
-theorem duration {l : ℤ} {n : ℕ} (hm : l+n ≤ m) : len v l n = len v' l n := by
-  rw [len,len,h.times _ hm,h.times l (by omega)]
+theorem duration {l : ℤ} {n : ℕ} (hl : 0 ≤ l) (hm : l+n ≤ m) : len v l n = len v' l n := by
+  rw [len,len,h.times _ (by omega) hm,h.times l hl (by omega)]
 
 include hb hb'
 
@@ -38,12 +41,12 @@ theorem W_eq (n : ℕ) {l : ℤ} (hl : 0 ≤ l) (hm : l+n ≤ m) :
 
 theorem R_eq (n : ℕ) {l : ℤ} (hl : 0 ≤ l) (hm : l+n ≤ m) :
     R C b v n l = R C b' v' n l := by
-  rw [R,R,h.W_eq hb hb' n hl hm,dcut,dcut,h.duration hm]
+  rw [R,R,h.W_eq hb hb' n hl hm,dcut,dcut,h.duration hl hm]
   congr 2
   refine Finset.sum_congr rfl fun i hi => ?_
   have := Finset.mem_range.mp hi
-  rw [h.duration (l:=l) (n:=i) (by omega),
-    h.duration (l:=l+i) (n:=n-i) (by omega),h.W_eq hb hb' i hl (by omega),
+  rw [h.duration (l:=l) (n:=i) hl (by omega),
+    h.duration (l:=l+i) (n:=n-i) (by omega) (by omega),h.W_eq hb hb' i hl (by omega),
     h.W_eq hb hb' (n-i) (by omega) (by omega)]
 
 end AgreementD
@@ -77,7 +80,7 @@ theorem S_eq (n : ℕ) {l : ℤ} (hl : 0 ≤ l) (hm : l+n ≤ m) :
   congr 1
   refine Finset.sum_congr rfl fun i hi => ?_
   have := Finset.mem_range.mp hi
-  rw [h.duration (l:=l) (n:=i) (by omega),h.W_eq hb hb' i hl (by omega),
+  rw [h.duration (l:=l) (n:=i) hl (by omega),h.W_eq hb hb' i hl (by omega),
     h.R_eq hb hb' (n-i) (by omega) (by omega)]
 
 end SameCuts

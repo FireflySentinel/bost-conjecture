@@ -1,4 +1,9 @@
-import Bost.DL.Lift
+module
+
+public import Bost.DL.Lift
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL

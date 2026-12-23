@@ -1,13 +1,15 @@
-import Bost.DL.Orbit
-import Bost.DL.Fixed
+module
 
-/-! # Decomposition of marked transporters into orbits -/
+public import Bost.DL.Orbit
+public import Bost.DL.Fixed
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.DL
 variable {𝕜 : Type} [RCLike 𝕜] {G : Type*} [Group G]
     {X : Type*} [TopologicalSpace X] [MulAction G X] {ι : Type} [Fintype ι]
-
 
 namespace Diagram
 variable (D : Diagram G ι)

@@ -1,15 +1,11 @@
-import Bost.An.Pf.Expand
-import Bost.An.Ops.Weights
-import Bost.An.Ops.Smooth
-import Bost.An.Univ.Bounds
+module
 
-/-!
-# Coefficient bounds for the elementary forms of a segment
+public import Bost.An.Pf.Expand
+public import Bost.An.Ops.Weights
+public import Bost.An.Ops.Smooth
+public import Bost.An.Univ.Bounds
 
-The determinant bound for a product of one-forms is applied before
-the different kinds of forms are multiplied. In particular, the
-lengths of the intervals occur as a product.
--/
+@[expose] public section
 
 noncomputable section
 namespace Bost.An.Scalar
@@ -51,7 +47,6 @@ theorem abs_wedge_le {α : Type*} (c : α → ℤ → ℝ) (s : List α) (I : Fi
   rw [← List.prod_ofFn, he d, he (fun i => oneForm (c i))] at hw
   exact hw
 
-/-- The elementary arithmetic-geometric mean inequality for a list. -/
 theorem prod_exp {α : Type*} (t : α → ℝ) (s : List α)
     (ht : ∀ i ∈ s, 0 ≤ t i) {r : ℝ} (hr : 0 < r) :
     (s.map t).prod ≤ r^s.length * Real.exp ((s.map t).sum / r - s.length) := by

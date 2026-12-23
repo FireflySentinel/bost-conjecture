@@ -1,15 +1,15 @@
-import Bost.An.Scalar.Expansion
+module
 
-/-!
-# Endpoint curvature and the first derivatives in the old coordinates
--/
+public import Bost.An.Scalar.Expansion
+
+@[expose] public section
 
 open Function
 open scoped ContDiff
 noncomputable section
 namespace Bost.An.Scalar
 open Gr
-variable {H : Type} [Group H] (C : Conn H) {b : ℤ → H}
+variable {H : Type*} [Group H] (C : Conn H) {b : ℤ → H}
 
 theorem deriv_diag {f : ℝ × ℝ → ℝ} (hf : ContDiff ℝ ∞ f) (t : ℝ) :
     deriv (fun x => f (x,x)) t =

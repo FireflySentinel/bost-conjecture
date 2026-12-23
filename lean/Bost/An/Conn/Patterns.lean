@@ -1,7 +1,10 @@
-import Bost.An.Conn.Naturality
-import Bost.An.Channel.Pattern
+module
 
-/-! # Finitely many smooth coefficients on a fixed set of cuts -/
+public import Bost.An.Conn.Naturality
+public import Bost.An.Channel.Pattern
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.An.Cn
 variable {H : Type} [Group H] {L : WordLen H} {α β : Type}
@@ -120,7 +123,7 @@ theorem pairing {g : α → β → ι → ℝ} (hf : Sampled f) (hg : Sampled g)
 
 end Sampled
 
-variable (hb : ∀ x i, b x i ≠ b x (i+1) → i ∈ s) {F : SmoothField H}
+variable (hb : ∀ x i, b x i ≠ b x (i+1) → i ∈ s) {F : SmoothField.{0,0} H}
   (hF : PatternField L F.Y)
 include hb hF
 

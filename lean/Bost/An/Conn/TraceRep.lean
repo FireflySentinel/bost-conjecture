@@ -1,4 +1,8 @@
-import Bost.An.Conn.TracePair
+module
+
+public import Bost.An.Conn.TracePair
+
+@[expose] public section
 
 open MeasureTheory Set
 noncomputable section
@@ -14,7 +18,7 @@ def trMat (p : Par L f) (n : ℕ) (b : ℤ → H) (v : Path) (s : ℝ) (i j : �
 
 namespace Adm
 theorem trRep (hn : p.Adm n) (hb : Tame b) (hv : Monotone v) (s₀ : ℝ) :
-    Nonempty (Rep (Icc s₀ (s₀+9)) (fun _ => p.trC*(n:ℝ)^(9/8:ℝ)) 121 (p.trMat n b v)) := by
+    Nonempty (Rep.{0} (Icc s₀ (s₀+9)) (fun _ => p.trC*(n:ℝ)^(9/8:ℝ)) 121 (p.trMat n b v)) := by
   let : MeasurableSpace H := ⊤
   let : MeasurableSingletonClass H := ⟨fun _ => trivial⟩
   obtain ⟨S,hS⟩ := J_labels (E := p.endE n) p.cF hb

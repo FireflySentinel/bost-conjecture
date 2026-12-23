@@ -1,4 +1,9 @@
-import Bost.Strict.Level
+module
+
+public import Bost.Strict.Level
+
+@[expose] public section
+
 open scoped unitInterval Topology
 noncomputable section
 namespace Bost.Strict

@@ -1,6 +1,9 @@
-import Bost.An.Conn.VariationNorm
+module
 
-/-! # Directional derivatives of translated one-sided kernels -/
+public import Bost.An.Conn.VariationNorm
+
+@[expose] public section
+
 open MeasureTheory Set Filter
 noncomputable section
 namespace Bost.An.Cn.Var
@@ -44,6 +47,7 @@ theorem signed_row (hd : 0 < d) (hb : Tame b) (hv : Monotone v)
   exact (mul_le_mul (mul_le_mul (hg.val _) (Us_abs d (sigma_abs m i) _) (abs_nonneg _) hc)
     (diff_abs hp _ _) (abs_nonneg _) (by positivity)).trans (by linarith)
 
+omit [Group H] in
 theorem signed_jumps (hb : Tame b) (hv : Monotone v) (hT : ∀ i, b i ≠ b (i+1) → i ∈ T)
     (hp : ∀ x, |φ x| ≤ 1) (hg : Window s C g) (a : Axis) (i : ℤ) :
     |∑ m ∈ T, (slope a m-slope a i) * (g (v m) * (φ (b m)-φ (b (m+1))))| ≤ 4*C := by

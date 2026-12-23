@@ -1,6 +1,9 @@
-import Bost.Projection.Bounds
+module
 
-/-! # Products of compressed operators -/
+public import Bost.Projection.Bounds
+
+@[expose] public section
+
 noncomputable section
 namespace Bost.Proj
 

@@ -1,6 +1,11 @@
-import Bost.TopK.Product
+module
 
-/-! # Effect of a continuous algebra homomorphism on the Bott product -/
+public import Definitions.TopK.MatrixMap
+
+public import Bost.TopK.Product
+
+@[expose] public section
+
 noncomputable section
 open scoped Classical unitInterval Topology Topology.Homotopy
 open ContinuousMap
@@ -12,11 +17,6 @@ variable {𝕜 : Type} [RCLike 𝕜] [BottData 𝕜]
 
 variable {A D : Type*} [NormedRing A] [NormedRing D] [NormedAlgebra 𝕜 A] [NormedAlgebra 𝕜 D]
     (f : A →A[𝕜] D)
-
-abbrev onMatrix {ι : Type} [Fintype ι] [DecidableEq ι] :
-    Matrix ι ι A →+* Matrix ι ι D := f.toAlgHom.toRingHom.mapMatrix
-
-def onProj (p : Proj A ι) : Proj D ι := ⟨onMatrix f p.val,by rw [← map_mul,p.property]⟩
 
 omit [BottData 𝕜] in
 theorem onProj_continuous : Continuous (onProj (ι:=ι) f) := by

@@ -1,6 +1,9 @@
-import Bost.An.Rows.MatchR
+module
 
-/-! # The range of two successive path operators lies in the common test space -/
+public import Bost.An.Rows.MatchR
+
+@[expose] public section
+
 noncomputable section
 open scoped ENNReal unitInterval
 namespace Bost.An.Rows.Scale

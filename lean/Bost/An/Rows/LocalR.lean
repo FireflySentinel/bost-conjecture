@@ -1,4 +1,8 @@
-import Bost.An.Rows.SeriesR
+module
+
+public import Bost.An.Rows.SeriesR
+
+@[expose] public section
 
 noncomputable section
 open MeasureTheory

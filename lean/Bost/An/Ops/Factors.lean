@@ -1,11 +1,14 @@
-import Bost.An.Ops.Locality
+module
 
-/-! # Local factors as forms on a single simplex -/
+public import Bost.An.Ops.Locality
+
+@[expose] public section
+
 noncomputable section
 open Function
 namespace Bost.An.Ops
 open Gr
-variable {H : Type} [Group H] {b : ℤ → H} {v : ℤ → ℝ}
+variable {H : Type*} [Group H] {b : ℤ → H} {v : ℤ → ℝ}
 
 def past (b : ℤ → H) (l : ℤ) (i : ℤ) := b (min i l)
 

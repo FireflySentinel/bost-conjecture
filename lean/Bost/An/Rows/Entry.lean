@@ -1,15 +1,17 @@
-import Bost.An.Rows.Mass
+module
 
-/-! # The matrix coefficient along a single itinerary -/
+public import Bost.An.Rows.Mass
+
+@[expose] public section
+
 noncomputable section
 open scoped ENNReal
 namespace Bost.An.Rows
 open Kernel
 
-variable {H : Type} [Group H] {m : ℕ} {v : ℤ → ℝ} {b : ℤ → H}
+variable {H : Type*} [Group H] {m : ℕ} {v : ℤ → ℝ} {b : ℤ → H}
   {t : Fin m → ℝ} {g : Fin (m+1) → H}
 
-/-- The two initial group coordinates need not agree. -/
 structure Track (v : ℤ → ℝ) (b : ℤ → H) (t : Fin m → ℝ) (g : Fin (m+1) → H) : Prop where
   mono : Monotone v
   tame : Tame b

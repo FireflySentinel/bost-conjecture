@@ -1,12 +1,9 @@
-import Bost.WordCont
-import Bost.Loc.Simplex
+module
 
-/-!
-# The algebra of regular families of word kernels
+public import Bost.WordCont
+public import Bost.Loc.Simplex
 
-Bounds on absolute row sums are separate from bounds on idempotents.
-Propagation is measured only at the end of the path.
--/
+@[expose] public section
 
 noncomputable section
 open Filter Topology
@@ -126,7 +123,6 @@ theorem const_smul (h : Regular L a M k) (c : ℝ) :
 
 end Regular
 
-/-- Propagation in the group simplex, before evaluation. -/
 def Propagates (z : S → EFin H) (ε : ℝ) (x : WordKer H S) :=
   ∀ l i j, x l i j ≠ 0 → dist1 (z i) (l.prod • z j) ≤ ε
 
